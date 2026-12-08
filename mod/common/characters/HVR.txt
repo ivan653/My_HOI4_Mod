@@ -31,4 +31,38 @@ characters = {
 			traits = { silent_workhorse }
 		}
 	}
+	HVR_character_3 = {
+		name = HVR_character_3
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HVR_character_3
+			}
+			army = {
+				large = GFX_portrait_HVR_character_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HVR_character_3_advisor
+			cost = 150
+			traits = { silent_workhorse }
+		}
+	}
+	HVR_character_4 = {
+		name = HVR_character_4
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HVR_character_4
+			}
+			army = {
+				large = GFX_portrait_HVR_character_4
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HVR_character_4_advisor
+			cost = 150
+			traits = { silent_workhorse }
+		}
+	}
 }
