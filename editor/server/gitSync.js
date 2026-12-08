@@ -44,7 +44,12 @@ function runGitSync(args) {
 }
 
 async function runGitAsync(args) {
-  const { stdout } = await execFileAsync('git', args, { cwd: REPO_ROOT, encoding: 'utf8' });
+  const { stdout } = await execFileAsync('git', args, {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    timeout: 25000,
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' },
+  });
   return stdout.trim();
 }
 
