@@ -1,0 +1,61 @@
+﻿l_english:
+ # Shared Army Focuses
+ SHARED_ARMY_reform:0 "Army Doctrine Reform"
+ SHARED_ARMY_reform_desc:0 "Every faction in Prykarpattia must decide how to build and sustain its armed forces: through a disciplined professional corps, mass mobilization, territorial defense militias, or hired mercenary companies."
+
+ SHARED_ARMY_professional:0 "Professional Army"
+ SHARED_ARMY_professional_desc:0 "Invest in a smaller, highly trained standing army with superior firepower, discipline, and tactical coordination."
+ SHARED_ARMY_prof_motorization:0 "Motorization & Artillery Integration"
+ SHARED_ARMY_prof_motorization_desc:0 "Standardize motorized transport and heavy artillery support across our regular brigades."
+ SHARED_ARMY_prof_elite_corps:0 "Elite Combined-Arms Corps"
+ SHARED_ARMY_prof_elite_corps_desc:0 "Our professional formations operate as a cohesive combined-arms force, maximizing attack, defense, and operational planning."
+
+ SHARED_ARMY_mass_mobilization:0 "Mass Mobilization (TCC)"
+ SHARED_ARMY_mass_mobilization_desc:0 "Expand Territorial Recruitment Centers to draft vast numbers of citizens into service, accepting political friction and economic strain."
+ SHARED_ARMY_mob_conscription_centers:0 "Expand Recruitment Centers"
+ SHARED_ARMY_mob_conscription_centers_desc:0 "Establish round-the-clock mobilization offices in every district to dramatically multiply available manpower."
+ SHARED_ARMY_mob_total_draft:0 "Total Conscription"
+ SHARED_ARMY_mob_total_draft_desc:0 "Every able-bodied citizen is subject to immediate call-up. Our armies will outnumber any rival, though the economy and public morale bear the cost."
+
+ SHARED_ARMY_territorial_defense:0 "Territorial Defense (TDF)"
+ SHARED_ARMY_territorial_defense_desc:0 "Organize local defense battalions deeply rooted in their home communities to guard every town, forest, and road."
+ SHARED_ARMY_tdf_local_militias:0 "Fortified Home Brigades"
+ SHARED_ARMY_tdf_local_militias_desc:0 "Train local defenders in rapid entrenchment and ambush tactics on familiar national soil."
+ SHARED_ARMY_tdf_last_stand:0 "Unbreakable Homeland"
+ SHARED_ARMY_tdf_last_stand_desc:0 "Even if key cities fall, our territorial units will fight on from every village and treeline, refusing to capitulate."
+
+ SHARED_ARMY_mercenaries:0 "Mercenary Companies"
+ SHARED_ARMY_mercenaries_desc:0 "Instead of draining our own population, hire seasoned irregular fighters and private companies from across the region at steep financial cost."
+ SHARED_ARMY_merc_foreign_contracts:0 "Foreign Military Contracts"
+ SHARED_ARMY_merc_foreign_contracts_desc:0 "Sign lucrative contracts with roving warbands and foreign veterans, bringing in steady manpower and surplus rifles."
+ SHARED_ARMY_merc_private_armies:0 "Private Irregular Armies"
+ SHARED_ARMY_merc_private_armies_desc:0 "A massive force funded by state coffers rather than domestic conscription—expensive to maintain, yet self-sufficient and battle-hardened."
+
+ # Shared Army National Spirits
+ shared_army_professional_1:0 "Professional Standing Corps"
+ shared_army_professional_1_desc:0 "A disciplined core of career soldiers improves overall combat effectiveness."
+ shared_army_professional_2:0 "Motorized & Artillery Doctrine"
+ shared_army_professional_2_desc:0 "Integration of motorized transport and artillery boosts firepower and production efficiency."
+ shared_army_professional_3:0 "Elite Combined-Arms Army"
+ shared_army_professional_3_desc:0 "A fully modernized professional army with superior attack, defense, organization, and mechanized support."
+
+ shared_army_mass_mob_1:0 "Expanded TCC Network"
+ shared_army_mass_mob_1_desc:0 "Active mobilization centers boost recruitable manpower at the cost of political capital and consumer strain."
+ shared_army_mass_mob_2:0 "Mass Conscription Apparatus"
+ shared_army_mass_mob_2_desc:0 "Heavy conscription swells the ranks rapidly while straining factories, stability, and governance."
+ shared_army_mass_mob_3:0 "Total Mobilization State"
+ shared_army_mass_mob_3_desc:0 "Manpower is multiplied across the nation, but severe political and economic penalties weigh on the home front."
+
+ shared_army_tdf_1:0 "Territorial Defense Units"
+ shared_army_tdf_1_desc:0 "Local militias fight fiercely on core territory and stiffen national resolve."
+ shared_army_tdf_2:0 "Fortified TDF Network"
+ shared_army_tdf_2_desc:0 "Entrenched territorial brigades excel at defending homeland provinces."
+ shared_army_tdf_3:0 "People's Homeland Defense"
+ shared_army_tdf_3_desc:0 "Overwhelming combat bonuses on core territory and a dramatically raised surrender limit."
+
+ shared_army_mercenaries_1:0 "Hired Mercenary Bands"
+ shared_army_mercenaries_1_desc:0 "Paid irregulars supplement manpower without heavy conscription, funded by the state treasury."
+ shared_army_mercenaries_2:0 "Contracted Irregular Forces"
+ shared_army_mercenaries_2_desc:0 "Steady inflows of hired fighters reduce reliance on local drafts at significant economic cost."
+ shared_army_mercenaries_3:0 "Private Mercenary Army"
+ shared_army_mercenaries_3_desc:0 "A large irregular army sustained by heavy consumer goods and financial upkeep rather than domestic manpower."

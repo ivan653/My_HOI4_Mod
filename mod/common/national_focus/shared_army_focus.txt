@@ -1,0 +1,397 @@
+# ==============================================================================
+# UNIVERSAL SHARED ARMY FOCUS BRANCH
+# Included in 00_generic.txt and unique country focus trees via:
+#     shared_focus = SHARED_ARMY_reform
+# ==============================================================================
+
+shared_focus = {
+	id = SHARED_ARMY_reform
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 18
+	y = 0
+	cost = 5
+
+	search_filters = { FOCUS_FILTER_ARMY_XP }
+
+	ai_will_do = {
+		factor = 5
+	}
+
+	completion_reward = {
+		army_experience = 15
+		add_doctrine_cost_reduction = {
+			name = SHARED_ARMY_reform
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+	}
+}
+
+# ==============================================================================
+# 1. PROFESSIONAL ARMY (Професійна армія)
+# ==============================================================================
+shared_focus = {
+	id = SHARED_ARMY_professional
+	icon = GFX_goal_generic_army_doctrines
+	x = -6
+	y = 1
+	relative_position_id = SHARED_ARMY_reform
+	cost = 5
+
+	prerequisite = {
+		focus = SHARED_ARMY_reform
+	}
+	mutually_exclusive = {
+		focus = SHARED_ARMY_mass_mobilization
+		focus = SHARED_ARMY_territorial_defense
+		focus = SHARED_ARMY_mercenaries
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		army_experience = 15
+		add_ideas = shared_army_professional_1
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_prof_motorization
+	icon = GFX_goal_generic_army_motorized
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_professional
+	cost = 7
+
+	prerequisite = {
+		focus = SHARED_ARMY_professional
+	}
+
+	search_filters = { FOCUS_FILTER_RESEARCH }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_tech_bonus = {
+			name = SHARED_ARMY_prof_motorization
+			bonus = 1.0
+			uses = 1
+			category = motorized_equipment
+		}
+		add_tech_bonus = {
+			name = SHARED_ARMY_prof_motorization
+			bonus = 1.0
+			uses = 1
+			category = artillery
+		}
+		swap_ideas = {
+			remove_idea = shared_army_professional_1
+			add_idea = shared_army_professional_2
+		}
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_prof_elite_corps
+	icon = GFX_goal_generic_army_artillery2
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_prof_motorization
+	cost = 10
+
+	prerequisite = {
+		focus = SHARED_ARMY_prof_motorization
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		army_experience = 25
+		add_tech_bonus = {
+			name = SHARED_ARMY_prof_elite_corps
+			bonus = 1.0
+			uses = 1
+			category = motorized_equipment
+		}
+		add_tech_bonus = {
+			name = SHARED_ARMY_prof_elite_corps
+			bonus = 1.0
+			uses = 1
+			category = artillery
+		}
+		swap_ideas = {
+			remove_idea = shared_army_professional_2
+			add_idea = shared_army_professional_3
+		}
+	}
+}
+
+# ==============================================================================
+# 2. MASS MOBILIZATION / TCC (Масова мобілізація — ТЦК)
+# ==============================================================================
+shared_focus = {
+	id = SHARED_ARMY_mass_mobilization
+	icon = GFX_goal_generic_small_arms
+	x = -2
+	y = 1
+	relative_position_id = SHARED_ARMY_reform
+	cost = 5
+
+	prerequisite = {
+		focus = SHARED_ARMY_reform
+	}
+	mutually_exclusive = {
+		focus = SHARED_ARMY_professional
+		focus = SHARED_ARMY_territorial_defense
+		focus = SHARED_ARMY_mercenaries
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 10000
+		add_ideas = shared_army_mass_mob_1
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_mob_conscription_centers
+	icon = GFX_goal_generic_position_armies
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_mass_mobilization
+	cost = 7
+
+	prerequisite = {
+		focus = SHARED_ARMY_mass_mobilization
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 20000
+		swap_ideas = {
+			remove_idea = shared_army_mass_mob_1
+			add_idea = shared_army_mass_mob_2
+		}
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_mob_total_draft
+	icon = GFX_goal_generic_military_sphere
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_mob_conscription_centers
+	cost = 10
+
+	prerequisite = {
+		focus = SHARED_ARMY_mob_conscription_centers
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 35000
+		swap_ideas = {
+			remove_idea = shared_army_mass_mob_2
+			add_idea = shared_army_mass_mob_3
+		}
+	}
+}
+
+# ==============================================================================
+# 3. TERRITORIAL DEFENSE / TDF (Ополчення — ТРО)
+# ==============================================================================
+shared_focus = {
+	id = SHARED_ARMY_territorial_defense
+	icon = GFX_goal_generic_defence
+	x = 2
+	y = 1
+	relative_position_id = SHARED_ARMY_reform
+	cost = 5
+
+	prerequisite = {
+		focus = SHARED_ARMY_reform
+	}
+	mutually_exclusive = {
+		focus = SHARED_ARMY_professional
+		focus = SHARED_ARMY_mass_mobilization
+		focus = SHARED_ARMY_mercenaries
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_war_support = 0.05
+		add_ideas = shared_army_tdf_1
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_tdf_local_militias
+	icon = GFX_goal_generic_fortify_city
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_territorial_defense
+	cost = 7
+
+	prerequisite = {
+		focus = SHARED_ARMY_territorial_defense
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_war_support = 0.05
+		swap_ideas = {
+			remove_idea = shared_army_tdf_1
+			add_idea = shared_army_tdf_2
+		}
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_tdf_last_stand
+	icon = GFX_goal_generic_construct_military
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_tdf_local_militias
+	cost = 10
+
+	prerequisite = {
+		focus = SHARED_ARMY_tdf_local_militias
+	}
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_stability = 0.05
+		add_war_support = 0.10
+		swap_ideas = {
+			remove_idea = shared_army_tdf_2
+			add_idea = shared_army_tdf_3
+		}
+	}
+}
+
+# ==============================================================================
+# 4. MERCENARIES / IRREGULAR INFANTRY (Нерегулярна піхота — Найманці)
+# ==============================================================================
+shared_focus = {
+	id = SHARED_ARMY_mercenaries
+	icon = GFX_goal_generic_dangerous_deal
+	x = 6
+	y = 1
+	relative_position_id = SHARED_ARMY_reform
+	cost = 5
+
+	prerequisite = {
+		focus = SHARED_ARMY_reform
+	}
+	mutually_exclusive = {
+		focus = SHARED_ARMY_professional
+		focus = SHARED_ARMY_mass_mobilization
+		focus = SHARED_ARMY_territorial_defense
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 5000
+		add_ideas = shared_army_mercenaries_1
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_merc_foreign_contracts
+	icon = GFX_goal_generic_forceful_treaty
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_mercenaries
+	cost = 7
+
+	prerequisite = {
+		focus = SHARED_ARMY_mercenaries
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 10000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+			producer = ROOT
+		}
+		swap_ideas = {
+			remove_idea = shared_army_mercenaries_1
+			add_idea = shared_army_mercenaries_2
+		}
+	}
+}
+
+shared_focus = {
+	id = SHARED_ARMY_merc_private_armies
+	icon = GFX_goal_generic_more_territorial_claims
+	x = 0
+	y = 1
+	relative_position_id = SHARED_ARMY_merc_foreign_contracts
+	cost = 10
+
+	prerequisite = {
+		focus = SHARED_ARMY_merc_foreign_contracts
+	}
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	ai_will_do = {
+		factor = 2
+	}
+
+	completion_reward = {
+		add_manpower = 15000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 2000
+			producer = ROOT
+		}
+		swap_ideas = {
+			remove_idea = shared_army_mercenaries_2
+			add_idea = shared_army_mercenaries_3
+		}
+	}
+}

@@ -217,6 +217,10 @@ export function getModIndex() {
         if (id) focuses.push({ id, name: loc.merged[id]?.value || id, treeId: getProp(ft, 'id') });
       }
     }
+    for (const sf of getBlocks(ast, 'shared_focus')) {
+      const id = getProp(sf, 'id');
+      if (id) focuses.push({ id, name: loc.merged[id]?.value || id, treeId: 'shared_focus' });
+    }
   }
 
   const events = [];
@@ -253,6 +257,104 @@ export function getModIndex() {
 // ============================================================================
 // FOCUS TREES
 // ============================================================================
+function parseFocusBlock(foc, loc) {
+  const fid = getProp(foc, 'id') || '';
+  const prerequisites = getBlocks(foc, 'prerequisite').map((p) => getProps(p, 'focus'));
+  const mutuallyExclusive = getBlocks(foc, 'mutually_exclusive').flatMap((m) =>
+    getProps(m, 'focus')
+  );
+  return {
+    id: fid,
+    icon: getProp(foc, 'icon') || 'GFX_goal_generic_construct_civ_factory',
+    x: Number(getProp(foc, 'x') ?? 0),
+    y: Number(getProp(foc, 'y') ?? 0),
+    relative_position_id: getProp(foc, 'relative_position_id') || '',
+    cost: Number(getProp(foc, 'cost') ?? 10),
+    prerequisites,
+    mutually_exclusive: mutuallyExclusive,
+    available_if_capitulated: getProp(foc, 'available_if_capitulated') === 'yes',
+    cancel_if_invalid: getProp(foc, 'cancel_if_invalid') !== 'no',
+    continue_if_invalid: getProp(foc, 'continue_if_invalid') === 'yes',
+    available: getBlock(foc, 'available') || { type: 'block', key: 'available', op: '=', children: [] },
+    bypass: getBlock(foc, 'bypass') || { type: 'block', key: 'bypass', op: '=', children: [] },
+    select_effect: getBlock(foc, 'select_effect') || { type: 'block', key: 'select_effect', op: '=', children: [] },
+    completion_reward: getBlock(foc, 'completion_reward') || { type: 'block', key: 'completion_reward', op: '=', children: [] },
+    ai_will_do: getBlock(foc, 'ai_will_do') || {
+      type: 'block',
+      key: 'ai_will_do',
+      op: '=',
+      children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
+    },
+    locName: loc[fid]?.value || '',
+    locDesc: loc[`${fid}_desc`]?.value || '',
+  };
+}
+
+function serializeFocusBlock(foc, blockKey = 'focus') {
+  const fChildren = [
+    { type: 'prop', key: 'id', op: '=', value: foc.id },
+    { type: 'prop', key: 'icon', op: '=', value: foc.icon || 'GFX_goal_unknown' },
+    { type: 'prop', key: 'x', op: '=', value: String(foc.x ?? 0) },
+    { type: 'prop', key: 'y', op: '=', value: String(foc.y ?? 0) },
+  ];
+  if (foc.relative_position_id) {
+    fChildren.push({
+      type: 'prop',
+      key: 'relative_position_id',
+      op: '=',
+      value: foc.relative_position_id,
+    });
+  }
+  fChildren.push({ type: 'prop', key: 'cost', op: '=', value: String(foc.cost ?? 10) });
+
+  for (const group of foc.prerequisites || []) {
+    if (group.length > 0) {
+      fChildren.push({
+        type: 'block',
+        key: 'prerequisite',
+        op: '=',
+        children: group.map((pid) => ({ type: 'prop', key: 'focus', op: '=', value: pid })),
+      });
+    }
+  }
+  if ((foc.mutually_exclusive || []).length > 0) {
+    fChildren.push({
+      type: 'block',
+      key: 'mutually_exclusive',
+      op: '=',
+      children: foc.mutually_exclusive.map((mid) => ({
+        type: 'prop',
+        key: 'focus',
+        op: '=',
+        value: mid,
+      })),
+    });
+  }
+  if (foc.available_if_capitulated) {
+    fChildren.push({ type: 'prop', key: 'available_if_capitulated', op: '=', value: 'yes' });
+  }
+  if (foc.available?.children?.length > 0) {
+    fChildren.push({ ...foc.available, key: 'available', op: '=' });
+  }
+  if (foc.bypass?.children?.length > 0) {
+    fChildren.push({ ...foc.bypass, key: 'bypass', op: '=' });
+  }
+  if (foc.select_effect?.children?.length > 0) {
+    fChildren.push({ ...foc.select_effect, key: 'select_effect', op: '=' });
+  }
+  if (foc.ai_will_do?.children?.length > 0) {
+    fChildren.push({ ...foc.ai_will_do, key: 'ai_will_do', op: '=' });
+  }
+  fChildren.push({
+    type: 'block',
+    key: 'completion_reward',
+    op: '=',
+    children: foc.completion_reward?.children || [],
+  });
+
+  return { type: 'block', key: blockKey, op: '=', children: fChildren };
+}
+
 export function loadFocusTrees() {
   const dir = path.join(MOD_ROOT, 'common', 'national_focus');
   const files = listTxtFiles(dir);
@@ -269,43 +371,14 @@ export function loadFocusTrees() {
       const resetOnCivilwar = getProp(ft, 'reset_on_civilwar') === 'yes';
       const countryBlock = getBlock(ft, 'country');
       const continuousPos = getBlock(ft, 'continuous_focus_position');
-      const focuses = getBlocks(ft, 'focus').map((foc) => {
-        const fid = getProp(foc, 'id') || '';
-        const prerequisites = getBlocks(foc, 'prerequisite').map((p) => getProps(p, 'focus'));
-        const mutuallyExclusive = getBlocks(foc, 'mutually_exclusive').flatMap((m) =>
-          getProps(m, 'focus')
-        );
-        return {
-          id: fid,
-          icon: getProp(foc, 'icon') || 'GFX_goal_generic_construct_civ_factory',
-          x: Number(getProp(foc, 'x') ?? 0),
-          y: Number(getProp(foc, 'y') ?? 0),
-          relative_position_id: getProp(foc, 'relative_position_id') || '',
-          cost: Number(getProp(foc, 'cost') ?? 10),
-          prerequisites,
-          mutually_exclusive: mutuallyExclusive,
-          available_if_capitulated: getProp(foc, 'available_if_capitulated') === 'yes',
-          cancel_if_invalid: getProp(foc, 'cancel_if_invalid') !== 'no',
-          continue_if_invalid: getProp(foc, 'continue_if_invalid') === 'yes',
-          available: getBlock(foc, 'available') || { type: 'block', key: 'available', op: '=', children: [] },
-          bypass: getBlock(foc, 'bypass') || { type: 'block', key: 'bypass', op: '=', children: [] },
-          select_effect: getBlock(foc, 'select_effect') || { type: 'block', key: 'select_effect', op: '=', children: [] },
-          completion_reward: getBlock(foc, 'completion_reward') || { type: 'block', key: 'completion_reward', op: '=', children: [] },
-          ai_will_do: getBlock(foc, 'ai_will_do') || {
-            type: 'block',
-            key: 'ai_will_do',
-            op: '=',
-            children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
-          },
-          locName: loc[fid]?.value || '',
-          locDesc: loc[`${fid}_desc`]?.value || '',
-        };
-      });
+      const sharedFocusRefs = getProps(ft, 'shared_focus');
+      const focuses = getBlocks(ft, 'focus').map((foc) => parseFocusBlock(foc, loc));
 
       return {
         id,
         default: isDefault,
         reset_on_civilwar: resetOnCivilwar,
+        shared_focuses: sharedFocusRefs,
         country: countryBlock || {
           type: 'block',
           key: 'country',
@@ -320,6 +393,25 @@ export function loadFocusTrees() {
       };
     });
 
+    const sharedBlocks = getBlocks(ast, 'shared_focus');
+    if (sharedBlocks.length > 0) {
+      const focuses = sharedBlocks.map((foc) => parseFocusBlock(foc, loc));
+      trees.push({
+        id: focuses[0]?.id || 'shared_focus',
+        isShared: true,
+        default: false,
+        reset_on_civilwar: false,
+        country: {
+          type: 'block',
+          key: 'country',
+          op: '=',
+          children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
+        },
+        continuous_focus_position: { x: 50, y: 1000 },
+        focuses,
+      });
+    }
+
     result.push({ file: rel, trees });
   }
   return result;
@@ -329,102 +421,56 @@ export function saveFocusTreeFile(relFile, trees) {
   const fullPath = path.join(MOD_ROOT, relFile);
   ensureDir(path.dirname(fullPath));
 
+  const rootChildren = [];
+  for (const tree of trees) {
+    if (tree.isShared) {
+      for (const foc of tree.focuses) {
+        rootChildren.push(serializeFocusBlock(foc, 'shared_focus'));
+      }
+      continue;
+    }
+
+    const children = [
+      { type: 'prop', key: 'id', op: '=', value: tree.id },
+      tree.country || {
+        type: 'block',
+        key: 'country',
+        op: '=',
+        children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
+      },
+      { type: 'prop', key: 'default', op: '=', value: tree.default ? 'yes' : 'no' },
+      {
+        type: 'prop',
+        key: 'reset_on_civilwar',
+        op: '=',
+        value: tree.reset_on_civilwar ? 'yes' : 'no',
+      },
+    ];
+
+    for (const sf of tree.shared_focuses || []) {
+      children.push({ type: 'prop', key: 'shared_focus', op: '=', value: sf });
+    }
+
+    children.push({
+      type: 'block',
+      key: 'continuous_focus_position',
+      op: '=',
+      children: [
+        { type: 'prop', key: 'x', op: '=', value: String(tree.continuous_focus_position?.x ?? 50) },
+        { type: 'prop', key: 'y', op: '=', value: String(tree.continuous_focus_position?.y ?? 1000) },
+      ],
+    });
+
+    for (const foc of tree.focuses) {
+      children.push(serializeFocusBlock(foc, 'focus'));
+    }
+
+    rootChildren.push({ type: 'block', key: 'focus_tree', op: '=', children });
+  }
+
   const root = {
     type: 'root',
-    children: trees.map((tree) => {
-      const children = [
-        { type: 'prop', key: 'id', op: '=', value: tree.id },
-        tree.country || {
-          type: 'block',
-          key: 'country',
-          op: '=',
-          children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
-        },
-        { type: 'prop', key: 'default', op: '=', value: tree.default ? 'yes' : 'no' },
-        {
-          type: 'prop',
-          key: 'reset_on_civilwar',
-          op: '=',
-          value: tree.reset_on_civilwar ? 'yes' : 'no',
-        },
-        {
-          type: 'block',
-          key: 'continuous_focus_position',
-          op: '=',
-          children: [
-            { type: 'prop', key: 'x', op: '=', value: String(tree.continuous_focus_position?.x ?? 50) },
-            { type: 'prop', key: 'y', op: '=', value: String(tree.continuous_focus_position?.y ?? 1000) },
-          ],
-        },
-      ];
-
-      for (const foc of tree.focuses) {
-        const fChildren = [
-          { type: 'prop', key: 'id', op: '=', value: foc.id },
-          { type: 'prop', key: 'icon', op: '=', value: foc.icon || 'GFX_goal_unknown' },
-          { type: 'prop', key: 'x', op: '=', value: String(foc.x ?? 0) },
-          { type: 'prop', key: 'y', op: '=', value: String(foc.y ?? 0) },
-        ];
-        if (foc.relative_position_id) {
-          fChildren.push({
-            type: 'prop',
-            key: 'relative_position_id',
-            op: '=',
-            value: foc.relative_position_id,
-          });
-        }
-        fChildren.push({ type: 'prop', key: 'cost', op: '=', value: String(foc.cost ?? 10) });
-
-        for (const group of foc.prerequisites || []) {
-          if (group.length > 0) {
-            fChildren.push({
-              type: 'block',
-              key: 'prerequisite',
-              op: '=',
-              children: group.map((pid) => ({ type: 'prop', key: 'focus', op: '=', value: pid })),
-            });
-          }
-        }
-        if ((foc.mutually_exclusive || []).length > 0) {
-          fChildren.push({
-            type: 'block',
-            key: 'mutually_exclusive',
-            op: '=',
-            children: foc.mutually_exclusive.map((mid) => ({
-              type: 'prop',
-              key: 'focus',
-              op: '=',
-              value: mid,
-            })),
-          });
-        }
-        if (foc.available_if_capitulated) {
-          fChildren.push({ type: 'prop', key: 'available_if_capitulated', op: '=', value: 'yes' });
-        }
-        if (foc.available?.children?.length > 0) {
-          fChildren.push({ ...foc.available, key: 'available', op: '=' });
-        }
-        if (foc.bypass?.children?.length > 0) {
-          fChildren.push({ ...foc.bypass, key: 'bypass', op: '=' });
-        }
-        if (foc.select_effect?.children?.length > 0) {
-          fChildren.push({ ...foc.select_effect, key: 'select_effect', op: '=' });
-        }
-        if (foc.ai_will_do?.children?.length > 0) {
-          fChildren.push({ ...foc.ai_will_do, key: 'ai_will_do', op: '=' });
-        }
-        fChildren.push({
-          type: 'block',
-          key: 'completion_reward',
-          op: '=',
-          children: foc.completion_reward?.children || [],
-        });
-
-        children.push({ type: 'block', key: 'focus', op: '=', children: fChildren });
-      }
-
-      return { type: 'block', key: 'focus_tree', op: '=', children };
-    }),
+    children: rootChildren,
   };
 
   fs.writeFileSync(fullPath, serializeClausewitz(root), 'utf8');

@@ -5,6 +5,7 @@ focus_tree = {
 	}
 	default = yes
 	reset_on_civilwar = no
+	shared_focus = SHARED_ARMY_reform
 	continuous_focus_position = {
 		x = 50
 		y = 600
