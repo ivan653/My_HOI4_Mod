@@ -31,4 +31,8 @@ spriteTypes = {
 		name = "GFX_portrait_STN_yaroslav_tsyferblat"
 		texturefile = "gfx/leaders/STN/portrait_STN_yaroslav_tsyferblat.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_OTN_character_1"
+		texturefile = "gfx/leaders/OTN/portrait_OTN_character_1.tga"
+	}
 }
