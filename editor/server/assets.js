@@ -1,11 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import zlib from 'zlib';
+import os from 'os';
 import { execFileSync } from 'child_process';
 import { MOD_ROOT } from './modIndex.js';
 import { parseClausewitz, serializeClausewitz, getBlock, getProp } from './clausewitz.js';
-
-import os from 'os';
 
 function detectVanillaRoot() {
   if (process.env.HOI4_PATH && fs.existsSync(process.env.HOI4_PATH)) {
@@ -146,17 +146,129 @@ export function resolveSpritePng(spriteName) {
   return convertToCachedPng(entry.absPath);
 }
 
+/**
+ * Pure Node.js PNG -> 32-bit uncompressed TGA converter (no Python needed).
+ * Supports standard 8-bit RGBA/RGB PNGs produced by browser <canvas>.toDataURL('image/png').
+ */
+function decodePng(buf) {
+  let offset = 8; // skip PNG signature
+  let width = 0;
+  let height = 0;
+  let colorType = 6;
+  const idatChunks = [];
+
+  while (offset < buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.toString('ascii', offset + 4, offset + 8);
+    const data = buf.subarray(offset + 8, offset + 8 + len);
+    if (type === 'IHDR') {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      colorType = data[9];
+    } else if (type === 'IDAT') {
+      idatChunks.push(data);
+    } else if (type === 'IEND') {
+      break;
+    }
+    offset += 12 + len;
+  }
+
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : 4;
+  const raw = zlib.inflateSync(Buffer.concat(idatChunks));
+  const stride = width * bpp;
+  const rgba = Buffer.alloc(width * height * 4);
+
+  const prevRow = Buffer.alloc(stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const row = Buffer.alloc(stride);
+    const rowStart = y * (stride + 1) + 1;
+    for (let i = 0; i < stride; i++) {
+      const x = raw[rowStart + i];
+      const a = i >= bpp ? row[i - bpp] : 0;
+      const b = prevRow[i];
+      const c = i >= bpp ? prevRow[i - bpp] : 0;
+      let val = x;
+      if (filter === 1) val = (x + a) & 0xff;
+      else if (filter === 2) val = (x + b) & 0xff;
+      else if (filter === 3) val = (x + ((a + b) >> 1)) & 0xff;
+      else if (filter === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a);
+        const pb = Math.abs(p - b);
+        const pc = Math.abs(p - c);
+        const pr = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+        val = (x + pr) & 0xff;
+      }
+      row[i] = val;
+    }
+    row.copy(prevRow);
+
+    for (let x = 0; x < width; x++) {
+      const si = x * bpp;
+      const di = (y * width + x) * 4;
+      rgba[di] = row[si];
+      rgba[di + 1] = row[si + 1];
+      rgba[di + 2] = row[si + 2];
+      rgba[di + 3] = bpp === 4 ? row[si + 3] : 255;
+    }
+  }
+  return { width, height, rgba };
+}
+
+function resizeRgbaNearestOrBilinear(src, sw, sh, dw, dh) {
+  if (sw === dw && sh === dh) return src;
+  const dst = Buffer.alloc(dw * dh * 4);
+  for (let y = 0; y < dh; y++) {
+    const sy = Math.min(sh - 1, Math.floor((y * sh) / dh));
+    for (let x = 0; x < dw; x++) {
+      const sx = Math.min(sw - 1, Math.floor((x * sw) / dw));
+      const si = (sy * sw + sx) * 4;
+      const di = (y * dw + x) * 4;
+      dst[di] = src[si];
+      dst[di + 1] = src[si + 1];
+      dst[di + 2] = src[si + 2];
+      dst[di + 3] = src[si + 3];
+    }
+  }
+  return dst;
+}
+
+function writeUncompressedTga(outPath, width, height, rgba) {
+  ensureDir(path.dirname(outPath));
+  const header = Buffer.alloc(18, 0);
+  header[2] = 2; // uncompressed true-color
+  header.writeUInt16LE(width, 12);
+  header.writeUInt16LE(height, 14);
+  header[16] = 32; // 32-bit BGRA
+  header[17] = 0x28; // top-left origin + 8 alpha bits
+
+  const bgra = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    const o = i * 4;
+    bgra[o] = rgba[o + 2]; // B
+    bgra[o + 1] = rgba[o + 1]; // G
+    bgra[o + 2] = rgba[o]; // R
+    bgra[o + 3] = rgba[o + 3]; // A
+  }
+  fs.writeFileSync(outPath, Buffer.concat([header, bgra]));
+}
+
 export function saveUploadedFlag(tag, dataUrl) {
   const cleanTag = String(tag || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
   if (!cleanTag) throw new Error('Invalid country tag');
   const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-  ensureDir(CACHE_DIR);
-  const tmpFile = path.join(CACHE_DIR, `upload_flag_${cleanTag}_${Date.now()}.bin`);
-  fs.writeFileSync(tmpFile, Buffer.from(base64, 'base64'));
-  try {
-    execFileSync(getPythonBin(), [HELPER_PY, 'make-flag', tmpFile, MOD_ROOT, cleanTag]);
-  } finally {
-    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  const pngBuf = Buffer.from(base64, 'base64');
+  const { width, height, rgba } = decodePng(pngBuf);
+
+  const targets = [
+    [path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}.tga`), 82, 52],
+    [path.join(MOD_ROOT, 'gfx', 'flags', 'medium', `${cleanTag}.tga`), 41, 26],
+    [path.join(MOD_ROOT, 'gfx', 'flags', 'small', `${cleanTag}.tga`), 10, 7],
+  ];
+  for (const [outPath, tw, th] of targets) {
+    const resized = resizeRgbaNearestOrBilinear(rgba, width, height, tw, th);
+    writeUncompressedTga(outPath, tw, th, resized);
   }
   return cleanTag;
 }
@@ -191,14 +303,12 @@ export function saveUploadedPortrait({ tag = 'GEN', name, mode = 'large', dataUr
   const dstAbs = path.join(MOD_ROOT, relTex);
 
   const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-  ensureDir(CACHE_DIR);
-  const tmpFile = path.join(CACHE_DIR, `upload_portrait_${Date.now()}.bin`);
-  fs.writeFileSync(tmpFile, Buffer.from(base64, 'base64'));
-  try {
-    execFileSync(getPythonBin(), [HELPER_PY, 'make-portrait', tmpFile, dstAbs, mode]);
-  } finally {
-    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
-  }
+  const pngBuf = Buffer.from(base64, 'base64');
+  const { width, height, rgba } = decodePng(pngBuf);
+  const tw = mode === 'small' ? 65 : 156;
+  const th = mode === 'small' ? 67 : 210;
+  const resized = resizeRgbaNearestOrBilinear(rgba, width, height, tw, th);
+  writeUncompressedTga(dstAbs, tw, th, resized);
 
   // Register in mod/interface/mod_portraits.gfx
   const gfxPath = path.join(MOD_ROOT, 'interface', 'mod_portraits.gfx');
