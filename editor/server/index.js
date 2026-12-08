@@ -43,6 +43,7 @@ import {
   syncToRemote,
   setAutoSync,
   scheduleAutoSync,
+  loginGitInteractive,
 } from './gitSync.js';
 import { parseClausewitz, serializeClausewitz } from './clausewitz.js';
 import { validateMod } from './validator.js';
@@ -435,6 +436,14 @@ app.post('/api/git/pull', async (_req, res) => {
 app.post('/api/git/sync', async (req, res) => {
   try {
     res.json(await syncToRemote(req.body?.message));
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/git/login', async (_req, res) => {
+  try {
+    res.json(await loginGitInteractive());
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }

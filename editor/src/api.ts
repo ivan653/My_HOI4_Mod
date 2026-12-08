@@ -156,6 +156,7 @@ export const api = {
   pullGit: () => request<GitStatus>('/api/git/pull', { method: 'POST' }),
   syncGit: (message?: string) =>
     request<GitStatus>('/api/git/sync', { method: 'POST', body: JSON.stringify({ message }) }),
+  loginGit: () => request<GitStatus>('/api/git/login', { method: 'POST' }),
   setGitAutoSync: (enabled: boolean) =>
     request<{ autoSyncEnabled: boolean }>('/api/git/auto-sync', {
       method: 'POST',

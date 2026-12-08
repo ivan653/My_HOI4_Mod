@@ -183,6 +183,30 @@ export async function setupGit({ remoteUrl, userName, userEmail }) {
   return getGitStatus();
 }
 
+export async function loginGitInteractive() {
+  const st = getGitStatus();
+  if (!st.isRepo || !st.remoteUrl) {
+    throw new Error('Спочатку підключіть репозиторій');
+  }
+  state.syncing = true;
+  state.lastError = null;
+  try {
+    await execFileAsync('git', ['ls-remote', 'origin'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      timeout: 120000,
+    });
+    await runGitAsync(['push', '-u', 'origin', st.branch]);
+    state.lastSyncAt = new Date().toISOString();
+    state.lastMessage = 'Успішний вхід у GitHub!';
+  } catch (err) {
+    state.lastError = err.stderr || err.message || String(err);
+  } finally {
+    state.syncing = false;
+  }
+  return getGitStatus();
+}
+
 export async function pullFromRemote() {
   const st = getGitStatus();
   if (!st.isRepo || !st.remoteUrl) return st;

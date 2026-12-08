@@ -77,9 +77,30 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
             </div>
 
             {status.lastError && (
-              <div className="flex items-start gap-1 rounded bg-rose-500/10 p-1.5 text-[10px] text-rose-300">
-                <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" />
-                <span className="line-clamp-2">{status.lastError}</span>
+              <div className="space-y-1.5 rounded bg-rose-500/10 p-1.5 text-[10px] text-rose-300">
+                <div className="flex items-start gap-1">
+                  <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" />
+                  <span className="line-clamp-2">{status.lastError}</span>
+                </div>
+                {(status.lastError.includes('prompt') ||
+                  status.lastError.includes('interactivity') ||
+                  status.lastError.includes('Authentication') ||
+                  status.lastError.includes('403')) && (
+                  <button
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      try {
+                        setStatus(await api.loginGit());
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                    className="w-full rounded bg-amber-500 py-1 text-[10px] font-bold text-slate-950 hover:bg-amber-400"
+                  >
+                    Увійти в GitHub (через браузер)
+                  </button>
+                )}
               </div>
             )}
 
