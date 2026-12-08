@@ -6,6 +6,7 @@ import os from 'os';
 import { execFileSync } from 'child_process';
 import { MOD_ROOT } from './modIndex.js';
 import { parseClausewitz, serializeClausewitz, getBlock, getProp } from './clausewitz.js';
+import { convertImageToPngFile } from './imageCodec.js';
 
 function detectVanillaRoot() {
   if (process.env.HOI4_PATH && fs.existsSync(process.env.HOI4_PATH)) {
@@ -113,7 +114,11 @@ export function convertToCachedPng(srcAbsPath) {
     .digest('hex');
   const dst = path.join(CACHE_DIR, `${hash}.png`);
   if (!fs.existsSync(dst)) {
-    execFileSync(getPythonBin(), [HELPER_PY, 'convert', srcAbsPath, dst]);
+    try {
+      convertImageToPngFile(srcAbsPath, dst);
+    } catch {
+      execFileSync(getPythonBin(), [HELPER_PY, 'convert', srcAbsPath, dst]);
+    }
   }
   return dst;
 }
