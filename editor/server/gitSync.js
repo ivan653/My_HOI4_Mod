@@ -191,12 +191,12 @@ export async function loginGitInteractive() {
   state.syncing = true;
   state.lastError = null;
   try {
-    await execFileAsync('git', ['ls-remote', 'origin'], {
+    // Run push WITHOUT GCM_INTERACTIVE=never so Windows opens GitHub OAuth browser window
+    await execFileAsync('git', ['push', '-u', 'origin', st.branch], {
       cwd: REPO_ROOT,
       encoding: 'utf8',
       timeout: 120000,
     });
-    await runGitAsync(['push', '-u', 'origin', st.branch]);
     state.lastSyncAt = new Date().toISOString();
     state.lastMessage = 'Успішний вхід у GitHub!';
   } catch (err) {
