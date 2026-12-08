@@ -1,0 +1,277 @@
+add_namespace = holoskiv_uprising
+
+# Hidden sequential dispatcher: fires one random remaining uprising every 35-70 days
+country_event = {
+	id = holoskiv_uprising.0
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		exists = yes
+		OR = {
+			AND = { NOT = { has_country_flag = HLS_uprising_mld_done } owns_state = 100 }
+			AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } owns_state = 19 }
+			AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } owns_state = 22 }
+			AND = { NOT = { has_country_flag = HLS_uprising_skp_done } owns_state = 92 }
+			AND = { NOT = { has_country_flag = HLS_uprising_sra_done } owns_state = 204 }
+		}
+	}
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = HLS_uprising_mld_done
+						NOT = { owns_state = 100 }
+					}
+				}
+				set_country_flag = HLS_uprising_mld_done
+				country_event = { id = holoskiv_uprising.1 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = HLS_uprising_uhr_done
+						NOT = { owns_state = 19 }
+					}
+				}
+				set_country_flag = HLS_uprising_uhr_done
+				country_event = { id = holoskiv_uprising.2 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = HLS_uprising_lkh_done
+						NOT = { owns_state = 22 }
+					}
+				}
+				set_country_flag = HLS_uprising_lkh_done
+				country_event = { id = holoskiv_uprising.3 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = HLS_uprising_skp_done
+						NOT = { owns_state = 92 }
+					}
+				}
+				set_country_flag = HLS_uprising_skp_done
+				country_event = { id = holoskiv_uprising.4 }
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = HLS_uprising_sra_done
+						NOT = { owns_state = 204 }
+					}
+				}
+				set_country_flag = HLS_uprising_sra_done
+				country_event = { id = holoskiv_uprising.5 }
+			}
+		}
+
+		if = {
+			limit = {
+				OR = {
+					AND = { NOT = { has_country_flag = HLS_uprising_mld_done } owns_state = 100 }
+					AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } owns_state = 19 }
+					AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } owns_state = 22 }
+					AND = { NOT = { has_country_flag = HLS_uprising_skp_done } owns_state = 92 }
+					AND = { NOT = { has_country_flag = HLS_uprising_sra_done } owns_state = 204 }
+				}
+			}
+			country_event = {
+				id = holoskiv_uprising.0
+				days = 35
+				random_days = 35
+			}
+		}
+	}
+}
+
+# 1. Molodyliv Uprising (MLD)
+country_event = {
+	id = holoskiv_uprising.1
+	title = holoskiv_uprising.1.t
+	desc = holoskiv_uprising.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { owns_state = 100 } 100 = { add_core_of = MLD transfer_state_to = MLD } }
+			if = { limit = { owns_state = 388 } 388 = { add_core_of = MLD transfer_state_to = MLD } }
+			if = { limit = { owns_state = 490 } 490 = { add_core_of = MLD transfer_state_to = MLD } }
+			MLD = {
+				if = {
+					limit = { exists = yes }
+					load_oob = "MLD_uprising"
+					declare_war_on = {
+						target = HLS
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = holoskiv_uprising.1.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = holoskiv_uprising.1.tt
+	}
+}
+
+# 2. Uhornyky Uprising (UHR)
+country_event = {
+	id = holoskiv_uprising.2
+	title = holoskiv_uprising.2.t
+	desc = holoskiv_uprising.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { owns_state = 19 } 19 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 20 } 20 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 21 } 21 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 203 } 203 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 373 } 373 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 543 } 543 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 545 } 545 = { add_core_of = UHR transfer_state_to = UHR } }
+			UHR = {
+				if = {
+					limit = { exists = yes }
+					load_oob = "UHR_uprising"
+					declare_war_on = {
+						target = HLS
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = holoskiv_uprising.2.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = holoskiv_uprising.2.tt
+	}
+}
+
+# 3. Lisnyi Khlibychyn Uprising (LKH)
+country_event = {
+	id = holoskiv_uprising.3
+	title = holoskiv_uprising.3.t
+	desc = holoskiv_uprising.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { owns_state = 22 } 22 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 23 } 23 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 25 } 25 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 26 } 26 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 337 } 337 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 409 } 409 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 429 } 429 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 464 } 464 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 475 } 475 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 506 } 506 = { add_core_of = LKH transfer_state_to = LKH } }
+			if = { limit = { owns_state = 554 } 554 = { add_core_of = LKH transfer_state_to = LKH } }
+			LKH = {
+				if = {
+					limit = { exists = yes }
+					load_oob = "LKH_uprising"
+					declare_war_on = {
+						target = HLS
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = holoskiv_uprising.3.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = holoskiv_uprising.3.tt
+	}
+}
+
+# 4. Skopivka Uprising (SKP)
+country_event = {
+	id = holoskiv_uprising.4
+	title = holoskiv_uprising.4.t
+	desc = holoskiv_uprising.4.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { owns_state = 92 } 92 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 93 } 93 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 210 } 210 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 356 } 356 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 447 } 447 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 560 } 560 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 561 } 561 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 566 } 566 = { add_core_of = SKP transfer_state_to = SKP } }
+			SKP = {
+				if = {
+					limit = { exists = yes }
+					load_oob = "SKP_uprising"
+					declare_war_on = {
+						target = HLS
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = holoskiv_uprising.4.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = holoskiv_uprising.4.tt
+	}
+}
+
+# 5. Strupkiv Reunification Army Uprising (SRA)
+country_event = {
+	id = holoskiv_uprising.5
+	title = holoskiv_uprising.5.t
+	desc = holoskiv_uprising.5.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { owns_state = 204 } 204 = { add_core_of = SRA transfer_state_to = SRA } }
+			SRA = {
+				if = {
+					limit = { exists = yes }
+					load_oob = "SRA_uprising"
+					declare_war_on = {
+						target = HLS
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = holoskiv_uprising.5.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = holoskiv_uprising.5.tt
+	}
+}

@@ -1,0 +1,16 @@
+characters = {
+	BDN_viktor_koreneplid = {
+		name = BDN_viktor_koreneplid
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BDN_viktor_koreneplid
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -1,0 +1,20 @@
+state = {
+	id = 88
+	name = "STATE_88"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = STR
+		add_core_of = STR
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 682 2 } # Babianka
+	}
+	provinces = {
+		681 682 683 685
+	}
+	local_supplies = 0.0
+}

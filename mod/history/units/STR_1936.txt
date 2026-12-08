@@ -1,0 +1,119 @@
+division_template = {
+	name = "Strupkiv Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Strupkiv Infantry Division"
+		location = 559
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Strupkiv Infantry Division"
+		location = 554
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Strupkiv Infantry Division"
+		location = 556
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Strupkiv Infantry Division"
+		location = 680
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Strupkiv Infantry Division"
+		location = 682
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Strupkiv Infantry Division"
+		location = 684
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Strupkiv Infantry Division"
+		location = 882
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Strupkiv Infantry Division"
+		location = 3073
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Strupkiv Infantry Division"
+		location = 2988
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Strupkiv Infantry Division"
+		location = 2091
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Strupkiv Infantry Division"
+		location = 2103
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Strupkiv Infantry Division"
+		location = 3115
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Strupkiv Infantry Division"
+		location = 2935
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Strupkiv Infantry Division"
+		location = 2931
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Strupkiv Infantry Division"
+		location = 2025
+		division_template = "Strupkiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

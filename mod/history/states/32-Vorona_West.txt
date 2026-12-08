@@ -1,0 +1,23 @@
+state = {
+	id = 32
+	name = "STATE_32"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = OKC
+		add_core_of = OKC
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 407 3 } # Vorona
+		victory_points = { 416 2 } # Vorona Lyceum
+		victory_points = { 413 1 } # Assumption Church
+		victory_points = { 400 1 } # Vorona Auto Shop
+	}
+	provinces = {
+		41 426 429 400 435 404 407 413 418 433 416 434 405 423 430 417 410 421 408 402
+	}
+	local_supplies = 0.0
+}

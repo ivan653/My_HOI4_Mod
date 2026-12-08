@@ -1,0 +1,3 @@
+continents = {
+	main_continent
+}

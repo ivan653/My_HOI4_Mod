@@ -1,0 +1,19 @@
+state = {
+	id = 212
+	name = "STATE_212"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = STN
+		add_core_of = STN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1092 1110 1118 1097 1145 1102 1144 1146 1352 1139 1141
+	}
+	local_supplies = 0.0
+}

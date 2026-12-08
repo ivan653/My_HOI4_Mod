@@ -1,0 +1,19 @@
+state = {
+	id = 251
+	name = "STATE_251"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = YVA
+		add_core_of = YVA
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1413 1480 1440 1471 1461 1431 1444 1434
+	}
+	local_supplies = 0.0
+}

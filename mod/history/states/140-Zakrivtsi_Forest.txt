@@ -1,0 +1,19 @@
+state = {
+	id = 140
+	name = "STATE_140"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = TRH
+		add_core_of = TRH
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		772 778 780 774 776 779 775 781 773 777
+	}
+	local_supplies = 0.0
+}

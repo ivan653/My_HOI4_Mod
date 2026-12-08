@@ -1,0 +1,19 @@
+state = {
+	id = 262
+	name = "STATE_262"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = VLS
+		add_core_of = VLS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1860 1862 1647 1749 1691 1867
+	}
+	local_supplies = 0.0
+}

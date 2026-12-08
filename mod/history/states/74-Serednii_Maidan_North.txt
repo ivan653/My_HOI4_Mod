@@ -1,0 +1,19 @@
+state = {
+	id = 74
+	name = "STATE_74"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = SMN
+		add_core_of = SMN
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		625 640 635 643 648 629 644 654 633 639 652 653 637 627 649 656 657
+	}
+	local_supplies = 0.0
+}

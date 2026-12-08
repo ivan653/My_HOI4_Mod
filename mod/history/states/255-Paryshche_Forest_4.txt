@@ -1,0 +1,19 @@
+state = {
+	id = 255
+	name = "STATE_255"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = PRS
+		add_core_of = PRS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1417 1477 1449 1452 1457 1435 1485
+	}
+	local_supplies = 0.0
+}

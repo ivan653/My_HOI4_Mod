@@ -1,0 +1,19 @@
+state = {
+	id = 178
+	name = "STATE_178"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = FRU
+		add_core_of = FRU
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1521 1505 1507 1509 1517 1520 1526 1529 1536 1503
+	}
+	local_supplies = 0.0
+}

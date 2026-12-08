@@ -1,0 +1,19 @@
+state = {
+	id = 91
+	name = "STATE_91"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = BHR
+		add_core_of = BHR
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		686 704 720 717 719 696 698 712 710 715 722 699 690 708 707 723 693 725 703 700 711 687
+	}
+	local_supplies = 0.0
+}

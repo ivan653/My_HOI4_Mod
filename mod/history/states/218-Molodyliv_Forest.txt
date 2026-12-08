@@ -1,0 +1,19 @@
+state = {
+	id = 218
+	name = "STATE_218"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = BDN
+		add_core_of = BDN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1232 1233 1234
+	}
+	local_supplies = 0.0
+}

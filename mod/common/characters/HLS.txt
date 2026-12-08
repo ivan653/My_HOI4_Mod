@@ -1,0 +1,17 @@
+characters = {
+	HLS_ivan_pasichniak = {
+		name = HLS_ivan_pasichniak
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HLS_ivan_pasichniak
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			desc = HLS_ivan_pasichniak_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

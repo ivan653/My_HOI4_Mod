@@ -1,0 +1,19 @@
+state = {
+	id = 226
+	name = "STATE_226"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1284 1253 1325 1300 1341 1293 1273 1343
+	}
+	local_supplies = 0.0
+}

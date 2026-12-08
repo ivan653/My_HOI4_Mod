@@ -1,0 +1,164 @@
+import type {
+  AstNode,
+  CharacterFile,
+  DecisionsPayload,
+  EventFile,
+  FocusFile,
+  GitStatus,
+  IdeaFile,
+  ModIndex,
+  OnActionFile,
+  ScriptedFile,
+  ValidationResult,
+} from './types';
+
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export const api = {
+  getIndex: () => request<ModIndex>('/api/index'),
+
+  parseClausewitz: (code: string) =>
+    request<{ ast: AstNode }>('/api/clausewitz/parse', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    }),
+
+  serializeClausewitz: (ast: AstNode) =>
+    request<{ code: string }>('/api/clausewitz/serialize', {
+      method: 'POST',
+      body: JSON.stringify({ ast }),
+    }),
+
+  getFocuses: () => request<FocusFile[]>('/api/focuses'),
+  saveFocuses: (file: string, trees: FocusFile['trees']) =>
+    request<{ ok: boolean }>('/api/focuses/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, trees }),
+    }),
+
+  getEvents: () => request<EventFile[]>('/api/events'),
+  saveEvents: (file: string, namespaces: string[], events: EventFile['events']) =>
+    request<{ ok: boolean }>('/api/events/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, namespaces, events }),
+    }),
+
+  getDecisions: () => request<DecisionsPayload>('/api/decisions'),
+  saveDecisionCategories: (file: string, categories: DecisionsPayload['categories'][0]['categories']) =>
+    request<{ ok: boolean }>('/api/decisions/categories/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, categories }),
+    }),
+  saveDecisions: (file: string, groups: DecisionsPayload['decisionFiles'][0]['groups']) =>
+    request<{ ok: boolean }>('/api/decisions/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, groups }),
+    }),
+
+  getIdeas: () => request<IdeaFile[]>('/api/ideas'),
+  saveIdeas: (file: string, categories: IdeaFile['categories']) =>
+    request<{ ok: boolean }>('/api/ideas/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, categories }),
+    }),
+
+  getOnActions: () => request<OnActionFile[]>('/api/on_actions'),
+  saveOnActions: (file: string, actions: OnActionFile['actions']) =>
+    request<{ ok: boolean }>('/api/on_actions/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, actions }),
+    }),
+
+  getScripted: (kind: 'scripted_triggers' | 'scripted_effects') =>
+    request<ScriptedFile[]>(`/api/scripted/${kind}`),
+  saveScripted: (kind: 'scripted_triggers' | 'scripted_effects', file: string, items: ScriptedFile['items']) =>
+    request<{ ok: boolean }>(`/api/scripted/${kind}/save`, {
+      method: 'POST',
+      body: JSON.stringify({ file, items }),
+    }),
+
+  getLocalisation: (lang = 'english') =>
+    request<{
+      merged: Record<string, { value: string; version: string; file: string }>;
+      byFile: Record<string, { language: string; entries: Record<string, { value: string; version: string }> }>;
+    }>(`/api/localisation?lang=${encodeURIComponent(lang)}`),
+
+  upsertLocalisation: (
+    entries: Record<string, string | null>,
+    file = 'localisation/english/editor_generated_l_english.yml',
+    lang = 'english'
+  ) =>
+    request<{ ok: boolean; file: string }>('/api/localisation/upsert', {
+      method: 'POST',
+      body: JSON.stringify({ lang, file, entries }),
+    }),
+
+  validateMod: () => request<ValidationResult>('/api/validate'),
+
+  getCharacters: () => request<CharacterFile[]>('/api/characters'),
+  saveCharacters: (file: string, characters: CharacterFile['characters']) =>
+    request<{ ok: boolean }>('/api/characters/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, characters }),
+    }),
+
+  getFlags: () => request<{ flags: string[] }>('/api/flags'),
+  uploadFlag: (tag: string, dataUrl: string) =>
+    request<{ ok: boolean; tag: string }>('/api/flags/upload', {
+      method: 'POST',
+      body: JSON.stringify({ tag, dataUrl }),
+    }),
+  deleteFlag: (tag: string) =>
+    request<{ ok: boolean }>(`/api/flags/${encodeURIComponent(tag)}`, { method: 'DELETE' }),
+
+  uploadPortrait: (payload: { tag: string; name: string; mode: 'large' | 'small'; dataUrl: string }) =>
+    request<{ ok: boolean; spriteName: string; texturefile: string }>('/api/portraits/upload', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteFile: (file: string) =>
+    request<{ ok: boolean }>('/api/files', {
+      method: 'DELETE',
+      body: JSON.stringify({ file }),
+    }),
+
+  listIcons: (prefix = '', search = '', limit = 120) =>
+    request<{ icons: { name: string; source: 'mod' | 'vanilla' }[] }>(
+      `/api/assets/icons?prefix=${encodeURIComponent(prefix)}&search=${encodeURIComponent(search)}&limit=${limit}`
+    ),
+
+  getStateCentroids: (rebuild = false) =>
+    request<{
+      width: number;
+      height: number;
+      states: Record<string, { cx: number; cy: number; bbox: [number, number, number, number]; owner: string }>;
+    }>(`/api/assets/state-centroids${rebuild ? '?rebuild=1' : ''}`),
+
+  getAllModifiers: () =>
+    request<{
+      modifiers: { key: string; label: string; category: string; defaultValue: string }[];
+    }>('/api/modifiers'),
+
+  getGitStatus: () => request<GitStatus>('/api/git/status'),
+  setupGit: (payload: { remoteUrl?: string; userName?: string; userEmail?: string }) =>
+    request<GitStatus>('/api/git/setup', { method: 'POST', body: JSON.stringify(payload) }),
+  pullGit: () => request<GitStatus>('/api/git/pull', { method: 'POST' }),
+  syncGit: (message?: string) =>
+    request<GitStatus>('/api/git/sync', { method: 'POST', body: JSON.stringify({ message }) }),
+  setGitAutoSync: (enabled: boolean) =>
+    request<{ autoSyncEnabled: boolean }>('/api/git/auto-sync', {
+      method: 'POST',
+      body: JSON.stringify({ enabled }),
+    }),
+};

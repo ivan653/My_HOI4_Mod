@@ -1,0 +1,19 @@
+state = {
+	id = 158
+	name = "STATE_158"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = SMN
+		add_core_of = SMN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1044 1063 1065 1066 1067 1071 1053 1037 1054 1034 1040 1076
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,6 @@
+objectTypes = {
+	pdxmesh = {
+		name = "prykarpattia_church_mesh"
+		file = "gfx/models/buildings/prykarpattia_church.mesh"
+	}
+}

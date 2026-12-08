@@ -1,0 +1,19 @@
+state = {
+	id = 556
+	name = "STATE_556"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = STN
+		add_core_of = STN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3433 3438 3430 3435 3436 3440 3431 3437
+	}
+	local_supplies = 0.0
+}

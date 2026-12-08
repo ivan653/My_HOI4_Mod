@@ -1,0 +1,19 @@
+state = {
+	id = 54
+	name = "STATE_54"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = BRT
+		add_core_of = BRT
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		564
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,119 @@
+division_template = {
+	name = "Bortnyky Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Bortnyky Peasant Division"
+		location = 564
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Bortnyky Peasant Division"
+		location = 565
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Bortnyky Peasant Division"
+		location = 802
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Bortnyky Peasant Division"
+		location = 803
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Bortnyky Peasant Division"
+		location = 804
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Bortnyky Peasant Division"
+		location = 827
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Bortnyky Peasant Division"
+		location = 828
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Bortnyky Peasant Division"
+		location = 851
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Bortnyky Peasant Division"
+		location = 2595
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Bortnyky Peasant Division"
+		location = 2724
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Bortnyky Peasant Division"
+		location = 2539
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Bortnyky Peasant Division"
+		location = 2808
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Bortnyky Peasant Division"
+		location = 2578
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Bortnyky Peasant Division"
+		location = 2547
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Bortnyky Peasant Division"
+		location = 2401
+		division_template = "Bortnyky Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

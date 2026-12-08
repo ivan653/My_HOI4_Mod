@@ -1,0 +1,21 @@
+state = {
+	id = 225
+	name = "STATE_225"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 1304 1 } # Krai Neba
+		victory_points = { 1332 1 } # Ekvius Equestrian Club
+	}
+	provinces = {
+		1323 1345 1282 1241 1285 1267 1304 1248 1318 1332 1250 1264 1307 1305
+	}
+	local_supplies = 0.0
+}

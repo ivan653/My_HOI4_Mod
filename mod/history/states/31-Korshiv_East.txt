@@ -1,0 +1,23 @@
+state = {
+	id = 31
+	name = "STATE_31"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 343 5 } # Korshiv
+		victory_points = { 335 2 } # Korshiv Agrarian Lyceum
+		victory_points = { 325 1 } # Korshiv Park
+		victory_points = { 398 1 } # Hospodar Store
+	}
+	provinces = {
+		316 393 374 396 354 336 394 395 387 355 369 383 397 392 325 335 343 321 378 342 398 365 371 347 349 390 337 332 328 346 388 389 391 348 384 363 344 382 318 334 359 353 368 323
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,131 @@
+#reload countrycolors
+
+KSR = {
+	color = rgb { 217 50 50 }
+	color_ui = rgb { 241 74 74 }
+}
+
+OTN = {
+	color = rgb { 50 103 217 }
+	color_ui = rgb { 74 127 241 }
+}
+
+HLS = {
+	color = rgb { 50 217 186 }
+	color_ui = rgb { 74 241 210 }
+}
+
+STR = {
+	color = rgb { 59 217 7 }
+	color_ui = rgb { 83 241 31 }
+}
+
+FRU = {
+	color = rgb { 38 140 4 }
+	color_ui = rgb { 62 164 28 }
+}
+
+TRH = {
+	color = rgb { 222 220 115 }
+	color_ui = rgb { 246 244 139 }
+}
+
+BRT = {
+	color = rgb { 196 194 45 }
+	color_ui = rgb { 220 218 69 }
+}
+
+BHR = {
+	color = rgb { 217 214 50 }
+	color_ui = rgb { 241 238 74 }
+}
+
+STN = {
+	color = rgb { 255 250 0 }
+	color_ui = rgb { 255 255 24 }
+}
+
+SDL = {
+	color = rgb { 207 203 0 }
+	color_ui = rgb { 231 227 24 }
+}
+
+BDN = {
+	color = rgb { 166 163 0 }
+	color_ui = rgb { 190 187 24 }
+}
+
+OKC = {
+	color = rgb { 151 7 217 }
+	color_ui = rgb { 175 31 241 }
+}
+
+HVR = {
+	color = rgb { 222 87 213 }
+	color_ui = rgb { 246 111 237 }
+}
+
+PRS = {
+	color = rgb { 222 133 216 }
+	color_ui = rgb { 246 157 240 }
+}
+
+KMN = {
+	color = rgb { 122 121 38 }
+	color_ui = rgb { 146 145 62 }
+}
+
+VLS = {
+	color = rgb { 89 88 9 }
+	color_ui = rgb { 113 112 33 }
+}
+
+SMN = {
+	color = rgb { 74 102 69 }
+	color_ui = rgb { 98 126 93 }
+}
+
+VSH = {
+	color = rgb { 78 138 107 }
+	color_ui = rgb { 102 162 131 }
+}
+
+HLN = {
+	color = rgb { 111 161 103 }
+	color_ui = rgb { 135 185 127 }
+}
+
+VYN = {
+	color = rgb { 217 7 203 }
+	color_ui = rgb { 241 31 227 }
+}
+
+YVA = {
+	color = rgb { 255 153 0 }
+	color_ui = rgb { 255 177 24 }
+}
+
+MLD = {
+	color = rgb { 230 126 34 }
+	color_ui = rgb { 254 150 58 }
+}
+
+UHR = {
+	color = rgb { 155 89 182 }
+	color_ui = rgb { 179 113 206 }
+}
+
+LKH = {
+	color = rgb { 192 57 43 }
+	color_ui = rgb { 216 81 67 }
+}
+
+SKP = {
+	color = rgb { 241 196 15 }
+	color_ui = rgb { 255 220 39 }
+}
+
+SRA = {
+	color = rgb { 125 206 160 }
+	color_ui = rgb { 149 230 184 }
+}

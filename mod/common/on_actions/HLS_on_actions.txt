@@ -1,0 +1,12 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			HLS = {
+				country_event = {
+					id = holoskiv_uprising.0
+					days = 10
+				}
+			}
+		}
+	}
+}

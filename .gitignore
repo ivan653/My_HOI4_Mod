@@ -1,0 +1,14 @@
+# Dependencies & build caches
+editor/node_modules/
+editor/.cache/
+editor/dist/
+
+# Python & map caches
+tools/__pycache__/
+tools/dem_cache.npy
+*.pyc
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

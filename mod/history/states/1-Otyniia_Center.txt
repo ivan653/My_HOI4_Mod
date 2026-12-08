@@ -1,0 +1,23 @@
+state = {
+	id = 1
+	name = "STATE_1"
+	state_category = large_city
+	manpower = 45000
+	history = {
+		owner = OTN
+		add_core_of = OTN
+		buildings = {
+			infrastructure = 4
+			arms_factory = 2
+			industrial_complex = 4
+			air_base = 1
+		}
+		victory_points = { 260 20 } # Otyniia
+		victory_points = { 248 3 } # Otyniia Lyceum
+		victory_points = { 250 2 } # Nativity Church
+	}
+	provinces = {
+		211 261 248 250 260 255 245 258 254
+	}
+	local_supplies = 0.0
+}

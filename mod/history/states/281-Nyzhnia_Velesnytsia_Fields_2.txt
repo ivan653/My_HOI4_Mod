@@ -1,0 +1,19 @@
+state = {
+	id = 281
+	name = "STATE_281"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = VYN
+		add_core_of = VYN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1657 1926 1967 1877 1847 1743 1789 1772 2016 1710
+	}
+	local_supplies = 0.0
+}

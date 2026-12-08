@@ -1,0 +1,17 @@
+characters = {
+	OKC_andrii_tkachuk = {
+		name = OKC_andrii_tkachuk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_andrii_tkachuk
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			desc = OKC_andrii_tkachuk_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

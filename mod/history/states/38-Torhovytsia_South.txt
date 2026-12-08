@@ -1,0 +1,19 @@
+state = {
+	id = 38
+	name = "STATE_38"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = TRH
+		add_core_of = TRH
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		471 481 484 495 501 479 477 474 499 500 498 489 497 496
+	}
+	local_supplies = 0.0
+}

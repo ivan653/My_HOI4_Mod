@@ -1,0 +1,19 @@
+state = {
+	id = 363
+	name = "STATE_363"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = BDN
+		add_core_of = BDN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2923 2985 2959 2971 3110 3020 3027
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,20 @@
+state = {
+	id = 438
+	name = "STATE_438"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = SDL
+		add_core_of = SDL
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 3234 1 } # St. Joseph Chapel
+	}
+	provinces = {
+		3220 3362 3267 3234 3337 3180 3246 3170 3359
+	}
+	local_supplies = 0.0
+}

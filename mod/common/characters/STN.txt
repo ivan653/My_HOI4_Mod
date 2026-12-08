@@ -1,0 +1,16 @@
+characters = {
+	STN_yaroslav_tsyferblat = {
+		name = STN_yaroslav_tsyferblat
+		portraits = {
+			civilian = {
+				large = GFX_portrait_STN_yaroslav_tsyferblat
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

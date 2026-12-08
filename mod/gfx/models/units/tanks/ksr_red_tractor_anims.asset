@@ -1,0 +1,24 @@
+animation = {
+	name = "red_tractor_idle_animation"
+	file = "red_tractor_idle.anim"
+}
+animation = {
+	name = "red_tractor_move_animation"
+	file = "red_tractor_move.anim"
+}
+animation = {
+	name = "red_tractor_attack_animation"
+	file = "red_tractor_attack.anim"
+}
+animation = {
+	name = "red_tractor_fix_idle_animation"
+	file = "red_tractor_fix_idle.anim"
+}
+animation = {
+	name = "red_tractor_fix_move_animation"
+	file = "red_tractor_fix_move.anim"
+}
+animation = {
+	name = "red_tractor_fix_attack_animation"
+	file = "red_tractor_fix_attack.anim"
+}

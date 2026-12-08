@@ -1,0 +1,20 @@
+state = {
+	id = 354
+	name = "STATE_354"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = BRT
+		add_core_of = BRT
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 2808 3 } # Prybyliv
+	}
+	provinces = {
+		2872 2657 2467 2640 2238 2370 2808 2755 2880 2499
+	}
+	local_supplies = 0.0
+}

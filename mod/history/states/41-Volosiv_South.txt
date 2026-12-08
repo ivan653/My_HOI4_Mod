@@ -1,0 +1,21 @@
+state = {
+	id = 41
+	name = "STATE_41"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = VLS
+		add_core_of = VLS
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 69 3 } # Volosiv
+		victory_points = { 82 1 } # Volosiv Shop
+	}
+	provinces = {
+		64 77 79 82 69 70 80 76 83 73 67 66
+	}
+	local_supplies = 0.0
+}

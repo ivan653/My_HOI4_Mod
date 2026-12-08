@@ -1,0 +1,19 @@
+state = {
+	id = 5
+	name = "STATE_5"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = OTN
+		add_core_of = OTN
+		buildings = {
+			infrastructure = 4
+			arms_factory = 1
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		85
+	}
+	local_supplies = 0.0
+}

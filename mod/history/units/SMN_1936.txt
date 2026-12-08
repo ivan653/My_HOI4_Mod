@@ -1,0 +1,98 @@
+division_template = {
+	name = "Serednii Maidan Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Serednii Maidan Infantry Division"
+		location = 625
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Serednii Maidan Infantry Division"
+		location = 632
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Serednii Maidan Infantry Division"
+		location = 647
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Serednii Maidan Infantry Division"
+		location = 1044
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Serednii Maidan Infantry Division"
+		location = 1522
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Serednii Maidan Infantry Division"
+		location = 1408
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Serednii Maidan Infantry Division"
+		location = 1416
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Serednii Maidan Infantry Division"
+		location = 3607
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Serednii Maidan Infantry Division"
+		location = 3603
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Serednii Maidan Infantry Division"
+		location = 3610
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Serednii Maidan Infantry Division"
+		location = 3629
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Serednii Maidan Infantry Division"
+		location = 3632
+		division_template = "Serednii Maidan Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

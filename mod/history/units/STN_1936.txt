@@ -1,0 +1,119 @@
+division_template = {
+	name = "Stanislavivka Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Stanislavivka Peasant Division"
+		location = 164
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Stanislavivka Peasant Division"
+		location = 159
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Stanislavivka Peasant Division"
+		location = 165
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Stanislavivka Peasant Division"
+		location = 173
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Stanislavivka Peasant Division"
+		location = 1092
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Stanislavivka Peasant Division"
+		location = 1093
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Stanislavivka Peasant Division"
+		location = 1094
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Stanislavivka Peasant Division"
+		location = 1095
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Stanislavivka Peasant Division"
+		location = 1385
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Stanislavivka Peasant Division"
+		location = 3200
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Stanislavivka Peasant Division"
+		location = 3351
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Stanislavivka Peasant Division"
+		location = 3197
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Stanislavivka Peasant Division"
+		location = 3433
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Stanislavivka Peasant Division"
+		location = 3260
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Stanislavivka Peasant Division"
+		location = 3526
+		division_template = "Stanislavivka Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

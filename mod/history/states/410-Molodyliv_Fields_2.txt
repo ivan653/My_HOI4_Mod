@@ -1,0 +1,20 @@
+state = {
+	id = 410
+	name = "STATE_410"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = SDL
+		add_core_of = SDL
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 3206 1 } # Molodyliv Church
+	}
+	provinces = {
+		3006 3010 2952 2954 3028 2933 3349 3009 3015 2963 3206
+	}
+	local_supplies = 0.0
+}

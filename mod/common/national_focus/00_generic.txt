@@ -1,0 +1,65 @@
+focus_tree = {
+	id = generic_focus
+	country = {
+		factor = 1
+	}
+	default = yes
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 50
+		y = 600
+	}
+	focus = {
+		id = generic_test_focus
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 4
+		y = 1
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = generic_focus_focus_2
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		relative_position_id = generic_test_focus
+		cost = 5
+		prerequisite = {
+			focus = generic_test_focus
+		}
+		mutually_exclusive = {
+			focus = generic_focus_focus_3
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_war_support = 10
+		}
+	}
+	focus = {
+		id = generic_focus_focus_3
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 0
+		relative_position_id = generic_focus_focus_2
+		cost = 10
+		prerequisite = {
+			focus = generic_test_focus
+		}
+		available = {
+			has_government = democratic
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			set_country_flag = MLD
+		}
+	}
+}

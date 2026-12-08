@@ -1,0 +1,84 @@
+division_template = {
+	name = "Bodnariv Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Bodnariv Peasant Division"
+		location = 153
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Bodnariv Peasant Division"
+		location = 1232
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Bodnariv Peasant Division"
+		location = 2923
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Bodnariv Peasant Division"
+		location = 2965
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Bodnariv Peasant Division"
+		location = 3133
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Bodnariv Peasant Division"
+		location = 2984
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Bodnariv Peasant Division"
+		location = 2936
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Bodnariv Peasant Division"
+		location = 156
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Bodnariv Peasant Division"
+		location = 1233
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Bodnariv Peasant Division"
+		location = 1234
+		division_template = "Bodnariv Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

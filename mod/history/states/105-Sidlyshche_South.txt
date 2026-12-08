@@ -1,0 +1,20 @@
+state = {
+	id = 105
+	name = "STATE_105"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = SDL
+		add_core_of = SDL
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 744 2 } # Sidlyshche Club
+	}
+	provinces = {
+		742 744 743
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,98 @@
+division_template = {
+	name = "Volosiv Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Volosiv Infantry Division"
+		location = 65
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Volosiv Infantry Division"
+		location = 69
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Volosiv Infantry Division"
+		location = 63
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Volosiv Infantry Division"
+		location = 926
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Volosiv Infantry Division"
+		location = 928
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Volosiv Infantry Division"
+		location = 929
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Volosiv Infantry Division"
+		location = 1860
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Volosiv Infantry Division"
+		location = 1814
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Volosiv Infantry Division"
+		location = 1713
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Volosiv Infantry Division"
+		location = 1671
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Volosiv Infantry Division"
+		location = 1585
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Volosiv Infantry Division"
+		location = 1617
+		division_template = "Volosiv Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

@@ -1,0 +1,112 @@
+division_template = {
+	name = "Kaminne Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Kaminne Infantry Division"
+		location = 13
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Kaminne Infantry Division"
+		location = 10
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Kaminne Infantry Division"
+		location = 30
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Kaminne Infantry Division"
+		location = 14
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Kaminne Infantry Division"
+		location = 5
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Kaminne Infantry Division"
+		location = 6
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Kaminne Infantry Division"
+		location = 1593
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Kaminne Infantry Division"
+		location = 1584
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Kaminne Infantry Division"
+		location = 1625
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Kaminne Infantry Division"
+		location = 1843
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Kaminne Infantry Division"
+		location = 1916
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Kaminne Infantry Division"
+		location = 1586
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Kaminne Infantry Division"
+		location = 1608
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Kaminne Infantry Division"
+		location = 1643
+		division_template = "Kaminne Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

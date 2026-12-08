@@ -1,0 +1,20 @@
+state = {
+	id = 274
+	name = "STATE_274"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = KMN
+		add_core_of = KMN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 1625 1 } # Tysmenchany Halt
+	}
+	provinces = {
+		1615 1607 1588 1627 1597 1635 1625 1618
+	}
+	local_supplies = 0.0
+}

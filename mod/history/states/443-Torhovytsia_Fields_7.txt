@@ -1,0 +1,19 @@
+state = {
+	id = 443
+	name = "STATE_443"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = TRH
+		add_core_of = TRH
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2636 2692 2852 2502 2645 2809 2429 2302 2318 2778
+	}
+	local_supplies = 0.0
+}

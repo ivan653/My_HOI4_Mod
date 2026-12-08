@@ -1,0 +1,19 @@
+state = {
+	id = 322
+	name = "STATE_322"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = HVR
+		add_core_of = HVR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1949 1646 1982
+	}
+	local_supplies = 0.0
+}

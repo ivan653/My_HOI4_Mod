@@ -1,0 +1,20 @@
+state = {
+	id = 345
+	name = "STATE_345"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = SDL
+		add_core_of = SDL
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 3233 1 } # Bredtheim Cemetery
+	}
+	provinces = {
+		3345 3341 3248 3184 3250 3263 3233 3348 3178 3356 3258 3558 3567
+	}
+	local_supplies = 0.0
+}

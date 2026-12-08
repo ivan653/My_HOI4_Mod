@@ -1,0 +1,19 @@
+state = {
+	id = 312
+	name = "STATE_312"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = PRS
+		add_core_of = PRS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1727 1763 1865 1806 1935
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,7 @@
+areas = {
+	mainland = {
+		strategic_regions = {
+			1
+		}
+	}
+}

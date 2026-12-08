@@ -1,0 +1,19 @@
+state = {
+	id = 470
+	name = "STATE_470"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = SDL
+		add_core_of = SDL
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3259 3303 3245 3188 3321 3164 3290
+	}
+	local_supplies = 0.0
+}

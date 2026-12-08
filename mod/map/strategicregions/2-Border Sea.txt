@@ -1,0 +1,23 @@
+strategic_region={
+	id=2
+	name="STRATEGICREGION_2"
+	naval_terrain=water_deep_ocean
+	provinces={
+		1 2 3 4
+	}
+	weather={
+		period={
+			between={ 0.0 30.11 }
+			temperature={ 8.0 22.0 }
+			no_phenomenon=0.750
+			rain_light=0.250
+			rain_heavy=0.000
+			snow=0.000
+			blizzard=0.000
+			arctic_water=0.000
+			mud=0.000
+			sandstorm=0.000
+			min_snow_level=0.000
+		}
+	}
+}

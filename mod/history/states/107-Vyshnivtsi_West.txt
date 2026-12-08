@@ -1,0 +1,19 @@
+state = {
+	id = 107
+	name = "STATE_107"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = YVA
+		add_core_of = YVA
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		193 194 195 196
+	}
+	local_supplies = 0.0
+}

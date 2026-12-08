@@ -1,0 +1,20 @@
+state = {
+	id = 457
+	name = "STATE_457"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 2407 1 } # Cheremkhiv Halt
+	}
+	provinces = {
+		2718 2407 2793 2286 2387 2583
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,19 @@
+state = {
+	id = 192
+	name = "STATE_192"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = HVR
+		add_core_of = HVR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1013 930 1010 1017 986 976 948 938 972
+	}
+	local_supplies = 0.0
+}

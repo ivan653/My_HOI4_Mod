@@ -1,0 +1,19 @@
+state = {
+	id = 490
+	name = "STATE_490"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = HLS
+		add_core_of = HLS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2991 2951 2983 2953 3001 2973 3004
+	}
+	local_supplies = 0.0
+}

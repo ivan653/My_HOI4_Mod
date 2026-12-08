@@ -1,0 +1,16 @@
+characters = {
+	STR_ivan_chobaniuk = {
+		name = STR_ivan_chobaniuk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_STR_ivan_chobaniuk
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

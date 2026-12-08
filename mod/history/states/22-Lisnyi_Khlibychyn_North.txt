@@ -1,0 +1,21 @@
+state = {
+	id = 22
+	name = "STATE_22"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = HLS
+		add_core_of = HLS
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 295 5 } # Lisnyi Khlibychyn
+		victory_points = { 287 1 } # Khlibychyn Halt
+	}
+	provinces = {
+		285 294 298 289 290 293 299 295 297 287 288
+	}
+	local_supplies = 0.0
+}

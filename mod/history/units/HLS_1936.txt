@@ -1,0 +1,189 @@
+division_template = {
+	name = "Holoskiv Garrison Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Holoskiv Garrison Division"
+		location = 538
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Holoskiv Garrison Division"
+		location = 534
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Holoskiv Garrison Division"
+		location = 526
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Holoskiv Garrison Division"
+		location = 1028
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Holoskiv Garrison Division"
+		location = 1029
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Holoskiv Garrison Division"
+		location = 1031
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Holoskiv Garrison Division"
+		location = 1089
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Holoskiv Garrison Division"
+		location = 3144
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Holoskiv Garrison Division"
+		location = 3108
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Holoskiv Garrison Division"
+		location = 3078
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Holoskiv Garrison Division"
+		location = 3522
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Holoskiv Garrison Division"
+		location = 3169
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Holoskiv Garrison Division"
+		location = 2540
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Holoskiv Garrison Division"
+		location = 2969
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Holoskiv Garrison Division"
+		location = 3135
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16th Holoskiv Garrison Division"
+		location = 3138
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17th Holoskiv Garrison Division"
+		location = 3139
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18th Holoskiv Garrison Division"
+		location = 3140
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19th Holoskiv Garrison Division"
+		location = 3141
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20th Holoskiv Garrison Division"
+		location = 3389
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21st Holoskiv Garrison Division"
+		location = 3395
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22nd Holoskiv Garrison Division"
+		location = 525
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23rd Holoskiv Garrison Division"
+		location = 530
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "24th Holoskiv Garrison Division"
+		location = 532
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25th Holoskiv Garrison Division"
+		location = 527
+		division_template = "Holoskiv Garrison Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

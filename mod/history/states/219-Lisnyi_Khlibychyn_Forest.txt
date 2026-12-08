@@ -1,0 +1,20 @@
+state = {
+	id = 219
+	name = "STATE_219"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 1287 1 } # GTA Fuel Station
+	}
+	provinces = {
+		1236 1334 1316 1287 1262 1324
+	}
+	local_supplies = 0.0
+}

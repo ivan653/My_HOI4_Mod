@@ -1,0 +1,119 @@
+division_template = {
+	name = "Torhovytsia Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Torhovytsia Peasant Division"
+		location = 491
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Torhovytsia Peasant Division"
+		location = 471
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Torhovytsia Peasant Division"
+		location = 493
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Torhovytsia Peasant Division"
+		location = 11
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Torhovytsia Peasant Division"
+		location = 772
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Torhovytsia Peasant Division"
+		location = 782
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Torhovytsia Peasant Division"
+		location = 783
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Torhovytsia Peasant Division"
+		location = 784
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Torhovytsia Peasant Division"
+		location = 1021
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Torhovytsia Peasant Division"
+		location = 2731
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Torhovytsia Peasant Division"
+		location = 2337
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Torhovytsia Peasant Division"
+		location = 2341
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Torhovytsia Peasant Division"
+		location = 2769
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Torhovytsia Peasant Division"
+		location = 2622
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Torhovytsia Peasant Division"
+		location = 2577
+		division_template = "Torhovytsia Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

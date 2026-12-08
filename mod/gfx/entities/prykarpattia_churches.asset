@@ -1,0 +1,4 @@
+entity = {
+	name = "prykarpattia_church_entity"
+	pdxmesh = "prykarpattia_church_mesh"
+}

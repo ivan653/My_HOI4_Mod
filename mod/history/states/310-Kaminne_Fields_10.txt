@@ -1,0 +1,19 @@
+state = {
+	id = 310
+	name = "STATE_310"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = KMN
+		add_core_of = KMN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1913 1760 1769 1712 1684 1918 1995
+	}
+	local_supplies = 0.0
+}

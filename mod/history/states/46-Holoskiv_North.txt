@@ -1,0 +1,21 @@
+state = {
+	id = 46
+	name = "STATE_46"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = HLS
+		add_core_of = HLS
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 538 3 } # Holoskiv
+		victory_points = { 533 1 } # Chaina Bar
+	}
+	provinces = {
+		525 530 532 527 529 531 538 533 544 542 543 537
+	}
+	local_supplies = 0.0
+}

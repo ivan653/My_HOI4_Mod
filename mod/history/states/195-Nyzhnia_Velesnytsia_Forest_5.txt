@@ -1,0 +1,19 @@
+state = {
+	id = 195
+	name = "STATE_195"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = VYN
+		add_core_of = VYN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		933 965 987 991 993
+	}
+	local_supplies = 0.0
+}

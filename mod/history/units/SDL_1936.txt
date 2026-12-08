@@ -1,0 +1,119 @@
+division_template = {
+	name = "Sidlyshche Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Sidlyshche Peasant Division"
+		location = 732
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Sidlyshche Peasant Division"
+		location = 736
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Sidlyshche Peasant Division"
+		location = 740
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Sidlyshche Peasant Division"
+		location = 741
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Sidlyshche Peasant Division"
+		location = 744
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Sidlyshche Peasant Division"
+		location = 739
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Sidlyshche Peasant Division"
+		location = 757
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Sidlyshche Peasant Division"
+		location = 758
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Sidlyshche Peasant Division"
+		location = 760
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Sidlyshche Peasant Division"
+		location = 762
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Sidlyshche Peasant Division"
+		location = 759
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Sidlyshche Peasant Division"
+		location = 761
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Sidlyshche Peasant Division"
+		location = 3233
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Sidlyshche Peasant Division"
+		location = 3350
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Sidlyshche Peasant Division"
+		location = 3166
+		division_template = "Sidlyshche Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

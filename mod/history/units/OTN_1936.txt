@@ -1,0 +1,189 @@
+division_template = {
+	name = "Otyniian Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Otyniian Infantry Division"
+		location = 260
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Otyniian Infantry Division"
+		location = 218
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Otyniian Infantry Division"
+		location = 209
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Otyniian Infantry Division"
+		location = 62
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Otyniian Infantry Division"
+		location = 85
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Otyniian Infantry Division"
+		location = 243
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Otyniian Infantry Division"
+		location = 251
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Otyniian Infantry Division"
+		location = 240
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Otyniian Infantry Division"
+		location = 232
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Otyniian Infantry Division"
+		location = 262
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Otyniian Infantry Division"
+		location = 91
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Otyniian Infantry Division"
+		location = 252
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Otyniian Infantry Division"
+		location = 280
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Otyniian Infantry Division"
+		location = 267
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Otyniian Infantry Division"
+		location = 662
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16th Otyniian Infantry Division"
+		location = 660
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17th Otyniian Infantry Division"
+		location = 661
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18th Otyniian Infantry Division"
+		location = 668
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19th Otyniian Infantry Division"
+		location = 671
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20th Otyniian Infantry Division"
+		location = 90
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21st Otyniian Infantry Division"
+		location = 679
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22nd Otyniian Infantry Division"
+		location = 673
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23rd Otyniian Infantry Division"
+		location = 88
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "24th Otyniian Infantry Division"
+		location = 746
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25th Otyniian Infantry Division"
+		location = 745
+		division_template = "Otyniian Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

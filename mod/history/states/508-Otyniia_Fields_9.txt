@@ -1,0 +1,19 @@
+state = {
+	id = 508
+	name = "STATE_508"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = OTN
+		add_core_of = OTN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2476 2666 2608 2832 2781 2750 2303 2493
+	}
+	local_supplies = 0.0
+}

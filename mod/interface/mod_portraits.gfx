@@ -1,0 +1,34 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_HLS_ivan_pasichniak"
+		texturefile = "gfx/leaders/HLS/portrait_HLS_ivan_pasichniak.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_KSR_viktor_boiechko"
+		texturefile = "gfx/leaders/KSR/portrait_KSR_viktor_boiechko.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_OKC_andrii_tkachuk"
+		texturefile = "gfx/leaders/OKC/portrait_OKC_andrii_tkachuk.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HVR_mc_petrenko"
+		texturefile = "gfx/leaders/HVR/portrait_HVR_mc_petrenko.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_BDN_viktor_koreneplid"
+		texturefile = "gfx/leaders/BDN/portrait_BDN_viktor_koreneplid.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_SDL_anastasiia_zemleryika"
+		texturefile = "gfx/leaders/SDL/portrait_SDL_anastasiia_zemleryika.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_STR_ivan_chobaniuk"
+		texturefile = "gfx/leaders/STR/portrait_STR_ivan_chobaniuk.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_STN_yaroslav_tsyferblat"
+		texturefile = "gfx/leaders/STN/portrait_STN_yaroslav_tsyferblat.dds"
+	}
+}

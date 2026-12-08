@@ -1,0 +1,40 @@
+division_template = {
+	name = "Uhornyky Militia"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Uhornyky Rebel Militia"
+		location = 271
+		division_template = "Uhornyky Militia"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Uhornyky Rebel Militia"
+		location = 282
+		division_template = "Uhornyky Militia"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Uhornyky Rebel Militia"
+		location = 276
+		division_template = "Uhornyky Militia"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Uhornyky Rebel Militia"
+		location = 278
+		division_template = "Uhornyky Militia"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+}

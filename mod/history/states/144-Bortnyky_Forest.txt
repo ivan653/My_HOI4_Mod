@@ -1,0 +1,19 @@
+state = {
+	id = 144
+	name = "STATE_144"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = BRT
+		add_core_of = BRT
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		802 817 807 813 815
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,12 @@
+demo_mainland_theater = {
+	name = theater_demo_mainland
+	regions = {
+		1
+	}
+	cancel = {
+		has_war = no
+	}
+	ai_will_do = {
+		base = 1
+	}
+}

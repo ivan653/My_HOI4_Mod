@@ -1,0 +1,17 @@
+characters = {
+	KSR_viktor_boiechko = {
+		name = KSR_viktor_boiechko
+		portraits = {
+			civilian = {
+				large = GFX_portrait_KSR_viktor_boiechko
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			desc = KSR_viktor_boiechko_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

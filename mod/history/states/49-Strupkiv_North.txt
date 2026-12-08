@@ -1,0 +1,20 @@
+state = {
+	id = 49
+	name = "STATE_49"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = STR
+		add_core_of = STR
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 559 3 } # Strupkiv
+	}
+	provinces = {
+		549 551 552 550 553 558 559
+	}
+	local_supplies = 0.0
+}

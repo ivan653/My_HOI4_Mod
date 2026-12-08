@@ -1,0 +1,314 @@
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import { execFileSync } from 'child_process';
+import { MOD_ROOT } from './modIndex.js';
+import { parseClausewitz, serializeClausewitz, getBlock, getProp } from './clausewitz.js';
+
+import os from 'os';
+
+function detectVanillaRoot() {
+  if (process.env.HOI4_PATH && fs.existsSync(process.env.HOI4_PATH)) {
+    return process.env.HOI4_PATH;
+  }
+  const candidates = [
+    path.join(os.homedir(), '.local', 'share', 'Steam', 'steamapps', 'common', 'Hearts of Iron IV'),
+    path.join(os.homedir(), '.steam', 'steam', 'steamapps', 'common', 'Hearts of Iron IV'),
+    'C:\\Program Files (x86)\\Steam\\steamapps\\common\\Hearts of Iron IV',
+    'C:\\Program Files\\Steam\\steamapps\\common\\Hearts of Iron IV',
+    'D:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV',
+    'E:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV',
+    'D:\\Games\\Hearts of Iron IV',
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return candidates[0];
+}
+
+export const VANILLA_ROOT = detectVanillaRoot();
+export const CACHE_DIR = path.resolve(process.cwd(), '.cache');
+const HELPER_PY = path.resolve(process.cwd(), 'server', 'assetHelper.py');
+
+let _pyBin = null;
+function getPythonBin() {
+  if (_pyBin) return _pyBin;
+  const candidates = process.platform === 'win32' ? ['python', 'py', 'python3'] : ['python3', 'python'];
+  for (const bin of candidates) {
+    try {
+      execFileSync(bin, ['--version'], { stdio: 'ignore' });
+      _pyBin = bin;
+      return bin;
+    } catch {
+      // try next
+    }
+  }
+  _pyBin = candidates[0];
+  return _pyBin;
+}
+
+function ensureDir(d) {
+  if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
+}
+
+let spriteCache = null;
+
+function scanGfxDir(dirPath, sourceRoot, map) {
+  if (!fs.existsSync(dirPath)) return;
+  for (const name of fs.readdirSync(dirPath)) {
+    if (!name.endsWith('.gfx')) continue;
+    // Skip huge unrelated files for speed, keep core icon/portrait/event files
+    const full = path.join(dirPath, name);
+    try {
+      const text = fs.readFileSync(full, 'utf8');
+      // Fast regex scan for spriteType name + texturefile
+      const re = /spriteType\s*=\s*\{[^}]*?name\s*=\s*"([^"]+)"[^}]*?texturefile\s*=\s*"([^"]+)"/gis;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const spriteName = m[1];
+        const texRel = m[2].replace(/\\/g, '/');
+        const fullTex = path.join(sourceRoot, texRel);
+        if (fs.existsSync(fullTex)) {
+          map.set(spriteName, { name: spriteName, texturefile: texRel, absPath: fullTex, source: sourceRoot === MOD_ROOT ? 'mod' : 'vanilla' });
+        }
+      }
+    } catch {
+      // ignore malformed gfx
+    }
+  }
+}
+
+export function getSpriteMap(forceRefresh = false) {
+  if (spriteCache && !forceRefresh) return spriteCache;
+  const map = new Map();
+  // 1. Vanilla first (so mod overrides vanilla!)
+  if (fs.existsSync(VANILLA_ROOT)) {
+    scanGfxDir(path.join(VANILLA_ROOT, 'interface'), VANILLA_ROOT, map);
+  }
+  // 2. Mod overrides
+  scanGfxDir(path.join(MOD_ROOT, 'interface'), MOD_ROOT, map);
+  spriteCache = map;
+  return map;
+}
+
+export function listAvailableIcons(prefix = '', limit = 120, search = '') {
+  const map = getSpriteMap();
+  const q = search.toLowerCase();
+  const out = [];
+  for (const item of map.values()) {
+    if (prefix && !item.name.startsWith(prefix)) continue;
+    if (q && !item.name.toLowerCase().includes(q)) continue;
+    out.push({ name: item.name, source: item.source });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+export function convertToCachedPng(srcAbsPath) {
+  ensureDir(CACHE_DIR);
+  const stat = fs.statSync(srcAbsPath);
+  const hash = crypto
+    .createHash('md5')
+    .update(`${srcAbsPath}:${stat.mtimeMs}:${stat.size}`)
+    .digest('hex');
+  const dst = path.join(CACHE_DIR, `${hash}.png`);
+  if (!fs.existsSync(dst)) {
+    execFileSync(getPythonBin(), [HELPER_PY, 'convert', srcAbsPath, dst]);
+  }
+  return dst;
+}
+
+export function resolveFlagPath(tag) {
+  const cleanTag = String(tag || '').replace(/[^A-Za-z0-9_]/g, '');
+  if (!cleanTag) return null;
+  const candidates = [
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}_neutrality.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}_democratic.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}_communism.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}_fascism.tga`),
+    path.join(VANILLA_ROOT, 'gfx', 'flags', `${cleanTag}.tga`),
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  return null;
+}
+
+export function resolveSpritePng(spriteName) {
+  const map = getSpriteMap();
+  let entry = map.get(spriteName);
+  // Also support idea picture short names (e.g. generic_goods_red_bonus -> GFX_idea_generic_goods_red_bonus)
+  if (!entry && !spriteName.startsWith('GFX_')) {
+    entry = map.get(`GFX_idea_${spriteName}`) || map.get(`GFX_decision_${spriteName}`) || map.get(`GFX_${spriteName}`);
+  }
+  if (!entry) return null;
+  return convertToCachedPng(entry.absPath);
+}
+
+export function saveUploadedFlag(tag, dataUrl) {
+  const cleanTag = String(tag || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  if (!cleanTag) throw new Error('Invalid country tag');
+  const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+  ensureDir(CACHE_DIR);
+  const tmpFile = path.join(CACHE_DIR, `upload_flag_${cleanTag}_${Date.now()}.bin`);
+  fs.writeFileSync(tmpFile, Buffer.from(base64, 'base64'));
+  try {
+    execFileSync(getPythonBin(), [HELPER_PY, 'make-flag', tmpFile, MOD_ROOT, cleanTag]);
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+  return cleanTag;
+}
+
+export function deleteFlagFiles(tag) {
+  const cleanTag = String(tag || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  const targets = [
+    path.join(MOD_ROOT, 'gfx', 'flags', `${cleanTag}.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', 'medium', `${cleanTag}.tga`),
+    path.join(MOD_ROOT, 'gfx', 'flags', 'small', `${cleanTag}.tga`),
+  ];
+  for (const t of targets) {
+    if (fs.existsSync(t)) fs.unlinkSync(t);
+  }
+}
+
+export function listModFlags() {
+  const dir = path.join(MOD_ROOT, 'gfx', 'flags');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.tga'))
+    .map((f) => f.replace(/\.tga$/i, ''))
+    .sort();
+}
+
+export function saveUploadedPortrait({ tag = 'GEN', name, mode = 'large', dataUrl }) {
+  const cleanTag = String(tag || 'GEN').toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  const cleanName = String(name || 'character').replace(/[^A-Za-z0-9_]/g, '');
+  const spriteName = `GFX_portrait_${cleanTag}_${cleanName}${mode === 'small' ? '_small' : ''}`;
+  const relTex = `gfx/leaders/${cleanTag}/portrait_${cleanTag}_${cleanName}${mode === 'small' ? '_small' : ''}.tga`;
+  const dstAbs = path.join(MOD_ROOT, relTex);
+
+  const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+  ensureDir(CACHE_DIR);
+  const tmpFile = path.join(CACHE_DIR, `upload_portrait_${Date.now()}.bin`);
+  fs.writeFileSync(tmpFile, Buffer.from(base64, 'base64'));
+  try {
+    execFileSync(getPythonBin(), [HELPER_PY, 'make-portrait', tmpFile, dstAbs, mode]);
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+
+  // Register in mod/interface/mod_portraits.gfx
+  const gfxPath = path.join(MOD_ROOT, 'interface', 'mod_portraits.gfx');
+  ensureDir(path.dirname(gfxPath));
+  let ast;
+  if (fs.existsSync(gfxPath)) {
+    ast = parseClausewitz(fs.readFileSync(gfxPath, 'utf8'));
+  } else {
+    ast = { type: 'root', children: [{ type: 'block', key: 'spriteTypes', op: '=', children: [] }] };
+  }
+  let spriteTypes = getBlock(ast, 'spriteTypes');
+  if (!spriteTypes) {
+    spriteTypes = { type: 'block', key: 'spriteTypes', op: '=', children: [] };
+    ast.children.push(spriteTypes);
+  }
+  const existing = spriteTypes.children.find(
+    (s) => s.type === 'block' && getProp(s, 'name') === spriteName
+  );
+  if (existing) {
+    const texProp = existing.children.find((c) => c.type === 'prop' && c.key === 'texturefile');
+    if (texProp) {
+      texProp.value = relTex;
+      texProp.quoted = true;
+    }
+  } else {
+    spriteTypes.children.push({
+      type: 'block',
+      key: 'spriteType',
+      op: '=',
+      children: [
+        { type: 'prop', key: 'name', op: '=', value: spriteName, quoted: true },
+        { type: 'prop', key: 'texturefile', op: '=', value: relTex, quoted: true },
+      ],
+    });
+  }
+  fs.writeFileSync(gfxPath, serializeClausewitz(ast), 'utf8');
+  getSpriteMap(true); // refresh sprite cache
+
+  return { spriteName, texturefile: relTex };
+}
+
+export function ensureStateMap(force = false) {
+  ensureDir(CACHE_DIR);
+  const mapPng = path.join(CACHE_DIR, 'state_map.png');
+  const gridPng = path.join(CACHE_DIR, 'state_id_grid.png');
+  const centroidsJson = path.join(CACHE_DIR, 'state_centroids.json');
+  if (force || !fs.existsSync(mapPng) || !fs.existsSync(gridPng) || !fs.existsSync(centroidsJson)) {
+    execFileSync(getPythonBin(), [HELPER_PY, 'build-state-map', MOD_ROOT, CACHE_DIR]);
+  }
+  return { mapPng, gridPng, centroidsJson };
+}
+
+let cachedModifiers = null;
+
+function categorizeModifier(key) {
+  if (key.includes('sub_unit_') || key.startsWith('army_') || key.includes('breakthrough') || key.includes('dig_in') || key.includes('planning') || key.includes('recon') || key.includes('land_doctrine') || key.includes('special_forces') || key.includes('cavalry') || key.includes('motorized') || key.includes('mechanized')) {
+    return 'Армія та підрозділи';
+  }
+  if (key.startsWith('air_') || key.includes('cas_') || key.includes('air_doctrine')) {
+    return 'Авіація';
+  }
+  if (key.startsWith('naval_') || key.includes('convoy_') || key.includes('navy') || key.includes('dockyard') || key.includes('submarine') || key.includes('carrier')) {
+    return 'Флот';
+  }
+  if (key.startsWith('production_speed_') || key.includes('repair_factor') || key.includes('conversion_cost')) {
+    return 'Будівництво';
+  }
+  if (key.includes('consumer_goods') || key.includes('industrial_capacity') || key.includes('factory') || key.includes('resource') || key.includes('fuel') || key.includes('trade') || key.includes('export') || key.includes('building_slots')) {
+    return 'Економіка';
+  }
+  if (key.includes('conscription') || key.includes('manpower') || key.includes('supply') || key.includes('attrition') || key.includes('mobilization')) {
+    return 'Мобілізація та постачання';
+  }
+  if (key.includes('research') || key.includes('operative') || key.includes('intel') || key.includes('agency') || key.includes('decryption') || key.includes('encryption')) {
+    return 'Наука та шпигунство';
+  }
+  if (key.includes('_drift') || key.includes('_acceptance')) {
+    return 'Ідеології';
+  }
+  if (key.includes('political') || key.includes('stability') || key.includes('war_support') || key.includes('command_power') || key.includes('advisor') || key.includes('surrender')) {
+    return 'Політика';
+  }
+  if (key.includes('resistance') || key.includes('compliance') || key.includes('garrison') || key.includes('wargoal') || key.includes('tension') || key.includes('opinion') || key.includes('autonomy')) {
+    return 'Дипломатія та опір';
+  }
+  return 'Інше';
+}
+
+export function getAllVanillaModifiers() {
+  if (cachedModifiers) return cachedModifiers;
+  const map = new Map();
+  const ymlPath = path.join(VANILLA_ROOT, 'localisation', 'english', 'modifiers_l_english.yml');
+  if (fs.existsSync(ymlPath)) {
+    const raw = fs.readFileSync(ymlPath, 'utf8');
+    const lines = raw.split(/\r?\n/);
+    for (const line of lines) {
+      const m = line.trim().match(/^modifier_([A-Za-z0-9_]+):(?:\d*)\s+"(.*)"$/);
+      if (!m) continue;
+      const [, key, label] = m;
+      if (key.endsWith('_tt') || key.endsWith('_desc') || key.endsWith('_tooltip')) continue;
+      if (!map.has(key)) {
+        map.set(key, {
+          key,
+          label: label.replace(/§[A-Za-z!]/g, '').trim(),
+          category: categorizeModifier(key),
+          defaultValue: key.includes('factor') || key.includes('drift') ? '0.05' : '1',
+        });
+      }
+    }
+  }
+  cachedModifiers = Array.from(map.values());
+  return cachedModifiers;
+}

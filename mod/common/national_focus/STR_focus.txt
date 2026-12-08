@@ -1,0 +1,30 @@
+focus_tree = {
+	id = str_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = STR
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = {
+		x = 50
+		y = 1000
+	}
+	focus = {
+		id = str_focus_tree_focus_1
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 5
+		y = 1
+		cost = 1
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = 50
+			set_country_flag = SKP
+		}
+	}
+}

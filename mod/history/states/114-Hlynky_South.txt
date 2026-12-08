@@ -1,0 +1,19 @@
+state = {
+	id = 114
+	name = "STATE_114"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = HLN
+		add_core_of = HLN
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		171 756 753 755 751
+	}
+	local_supplies = 0.0
+}

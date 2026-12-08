@@ -1,0 +1,16 @@
+characters = {
+	SDL_anastasiia_zemleryika = {
+		name = SDL_anastasiia_zemleryika
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SDL_anastasiia_zemleryika
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

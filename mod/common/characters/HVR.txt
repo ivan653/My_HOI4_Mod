@@ -1,0 +1,16 @@
+characters = {
+	HVR_mc_petrenko = {
+		name = HVR_mc_petrenko
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HVR_mc_petrenko
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

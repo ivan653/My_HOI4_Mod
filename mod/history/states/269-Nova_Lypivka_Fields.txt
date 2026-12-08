@@ -1,0 +1,19 @@
+state = {
+	id = 269
+	name = "STATE_269"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = OKC
+		add_core_of = OKC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1791 1952 1733 1960 1653 1988 1700 1829 1884 1919
+	}
+	local_supplies = 0.0
+}

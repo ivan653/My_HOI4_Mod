@@ -1,0 +1,20 @@
+state = {
+	id = 167
+	name = "STATE_167"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = FRU
+		add_core_of = FRU
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 1173 2 } # 40th Rocket Regiment
+	}
+	provinces = {
+		1163 1218 1186 1203 1155 1228 1173 1183 1152
+	}
+	local_supplies = 0.0
+}

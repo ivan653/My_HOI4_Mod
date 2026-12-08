@@ -1,0 +1,119 @@
+division_template = {
+	name = "Bohorodychyn Peasant Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Bohorodychyn Peasant Division"
+		location = 702
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Bohorodychyn Peasant Division"
+		location = 686
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Bohorodychyn Peasant Division"
+		location = 995
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Bohorodychyn Peasant Division"
+		location = 996
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Bohorodychyn Peasant Division"
+		location = 1018
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Bohorodychyn Peasant Division"
+		location = 2400
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Bohorodychyn Peasant Division"
+		location = 2395
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Bohorodychyn Peasant Division"
+		location = 2506
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Bohorodychyn Peasant Division"
+		location = 2658
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Bohorodychyn Peasant Division"
+		location = 2669
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Bohorodychyn Peasant Division"
+		location = 2340
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Bohorodychyn Peasant Division"
+		location = 2327
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Bohorodychyn Peasant Division"
+		location = 2409
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Bohorodychyn Peasant Division"
+		location = 2436
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Bohorodychyn Peasant Division"
+		location = 2294
+		division_template = "Bohorodychyn Peasant Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

@@ -1,0 +1,154 @@
+division_template = {
+	name = "Ost-Kalush Security Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Ost-Kalush Security Division"
+		location = 407
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Ost-Kalush Security Division"
+		location = 431
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Ost-Kalush Security Division"
+		location = 9
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Ost-Kalush Security Division"
+		location = 771
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Ost-Kalush Security Division"
+		location = 843
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Ost-Kalush Security Division"
+		location = 844
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Ost-Kalush Security Division"
+		location = 861
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Ost-Kalush Security Division"
+		location = 1648
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Ost-Kalush Security Division"
+		location = 1838
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Ost-Kalush Security Division"
+		location = 1791
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Ost-Kalush Security Division"
+		location = 1853
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Ost-Kalush Security Division"
+		location = 1973
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Ost-Kalush Security Division"
+		location = 1801
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Ost-Kalush Security Division"
+		location = 1675
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Ost-Kalush Security Division"
+		location = 1876
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16th Ost-Kalush Security Division"
+		location = 1673
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17th Ost-Kalush Security Division"
+		location = 1720
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18th Ost-Kalush Security Division"
+		location = 1955
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19th Ost-Kalush Security Division"
+		location = 2021
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20th Ost-Kalush Security Division"
+		location = 2026
+		division_template = "Ost-Kalush Security Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

@@ -1,0 +1,22 @@
+state = {
+	id = 35
+	name = "STATE_35"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = PRS
+		add_core_of = PRS
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 450 3 } # Paryshche
+		victory_points = { 440 2 } # Ascension Church
+		victory_points = { 453 2 } # Paryshche School
+	}
+	provinces = {
+		438 451 454 466 442 448 468 443 462 449 461 467 452 453 458 465 444 447 440 450 439 455 469
+	}
+	local_supplies = 0.0
+}

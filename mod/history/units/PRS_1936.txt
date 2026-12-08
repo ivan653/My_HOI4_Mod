@@ -1,0 +1,84 @@
+division_template = {
+	name = "Paryshche Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Paryshche Infantry Division"
+		location = 450
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Paryshche Infantry Division"
+		location = 1410
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Paryshche Infantry Division"
+		location = 1417
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Paryshche Infantry Division"
+		location = 1986
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Paryshche Infantry Division"
+		location = 3459
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Paryshche Infantry Division"
+		location = 1730
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Paryshche Infantry Division"
+		location = 3497
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Paryshche Infantry Division"
+		location = 1655
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Paryshche Infantry Division"
+		location = 3493
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Paryshche Infantry Division"
+		location = 1727
+		division_template = "Paryshche Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

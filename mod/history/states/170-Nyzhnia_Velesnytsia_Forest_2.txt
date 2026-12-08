@@ -1,0 +1,19 @@
+state = {
+	id = 170
+	name = "STATE_170"
+	state_category = pastoral
+	manpower = 8000
+	history = {
+		owner = VYN
+		add_core_of = VYN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		918 900 870 880 919 891 892 888 907
+	}
+	local_supplies = 0.0
+}

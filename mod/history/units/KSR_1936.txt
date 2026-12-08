@@ -1,0 +1,206 @@
+division_template = {
+	name = "Korshiv Red Rifle Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Korshiv Armored Tractor Division"
+	regiments = {
+		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
+		light_armor = { x = 1 y = 0 }
+		light_armor = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Korshiv Armored Tractor Division"
+		location = 291
+		division_template = "Korshiv Armored Tractor Division"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "1st Korshiv Red Rifle Division"
+		location = 291
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Korshiv Red Rifle Division"
+		location = 327
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Korshiv Red Rifle Division"
+		location = 315
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4th Korshiv Red Rifle Division"
+		location = 322
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5th Korshiv Red Rifle Division"
+		location = 361
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Korshiv Red Rifle Division"
+		location = 343
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7th Korshiv Red Rifle Division"
+		location = 503
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8th Korshiv Red Rifle Division"
+		location = 510
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9th Korshiv Red Rifle Division"
+		location = 515
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10th Korshiv Red Rifle Division"
+		location = 519
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11th Korshiv Red Rifle Division"
+		location = 583
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12th Korshiv Red Rifle Division"
+		location = 179
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13th Korshiv Red Rifle Division"
+		location = 198
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14th Korshiv Red Rifle Division"
+		location = 205
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15th Korshiv Red Rifle Division"
+		location = 176
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "16th Korshiv Red Rifle Division"
+		location = 200
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "17th Korshiv Red Rifle Division"
+		location = 207
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "18th Korshiv Red Rifle Division"
+		location = 208
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "19th Korshiv Red Rifle Division"
+		location = 605
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "20th Korshiv Red Rifle Division"
+		location = 168
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "21st Korshiv Red Rifle Division"
+		location = 600
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "22nd Korshiv Red Rifle Division"
+		location = 767
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "23rd Korshiv Red Rifle Division"
+		location = 149
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "24th Korshiv Red Rifle Division"
+		location = 177
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "25th Korshiv Red Rifle Division"
+		location = 1086
+		division_template = "Korshiv Red Rifle Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

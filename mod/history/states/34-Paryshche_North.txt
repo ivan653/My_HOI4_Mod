@@ -1,0 +1,19 @@
+state = {
+	id = 34
+	name = "STATE_34"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = HVR
+		add_core_of = HVR
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		94 139 464 123 446 127 457 459 437 134 103 107 463 119 460 441 445 112 130 143 456 98
+	}
+	local_supplies = 0.0
+}

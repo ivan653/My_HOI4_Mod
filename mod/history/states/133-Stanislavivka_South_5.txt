@@ -1,0 +1,19 @@
+state = {
+	id = 133
+	name = "STATE_133"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = FRU
+		add_core_of = FRU
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+	}
+	provinces = {
+		197
+	}
+	local_supplies = 0.0
+}

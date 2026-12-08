@@ -1,0 +1,19 @@
+state = {
+	id = 570
+	name = "STATE_570"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = STN
+		add_core_of = STN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3528 3538 3545 3549 3550 3533 3539 3535
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,20 @@
+state = {
+	id = 137
+	name = "STATE_137"
+	state_category = city
+	manpower = 45000
+	history = {
+		owner = BDN
+		add_core_of = BDN
+		buildings = {
+			infrastructure = 4
+			arms_factory = 0
+			industrial_complex = 1
+		}
+		victory_points = { 153 1 } # Bodnariv
+	}
+	provinces = {
+		153 156
+	}
+	local_supplies = 0.0
+}
