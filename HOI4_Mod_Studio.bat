@@ -31,23 +31,21 @@ if not errorlevel 1 (
 cd /d "%~dp0editor"
 
 if not exist "node_modules" (
-    echo [Перший запуск] Встановлення залежностей...
+    echo [First run] Installing dependencies...
     call npm install
     if errorlevel 1 (
-        echo [ПОМИЛКА] Не вдалося встановити пакети.
+        echo [ERROR] npm install failed.
         pause
         exit /b 1
     )
 )
 
-if not exist "dist" (
-    echo [Перший запуск] Збірка інтерфейсу...
-    call npm run build
-    if errorlevel 1 (
-        echo [ПОМИЛКА] Не вдалося зібрати інтерфейс.
-        pause
-        exit /b 1
-    )
+echo Updating UI build...
+call npm run build
+if errorlevel 1 (
+    echo [ERROR] npm run build failed.
+    pause
+    exit /b 1
 )
 
 echo.
