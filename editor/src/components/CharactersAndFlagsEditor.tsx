@@ -15,6 +15,7 @@ import {
 import type { CharacterData, CharacterFile, ModIndex } from '../types';
 import { api } from '../api';
 import { CountryFlag, CountrySelect, GfxIcon } from './UiHelpers';
+import { CROP_SPECS, ImageCropperModal, type CropTargetSpec } from './ImageCropperModal';
 
 interface Props {
   modIndex: ModIndex | null;
@@ -72,6 +73,13 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
   const [flagSearch, setFlagSearch] = useState('');
   const [uploadTag, setUploadTag] = useState('HLS');
   const [flagBust, setFlagBust] = useState(0);
+
+  // Interactive cropper state
+  const [cropJob, setCropJob] = useState<{
+    fileUrl: string;
+    spec: CropTargetSpec;
+    onConfirm: (croppedDataUrl: string) => Promise<void>;
+  } | null>(null);
 
   useEffect(() => {
     api.getCharacters().then(setCharFiles);
@@ -175,46 +183,60 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
     mode: 'large' | 'small'
   ) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file || !curChar || !curFile) return;
-    setStatus('Конвертація портрету...');
-    try {
-      const dataUrl = await fileToDataUrl(file);
-      const res = await api.uploadPortrait({
-        tag: curFile.tag,
-        name: curChar.id.replace(new RegExp(`^${curFile.tag}_`, 'i'), ''),
-        mode,
-        dataUrl,
-      });
-      updateCurChar((c) => ({
-        ...c,
-        portraits: {
-          ...c.portraits,
-          ...(mode === 'large'
-            ? { civilianLarge: res.spriteName, armyLarge: res.spriteName }
-            : { civilianSmall: res.spriteName, armySmall: res.spriteName }),
-        },
-      }));
-      setPortraitCacheBust((v) => v + 1);
-      setStatus(`Портрет збережено (${res.spriteName})!`);
-    } catch (err) {
-      setStatus(`Помилка: ${String(err)}`);
-    }
+    const dataUrl = await fileToDataUrl(file);
+    setCropJob({
+      fileUrl: dataUrl,
+      spec: mode === 'small' ? CROP_SPECS.portrait_small : CROP_SPECS.portrait_large,
+      onConfirm: async (croppedDataUrl) => {
+        setStatus('Конвертація портрету...');
+        try {
+          const res = await api.uploadPortrait({
+            tag: curFile.tag,
+            name: curChar.id.replace(new RegExp(`^${curFile.tag}_`, 'i'), ''),
+            mode,
+            dataUrl: croppedDataUrl,
+          });
+          updateCurChar((c) => ({
+            ...c,
+            portraits: {
+              ...c.portraits,
+              ...(mode === 'large'
+                ? { civilianLarge: res.spriteName, armyLarge: res.spriteName }
+                : { civilianSmall: res.spriteName, armySmall: res.spriteName }),
+            },
+          }));
+          setPortraitCacheBust((v) => v + 1);
+          setStatus(`Портрет збережено (${res.spriteName})!`);
+        } catch (err) {
+          setStatus(`Помилка: ${String(err)}`);
+        }
+      },
+    });
   };
 
   const handleFlagUpload = async (e: React.ChangeEvent<HTMLInputElement>, tag: string) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file || !tag) return;
-    setStatus(`Генерація прапора ${tag} (82x52, 41x26, 10x7)...`);
-    try {
-      const dataUrl = await fileToDataUrl(file);
-      await api.uploadFlag(tag, dataUrl);
-      const list = await api.getFlags();
-      setModFlags(list.flags);
-      setFlagBust((v) => v + 1);
-      setStatus(`Прапор ${tag} збережено у всіх 3 розмірах!`);
-    } catch (err) {
-      setStatus(`Помилка: ${String(err)}`);
-    }
+    const dataUrl = await fileToDataUrl(file);
+    setCropJob({
+      fileUrl: dataUrl,
+      spec: CROP_SPECS.flag,
+      onConfirm: async (croppedDataUrl) => {
+        setStatus(`Генерація прапора ${tag} (82x52, 41x26, 10x7)...`);
+        try {
+          await api.uploadFlag(tag, croppedDataUrl);
+          const list = await api.getFlags();
+          setModFlags(list.flags);
+          setFlagBust((v) => v + 1);
+          setStatus(`Прапор ${tag} збережено у всіх 3 розмірах!`);
+        } catch (err) {
+          setStatus(`Помилка: ${String(err)}`);
+        }
+      },
+    });
   };
 
   const filteredCountries = useMemo(() => {
@@ -750,6 +772,16 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
             </div>
           </div>
         </div>
+      )}
+
+      {cropJob && (
+        <ImageCropperModal
+          open={Boolean(cropJob)}
+          fileUrl={cropJob.fileUrl}
+          spec={cropJob.spec}
+          onClose={() => setCropJob(null)}
+          onConfirm={cropJob.onConfirm}
+        />
       )}
     </div>
   );

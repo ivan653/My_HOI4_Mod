@@ -154,7 +154,7 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
             </button>
             <span className="px-2 font-mono text-xs text-slate-300">{Math.round(zoom * 100)}%</span>
             <button
-              onClick={() => setZoom((z) => Math.min(4, Number((z + 0.25).toFixed(2))))}
+              onClick={() => setZoom((z) => Math.min(8, Number((z + 0.5).toFixed(2))))}
               className="p-1.5 text-slate-400 hover:text-white"
             >
               <ZoomIn className="h-3.5 w-3.5" />
@@ -302,8 +302,9 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
           onWheel={(e) => {
             e.preventDefault();
             setZoom((z) => {
-              const next = z + (e.deltaY < 0 ? 0.2 : -0.2);
-              return Math.min(4, Math.max(0.7, Number(next.toFixed(2))));
+              const step = z >= 3 ? 0.5 : 0.25;
+              const next = z + (e.deltaY < 0 ? step : -step);
+              return Math.min(8, Math.max(0.7, Number(next.toFixed(2))));
             });
           }}
         >
@@ -323,7 +324,7 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
               style={{ imageRendering: 'pixelated' }}
             />
 
-            {/* Hover Pin */}
+            {/* Hover Pin (1/3 size) */}
             {hoverCentroid && hoverId !== activeId && (
               <div
                 style={{
@@ -332,11 +333,11 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
                 }}
                 className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
               >
-                <div className="h-3.5 w-3.5 rounded-full border-2 border-white bg-sky-400/70 shadow" />
+                <div className="h-1.5 w-1.5 rounded-full border border-white bg-sky-400/80 shadow" />
               </div>
             )}
 
-            {/* Active Selected Pin */}
+            {/* Active Selected Pin (1/3 size) */}
             {activeCentroid && (
               <div
                 style={{
@@ -345,8 +346,8 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
                 }}
                 className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
               >
-                <div className="h-5 w-5 animate-ping rounded-full bg-amber-400/60" />
-                <div className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-amber-500 shadow-lg" />
+                <div className="h-2.5 w-2.5 animate-ping rounded-full bg-amber-400/60" />
+                <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-amber-500 shadow" />
               </div>
             )}
           </div>
