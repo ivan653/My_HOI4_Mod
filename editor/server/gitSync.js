@@ -143,7 +143,7 @@ export function getGitStatus() {
   };
 }
 
-export async function setupGit({ remoteUrl, userName, userEmail }) {
+export async function setupGit({ remoteUrl, userName, userEmail, token }) {
   const status = getGitStatus();
   if (!status.gitInstalled) throw new Error('Git не встановлено на цьому ПК');
 
@@ -162,8 +162,12 @@ export async function setupGit({ remoteUrl, userName, userEmail }) {
     await runGitAsync(['config', 'user.email', userEmail.trim()]);
   }
 
-  if (remoteUrl !== undefined) {
-    const url = remoteUrl.trim();
+  if (remoteUrl !== undefined || token?.trim()) {
+    let url = (remoteUrl !== undefined ? remoteUrl : status.remoteUrl || '').trim();
+    if (token?.trim() && url.startsWith('https://')) {
+      const cleanUrl = url.replace(/^https:\/\/[^@]+@/, 'https://');
+      url = cleanUrl.replace('https://', `https://x-access-token:${token.trim()}@`);
+    }
     if (url) {
       try {
         await runGitAsync(['remote', 'get-url', 'origin']);

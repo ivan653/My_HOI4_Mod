@@ -18,6 +18,7 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
   const [remoteUrl, setRemoteUrl] = useState('');
   const [userName, setUserName] = useState('');
   const [userEmail, setUserEmail] = useState('');
+  const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
 
   const refresh = () => {
@@ -210,6 +211,18 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
                   />
                 </div>
               </div>
+              <div>
+                <label className="mb-1 block text-xs text-slate-400">
+                  GitHub Token (якщо браузерний вхід не працює)
+                </label>
+                <input
+                  type="password"
+                  value={token}
+                  onChange={(e) => setToken(e.target.value)}
+                  placeholder="ghp_... або github_pat_..."
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-amber-200 focus:border-amber-500 focus:outline-none"
+                />
+              </div>
 
               <div className="flex justify-end gap-2 pt-2">
                 <button
@@ -223,8 +236,9 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
                   onClick={async () => {
                     setBusy(true);
                     try {
-                      const st = await api.setupGit({ remoteUrl, userName, userEmail });
+                      const st = await api.setupGit({ remoteUrl, userName, userEmail, token });
                       setStatus(st);
+                      setToken('');
                       setSetupOpen(false);
                     } catch (e) {
                       alert(String(e));

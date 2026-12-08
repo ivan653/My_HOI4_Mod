@@ -151,7 +151,7 @@ export const api = {
     }>('/api/modifiers'),
 
   getGitStatus: () => request<GitStatus>('/api/git/status'),
-  setupGit: (payload: { remoteUrl?: string; userName?: string; userEmail?: string }) =>
+  setupGit: (payload: { remoteUrl?: string; userName?: string; userEmail?: string; token?: string }) =>
     request<GitStatus>('/api/git/setup', { method: 'POST', body: JSON.stringify(payload) }),
   pullGit: () => request<GitStatus>('/api/git/pull', { method: 'POST' }),
   syncGit: (message?: string) =>
