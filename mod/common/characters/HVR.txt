@@ -8,9 +8,27 @@ characters = {
 		}
 		country_leader = {
 			ideology = despotism
+			desc = HVR_mc_petrenko_desc
 			traits = { }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+	HVR_character_2 = {
+		name = HVR_character_2
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HVR_character_2
+			}
+			army = {
+				large = GFX_portrait_HVR_character_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = HVR_character_2_advisor
+			cost = 150
+			traits = { silent_workhorse }
 		}
 	}
 }

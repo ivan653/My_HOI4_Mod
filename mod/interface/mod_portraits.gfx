@@ -35,4 +35,8 @@ spriteTypes = {
 		name = "GFX_portrait_OTN_character_1"
 		texturefile = "gfx/leaders/OTN/portrait_OTN_character_1.tga"
 	}
+	spriteType = {
+		name = "GFX_portrait_HVR_character_2"
+		texturefile = "gfx/leaders/HVR/portrait_HVR_character_2.tga"
+	}
 }
