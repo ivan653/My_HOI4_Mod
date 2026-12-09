@@ -1,0 +1,16 @@
+﻿l_english:
+ roshen_trade_demo_category:0 "Roshen Trade & Treaties (Demo)"
+ roshen_trade_demo_category_desc:0 "Demo of chocolate-based treaties and trade with other nations: buying ammunition, leasing steel resources, and renting civilian factories."
+
+ roshen_trade_buy_ammo:0 "Buy 500 Infantry Equipment from [FROM.GetNameDef]"
+ roshen_trade_buy_ammo_desc:0 "Pay §Y20§! Roshen Chocolates to [FROM.GetNameDef] in exchange for §G500§! Infantry Equipment transferred directly from their stockpile."
+
+ roshen_trade_lease_steel:0 "Lease 8 Steel from [FROM.GetNameDef] (60d)"
+ roshen_trade_lease_steel_desc:0 "Pay §Y15§! Roshen Chocolates to [FROM.GetNameDef] to transfer §G8 Steel§! to our capital for 60 days. Automatically cancels if war breaks out or the source/destination state is lost."
+
+ roshen_trade_lease_civs:0 "Lease 2 Civilian Factories from [FROM.GetNameDef] (90d)"
+ roshen_trade_lease_civs_desc:0 "Pay §Y25§! Roshen Chocolates to [FROM.GetNameDef] to lease §G2 Civilian Factories§! for 90 days. Their factories are temporarily removed from the map and added as off-map factories for us."
+
+ roshen_trade_cost_15_tt:0 "Requires at least §Y15§! Roshen Chocolates."
+ roshen_trade_cost_20_tt:0 "Requires at least §Y20§! Roshen Chocolates."
+ roshen_trade_cost_25_tt:0 "Requires at least §Y25§! Roshen Chocolates."

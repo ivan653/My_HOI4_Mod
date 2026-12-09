@@ -1,0 +1,68 @@
+# ==============================================================================
+# ROSHEN TRADE & TREATIES DEMO — SCRIPTED EFFECTS
+# ==============================================================================
+
+# End or cancel an active steel contract between ROOT (buyer) and FROM (seller)
+roshen_end_steel_contract = {
+	if = {
+		limit = {
+			has_country_flag = roshen_steel_contract_with_@FROM
+		}
+		if = {
+			limit = {
+				has_variable = roshen_steel_source_state_@FROM
+			}
+			var:roshen_steel_source_state_@FROM = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+			clear_variable = roshen_steel_source_state_@FROM
+		}
+		if = {
+			limit = {
+				has_variable = roshen_steel_dest_state_@FROM
+			}
+			var:roshen_steel_dest_state_@FROM = {
+				add_resource = {
+					type = steel
+					amount = -8
+				}
+			}
+			clear_variable = roshen_steel_dest_state_@FROM
+		}
+		clr_country_flag = roshen_steel_contract_with_@FROM
+	}
+}
+
+# End or cancel an active civilian factory lease between ROOT (lessee) and FROM (lessor)
+roshen_end_civ_lease = {
+	if = {
+		limit = {
+			has_country_flag = roshen_civ_lease_with_@FROM
+		}
+		add_offsite_building = {
+			type = industrial_complex
+			level = -2
+		}
+		if = {
+			limit = {
+				has_variable = roshen_civ_source_state_@FROM
+			}
+			var:roshen_civ_source_state_@FROM = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			clear_variable = roshen_civ_source_state_@FROM
+		}
+		clr_country_flag = roshen_civ_lease_with_@FROM
+		roshen_recalculate_economy = yes
+		FROM = {
+			roshen_recalculate_economy = yes
+		}
+	}
+}

@@ -1,0 +1,241 @@
+roshen_trade_demo_category = {
+
+	# ==========================================================================
+	# 1. BUY AMMUNITION (INFANTRY EQUIPMENT) FROM A NEIGHBOR
+	# ==========================================================================
+	roshen_trade_buy_ammo = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 7
+
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				exists = yes
+				is_neighbor_of = ROOT
+			}
+		}
+
+		visible = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = roshen_trade_cost_20_tt
+				check_variable = { var = roshen_chocolates value = 20 compare = greater_than_or_equals }
+			}
+			FROM = {
+				has_equipment = { infantry_equipment > 499 }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 20 }
+			FROM = {
+				add_to_variable = { roshen_chocolates = 20 }
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -500
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = FROM
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# ==========================================================================
+	# 2. LEASE STEEL RESOURCES (60 DAYS) — REAL STATE RESOURCE TRANSFER
+	# ==========================================================================
+	roshen_trade_lease_steel = {
+		icon = generic_construction
+		cost = 0
+		days_remove = 60
+		days_re_enable = 5
+
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				exists = yes
+				is_neighbor_of = ROOT
+			}
+		}
+
+		visible = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = roshen_trade_cost_15_tt
+				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
+			}
+			NOT = { has_country_flag = roshen_steel_contract_with_@FROM }
+			any_controlled_state = {
+				always = yes
+			}
+			FROM = {
+				any_controlled_state = {
+					check_variable = { resource@steel > 7 }
+				}
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 15 }
+			FROM = {
+				add_to_variable = { roshen_chocolates = 15 }
+				random_controlled_state = {
+					limit = {
+						check_variable = { resource@steel > 7 }
+					}
+					set_variable = { ROOT.roshen_steel_source_state_@FROM = THIS.id }
+					add_resource = {
+						type = steel
+						amount = -8
+					}
+				}
+			}
+			capital_scope = {
+				set_variable = { ROOT.roshen_steel_dest_state_@FROM = THIS.id }
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+			set_country_flag = roshen_steel_contract_with_@FROM
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war_with = FROM
+				NOT = { country_exists = FROM }
+				AND = {
+					has_variable = roshen_steel_dest_state_@FROM
+					var:roshen_steel_dest_state_@FROM = {
+						NOT = { is_controlled_by = ROOT }
+					}
+				}
+				AND = {
+					has_variable = roshen_steel_source_state_@FROM
+					var:roshen_steel_source_state_@FROM = {
+						NOT = { is_controlled_by = FROM }
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+			roshen_end_steel_contract = yes
+		}
+
+		remove_effect = {
+			roshen_end_steel_contract = yes
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	# ==========================================================================
+	# 3. LEASE 2 CIVILIAN FACTORIES (90 DAYS) — REAL INDUSTRY TRANSFER
+	# ==========================================================================
+	roshen_trade_lease_civs = {
+		icon = generic_economy
+		cost = 0
+		days_remove = 90
+		days_re_enable = 5
+
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				exists = yes
+				is_neighbor_of = ROOT
+			}
+		}
+
+		visible = {
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = roshen_trade_cost_25_tt
+				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+			}
+			NOT = { has_country_flag = roshen_civ_lease_with_@FROM }
+			FROM = {
+				any_owned_state = {
+					is_controlled_by = FROM
+					industrial_complex > 1
+				}
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 25 }
+			FROM = {
+				add_to_variable = { roshen_chocolates = 25 }
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 1
+					}
+					set_variable = { ROOT.roshen_civ_source_state_@FROM = THIS.id }
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+				roshen_recalculate_economy = yes
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			set_country_flag = roshen_civ_lease_with_@FROM
+			roshen_recalculate_economy = yes
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war_with = FROM
+				NOT = { country_exists = FROM }
+				AND = {
+					has_variable = roshen_civ_source_state_@FROM
+					var:roshen_civ_source_state_@FROM = {
+						NOT = { is_controlled_by = FROM }
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+			roshen_end_civ_lease = yes
+		}
+
+		remove_effect = {
+			roshen_end_civ_lease = yes
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

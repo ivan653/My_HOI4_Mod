@@ -1,12 +1,80 @@
 entity = {
-	name = "prykarpattia_road_primary_entity"
-	pdxmesh = "prykarpattia_road_primary_mesh"
+	name = "prykarpattia_road_residential_L1_entity"
+	pdxmesh = "prykarpattia_road_residential_L1_mesh"
 }
 entity = {
-	name = "prykarpattia_road_tertiary_entity"
-	pdxmesh = "prykarpattia_road_tertiary_mesh"
+	name = "prykarpattia_road_residential_L2_entity"
+	pdxmesh = "prykarpattia_road_residential_L2_mesh"
 }
 entity = {
-	name = "prykarpattia_road_unclassified_entity"
-	pdxmesh = "prykarpattia_road_unclassified_mesh"
+	name = "prykarpattia_road_residential_L5_entity"
+	pdxmesh = "prykarpattia_road_residential_L5_mesh"
+}
+entity = {
+	name = "prykarpattia_road_residential_L10_entity"
+	pdxmesh = "prykarpattia_road_residential_L10_mesh"
+}
+entity = {
+	name = "prykarpattia_road_residential_L15_entity"
+	pdxmesh = "prykarpattia_road_residential_L15_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_L1_entity"
+	pdxmesh = "prykarpattia_road_unclassified_L1_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_L2_entity"
+	pdxmesh = "prykarpattia_road_unclassified_L2_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_L5_entity"
+	pdxmesh = "prykarpattia_road_unclassified_L5_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_L10_entity"
+	pdxmesh = "prykarpattia_road_unclassified_L10_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_L15_entity"
+	pdxmesh = "prykarpattia_road_unclassified_L15_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_L1_entity"
+	pdxmesh = "prykarpattia_road_tertiary_L1_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_L2_entity"
+	pdxmesh = "prykarpattia_road_tertiary_L2_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_L5_entity"
+	pdxmesh = "prykarpattia_road_tertiary_L5_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_L10_entity"
+	pdxmesh = "prykarpattia_road_tertiary_L10_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_L15_entity"
+	pdxmesh = "prykarpattia_road_tertiary_L15_mesh"
+}
+entity = {
+	name = "prykarpattia_road_primary_L1_entity"
+	pdxmesh = "prykarpattia_road_primary_L1_mesh"
+}
+entity = {
+	name = "prykarpattia_road_primary_L2_entity"
+	pdxmesh = "prykarpattia_road_primary_L2_mesh"
+}
+entity = {
+	name = "prykarpattia_road_primary_L5_entity"
+	pdxmesh = "prykarpattia_road_primary_L5_mesh"
+}
+entity = {
+	name = "prykarpattia_road_primary_L10_entity"
+	pdxmesh = "prykarpattia_road_primary_L10_mesh"
+}
+entity = {
+	name = "prykarpattia_road_primary_L15_entity"
+	pdxmesh = "prykarpattia_road_primary_L15_mesh"
 }

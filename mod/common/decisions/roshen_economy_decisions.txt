@@ -30,7 +30,7 @@ roshen_economy_category = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = roshen_cost_60_tt
-				check_variable = { roshen_chocolates >= 60 }
+				check_variable = { var = roshen_chocolates value = 60 compare = greater_than_or_equals }
 			}
 			any_owned_state = {
 				is_controlled_by = ROOT
@@ -63,7 +63,7 @@ roshen_economy_category = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = roshen_cost_30_tt
-				check_variable = { roshen_chocolates >= 30 }
+				check_variable = { var = roshen_chocolates value = 30 compare = greater_than_or_equals }
 			}
 		}
 
@@ -89,7 +89,7 @@ roshen_economy_category = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = roshen_cost_45_tt
-				check_variable = { roshen_chocolates >= 45 }
+				check_variable = { var = roshen_chocolates value = 45 compare = greater_than_or_equals }
 			}
 		}
 

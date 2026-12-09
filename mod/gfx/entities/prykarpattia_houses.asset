@@ -1,0 +1,16 @@
+entity = {
+	name = "prykarpattia_house_small_entity"
+	pdxmesh = "prykarpattia_house_small_mesh"
+}
+entity = {
+	name = "prykarpattia_house_med_entity"
+	pdxmesh = "prykarpattia_house_med_mesh"
+}
+entity = {
+	name = "prykarpattia_house_large_entity"
+	pdxmesh = "prykarpattia_house_large_mesh"
+}
+entity = {
+	name = "prykarpattia_barn_entity"
+	pdxmesh = "prykarpattia_barn_mesh"
+}

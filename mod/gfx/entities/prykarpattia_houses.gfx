@@ -1,0 +1,18 @@
+objectTypes = {
+	pdxmesh = {
+		name = "prykarpattia_house_small_mesh"
+		file = "gfx/models/houses/house_small.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_house_med_mesh"
+		file = "gfx/models/houses/house_med.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_house_large_mesh"
+		file = "gfx/models/houses/house_large.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_barn_mesh"
+		file = "gfx/models/houses/barn.mesh"
+	}
+}

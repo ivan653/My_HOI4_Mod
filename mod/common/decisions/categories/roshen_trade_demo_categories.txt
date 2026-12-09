@@ -1,0 +1,12 @@
+roshen_trade_demo_category = {
+	icon = generic_economy
+	priority = 99
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		is_ai = no
+	}
+}
