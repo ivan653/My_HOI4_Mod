@@ -1,0 +1,18 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				roshen_init_economy = yes
+				add_dynamic_modifier = {
+					modifier = roshen_economy_deficit_modifier
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			roshen_weekly_tick = yes
+		}
+	}
+}

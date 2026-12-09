@@ -1,0 +1,12 @@
+roshen_economy_category = {
+	icon = generic_economy
+	priority = 100
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		always = yes
+	}
+}

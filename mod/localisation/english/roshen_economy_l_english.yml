@@ -1,0 +1,19 @@
+﻿l_english:
+ roshen_economy_category:0 "Roshen Chocolate Economy"
+ roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nWeekly Income: §G+[?roshen_weekly_income|1]§! (Base + Civilian Factories)\nWeekly Army Upkeep: §R-[?roshen_weekly_upkeep|1]§! (Divisions x Doctrine)\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
+
+ roshen_economy_deficit_modifier:0 "Roshen Chocolate Deficit"
+
+ roshen_emergency_levy:0 "Emergency Roshen Levy"
+ roshen_emergency_levy_desc:0 "Collect an emergency confectionery tax from local merchants and warehouses to replenish the state treasury."
+ roshen_invest_civ_factory:0 "Invest Chocolates in Industry"
+ roshen_invest_civ_factory_desc:0 "Spend 60 Roshen Chocolates to subsidize a new civilian factory, increasing future weekly income."
+ roshen_buy_infantry_equipment:0 "Purchase Surplus Rifles"
+ roshen_buy_infantry_equipment_desc:0 "Spend 30 Roshen Chocolates on regional black-market arms deals to acquire 1,000 Infantry Equipment."
+ roshen_hire_mercenaries:0 "Hire Mercenary Regiment"
+ roshen_hire_mercenaries_desc:0 "Spend 45 Roshen Chocolates to recruit 2,500 foreign irregulars with their own rifles without draining domestic manpower."
+
+ roshen_gain_40_tt:0 "Gain §G40§! Roshen Chocolates."
+ roshen_cost_30_tt:0 "Requires at least §Y30§! Roshen Chocolates."
+ roshen_cost_45_tt:0 "Requires at least §Y45§! Roshen Chocolates."
+ roshen_cost_60_tt:0 "Requires at least §Y60§! Roshen Chocolates."

@@ -1,0 +1,89 @@
+# ==============================================================================
+# ROSHEN CHOCOLATE ECONOMY — SCRIPTED EFFECTS
+# ==============================================================================
+
+roshen_init_economy = {
+	set_variable = { roshen_chocolates = 50 }
+	set_variable = { roshen_weekly_income = 0 }
+	set_variable = { roshen_weekly_upkeep = 0 }
+	set_variable = { roshen_weekly_net = 0 }
+	roshen_recalculate_economy = yes
+}
+
+roshen_recalculate_economy = {
+	# 1. Calculate Weekly Income
+	set_variable = { roshen_weekly_income = 2 } # Base state income
+	set_temp_variable = { civ_income = num_of_civilian_factories }
+	multiply_temp_variable = { civ_income = 1.5 }
+	add_to_variable = { roshen_weekly_income = civ_income }
+
+	# 2. Calculate Weekly Army Upkeep
+	set_variable = { roshen_weekly_upkeep = num_divisions }
+	multiply_variable = { roshen_weekly_upkeep = 1.0 }
+
+	# Doctrine multiplier from Shared Army Branch
+	if = {
+		limit = {
+			OR = {
+				has_idea = shared_army_mercenaries_1
+				has_idea = shared_army_mercenaries_2
+				has_idea = shared_army_mercenaries_3
+			}
+		}
+		multiply_variable = { roshen_weekly_upkeep = 2.0 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = shared_army_professional_1
+				has_idea = shared_army_professional_2
+				has_idea = shared_army_professional_3
+			}
+		}
+		multiply_variable = { roshen_weekly_upkeep = 1.4 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = shared_army_mass_mob_1
+				has_idea = shared_army_mass_mob_2
+				has_idea = shared_army_mass_mob_3
+			}
+		}
+		multiply_variable = { roshen_weekly_upkeep = 0.8 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = shared_army_tdf_1
+				has_idea = shared_army_tdf_2
+				has_idea = shared_army_tdf_3
+			}
+		}
+		multiply_variable = { roshen_weekly_upkeep = 0.6 }
+	}
+
+	# 3. Net Weekly Balance
+	set_variable = { roshen_weekly_net = roshen_weekly_income }
+	subtract_from_variable = { roshen_weekly_net = roshen_weekly_upkeep }
+}
+
+roshen_weekly_tick = {
+	roshen_recalculate_economy = yes
+	add_to_variable = { roshen_chocolates = roshen_weekly_net }
+	clamp_variable = {
+		var = roshen_chocolates
+		min = -100
+		max = 10000
+	}
+
+	if = {
+		limit = {
+			check_variable = { roshen_chocolates < 0 }
+		}
+		set_country_flag = roshen_deficit_active
+	}
+	else = {
+		clr_country_flag = roshen_deficit_active
+	}
+}

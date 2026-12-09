@@ -1,0 +1,12 @@
+roshen_economy_deficit_modifier = {
+	enable = {
+		has_country_flag = roshen_deficit_active
+	}
+
+	icon = GFX_idea_generic_goods_red_bonus
+
+	army_org_factor = -0.15
+	army_attack_factor = -0.10
+	stability_factor = -0.10
+	consumer_goods_factor = 0.10
+}
