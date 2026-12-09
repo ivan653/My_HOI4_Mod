@@ -14,7 +14,7 @@ state = {
 		victory_points = { 267 1 } # St. Paraskeva Church
 	}
 	provinces = {
-		267 269 268
+		267 268 269 2909 2914 2917
 	}
 	local_supplies = 0.0
 }

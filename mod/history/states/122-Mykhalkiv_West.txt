@@ -14,7 +14,7 @@ state = {
 		victory_points = { 767 1 } # Mykhalkiv
 	}
 	provinces = {
-		764 768 766 767 769 765 770
+		764 765 766 767 768 769 770
 	}
 	local_supplies = 0.0
 }

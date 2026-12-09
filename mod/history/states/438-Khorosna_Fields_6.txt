@@ -14,7 +14,7 @@ state = {
 		victory_points = { 3234 1 } # St. Joseph Chapel
 	}
 	provinces = {
-		3220 3362 3267 3234 3337 3180 3246 3170 3359
+		3170 3180 3220 3234 3246 3267 3337 3359 3362
 	}
 	local_supplies = 0.0
 }

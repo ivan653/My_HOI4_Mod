@@ -14,7 +14,7 @@ state = {
 		victory_points = { 1625 1 } # Tysmenchany Halt
 	}
 	provinces = {
-		1615 1607 1588 1627 1597 1635 1625 1618
+		1588 1597 1607 1615 1618 1625 1627 1635
 	}
 	local_supplies = 0.0
 }

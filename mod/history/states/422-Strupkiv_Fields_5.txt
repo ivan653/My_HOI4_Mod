@@ -14,7 +14,7 @@ state = {
 		victory_points = { 2935 2 } # Transfiguration Monastery
 	}
 	provinces = {
-		2958 3030 2935 3000 2974 3003
+		2935 2958 2974 3000 3003 3030
 	}
 	local_supplies = 0.0
 }

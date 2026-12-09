@@ -68,3 +68,4 @@ These technical constraints were discovered and verified while debugging the cus
 - **Flags:** Uncompressed 32-bit `.tga` in `gfx/flags/` (`82x52`), `gfx/flags/medium/` (`41x26`), and `gfx/flags/small/` (`10x7`).
 - **Rivers (`rivers.bmp`):** Strictly 1-pixel-wide, 4-connected paths (no 2×2 blocks, no diagonal jumps), starting with index `0` (green source) and terminating adjacent to index `254` (water).
 - **Documentation Language:** Always write all project instructions, lore documents, and technical notes in **English**.
+- **Automatic Skill Updates:** Whenever significant new technical experience, engine invariants, or workflow fixes are discovered during a task, automatically update the relevant `.agent/skills/*/SKILL.md` file with the new findings.

@@ -12,9 +12,10 @@ state = {
 			industrial_complex = 1
 		}
 		victory_points = { 739 1 } # Sidlyshche Memorial
+		victory_points = { 740 1 } # Sidlyshche
 	}
 	provinces = {
-		739
+		739 740
 	}
 	local_supplies = 0.0
 }

@@ -14,7 +14,7 @@ state = {
 		victory_points = { 673 2 } # Hrabych
 	}
 	provinces = {
-		670 675 677 672 673 676 674
+		670 672 673 674 675 676 677
 	}
 	local_supplies = 0.0
 }

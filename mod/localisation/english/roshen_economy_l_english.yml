@@ -1,6 +1,6 @@
 ﻿l_english:
  roshen_economy_category:0 "Roshen Chocolate Economy"
- roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nWeekly Income: §G+[?roshen_weekly_income|1]§! (Base + Civilian Factories)\nWeekly Army Upkeep: §R-[?roshen_weekly_upkeep|1]§! (Divisions x Doctrine)\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
+ roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nWeekly Income: §G+[?roshen_weekly_income|1]§! (Base + Civilian Factories)\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nTotal Weekly Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
 
  roshen_economy_deficit_modifier:0 "Roshen Chocolate Deficit"
 
@@ -17,3 +17,11 @@
  roshen_cost_30_tt:0 "Requires at least §Y30§! Roshen Chocolates."
  roshen_cost_45_tt:0 "Requires at least §Y45§! Roshen Chocolates."
  roshen_cost_60_tt:0 "Requires at least §Y60§! Roshen Chocolates."
+
+ ROSHEN_TOPBAR_VALUE:0 "[?roshen_chocolates|0]"
+ ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nWeekly Income: §G+[?roshen_weekly_income|1]§!\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nUsed to maintain battalions, field low-manpower mercenary units, and fund economic investments."
+
+ mercenary_infantry:0 "Mercenary Infantry (§R0.60§! Roshen/w)"
+ infantry:0 "Infantry (§R0.15§! Roshen/w)"
+ mercenary_infantry_desc:0 "§YWeekly Upkeep:§! §R0.60§! Roshen Chocolates/week\nContracted foreign and irregular fighters. Requires only 150 domestic manpower per battalion, but demands heavy weekly Roshen Chocolate upkeep."
+ infantry_desc:0 "§YWeekly Upkeep:§! §R0.15§! Roshen Chocolates/week (base, modified by Army Doctrine)"

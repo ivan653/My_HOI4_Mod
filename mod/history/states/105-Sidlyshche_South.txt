@@ -14,7 +14,7 @@ state = {
 		victory_points = { 744 2 } # Sidlyshche Club
 	}
 	provinces = {
-		742 744 743
+		742 743 744
 	}
 	local_supplies = 0.0
 }

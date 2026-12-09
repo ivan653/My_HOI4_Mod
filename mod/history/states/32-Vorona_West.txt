@@ -11,13 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 407 3 } # Vorona
 		victory_points = { 416 2 } # Vorona Lyceum
-		victory_points = { 413 1 } # Assumption Church
-		victory_points = { 400 1 } # Vorona Auto Shop
 	}
 	provinces = {
-		41 426 429 400 435 404 407 413 418 433 416 434 405 423 430 417 410 421 408 402
+		402 405 408 410 416 417 421 423 430 433 434
 	}
 	local_supplies = 0.0
 }

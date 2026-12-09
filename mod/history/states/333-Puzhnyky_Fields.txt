@@ -14,7 +14,7 @@ state = {
 		victory_points = { 2595 2 } # Puzhnyky
 	}
 	provinces = {
-		2735 2512 2882 2315 2595 2604 2232 2792 2701
+		2232 2315 2512 2595 2604 2701 2735 2792 2882
 	}
 	local_supplies = 0.0
 }

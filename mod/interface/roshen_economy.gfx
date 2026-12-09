@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_roshen_chocolate_icon"
+		texturefile = "gfx/interface/roshen_chocolate_icon.tga"
+	}
+}

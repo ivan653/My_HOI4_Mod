@@ -14,7 +14,7 @@ state = {
 		victory_points = { 1287 1 } # GTA Fuel Station
 	}
 	provinces = {
-		1236 1334 1316 1287 1262 1324
+		1236 1262 1287 1316 1324 1334 3552
 	}
 	local_supplies = 0.0
 }

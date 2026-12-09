@@ -1,0 +1,22 @@
+state = {
+	id = 9
+	name = "STATE_9"
+	state_category = rural
+	manpower = 20250
+	history = {
+		owner = OKC
+		add_core_of = OKC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 400 1 } # Vorona Auto Shop
+		victory_points = { 407 3 } # Vorona
+		victory_points = { 413 1 } # Assumption Church
+	}
+	provinces = {
+		41 400 404 407 413 418 426 429 435
+	}
+	local_supplies = 0.0
+}

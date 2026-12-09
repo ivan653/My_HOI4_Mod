@@ -14,7 +14,7 @@ state = {
 		victory_points = { 46 1 } # Intercession Church
 	}
 	provinces = {
-		43 55 56 46 51
+		43 46 51 55 56 61 92 1824
 	}
 	local_supplies = 0.0
 }

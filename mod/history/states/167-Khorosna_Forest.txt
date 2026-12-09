@@ -14,7 +14,7 @@ state = {
 		victory_points = { 1173 2 } # 40th Rocket Regiment
 	}
 	provinces = {
-		1163 1218 1186 1203 1155 1228 1173 1183 1152
+		1152 1155 1163 1173 1183 1186 1203 1218 1228
 	}
 	local_supplies = 0.0
 }

@@ -1,0 +1,19 @@
+state = {
+	id = 558
+	name = "STATE_558"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3635 3658 3674 3703 3708 3799 3800
+	}
+	local_supplies = 0.0
+}

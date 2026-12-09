@@ -12,10 +12,9 @@ state = {
 			industrial_complex = 1
 		}
 		victory_points = { 59 3 } # Vynohrad
-		victory_points = { 57 1 } # St. Nicholas Church
 	}
 	provinces = {
-		45 57 59 53 49
+		49 53 59 2899
 	}
 	local_supplies = 0.0
 }

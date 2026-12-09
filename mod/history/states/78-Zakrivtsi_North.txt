@@ -14,7 +14,7 @@ state = {
 		victory_points = { 662 2 } # Zakrivtsi
 	}
 	provinces = {
-		659 664 662 665
+		659 662 664 665
 	}
 	local_supplies = 0.0
 }

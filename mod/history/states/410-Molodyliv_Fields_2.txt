@@ -14,7 +14,7 @@ state = {
 		victory_points = { 3206 1 } # Molodyliv Church
 	}
 	provinces = {
-		3006 3010 2952 2954 3028 2933 3349 3009 3015 2963 3206
+		2933 2952 2954 2963 3006 3009 3010 3015 3028 3206 3349
 	}
 	local_supplies = 0.0
 }

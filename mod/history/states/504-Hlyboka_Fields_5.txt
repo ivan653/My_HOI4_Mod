@@ -14,7 +14,7 @@ state = {
 		victory_points = { 2540 2 } # Holoskiv Station
 	}
 	provinces = {
-		2715 2468 2540 2317 2360 2490 2368 2806 2811 2716 2870
+		2317 2360 2368 2468 2490 2540 2715 2716 2806 2811 2870
 	}
 	local_supplies = 0.0
 }

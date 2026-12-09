@@ -11,9 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
+		victory_points = { 215 1 } # Lisovychok
 	}
 	provinces = {
-		88
+		88 212 215 224 225 227 230 242
 	}
 	local_supplies = 0.0
 }

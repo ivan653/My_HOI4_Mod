@@ -11,9 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
+		victory_points = { 57 1 } # St. Nicholas Church
 	}
 	provinces = {
-		2896
+		45 47 57 923 2896
 	}
 	local_supplies = 0.0
 }

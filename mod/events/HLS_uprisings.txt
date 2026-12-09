@@ -140,12 +140,10 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			if = { limit = { owns_state = 19 } 19 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 20 } 20 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 21 } 21 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 17 } 17 = { add_core_of = UHR transfer_state_to = UHR } }
+			if = { limit = { owns_state = 469 } 469 = { add_core_of = UHR transfer_state_to = UHR } }
 			if = { limit = { owns_state = 203 } 203 = { add_core_of = UHR transfer_state_to = UHR } }
 			if = { limit = { owns_state = 373 } 373 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 543 } 543 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 545 } 545 = { add_core_of = UHR transfer_state_to = UHR } }
 			UHR = {
 				if = {
 					limit = { exists = yes }
@@ -222,9 +220,7 @@ country_event = {
 			if = { limit = { owns_state = 210 } 210 = { add_core_of = SKP transfer_state_to = SKP } }
 			if = { limit = { owns_state = 356 } 356 = { add_core_of = SKP transfer_state_to = SKP } }
 			if = { limit = { owns_state = 447 } 447 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 560 } 560 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 561 } 561 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 566 } 566 = { add_core_of = SKP transfer_state_to = SKP } }
+			if = { limit = { owns_state = 72 } 72 = { add_core_of = SKP transfer_state_to = SKP } }
 			SKP = {
 				if = {
 					limit = { exists = yes }

@@ -14,7 +14,7 @@ state = {
 		victory_points = { 559 3 } # Strupkiv
 	}
 	provinces = {
-		549 551 552 550 553 558 559
+		549 550 551 552 553 556 558 559
 	}
 	local_supplies = 0.0
 }

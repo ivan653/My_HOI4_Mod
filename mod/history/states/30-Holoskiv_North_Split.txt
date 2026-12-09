@@ -1,0 +1,21 @@
+state = {
+	id = 30
+	name = "STATE_30"
+	state_category = rural
+	manpower = 11250
+	history = {
+		owner = HLS
+		add_core_of = HLS
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 533 1 } # Chaina Bar
+		victory_points = { 538 3 } # Holoskiv
+	}
+	provinces = {
+		533 538 542
+	}
+	local_supplies = 0.0
+}

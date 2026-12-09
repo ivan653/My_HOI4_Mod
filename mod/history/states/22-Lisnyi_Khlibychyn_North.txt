@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 295 5 } # Lisnyi Khlibychyn
 		victory_points = { 287 1 } # Khlibychyn Halt
+		victory_points = { 295 5 } # Lisnyi Khlibychyn
 	}
 	provinces = {
-		285 294 298 289 290 293 299 295 297 287 288
+		285 287 288 289 290 293 294 295 297 298 299
 	}
 	local_supplies = 0.0
 }

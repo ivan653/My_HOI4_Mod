@@ -13,7 +13,7 @@ division_template = {
 units = {
 	division = {
 		name = "1st Vyshnivtsi Infantry Division"
-		location = 658
+		location = 202
 		division_template = "Vyshnivtsi Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
@@ -76,7 +76,7 @@ units = {
 	}
 	division = {
 		name = "10th Vyshnivtsi Infantry Division"
-		location = 3785
+		location = 202
 		division_template = "Vyshnivtsi Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

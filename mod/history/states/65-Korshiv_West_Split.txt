@@ -1,0 +1,20 @@
+state = {
+	id = 65
+	name = "STATE_65"
+	state_category = rural
+	manpower = 22500
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 327 1 } # Korshiv Care Home
+	}
+	provinces = {
+		312 313 314 317 320 324 327 338 340 345 351 357 364 372 373 380
+	}
+	local_supplies = 0.0
+}

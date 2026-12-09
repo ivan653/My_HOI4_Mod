@@ -14,7 +14,7 @@ state = {
 		victory_points = { 52 1 } # Nyzhnia Velesnytsia
 	}
 	provinces = {
-		44 58 52
+		44 52 58 89 992 2901
 	}
 	local_supplies = 0.0
 }

@@ -3034,9 +3034,9 @@
 3033;26;102;59;land;false;plains;1
 3034;102;28;15;land;false;plains;1
 3035;80;87;133;land;false;plains;1
-3036;95;133;65;land;false;plains;1
+3036;95;133;65;lake;false;lakes;1
 3037;133;50;110;land;false;plains;1
-3038;35;133;132;land;false;plains;1
+3038;35;133;132;lake;false;lakes;1
 3039;133;98;20;land;false;plains;1
 3040;125;99;165;land;true;plains;1
 3041;80;165;89;land;false;plains;1
@@ -3804,3 +3804,9 @@
 3803;101;229;60;lake;false;lakes;1
 3804;229;34;138;lake;false;lakes;1
 3805;61;94;102;lake;false;lakes;1
+3806;30;40;50;lake;false;lakes;1
+3807;30;40;79;lake;false;lakes;1
+3808;30;40;108;lake;false;lakes;1
+3809;30;40;137;lake;false;lakes;1
+3810;30;40;166;lake;false;lakes;1
+3811;30;40;195;lake;false;lakes;1

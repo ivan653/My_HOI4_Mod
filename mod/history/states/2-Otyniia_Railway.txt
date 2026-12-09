@@ -14,7 +14,7 @@ state = {
 		victory_points = { 218 3 } # Otyniia Station
 	}
 	provinces = {
-		218 234
+		218 234 2904
 	}
 	local_supplies = 0.0
 }

@@ -14,7 +14,7 @@ state = {
 		victory_points = { 2407 1 } # Cheremkhiv Halt
 	}
 	provinces = {
-		2718 2407 2793 2286 2387 2583
+		2286 2387 2407 2507 2583 2718 2793 2829 2854
 	}
 	local_supplies = 0.0
 }

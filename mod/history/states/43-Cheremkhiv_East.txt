@@ -14,7 +14,7 @@ state = {
 		victory_points = { 510 3 } # Cheremkhiv
 	}
 	provinces = {
-		502 514 510 511 505 506
+		502 505 506 510 511 514
 	}
 	local_supplies = 0.0
 }

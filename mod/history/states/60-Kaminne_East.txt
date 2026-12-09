@@ -14,7 +14,7 @@ state = {
 		victory_points = { 14 3 } # Kaminne
 	}
 	provinces = {
-		12 38 20 31 34 16 39 23 21 33 36 40 14 37 35
+		12 14 16 20 21 23 31 33 34 35 36 37 38 39 40
 	}
 	local_supplies = 0.0
 }

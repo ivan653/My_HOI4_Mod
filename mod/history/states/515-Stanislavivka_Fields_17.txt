@@ -1,0 +1,19 @@
+state = {
+	id = 515
+	name = "STATE_515"
+	state_category = rural
+	manpower = 18000
+	history = {
+		owner = FRU
+		add_core_of = FRU
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3639 3648 3662 3668 3693 3705 3715
+	}
+	local_supplies = 0.0
+}

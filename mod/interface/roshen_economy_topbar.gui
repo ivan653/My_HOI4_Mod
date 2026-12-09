@@ -1,0 +1,35 @@
+guiTypes = {
+	containerWindowType = {
+		name = "roshen_topbar_container"
+		position = { x = 1030 y = 5 }
+		size = { width = 104 height = 30 }
+		Orientation = UPPER_LEFT
+		clipping = no
+
+		background = {
+			name = "roshen_topbar_bg"
+			quadTextureSprite = "GFX_mini_tooltip"
+			pdx_tooltip = "ROSHEN_TOPBAR_TOOLTIP"
+		}
+
+		iconType = {
+			name = "roshen_topbar_icon"
+			spriteType = "GFX_roshen_chocolate_icon"
+			position = { x = 6 y = 6 }
+			Orientation = UPPER_LEFT
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "roshen_topbar_value"
+			position = { x = 50 y = 5 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_TOPBAR_VALUE"
+			format = center
+			maxWidth = 50
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

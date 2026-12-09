@@ -1,10 +1,12 @@
 # ==============================================================================
-# ROSHEN CHOCOLATE ECONOMY — SCRIPTED EFFECTS
+# ROSHEN CHOCOLATE ECONOMY — SCRIPTED EFFECTS (BATTALION-BASED UPKEEP)
 # ==============================================================================
 
 roshen_init_economy = {
 	set_variable = { roshen_chocolates = 50 }
 	set_variable = { roshen_weekly_income = 0 }
+	set_variable = { roshen_regular_upkeep = 0 }
+	set_variable = { roshen_merc_upkeep = 0 }
 	set_variable = { roshen_weekly_upkeep = 0 }
 	set_variable = { roshen_weekly_net = 0 }
 	roshen_recalculate_economy = yes
@@ -17,22 +19,17 @@ roshen_recalculate_economy = {
 	multiply_temp_variable = { civ_income = 1.5 }
 	add_to_variable = { roshen_weekly_income = civ_income }
 
-	# 2. Calculate Weekly Army Upkeep
-	set_variable = { roshen_weekly_upkeep = num_divisions }
-	multiply_variable = { roshen_weekly_upkeep = 1.0 }
+	# 2. Count Regular vs Mercenary Battalions
+	set_temp_variable = { total_bats = num_battalions }
+	set_temp_variable = { merc_bats = num_battalions_with_type@mercenary_infantry }
+	set_temp_variable = { reg_bats = total_bats }
+	subtract_from_temp_variable = { reg_bats = merc_bats }
 
-	# Doctrine multiplier from Shared Army Branch
+	# 3. Regular Battalion Upkeep (0.15 per battalion * doctrine multiplier)
+	set_variable = { roshen_regular_upkeep = reg_bats }
+	multiply_variable = { roshen_regular_upkeep = 0.15 }
+
 	if = {
-		limit = {
-			OR = {
-				has_idea = shared_army_mercenaries_1
-				has_idea = shared_army_mercenaries_2
-				has_idea = shared_army_mercenaries_3
-			}
-		}
-		multiply_variable = { roshen_weekly_upkeep = 2.0 }
-	}
-	else_if = {
 		limit = {
 			OR = {
 				has_idea = shared_army_professional_1
@@ -40,7 +37,7 @@ roshen_recalculate_economy = {
 				has_idea = shared_army_professional_3
 			}
 		}
-		multiply_variable = { roshen_weekly_upkeep = 1.4 }
+		multiply_variable = { roshen_regular_upkeep = 1.4 }
 	}
 	else_if = {
 		limit = {
@@ -50,7 +47,7 @@ roshen_recalculate_economy = {
 				has_idea = shared_army_mass_mob_3
 			}
 		}
-		multiply_variable = { roshen_weekly_upkeep = 0.8 }
+		multiply_variable = { roshen_regular_upkeep = 0.8 }
 	}
 	else_if = {
 		limit = {
@@ -60,10 +57,17 @@ roshen_recalculate_economy = {
 				has_idea = shared_army_tdf_3
 			}
 		}
-		multiply_variable = { roshen_weekly_upkeep = 0.6 }
+		multiply_variable = { roshen_regular_upkeep = 0.6 }
 	}
 
-	# 3. Net Weekly Balance
+	# 4. Mercenary Battalion Upkeep (0.60 per battalion — 4x regular base cost)
+	set_variable = { roshen_merc_upkeep = merc_bats }
+	multiply_variable = { roshen_merc_upkeep = 0.60 }
+
+	# 5. Total Weekly Upkeep & Net Balance
+	set_variable = { roshen_weekly_upkeep = roshen_regular_upkeep }
+	add_to_variable = { roshen_weekly_upkeep = roshen_merc_upkeep }
+
 	set_variable = { roshen_weekly_net = roshen_weekly_income }
 	subtract_from_variable = { roshen_weekly_net = roshen_weekly_upkeep }
 }

@@ -1,0 +1,19 @@
+state = {
+	id = 24
+	name = "STATE_24"
+	state_category = rural
+	manpower = 6750
+	history = {
+		owner = STR
+		add_core_of = STR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2961 2996 3008
+	}
+	local_supplies = 0.0
+}

@@ -14,7 +14,7 @@ state = {
 		victory_points = { 3379 1 } # Tsaryna Lavandy
 	}
 	provinces = {
-		3375 3385 3383 3370 3371 3379 3376 3382
+		3368 3370 3371 3375 3376 3378 3379 3381 3382 3383 3385
 	}
 	local_supplies = 0.0
 }

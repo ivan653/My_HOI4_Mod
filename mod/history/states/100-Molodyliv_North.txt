@@ -14,7 +14,7 @@ state = {
 		victory_points = { 735 1 } # Molodyliv
 	}
 	provinces = {
-		731 735 733
+		731 733 735
 	}
 	local_supplies = 0.0
 }
