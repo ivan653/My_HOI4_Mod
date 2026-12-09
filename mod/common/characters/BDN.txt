@@ -8,9 +8,27 @@ characters = {
 		}
 		country_leader = {
 			ideology = centrism
+			desc = BDN_viktor_koreneplid_desc
 			traits = { }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+	BDN_character_2 = {
+		name = BDN_character_2
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BDN_character_2
+			}
+			army = {
+				large = GFX_portrait_BDN_character_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BDN_character_2_advisor
+			cost = 150
+			traits = { silent_workhorse }
 		}
 	}
 }
