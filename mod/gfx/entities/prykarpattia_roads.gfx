@@ -1,0 +1,14 @@
+objectTypes = {
+	pdxmesh = {
+		name = "prykarpattia_road_primary_mesh"
+		file = "gfx/models/roads/road_primary.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_road_tertiary_mesh"
+		file = "gfx/models/roads/road_tertiary.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_road_unclassified_mesh"
+		file = "gfx/models/roads/road_unclassified.mesh"
+	}
+}

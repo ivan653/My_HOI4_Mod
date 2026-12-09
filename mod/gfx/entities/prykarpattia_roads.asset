@@ -1,0 +1,12 @@
+entity = {
+	name = "prykarpattia_road_primary_entity"
+	pdxmesh = "prykarpattia_road_primary_mesh"
+}
+entity = {
+	name = "prykarpattia_road_tertiary_entity"
+	pdxmesh = "prykarpattia_road_tertiary_mesh"
+}
+entity = {
+	name = "prykarpattia_road_unclassified_entity"
+	pdxmesh = "prykarpattia_road_unclassified_mesh"
+}

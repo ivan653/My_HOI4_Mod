@@ -27,7 +27,7 @@ sub_units = {
 		max_strength = 25
 		max_organisation = 55
 		default_morale = 0.3
-		manpower = 150
+		manpower = 7
 
 		# Misc Abilities
 		training_time = 45

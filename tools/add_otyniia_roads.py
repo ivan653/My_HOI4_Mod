@@ -85,7 +85,7 @@ def load_otn_provinces() -> set[int]:
     for path in glob.glob(os.path.join(STATES_DIR, "*.txt")):
         with open(path, encoding="utf-8") as f:
             txt = f.read()
-        if re.search(r"\bowner\s*=\s*OTN\b", txt):
+        if re.search(r"\bowner\s*=\s*(?:OTN|STR)\b", txt):
             m = re.search(r"provinces\s*=\s*\{([^}]+)\}", txt)
             if m:
                 for tok in m.group(1).split():
@@ -364,32 +364,9 @@ def main():
         elif hw == "unclassified":
             geo_lines["unclassified"].append(pts)
 
-    # 1. Build railways.txt entries (level 4 = rail, 3 = primary, 2 = tertiary, 1 = unclassified)
-    higher_edges = set()
-    final_railways = []
-
-    # Level 4: Existing railway across the whole map
-    for rprovs in base_rail_lines:
-        final_railways.append((4, rprovs))
-        for u, v in zip(rprovs[:-1], rprovs[1:]):
-            higher_edges.add((min(u, v), max(u, v)))
-
-    tier_specs = [
-        ("primary", 3),
-        ("tertiary", 2),
-        ("unclassified", 1),
-    ]
-    tier_trails_map = {4: base_rail_lines}
-    for cat, lvl in tier_specs:
-        raw_paths = []
-        for pts in geo_lines[cat]:
-            raw_paths.extend(polyline_to_otn_province_paths(pts, pid_grid, otn_provs, land_pids, adj))
-        trails, new_edges = build_edge_graph_paths(raw_paths, higher_edges)
-        higher_edges.update(new_edges)
-        tier_trails_map[lvl] = trails
-        for tr in trails:
-            final_railways.append((lvl, tr))
-        print(f"Level {lvl} ({cat}): {len(trails)} lines, {len(new_edges)} unique province edges")
+    # 1. Keep ONLY the real railway (Level 4) in railways.txt so HOI4 doesn't draw train tracks on roads
+    final_railways = [(4, rprovs) for rprovs in base_rail_lines]
+    tier_trails_map = {4: base_rail_lines, 3: [], 2: [], 1: []}
 
     # Validate every railway line before writing
     for idx, (lvl, provs) in enumerate(final_railways):
@@ -407,50 +384,42 @@ def main():
 
     # 2. Draw roads onto colormap_rgb_cityemissivemask_a.dds strictly within OTN
     base_cmap = read_dds_rgba(COLORMAP_BASE_BACKUP)
+    # Render roads at 2x supersampled resolution (2048x1024) on transparent overlay, then mask to OTN+STR & downsample to 1024x512
     base_arr = np.array(base_cmap)
-
-    # Render roads at 2x supersampled resolution (2048x1024) on transparent overlay, then mask to OTN & downsample
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    # Draw from lowest to highest priority so higher roads stay crisp on top
-    # Unclassified (inter-village): warm gravel/tan road with subtle dark casing
+    # Unclassified (inter-village): compacted gravel/dirt road with dark edge
     for pts in geo_lines["unclassified"]:
-        draw.line(pts, fill=(68, 60, 50, 190), width=4)
-        draw.line(pts, fill=(192, 178, 150, 225), width=2)
+        draw.line(pts, fill=(38, 34, 28, 220), width=4)
+        draw.line(pts, fill=(162, 152, 134, 240), width=2)
 
-    # Tertiary (local roads): golden-ochre paved road with subtle dark edge
+    # Tertiary (local paved roads): clean grey asphalt with dark shoulder
     for pts in geo_lines["tertiary"]:
-        draw.line(pts, fill=(75, 62, 42, 200), width=5)
-        draw.line(pts, fill=(214, 174, 84, 235), width=3)
+        draw.line(pts, fill=(26, 28, 32, 235), width=5)
+        draw.line(pts, fill=(148, 152, 158, 245), width=3)
 
-    # Primary (N-10 highway): bold terracotta-orange highway with dark casing
+    # Primary (N-10 highway): crisp light-asphalt highway with dark shoulder
     for pts in geo_lines["primary"]:
-        draw.line(pts, fill=(65, 32, 26, 230), width=7)
-        draw.line(pts, fill=(216, 96, 62, 250), width=4)
+        draw.line(pts, fill=(22, 24, 28, 245), width=7)
+        draw.line(pts, fill=(176, 180, 186, 255), width=4)
 
-    # Railway: dark charcoal track with light sleeper dashes
-    for pts in geo_lines["rail"]:
-        draw.line(pts, fill=(32, 36, 42, 245), width=5)
-        draw_dashed_polyline(draw, pts, color=(200, 206, 214, 230), width=2, dash_len=5.0, gap_len=5.0)
-
-    # Mask overlay strictly to OTN territory
+    # Mask overlay strictly to target territory (OTN + STR) and downsample to 1024x512
     otn_mask_full = np.isin(pid_grid, list(otn_provs))
     ov_arr = np.array(overlay)
     ov_arr[~otn_mask_full] = (0, 0, 0, 0)
     overlay_masked = Image.fromarray(ov_arr, mode="RGBA").resize((HALF_W, HALF_H), Image.Resampling.LANCZOS)
 
-    # Alpha-composite RGB onto base colormap while preserving original alpha (city emissive mask)
+    # Alpha-composite RGB onto 1024x512 base colormap while preserving original alpha (city emissive mask)
     ov_half = np.array(overlay_masked, dtype=np.float32)
     alpha = ov_half[:, :, 3:4] / 255.0
     out_arr = base_arr.copy()
     blended_rgb = base_arr[:, :, :3].astype(np.float32) * (1.0 - alpha) + ov_half[:, :, :3] * alpha
     out_arr[:, :, :3] = np.clip(blended_rgb, 0, 255).astype(np.uint8)
-    # Keep original alpha channel intact (night city lights)
     out_arr[:, :, 3] = base_arr[:, :, 3]
 
     write_dds_rgba(COLORMAP_PATH, Image.fromarray(out_arr, mode="RGBA"))
-    print(f"Updated {COLORMAP_PATH} with OTN road textures.")
+    print(f"Updated {COLORMAP_PATH} ({HALF_W}x{HALF_H}) with realistic road textures.")
 
     # 3. Save cropped side-by-side preview of OTN (colormap roads vs railways.txt province graph)
     ys, xs = np.where(otn_mask_full)
