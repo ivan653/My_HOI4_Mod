@@ -1140,3 +1140,69 @@ export function deleteModFile(relFile) {
     fs.unlinkSync(fullPath);
   }
 }
+
+export function findCountryHistoryFile(tag) {
+  const cleanTag = String(tag || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  if (!cleanTag) return null;
+  const dir = path.join(MOD_ROOT, 'history', 'countries');
+  if (!fs.existsSync(dir)) return null;
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.txt'));
+  const match = files.find(
+    (f) => f.toUpperCase().startsWith(`${cleanTag} `) || f.toUpperCase().startsWith(`${cleanTag}-`) || f.toUpperCase() === `${cleanTag}.TXT`
+  );
+  return match ? path.join(dir, match) : null;
+}
+
+export function getCountryHistoryMeta(tag) {
+  const filePath = findCountryHistoryFile(tag);
+  if (!filePath) return { found: false, file: null, ruling_party: 'neutrality', recruited: [] };
+  const text = fs.readFileSync(filePath, 'utf8');
+  const recruited = [];
+  for (const m of text.matchAll(/^\s*recruit_character\s*=\s*([A-Za-z0-9_]+)/gm)) {
+    recruited.push(m[1]);
+  }
+  const rpMatch = text.match(/ruling_party\s*=\s*([A-Za-z0-9_]+)/);
+  return {
+    found: true,
+    file: path.relative(MOD_ROOT, filePath),
+    ruling_party: rpMatch ? rpMatch[1] : 'neutrality',
+    recruited,
+  };
+}
+
+export function syncCountryHistory(tag, { recruitedIds = [], removeIds = [], rulingParty = null } = {}) {
+  const filePath = findCountryHistoryFile(tag);
+  if (!filePath) return null;
+  let text = fs.readFileSync(filePath, 'utf8');
+
+  // Remove unchecked recruits if requested
+  for (const rid of removeIds) {
+    const re = new RegExp(`^\\s*recruit_character\\s*=\\s*${rid}\\s*\\r?\\n?`, 'gm');
+    text = text.replace(re, '');
+  }
+
+  // Add missing recruit_character lines
+  const existing = new Set(
+    Array.from(text.matchAll(/^\s*recruit_character\s*=\s*([A-Za-z0-9_]+)/gm)).map((m) => m[1])
+  );
+  const toAdd = recruitedIds.filter((id) => id && !existing.has(id));
+  if (toAdd.length > 0) {
+    const linesToInsert = toAdd.map((id) => `recruit_character = ${id}`).join('\n');
+    const setPoliticsIdx = text.search(/^\s*set_politics\s*=/m);
+    if (setPoliticsIdx !== -1) {
+      text = text.slice(0, setPoliticsIdx) + linesToInsert + '\n\n' + text.slice(setPoliticsIdx);
+    } else {
+      text = text.trimEnd() + '\n\n' + linesToInsert + '\n';
+    }
+  }
+
+  // Update ruling_party if specified
+  if (rulingParty) {
+    if (/ruling_party\s*=\s*[A-Za-z0-9_]+/.test(text)) {
+      text = text.replace(/ruling_party\s*=\s*[A-Za-z0-9_]+/, `ruling_party = ${rulingParty}`);
+    }
+  }
+
+  fs.writeFileSync(filePath, text, 'utf8');
+  return path.relative(MOD_ROOT, filePath);
+}

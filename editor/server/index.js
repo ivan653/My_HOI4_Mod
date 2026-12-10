@@ -23,6 +23,8 @@ import {
   loadCharacterFiles,
   saveCharacterFile,
   deleteModFile,
+  getCountryHistoryMeta,
+  syncCountryHistory,
 } from './modIndex.js';
 import {
   resolveFlagPath,
@@ -275,10 +277,21 @@ app.get('/api/characters', (_req, res) => {
   }
 });
 
+app.get('/api/characters/country-meta/:tag', (req, res) => {
+  try {
+    res.json(getCountryHistoryMeta(req.params.tag));
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
 app.post('/api/characters/save', (req, res) => {
   try {
-    const { file, characters } = req.body;
+    const { file, characters, tag, recruitedIds, removeIds, rulingParty } = req.body;
     saveCharacterFile(file, characters);
+    if (tag && (recruitedIds?.length || removeIds?.length || rulingParty)) {
+      syncCountryHistory(tag, { recruitedIds, removeIds, rulingParty });
+    }
     scheduleAutoSync(`Персонажі: оновлено ${file}`);
     res.json({ ok: true });
   } catch (err) {

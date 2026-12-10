@@ -106,10 +106,18 @@ export const api = {
   validateMod: () => request<ValidationResult>('/api/validate'),
 
   getCharacters: () => request<CharacterFile[]>('/api/characters'),
-  saveCharacters: (file: string, characters: CharacterFile['characters']) =>
+  getCountryMeta: (tag: string) =>
+    request<{ found: boolean; file: string | null; ruling_party: string; recruited: string[] }>(
+      `/api/characters/country-meta/${encodeURIComponent(tag)}`
+    ),
+  saveCharacters: (
+    file: string,
+    characters: CharacterFile['characters'],
+    historySync?: { tag: string; recruitedIds: string[]; removeIds: string[]; rulingParty?: string }
+  ) =>
     request<{ ok: boolean }>('/api/characters/save', {
       method: 'POST',
-      body: JSON.stringify({ file, characters }),
+      body: JSON.stringify({ file, characters, ...historySync }),
     }),
 
   getFlags: () => request<{ flags: string[] }>('/api/flags'),

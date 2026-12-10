@@ -67,6 +67,14 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [portraitCacheBust, setPortraitCacheBust] = useState(0);
+  const [countryMeta, setCountryMeta] = useState<{
+    found: boolean;
+    file: string | null;
+    ruling_party: string;
+    recruited: string[];
+  } | null>(null);
+  const [rulingParty, setRulingParty] = useState<string>('neutrality');
+  const [recruitedSet, setRecruitedSet] = useState<Set<string>>(new Set());
 
   // Flags state
   const [modFlags, setModFlags] = useState<string[]>([]);
@@ -88,6 +96,15 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
 
   const curFile = charFiles[fileIdx];
   const curChar = curFile?.characters[charIdx] || null;
+
+  useEffect(() => {
+    if (!curFile?.tag) return;
+    api.getCountryMeta(curFile.tag).then((meta) => {
+      setCountryMeta(meta);
+      setRulingParty(meta.ruling_party || 'neutrality');
+      setRecruitedSet(new Set(meta.recruited || []));
+    });
+  }, [curFile?.tag]);
 
   const updateCurChar = (updater: (c: CharacterData) => CharacterData) => {
     setCharFiles((prev) =>
@@ -160,7 +177,15 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
     setSaving(true);
     setStatus(null);
     try {
-      await api.saveCharacters(curFile.file, curFile.characters);
+      const allIds = curFile.characters.map((c) => c.id);
+      const recruitedIds = allIds.filter((id) => recruitedSet.has(id));
+      const removeIds = allIds.filter((id) => !recruitedSet.has(id));
+      await api.saveCharacters(curFile.file, curFile.characters, {
+        tag: curFile.tag,
+        recruitedIds,
+        removeIds,
+        rulingParty: countryMeta?.found ? rulingParty : undefined,
+      });
       const locEntries: Record<string, string> = {};
       for (const c of curFile.characters) {
         if (c.locName) locEntries[c.nameKey || c.id] = c.locName;
@@ -468,23 +493,46 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
 
                 {/* Role 1: Country Leader */}
                 <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                  <label className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <input
-                      type="checkbox"
-                      checked={curChar.country_leader.enabled}
-                      onChange={(e) =>
-                        updateCurChar((c) => ({
-                          ...c,
-                          country_leader: { ...c.country_leader, enabled: e.target.checked },
-                        }))
-                      }
-                    />
-                    <Crown className="h-4 w-4 text-amber-400" /> Лідер країни (country_leader)
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="flex items-center gap-2 text-sm font-semibold text-white">
+                      <input
+                        type="checkbox"
+                        checked={curChar.country_leader.enabled}
+                        onChange={(e) => {
+                          const enabled = e.target.checked;
+                          updateCurChar((c) => ({
+                            ...c,
+                            country_leader: { ...c.country_leader, enabled },
+                          }));
+                          if (enabled) {
+                            setRecruitedSet((prev) => new Set(prev).add(curChar.id));
+                          }
+                        }}
+                      />
+                      <Crown className="h-4 w-4 text-amber-400" /> Лідер країни (country_leader)
+                    </label>
+
+                    {countryMeta?.found && (
+                      <label className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-[11px] text-emerald-300">
+                        <input
+                          type="checkbox"
+                          checked={recruitedSet.has(curChar.id)}
+                          onChange={(e) => {
+                            const next = new Set(recruitedSet);
+                            if (e.target.checked) next.add(curChar.id);
+                            else next.delete(curChar.id);
+                            setRecruitedSet(next);
+                          }}
+                        />
+                        Найняти на старті (recruit_character)
+                      </label>
+                    )}
+                  </div>
+
                   {curChar.country_leader.enabled && (
-                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
                       <div>
-                        <label className="mb-1 block text-[11px] text-slate-400">Під-ідеологія</label>
+                        <label className="mb-1 block text-[11px] text-slate-400">Під-ідеологія лідера</label>
                         <select
                           value={curChar.country_leader.ideology}
                           onChange={(e) =>
@@ -502,6 +550,23 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
                           ))}
                         </select>
                       </div>
+                      {countryMeta?.found && (
+                        <div>
+                          <label className="mb-1 block text-[11px] text-slate-400">
+                            Стартова партія ({curFile?.tag})
+                          </label>
+                          <select
+                            value={rulingParty}
+                            onChange={(e) => setRulingParty(e.target.value)}
+                            className="w-full rounded-lg border border-amber-500/40 bg-slate-950 px-2.5 py-1.5 text-xs text-amber-200"
+                          >
+                            <option value="neutrality">neutrality (Нейтралітет)</option>
+                            <option value="democratic">democratic (Демократія)</option>
+                            <option value="communism">communism (Комунізм)</option>
+                            <option value="fascism">fascism (Фашизм)</option>
+                          </select>
+                        </div>
+                      )}
                       <div>
                         <label className="mb-1 block text-[11px] text-slate-400">Дата завершення</label>
                         <input
