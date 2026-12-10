@@ -1,31 +1,85 @@
 # ==============================================================================
-# ROSHEN CHOCOLATE ECONOMY — SCRIPTED EFFECTS (BATTALION-BASED UPKEEP)
+# ROSHEN CHOCOLATE ECONOMY — SCRIPTED EFFECTS (POPULATION TAXES + BATTALION UPKEEP)
 # ==============================================================================
 
 roshen_init_economy = {
 	set_variable = { roshen_chocolates = 50 }
+	set_variable = { roshen_tax_rate = 20 } # Base 20% tax on citizen earnings
+	set_variable = { roshen_total_pop = 0 }
+	set_variable = { roshen_pop_earnings = 0 }
+	set_variable = { roshen_tax_income = 0 }
+	set_variable = { roshen_civ_income = 0 }
 	set_variable = { roshen_weekly_income = 0 }
 	set_variable = { roshen_regular_upkeep = 0 }
 	set_variable = { roshen_merc_upkeep = 0 }
 	set_variable = { roshen_weekly_upkeep = 0 }
 	set_variable = { roshen_weekly_net = 0 }
+	set_variable = { roshen_tax_stability_mod = 0 }
+	set_variable = { roshen_tax_war_support_mod = 0 }
+	set_variable = { roshen_tax_slider_x = 0 }
 	roshen_recalculate_economy = yes
 }
 
 roshen_recalculate_economy = {
-	# 1. Calculate Weekly Income
-	set_variable = { roshen_weekly_income = 2 } # Base state income
-	set_temp_variable = { civ_income = num_of_civilian_factories }
-	multiply_temp_variable = { civ_income = 1.5 }
-	add_to_variable = { roshen_weekly_income = civ_income }
+	# Ensure tax rate is initialized and clamped 0..100
+	if = {
+		limit = { NOT = { has_variable = roshen_tax_rate } }
+		set_variable = { roshen_tax_rate = 20 }
+	}
+	clamp_variable = {
+		var = roshen_tax_rate
+		min = 0
+		max = 100
+	}
 
-	# 2. Count Regular vs Mercenary Battalions
+	# 1. Population Earnings & Tax Income (10 people = 1 chocolate/week gross earnings)
+	set_variable = { roshen_total_pop = 0 }
+	set_variable = { roshen_pop_earnings = 0 }
+	every_controlled_state = {
+		set_temp_variable = { st_pop = state_population }
+		add_to_variable = { PREV.roshen_total_pop = st_pop }
+		divide_temp_variable = { st_pop = 10 }
+		add_to_variable = { PREV.roshen_pop_earnings = st_pop }
+	}
+
+	set_variable = { roshen_tax_income = roshen_pop_earnings }
+	multiply_variable = { roshen_tax_income = roshen_tax_rate }
+	divide_variable = { roshen_tax_income = 100 }
+
+	# 2. Tax Rate Stability & War Support Dynamic Modifiers (neutral at 20%)
+	set_variable = { roshen_tax_stability_mod = 20 }
+	subtract_from_variable = { roshen_tax_stability_mod = roshen_tax_rate }
+	multiply_variable = { roshen_tax_stability_mod = 0.005 }
+
+	set_variable = { roshen_tax_war_support_mod = 20 }
+	subtract_from_variable = { roshen_tax_war_support_mod = roshen_tax_rate }
+	multiply_variable = { roshen_tax_war_support_mod = 0.0025 }
+
+	# Display percentages for UI tooltips (e.g. +10.0% / -15.0%)
+	set_variable = { roshen_tax_stab_disp = roshen_tax_stability_mod }
+	multiply_variable = { roshen_tax_stab_disp = 100 }
+	set_variable = { roshen_tax_ws_disp = roshen_tax_war_support_mod }
+	multiply_variable = { roshen_tax_ws_disp = 100 }
+
+	# Slider handle X offset (0..200 px along GFX_slider_202 track: tax_rate * 2)
+	set_variable = { roshen_tax_slider_x = roshen_tax_rate }
+	multiply_variable = { roshen_tax_slider_x = 2 }
+
+	# 3. Calculate Total Weekly Income (Base + Civ Factories + Population Taxes)
+	set_variable = { roshen_civ_income = num_of_civilian_factories }
+	multiply_variable = { roshen_civ_income = 1.5 }
+
+	set_variable = { roshen_weekly_income = 2 } # Base state income
+	add_to_variable = { roshen_weekly_income = roshen_civ_income }
+	add_to_variable = { roshen_weekly_income = roshen_tax_income }
+
+	# 4. Count Regular vs Mercenary Battalions
 	set_temp_variable = { total_bats = num_battalions }
 	set_temp_variable = { merc_bats = num_battalions_with_type@mercenary_infantry }
 	set_temp_variable = { reg_bats = total_bats }
 	subtract_from_temp_variable = { reg_bats = merc_bats }
 
-	# 3. Regular Battalion Upkeep (0.15 per battalion * doctrine multiplier)
+	# 5. Regular Battalion Upkeep (0.15 per battalion * doctrine multiplier)
 	set_variable = { roshen_regular_upkeep = reg_bats }
 	multiply_variable = { roshen_regular_upkeep = 0.15 }
 
@@ -60,11 +114,11 @@ roshen_recalculate_economy = {
 		multiply_variable = { roshen_regular_upkeep = 0.6 }
 	}
 
-	# 4. Mercenary Battalion Upkeep (0.60 per battalion — 4x regular base cost)
+	# 6. Mercenary Battalion Upkeep (0.60 per battalion — 4x regular base cost)
 	set_variable = { roshen_merc_upkeep = merc_bats }
 	multiply_variable = { roshen_merc_upkeep = 0.60 }
 
-	# 5. Total Weekly Upkeep & Net Balance
+	# 7. Total Weekly Upkeep & Net Balance
 	set_variable = { roshen_weekly_upkeep = roshen_regular_upkeep }
 	add_to_variable = { roshen_weekly_upkeep = roshen_merc_upkeep }
 
@@ -77,8 +131,8 @@ roshen_weekly_tick = {
 	add_to_variable = { roshen_chocolates = roshen_weekly_net }
 	clamp_variable = {
 		var = roshen_chocolates
-		min = -100
-		max = 10000
+		min = -1000
+		max = 1000000
 	}
 
 	if = {

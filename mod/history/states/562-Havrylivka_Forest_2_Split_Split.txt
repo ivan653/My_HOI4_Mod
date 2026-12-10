@@ -1,11 +1,11 @@
 state = {
-	id = 14
-	name = "STATE_14"
+	id = 562
+	name = "STATE_562"
 	state_category = rural
-	manpower = 189
+	manpower = 600
 	history = {
-		owner = OKC
-		add_core_of = OKC
+		owner = HVR
+		add_core_of = HVR
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		1658 1853
+		962 978
 	}
 	local_supplies = 0.0
 }

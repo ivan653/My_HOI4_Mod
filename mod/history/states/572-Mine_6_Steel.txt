@@ -1,0 +1,22 @@
+state = {
+	id = 572
+	name = "STATE_572"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		steel = 46
+	}
+	history = {
+		owner = HLN
+		add_core_of = HLN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3818
+	}
+	local_supplies = 0.0
+}

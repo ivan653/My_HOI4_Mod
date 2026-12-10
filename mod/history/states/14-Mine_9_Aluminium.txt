@@ -1,0 +1,22 @@
+state = {
+	id = 14
+	name = "STATE_14"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		aluminium = 39
+	}
+	history = {
+		owner = OKC
+		add_core_of = OKC
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3812
+	}
+	local_supplies = 0.0
+}

@@ -7,5 +7,70 @@ scripted_gui = {
 		visible = {
 			always = yes
 		}
+
+		effects = {
+			roshen_topbar_btn_click = {
+				if = {
+					limit = { has_country_flag = roshen_tax_window_open }
+					clr_country_flag = roshen_tax_window_open
+				}
+				else = {
+					roshen_recalculate_economy = yes
+					set_country_flag = roshen_tax_window_open
+				}
+			}
+		}
+	}
+
+	roshen_tax_window_gui = {
+		context_type = player_context
+		window_name = "roshen_tax_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = roshen_tax_window_open
+		}
+
+		properties = {
+			tax_slider_handle = {
+				x = roshen_tax_slider_x
+			}
+		}
+
+		effects = {
+			tax_close_btn_click = {
+				clr_country_flag = roshen_tax_window_open
+			}
+			tax_sub_5_btn_click = {
+				subtract_from_variable = { roshen_tax_rate = 5 }
+				roshen_recalculate_economy = yes
+			}
+			tax_add_5_btn_click = {
+				add_to_variable = { roshen_tax_rate = 5 }
+				roshen_recalculate_economy = yes
+			}
+			tax_tick_0_click = { set_variable = { roshen_tax_rate = 0 } roshen_recalculate_economy = yes }
+			tax_tick_10_click = { set_variable = { roshen_tax_rate = 10 } roshen_recalculate_economy = yes }
+			tax_tick_20_click = { set_variable = { roshen_tax_rate = 20 } roshen_recalculate_economy = yes }
+			tax_tick_30_click = { set_variable = { roshen_tax_rate = 30 } roshen_recalculate_economy = yes }
+			tax_tick_40_click = { set_variable = { roshen_tax_rate = 40 } roshen_recalculate_economy = yes }
+			tax_tick_50_click = { set_variable = { roshen_tax_rate = 50 } roshen_recalculate_economy = yes }
+			tax_tick_60_click = { set_variable = { roshen_tax_rate = 60 } roshen_recalculate_economy = yes }
+			tax_tick_70_click = { set_variable = { roshen_tax_rate = 70 } roshen_recalculate_economy = yes }
+			tax_tick_80_click = { set_variable = { roshen_tax_rate = 80 } roshen_recalculate_economy = yes }
+			tax_tick_90_click = { set_variable = { roshen_tax_rate = 90 } roshen_recalculate_economy = yes }
+			tax_tick_100_click = { set_variable = { roshen_tax_rate = 100 } roshen_recalculate_economy = yes }
+
+			tax_preset_0_click = { set_variable = { roshen_tax_rate = 0 } roshen_recalculate_economy = yes }
+			tax_preset_20_click = { set_variable = { roshen_tax_rate = 20 } roshen_recalculate_economy = yes }
+			tax_preset_50_click = { set_variable = { roshen_tax_rate = 50 } roshen_recalculate_economy = yes }
+			tax_preset_80_click = { set_variable = { roshen_tax_rate = 80 } roshen_recalculate_economy = yes }
+			tax_preset_100_click = { set_variable = { roshen_tax_rate = 100 } roshen_recalculate_economy = yes }
+
+			tax_reset_btn_click = {
+				set_variable = { roshen_tax_rate = 20 }
+				roshen_recalculate_economy = yes
+			}
+		}
 	}
 }

@@ -10,3 +10,12 @@ roshen_economy_deficit_modifier = {
 	stability_factor = -0.10
 	consumer_goods_factor = 0.10
 }
+
+roshen_tax_rate_modifier = {
+	enable = {
+		always = yes
+	}
+
+	stability_factor = roshen_tax_stability_mod
+	war_support_factor = roshen_tax_war_support_mod
+}

@@ -1,4 +1,4 @@
-capital = 32
+capital = 9
 oob = "OKC_1936"
 
 set_research_slots = 3

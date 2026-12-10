@@ -1,0 +1,22 @@
+objectTypes = {
+	pdxmesh = {
+		name = "prykarpattia_railway_L1_mesh"
+		file = "gfx/models/roads/road_railway_L1.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_railway_L2_mesh"
+		file = "gfx/models/roads/road_railway_L2.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_railway_L5_mesh"
+		file = "gfx/models/roads/road_railway_L5.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_railway_L10_mesh"
+		file = "gfx/models/roads/road_railway_L10.mesh"
+	}
+	pdxmesh = {
+		name = "prykarpattia_railway_L15_mesh"
+		file = "gfx/models/roads/road_railway_L15.mesh"
+	}
+}

@@ -246,13 +246,23 @@ COLOR_TO_COUNTRY: dict[tuple[int, int, int], CountrySpec] = {
         capital_hints=("Vyshnivtsi_West", "Paryshche_South_2", "Vyshnivtsi"),
         ideology="neutrality",
     ),
+    (125, 7, 98): CountrySpec(
+        tag="NVL",
+        file_name="Nyzhnia Velesnytsia",
+        display_name="Nyzhnia Velesnytsia",
+        def_name="Nyzhnia Velesnytsia",
+        adj_name="Nyzhnia Velesnytsia",
+        rgb=(125, 7, 98),
+        capital_hints=("Nyzhnia_Velesnytsia_South", "Nyzhnia_Velesnytsia"),
+        ideology="neutrality",
+    ),
 }
 
 COLOR_ALIASES: dict[tuple[int, int, int], tuple[int, int, int]] = {
     (50, 217, 103): (59, 217, 7),  # Mint green -> Strupkiv
     (26, 123, 5): (38, 140, 4),    # Darker forest green -> Forest Union
 }
-IGNORE_COLORS = {(20, 20, 20), (212, 235, 255), (0, 0, 0), (255, 255, 255)}  # Border lines, water, blank gaps
+IGNORE_COLORS = {(20, 20, 20), (212, 235, 255), (0, 0, 0), (255, 255, 255), (207, 123, 6)}  # Border lines, water, blank gaps, mine markers
 
 
 def lighten(rgb: tuple[int, int, int], delta: int = 24) -> tuple[int, int, int]:
@@ -315,7 +325,9 @@ def load_state_owners_from_map() -> tuple[dict[int, str], dict[int, dict]]:
         c2s[i] = -1 if pid in water_provs else prov_to_state.get(pid, 0)
     sgrid = np.repeat(np.repeat(c2s[inv].reshape(h, w), SCALE, axis=0), SCALE, axis=1)
 
-    map_path = ROOT / "Історія і геймплей" / "countries_map.png"
+    map_path = ROOT / "Історія і геймплей" / "countries_mines_map.png"
+    if not map_path.exists():
+        map_path = ROOT / "Історія і геймплей" / "countries_map.png"
     if not map_path.exists():
         map_path = ROOT / "countries_map.png"
     cmap = np.array(Image.open(map_path).convert("RGB"))

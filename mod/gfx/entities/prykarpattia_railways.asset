@@ -1,0 +1,20 @@
+entity = {
+	name = "prykarpattia_railway_L1_entity"
+	pdxmesh = "prykarpattia_railway_L1_mesh"
+}
+entity = {
+	name = "prykarpattia_railway_L2_entity"
+	pdxmesh = "prykarpattia_railway_L2_mesh"
+}
+entity = {
+	name = "prykarpattia_railway_L5_entity"
+	pdxmesh = "prykarpattia_railway_L5_mesh"
+}
+entity = {
+	name = "prykarpattia_railway_L10_entity"
+	pdxmesh = "prykarpattia_railway_L10_mesh"
+}
+entity = {
+	name = "prykarpattia_railway_L15_entity"
+	pdxmesh = "prykarpattia_railway_L15_mesh"
+}

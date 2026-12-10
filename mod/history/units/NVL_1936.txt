@@ -1,0 +1,32 @@
+division_template = {
+	name = "Nyzhnia Velesnytsia Infantry Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Nyzhnia Velesnytsia Division"
+		location = 43
+		division_template = "Nyzhnia Velesnytsia Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2nd Nyzhnia Velesnytsia Division"
+		location = 991
+		division_template = "Nyzhnia Velesnytsia Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3rd Nyzhnia Velesnytsia Division"
+		location = 1819
+		division_template = "Nyzhnia Velesnytsia Infantry Division"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1.0
+	}
+}

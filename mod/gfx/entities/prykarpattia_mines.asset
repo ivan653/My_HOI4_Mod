@@ -1,0 +1,8 @@
+entity = {
+	name = "mining_complex_entity"
+	pdxmesh = "mining_complex_mesh"
+}
+entity = {
+	name = "oil_pumpjack_entity"
+	pdxmesh = "oil_pumpjack_mesh"
+}

@@ -6,10 +6,12 @@ guiTypes = {
 		Orientation = UPPER_LEFT
 		clipping = no
 
-		background = {
-			name = "roshen_topbar_bg"
+		buttonType = {
+			name = "roshen_topbar_btn"
 			quadTextureSprite = "GFX_mini_tooltip"
+			position = { x = 0 y = 0 }
 			pdx_tooltip = "ROSHEN_TOPBAR_TOOLTIP"
+			clicksound = click_default
 		}
 
 		iconType = {
@@ -30,6 +32,174 @@ guiTypes = {
 			maxHeight = 24
 			fixedsize = yes
 			alwaystransparent = yes
+		}
+	}
+
+	# Custom Population Tax & Economy Policy Window
+	containerWindowType = {
+		name = "roshen_tax_window"
+		position = { x = -230 y = -210 }
+		size = { width = 460 height = 420 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "tax_title"
+			position = { x = 20 y = 16 }
+			font = "hoi_24header"
+			text = "ROSHEN_TAX_WIN_TITLE"
+			maxWidth = 390
+			maxHeight = 28
+			format = left
+		}
+
+		buttonType = {
+			name = "tax_close_btn"
+			position = { x = 420 y = 12 }
+			quadTextureSprite = "GFX_closebutton_small_2"
+			clicksound = click_close
+			shortcut = "ESCAPE"
+		}
+
+		# Economy & Population Breakdown
+		instantTextboxType = {
+			name = "tax_stats_text"
+			position = { x = 22 y = 56 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_TAX_STATS_TEXT"
+			maxWidth = 416
+			maxHeight = 130
+			format = left
+		}
+
+		# Tax Rate Header
+		instantTextboxType = {
+			name = "tax_rate_header"
+			position = { x = 20 y = 192 }
+			font = "hoi_20bs"
+			text = "ROSHEN_TAX_RATE_HEADER"
+			maxWidth = 420
+			maxHeight = 26
+			format = center
+		}
+
+		# Slider Controls Row: [-] [==== Slider 202px ====] [+]
+		buttonType = {
+			name = "tax_sub_5_btn"
+			quadTextureSprite = "GFX_zoom_out"
+			position = { x = 86 y = 230 }
+			pdx_tooltip = "ROSHEN_TAX_SUB_5_TT"
+			clicksound = click_default
+		}
+
+		containerWindowType = {
+			name = "tax_slider_track_container"
+			position = { x = 126 y = 232 }
+			size = { width = 208 height = 28 }
+
+			iconType = {
+				name = "tax_slider_bg"
+				spriteType = "GFX_slider_202"
+				position = { x = 3 y = 6 }
+				alwaystransparent = yes
+			}
+
+			# Clickable 10% step zones along the slider track (0%..100%)
+			buttonType = { name = "tax_tick_0" position = { x = 0 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_0" }
+			buttonType = { name = "tax_tick_10" position = { x = 19 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_10" }
+			buttonType = { name = "tax_tick_20" position = { x = 38 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_20" }
+			buttonType = { name = "tax_tick_30" position = { x = 57 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_30" }
+			buttonType = { name = "tax_tick_40" position = { x = 76 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_40" }
+			buttonType = { name = "tax_tick_50" position = { x = 95 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_50" }
+			buttonType = { name = "tax_tick_60" position = { x = 114 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_60" }
+			buttonType = { name = "tax_tick_70" position = { x = 133 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_70" }
+			buttonType = { name = "tax_tick_80" position = { x = 152 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_80" }
+			buttonType = { name = "tax_tick_90" position = { x = 171 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_90" }
+			buttonType = { name = "tax_tick_100" position = { x = 190 y = 0 } size = { x = 18 y = 24 } quadTextureSprite = "GFX_tiled_window_transparent" clicksound = click_default pdx_tooltip = "ROSHEN_TAX_SET_100" }
+
+			# Sliding handle moved dynamically via properties x = roshen_tax_slider_x
+			iconType = {
+				name = "tax_slider_handle"
+				spriteType = "GFX_scroll_drager"
+				position = { x = 0 y = 2 }
+				alwaystransparent = yes
+			}
+		}
+
+		buttonType = {
+			name = "tax_add_5_btn"
+			quadTextureSprite = "GFX_zoom_in"
+			position = { x = 344 y = 230 }
+			pdx_tooltip = "ROSHEN_TAX_ADD_5_TT"
+			clicksound = click_default
+		}
+
+		# Quick Preset Buttons (0%, 20%, 50%, 80%, 100%)
+		buttonType = {
+			name = "tax_preset_0"
+			position = { x = 34 y = 272 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "0%"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "tax_preset_20"
+			position = { x = 114 y = 272 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "20%"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "tax_preset_50"
+			position = { x = 194 y = 272 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "50%"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "tax_preset_80"
+			position = { x = 274 y = 272 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "80%"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "tax_preset_100"
+			position = { x = 354 y = 272 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "100%"
+			clicksound = click_default
+		}
+
+		# Modifier Effects Preview
+		instantTextboxType = {
+			name = "tax_modifiers_text"
+			position = { x = 22 y = 314 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_TAX_MODIFIERS_TEXT"
+			maxWidth = 416
+			maxHeight = 52
+			format = center
+		}
+
+		buttonType = {
+			name = "tax_reset_btn"
+			position = { x = 168 y = 370 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "ROSHEN_TAX_RESET_BTN"
+			clicksound = click_default
 		}
 	}
 }

@@ -1,0 +1,12 @@
+objectTypes = {
+	pdxmesh = {
+		name = "mining_complex_mesh"
+		file = "gfx/models/buildings/mining_complex.mesh"
+		scale = 0.85
+	}
+	pdxmesh = {
+		name = "oil_pumpjack_mesh"
+		file = "gfx/models/buildings/oil_pumpjack.mesh"
+		scale = 0.85
+	}
+}

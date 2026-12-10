@@ -1,0 +1,94 @@
+roshen_init_mockup_deal = {
+	if = {
+		limit = { NOT = { has_variable = roshen_mockup_item } }
+		set_variable = { roshen_mockup_item = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = roshen_mockup_qty } }
+		set_variable = { roshen_mockup_qty = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = roshen_mockup_term } }
+		set_variable = { roshen_mockup_term = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = roshen_mockup_offer } }
+		set_variable = { roshen_mockup_offer = 20 }
+	}
+	roshen_recalc_mockup_deal = yes
+}
+
+roshen_reset_mockup_deal = {
+	set_variable = { roshen_mockup_item = 1 }
+	set_variable = { roshen_mockup_qty = 1 }
+	set_variable = { roshen_mockup_term = 1 }
+	set_variable = { roshen_mockup_offer = 20 }
+	roshen_recalc_mockup_deal = yes
+}
+
+roshen_recalc_mockup_deal = {
+	# Base price per unit
+	if = {
+		limit = { check_variable = { roshen_mockup_item = 1 } }
+		set_variable = { roshen_mockup_unit_display = 500 }
+		set_temp_variable = { base_p = 10 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_item = 2 } }
+		set_variable = { roshen_mockup_unit_display = 500 }
+		set_temp_variable = { base_p = 16 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_item = 3 } }
+		set_variable = { roshen_mockup_unit_display = 100 }
+		set_temp_variable = { base_p = 20 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_item = 4 } }
+		set_variable = { roshen_mockup_unit_display = 50 }
+		set_temp_variable = { base_p = 35 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_item = 5 } }
+		set_variable = { roshen_mockup_unit_display = 1000 }
+		set_temp_variable = { base_p = 12 }
+	}
+	else = {
+		set_variable = { roshen_mockup_unit_display = 1 }
+		set_temp_variable = { base_p = 25 }
+	}
+
+	multiply_variable = { roshen_mockup_unit_display = roshen_mockup_qty }
+
+	# Market price = base_p * qty * term_multiplier
+	set_variable = { roshen_mockup_market = base_p }
+	multiply_variable = { roshen_mockup_market = roshen_mockup_qty }
+
+	if = {
+		limit = { check_variable = { roshen_mockup_term = 2 } }
+		multiply_variable = { roshen_mockup_market = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_term = 3 } }
+		multiply_variable = { roshen_mockup_market = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { roshen_mockup_term = 4 } }
+		multiply_variable = { roshen_mockup_market = 4 }
+	}
+
+	# AI Score = (offer - market) + 10 (opinion) - 5 (base reluctance)
+	set_variable = { roshen_mockup_ai_score = roshen_mockup_offer }
+	subtract_from_variable = { roshen_mockup_ai_score = roshen_mockup_market }
+	add_to_variable = { roshen_mockup_ai_score = 5 }
+
+	if = {
+		limit = {
+			check_variable = { var = roshen_mockup_ai_score value = 0 compare = greater_than_or_equals }
+		}
+		set_variable = { roshen_mockup_accept_frame = 2 }
+	}
+	else = {
+		set_variable = { roshen_mockup_accept_frame = 1 }
+	}
+}

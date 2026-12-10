@@ -243610,3 +243610,2286 @@ type={
 		}
 	}
 }
+type={
+	type="mining_complex_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="mine_state_14"
+		position={
+			795.00 10.80 824.00 
+		}
+		rotation={
+			0 158.00 0 
+		}
+	}
+	object={
+		name="mine_state_438"
+		position={
+			690.00 10.90 793.00 
+		}
+		rotation={
+			0 6.00 0 
+		}
+	}
+	object={
+		name="mine_state_566"
+		position={
+			942.00 10.40 785.00 
+		}
+		rotation={
+			0 62.00 0 
+		}
+	}
+	object={
+		name="mine_state_567"
+		position={
+			1307.00 11.50 642.00 
+		}
+		rotation={
+			0 99.00 0 
+		}
+	}
+	object={
+		name="mine_state_568"
+		position={
+			459.00 11.70 609.00 
+		}
+		rotation={
+			0 136.00 0 
+		}
+	}
+	object={
+		name="mine_state_570"
+		position={
+			1619.00 11.40 522.00 
+		}
+		rotation={
+			0 210.00 0 
+		}
+	}
+	object={
+		name="mine_state_572"
+		position={
+			642.00 12.60 336.00 
+		}
+		rotation={
+			0 284.00 0 
+		}
+	}
+	object={
+		name="mine_state_573"
+		position={
+			1492.00 12.20 258.00 
+		}
+		rotation={
+			0 321.00 0 
+		}
+	}
+	object={
+		name="mine_state_574"
+		position={
+			771.00 13.30 253.00 
+		}
+		rotation={
+			0 358.00 0 
+		}
+	}
+	object={
+		name="mine_state_575"
+		position={
+			1010.00 12.90 233.00 
+		}
+		rotation={
+			0 35.00 0 
+		}
+	}
+}
+type={
+	type="oil_pumpjack_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="mine_state_569"
+		position={
+			1099.00 10.60 577.00 
+		}
+		rotation={
+			0 173.00 0 
+		}
+	}
+	object={
+		name="mine_state_571"
+		position={
+			1356.00 11.50 478.00 
+		}
+		rotation={
+			0 247.00 0 
+		}
+	}
+}
+type={
+	type="prykarpattia_railway_L1_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="railway_L1_1"
+		position={
+			1170.34 10.69 501.56 
+		}
+		rotation={
+			0 -133.4167 0 
+		}
+	}
+	object={
+		name="railway_L1_2"
+		position={
+			1079.78 10.59 599.11 
+		}
+		rotation={
+			0 74.1276 0 
+		}
+	}
+	object={
+		name="railway_L1_3"
+		position={
+			966.48 10.39 696.06 
+		}
+		rotation={
+			0 26.4776 0 
+		}
+	}
+	object={
+		name="railway_L1_4"
+		position={
+			994.58 10.39 641.33 
+		}
+		rotation={
+			0 30.0535 0 
+		}
+	}
+	object={
+		name="railway_L1_5"
+		position={
+			994.90 10.39 640.81 
+		}
+		rotation={
+			0 34.6014 0 
+		}
+	}
+	object={
+		name="railway_L1_6"
+		position={
+			966.83 10.39 695.37 
+		}
+		rotation={
+			0 27.4732 0 
+		}
+	}
+	object={
+		name="railway_L1_7"
+		position={
+			998.15 10.39 636.13 
+		}
+		rotation={
+			0 36.6268 0 
+		}
+	}
+	object={
+		name="railway_L1_8"
+		position={
+			1000.66 10.59 633.15 
+		}
+		rotation={
+			0 41.2945 0 
+		}
+	}
+	object={
+		name="railway_L1_9"
+		position={
+			998.73 10.49 635.40 
+		}
+		rotation={
+			0 40.4114 0 
+		}
+	}
+	object={
+		name="railway_L1_10"
+		position={
+			1125.91 10.59 579.75 
+		}
+		rotation={
+			0 -129.2798 0 
+		}
+	}
+	object={
+		name="railway_L1_11"
+		position={
+			854.26 10.59 922.13 
+		}
+		rotation={
+			0 23.8349 0 
+		}
+	}
+	object={
+		name="railway_L1_12"
+		position={
+			853.86 10.59 923.05 
+		}
+		rotation={
+			0 23.8349 0 
+		}
+	}
+	object={
+		name="railway_L1_13"
+		position={
+			895.64 10.39 836.14 
+		}
+		rotation={
+			0 29.0003 0 
+		}
+	}
+	object={
+		name="railway_L1_14"
+		position={
+			895.25 10.29 836.85 
+		}
+		rotation={
+			0 29.0003 0 
+		}
+	}
+	object={
+		name="railway_L1_15"
+		position={
+			1170.92 10.69 501.03 
+		}
+		rotation={
+			0 -131.0840 0 
+		}
+	}
+	object={
+		name="railway_L1_16"
+		position={
+			1305.67 11.19 464.08 
+		}
+		rotation={
+			0 -111.9391 0 
+		}
+	}
+	object={
+		name="railway_L1_17"
+		position={
+			1306.60 11.29 463.69 
+		}
+		rotation={
+			0 -113.0762 0 
+		}
+	}
+	object={
+		name="railway_L1_18"
+		position={
+			1321.25 11.29 457.28 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_19"
+		position={
+			1322.18 11.29 456.90 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_20"
+		position={
+			1323.10 11.29 456.52 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_21"
+		position={
+			1324.03 11.29 456.14 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_22"
+		position={
+			1324.95 11.29 455.76 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_23"
+		position={
+			1325.88 11.29 455.38 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_24"
+		position={
+			1326.80 11.29 455.00 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_25"
+		position={
+			1327.73 11.29 454.62 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_26"
+		position={
+			1330.50 11.39 453.48 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_27"
+		position={
+			1331.43 11.39 453.10 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_28"
+		position={
+			1332.35 11.29 452.72 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_29"
+		position={
+			1333.28 11.39 452.34 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_30"
+		position={
+			1334.20 11.39 451.96 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_31"
+		position={
+			1335.12 11.39 451.58 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_32"
+		position={
+			1347.15 11.49 446.64 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_33"
+		position={
+			1348.07 11.49 446.26 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_34"
+		position={
+			1349.00 11.49 445.88 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_35"
+		position={
+			1349.92 11.49 445.50 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_36"
+		position={
+			1350.85 11.49 445.12 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_37"
+		position={
+			1351.77 11.49 444.74 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_38"
+		position={
+			1352.70 11.49 444.36 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_39"
+		position={
+			1353.62 11.49 443.98 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_40"
+		position={
+			1354.55 11.49 443.60 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L1_41"
+		position={
+			1396.96 11.49 425.81 
+		}
+		rotation={
+			0 -117.7163 0 
+		}
+	}
+	object={
+		name="railway_L1_42"
+		position={
+			1397.84 11.59 425.34 
+		}
+		rotation={
+			0 -118.4184 0 
+		}
+	}
+	object={
+		name="railway_L1_43"
+		position={
+			1398.72 11.59 424.85 
+		}
+		rotation={
+			0 -120.1728 0 
+		}
+	}
+	object={
+		name="railway_L1_44"
+		position={
+			1399.58 11.59 424.35 
+		}
+		rotation={
+			0 -120.1728 0 
+		}
+	}
+	object={
+		name="railway_L1_45"
+		position={
+			1400.44 11.59 423.83 
+		}
+		rotation={
+			0 -122.2054 0 
+		}
+	}
+	object={
+		name="railway_L1_46"
+		position={
+			1412.54 11.59 413.47 
+		}
+		rotation={
+			0 -140.2741 0 
+		}
+	}
+	object={
+		name="railway_L1_47"
+		position={
+			1413.18 11.69 412.70 
+		}
+		rotation={
+			0 -140.7955 0 
+		}
+	}
+	object={
+		name="railway_L1_48"
+		position={
+			1413.80 11.69 411.92 
+		}
+		rotation={
+			0 -142.0061 0 
+		}
+	}
+	object={
+		name="railway_L1_49"
+		position={
+			1414.42 11.69 411.13 
+		}
+		rotation={
+			0 -142.2330 0 
+		}
+	}
+	object={
+		name="railway_L1_50"
+		position={
+			1445.93 11.59 387.89 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L1_51"
+		position={
+			1446.87 11.69 387.56 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L1_52"
+		position={
+			1447.81 11.69 387.22 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L1_53"
+		position={
+			1448.76 11.69 386.88 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L1_54"
+		position={
+			1463.82 11.69 381.47 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L1_55"
+		position={
+			373.70 11.39 811.20 
+		}
+		rotation={
+			0 -34.3999 0 
+		}
+	}
+	object={
+		name="railway_L1_56"
+		position={
+			374.26 11.39 812.02 
+		}
+		rotation={
+			0 -34.3999 0 
+		}
+	}
+	object={
+		name="railway_L1_57"
+		position={
+			427.86 11.09 921.72 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L1_58"
+		position={
+			428.19 11.09 922.67 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L1_59"
+		position={
+			896.01 10.39 835.43 
+		}
+		rotation={
+			0 24.8873 0 
+		}
+	}
+	object={
+		name="railway_L1_60"
+		position={
+			902.85 10.39 820.71 
+		}
+		rotation={
+			0 25.8440 0 
+		}
+	}
+	object={
+		name="railway_L1_61"
+		position={
+			1644.61 11.99 176.40 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_62"
+		position={
+			1645.23 12.09 175.62 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_63"
+		position={
+			1645.85 12.09 174.83 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_64"
+		position={
+			1646.47 12.09 174.05 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_65"
+		position={
+			1647.09 12.09 173.27 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_66"
+		position={
+			1647.71 12.09 172.48 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L1_67"
+		position={
+			1671.69 11.99 139.27 
+		}
+		rotation={
+			0 -146.4068 0 
+		}
+	}
+	object={
+		name="railway_L1_68"
+		position={
+			1672.25 11.99 138.43 
+		}
+		rotation={
+			0 -146.4068 0 
+		}
+	}
+	object={
+		name="railway_L1_69"
+		position={
+			1672.80 11.99 137.60 
+		}
+		rotation={
+			0 -146.4068 0 
+		}
+	}
+	object={
+		name="railway_L1_70"
+		position={
+			1673.35 11.99 136.77 
+		}
+		rotation={
+			0 -146.4068 0 
+		}
+	}
+	object={
+		name="railway_L1_71"
+		position={
+			1512.73 11.59 340.37 
+		}
+		rotation={
+			0 -141.0803 0 
+		}
+	}
+	object={
+		name="railway_L1_72"
+		position={
+			1280.27 10.99 469.36 
+		}
+		rotation={
+			0 -90.5018 0 
+		}
+	}
+	object={
+		name="railway_L1_73"
+		position={
+			1279.31 10.99 469.35 
+		}
+		rotation={
+			0 -87.3499 0 
+		}
+	}
+	object={
+		name="railway_L1_74"
+		position={
+			1234.18 10.89 469.18 
+		}
+		rotation={
+			0 -108.5390 0 
+		}
+	}
+	object={
+		name="railway_L1_75"
+		position={
+			1233.46 10.89 469.43 
+		}
+		rotation={
+			0 -109.2085 0 
+		}
+	}
+	object={
+		name="railway_L1_76"
+		position={
+			1226.31 10.89 472.47 
+		}
+		rotation={
+			0 -114.5238 0 
+		}
+	}
+	object={
+		name="railway_L1_77"
+		position={
+			1076.92 10.59 599.80 
+		}
+		rotation={
+			0 77.5519 0 
+		}
+	}
+	object={
+		name="railway_L1_78"
+		position={
+			957.83 10.39 714.25 
+		}
+		rotation={
+			0 -158.6020 0 
+		}
+	}
+	object={
+		name="railway_L1_79"
+		position={
+			883.04 10.39 859.58 
+		}
+		rotation={
+			0 27.3268 0 
+		}
+	}
+	object={
+		name="railway_L1_80"
+		position={
+			882.59 10.39 860.45 
+		}
+		rotation={
+			0 28.1948 0 
+		}
+	}
+	object={
+		name="railway_L1_81"
+		position={
+			944.14 10.49 740.41 
+		}
+		rotation={
+			0 27.2453 0 
+		}
+	}
+	object={
+		name="railway_L1_82"
+		position={
+			943.85 10.49 740.96 
+		}
+		rotation={
+			0 -152.7475 0 
+		}
+	}
+	object={
+		name="railway_L1_83"
+		position={
+			1513.93 11.59 338.91 
+		}
+		rotation={
+			0 37.9582 0 
+		}
+	}
+}
+type={
+	type="prykarpattia_railway_L2_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="railway_L2_1"
+		position={
+			905.73 10.49 815.07 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L2_2"
+		position={
+			1081.99 10.69 598.68 
+		}
+		rotation={
+			0 74.4733 0 
+		}
+	}
+	object={
+		name="railway_L2_3"
+		position={
+			1080.05 10.59 599.14 
+		}
+		rotation={
+			0 78.7930 0 
+		}
+	}
+	object={
+		name="railway_L2_4"
+		position={
+			1001.66 10.59 632.03 
+		}
+		rotation={
+			0 42.0408 0 
+		}
+	}
+	object={
+		name="railway_L2_5"
+		position={
+			999.68 10.49 634.28 
+		}
+		rotation={
+			0 40.5195 0 
+		}
+	}
+	object={
+		name="railway_L2_6"
+		position={
+			854.87 10.59 920.76 
+		}
+		rotation={
+			0 23.8349 0 
+		}
+	}
+	object={
+		name="railway_L2_7"
+		position={
+			1329.11 11.29 454.05 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L2_8"
+		position={
+			1336.51 11.39 451.01 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L2_9"
+		position={
+			1429.27 11.79 395.76 
+		}
+		rotation={
+			0 -124.6688 0 
+		}
+	}
+	object={
+		name="railway_L2_10"
+		position={
+			1430.93 11.79 394.65 
+		}
+		rotation={
+			0 -122.3794 0 
+		}
+	}
+	object={
+		name="railway_L2_11"
+		position={
+			1507.28 11.79 347.15 
+		}
+		rotation={
+			0 -141.1964 0 
+		}
+	}
+	object={
+		name="railway_L2_12"
+		position={
+			1511.67 11.59 341.69 
+		}
+		rotation={
+			0 -141.1964 0 
+		}
+	}
+	object={
+		name="railway_L2_13"
+		position={
+			427.36 11.09 920.31 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L2_14"
+		position={
+			1539.99 11.79 308.87 
+		}
+		rotation={
+			0 50.6042 0 
+		}
+	}
+	object={
+		name="railway_L2_15"
+		position={
+			1515.96 11.69 336.78 
+		}
+		rotation={
+			0 37.1379 0 
+		}
+	}
+	object={
+		name="railway_L2_16"
+		position={
+			1643.68 11.99 177.58 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L2_17"
+		position={
+			1232.10 10.89 469.94 
+		}
+		rotation={
+			0 -111.2518 0 
+		}
+	}
+	object={
+		name="railway_L2_18"
+		position={
+			1225.19 10.89 472.99 
+		}
+		rotation={
+			0 -114.8112 0 
+		}
+	}
+	object={
+		name="railway_L2_19"
+		position={
+			1078.23 10.59 599.50 
+		}
+		rotation={
+			0 76.9567 0 
+		}
+	}
+	object={
+		name="railway_L2_20"
+		position={
+			957.30 10.39 715.51 
+		}
+		rotation={
+			0 -156.7089 0 
+		}
+	}
+	object={
+		name="railway_L2_21"
+		position={
+			945.64 10.49 737.50 
+		}
+		rotation={
+			0 27.2453 0 
+		}
+	}
+	object={
+		name="railway_L2_22"
+		position={
+			944.72 10.49 739.28 
+		}
+		rotation={
+			0 27.2453 0 
+		}
+	}
+	object={
+		name="railway_L2_23"
+		position={
+			943.23 10.49 742.16 
+		}
+		rotation={
+			0 -152.4541 0 
+		}
+	}
+	object={
+		name="railway_L2_24"
+		position={
+			1538.76 11.79 309.54 
+		}
+		rotation={
+			0 49.0047 0 
+		}
+	}
+	object={
+		name="railway_L2_25"
+		position={
+			1514.86 11.69 337.73 
+		}
+		rotation={
+			0 38.2418 0 
+		}
+	}
+}
+type={
+	type="prykarpattia_railway_L5_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="railway_L5_1"
+		position={
+			1168.32 10.69 503.66 
+		}
+		rotation={
+			0 -136.5667 0 
+		}
+	}
+	object={
+		name="railway_L5_2"
+		position={
+			907.33 10.49 811.95 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L5_3"
+		position={
+			904.17 10.39 818.11 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L5_4"
+		position={
+			996.46 10.39 638.55 
+		}
+		rotation={
+			0 34.6014 0 
+		}
+	}
+	object={
+		name="railway_L5_5"
+		position={
+			1004.10 10.59 629.52 
+		}
+		rotation={
+			0 45.0056 0 
+		}
+	}
+	object={
+		name="railway_L5_6"
+		position={
+			868.35 10.49 890.09 
+		}
+		rotation={
+			0 23.2963 0 
+		}
+	}
+	object={
+		name="railway_L5_7"
+		position={
+			1357.32 11.49 442.46 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L5_8"
+		position={
+			1410.48 11.59 415.65 
+		}
+		rotation={
+			0 -135.8891 0 
+		}
+	}
+	object={
+		name="railway_L5_9"
+		position={
+			1422.75 11.69 401.19 
+		}
+		rotation={
+			0 -133.7664 0 
+		}
+	}
+	object={
+		name="railway_L5_10"
+		position={
+			1426.50 11.79 397.89 
+		}
+		rotation={
+			0 -128.8813 0 
+		}
+	}
+	object={
+		name="railway_L5_11"
+		position={
+			1433.97 11.69 392.92 
+		}
+		rotation={
+			0 -118.7113 0 
+		}
+	}
+	object={
+		name="railway_L5_12"
+		position={
+			1505.09 11.79 349.88 
+		}
+		rotation={
+			0 -141.1964 0 
+		}
+	}
+	object={
+		name="railway_L5_13"
+		position={
+			1509.47 11.69 344.42 
+		}
+		rotation={
+			0 -141.1964 0 
+		}
+	}
+	object={
+		name="railway_L5_14"
+		position={
+			426.19 11.19 917.01 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L5_15"
+		position={
+			1542.76 11.79 306.73 
+		}
+		rotation={
+			0 53.0573 0 
+		}
+	}
+	object={
+		name="railway_L5_16"
+		position={
+			1541.17 11.79 308.30 
+		}
+		rotation={
+			0 -129.1187 0 
+		}
+	}
+	object={
+		name="railway_L5_17"
+		position={
+			1569.40 11.89 287.66 
+		}
+		rotation={
+			0 -126.3100 0 
+		}
+	}
+	object={
+		name="railway_L5_18"
+		position={
+			1641.50 11.99 180.32 
+		}
+		rotation={
+			0 -141.6003 0 
+		}
+	}
+	object={
+		name="railway_L5_19"
+		position={
+			1228.88 10.89 471.32 
+		}
+		rotation={
+			0 -114.0472 0 
+		}
+	}
+	object={
+		name="railway_L5_20"
+		position={
+			941.54 10.49 745.22 
+		}
+		rotation={
+			0 -150.5005 0 
+		}
+	}
+	object={
+		name="railway_L5_21"
+		position={
+			1545.52 11.89 304.41 
+		}
+		rotation={
+			0 55.1737 0 
+		}
+	}
+	object={
+		name="railway_L5_22"
+		position={
+			1541.49 11.79 307.36 
+		}
+		rotation={
+			0 52.3757 0 
+		}
+	}
+	object={
+		name="railway_L5_23"
+		position={
+			1517.05 11.69 334.99 
+		}
+		rotation={
+			0 38.8459 0 
+		}
+	}
+}
+type={
+	type="prykarpattia_railway_L10_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="railway_L10_1"
+		position={
+			1129.65 10.59 575.85 
+		}
+		rotation={
+			0 -136.7269 0 
+		}
+	}
+	object={
+		name="railway_L10_2"
+		position={
+			1135.79 10.69 568.03 
+		}
+		rotation={
+			0 -147.0392 0 
+		}
+	}
+	object={
+		name="railway_L10_3"
+		position={
+			1158.58 10.79 518.06 
+		}
+		rotation={
+			0 -154.3241 0 
+		}
+	}
+	object={
+		name="railway_L10_4"
+		position={
+			1163.67 10.79 509.52 
+		}
+		rotation={
+			0 -144.0500 0 
+		}
+	}
+	object={
+		name="railway_L10_5"
+		position={
+			1117.71 10.59 585.48 
+		}
+		rotation={
+			0 58.1194 0 
+		}
+	}
+	object={
+		name="railway_L10_6"
+		position={
+			1108.83 10.69 589.92 
+		}
+		rotation={
+			0 68.7875 0 
+		}
+	}
+	object={
+		name="railway_L10_7"
+		position={
+			1085.04 10.69 597.53 
+		}
+		rotation={
+			0 73.1303 0 
+		}
+	}
+	object={
+		name="railway_L10_8"
+		position={
+			910.75 10.59 805.28 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L10_9"
+		position={
+			1115.84 10.59 586.84 
+		}
+		rotation={
+			0 59.9626 0 
+		}
+	}
+	object={
+		name="railway_L10_10"
+		position={
+			1121.50 10.59 582.89 
+		}
+		rotation={
+			0 54.9321 0 
+		}
+	}
+	object={
+		name="railway_L10_11"
+		position={
+			1112.92 10.69 587.94 
+		}
+		rotation={
+			0 64.1065 0 
+		}
+	}
+	object={
+		name="railway_L10_12"
+		position={
+			1018.12 10.59 619.21 
+		}
+		rotation={
+			0 61.0480 0 
+		}
+	}
+	object={
+		name="railway_L10_13"
+		position={
+			1009.81 10.49 624.69 
+		}
+		rotation={
+			0 52.1403 0 
+		}
+	}
+	object={
+		name="railway_L10_14"
+		position={
+			1285.81 11.09 468.84 
+		}
+		rotation={
+			0 -95.9917 0 
+		}
+	}
+	object={
+		name="railway_L10_15"
+		position={
+			1342.06 11.39 448.73 
+		}
+		rotation={
+			0 -112.3423 0 
+		}
+	}
+	object={
+		name="railway_L10_16"
+		position={
+			1391.94 11.49 428.05 
+		}
+		rotation={
+			0 -113.6213 0 
+		}
+	}
+	object={
+		name="railway_L10_17"
+		position={
+			1404.80 11.59 420.51 
+		}
+		rotation={
+			0 -127.8128 0 
+		}
+	}
+	object={
+		name="railway_L10_18"
+		position={
+			1417.83 11.69 406.83 
+		}
+		rotation={
+			0 -141.4772 0 
+		}
+	}
+	object={
+		name="railway_L10_19"
+		position={
+			1440.81 11.59 389.89 
+		}
+		rotation={
+			0 -111.4530 0 
+		}
+	}
+	object={
+		name="railway_L10_20"
+		position={
+			1468.94 11.69 379.49 
+		}
+		rotation={
+			0 -111.3331 0 
+		}
+	}
+	object={
+		name="railway_L10_21"
+		position={
+			1490.15 11.69 366.63 
+		}
+		rotation={
+			0 -131.8244 0 
+		}
+	}
+	object={
+		name="railway_L10_22"
+		position={
+			402.39 11.29 853.95 
+		}
+		rotation={
+			0 -30.3912 0 
+		}
+	}
+	object={
+		name="railway_L10_23"
+		position={
+			1535.70 11.69 313.05 
+		}
+		rotation={
+			0 44.8211 0 
+		}
+	}
+	object={
+		name="railway_L10_24"
+		position={
+			1519.62 11.69 332.16 
+		}
+		rotation={
+			0 38.5915 0 
+		}
+	}
+	object={
+		name="railway_L10_25"
+		position={
+			1535.71 11.69 313.41 
+		}
+		rotation={
+			0 -135.1718 0 
+		}
+	}
+	object={
+		name="railway_L10_26"
+		position={
+			1575.00 11.99 282.71 
+		}
+		rotation={
+			0 -134.0399 0 
+		}
+	}
+	object={
+		name="railway_L10_27"
+		position={
+			1581.45 11.99 275.15 
+		}
+		rotation={
+			0 -144.9734 0 
+		}
+	}
+	object={
+		name="railway_L10_28"
+		position={
+			1668.65 11.99 143.85 
+		}
+		rotation={
+			0 -146.4068 0 
+		}
+	}
+	object={
+		name="railway_L10_29"
+		position={
+			1239.31 10.99 467.87 
+		}
+		rotation={
+			0 -104.0989 0 
+		}
+	}
+	object={
+		name="railway_L10_30"
+		position={
+			1249.13 11.09 466.33 
+		}
+		rotation={
+			0 -93.7229 0 
+		}
+	}
+	object={
+		name="railway_L10_31"
+		position={
+			1273.90 11.09 468.67 
+		}
+		rotation={
+			0 -82.4895 0 
+		}
+	}
+	object={
+		name="railway_L10_32"
+		position={
+			1175.19 10.79 497.78 
+		}
+		rotation={
+			0 -127.0000 0 
+		}
+	}
+	object={
+		name="railway_L10_33"
+		position={
+			1210.74 10.89 479.67 
+		}
+		rotation={
+			0 -114.8112 0 
+		}
+	}
+	object={
+		name="railway_L10_34"
+		position={
+			1219.81 10.99 475.48 
+		}
+		rotation={
+			0 -114.8112 0 
+		}
+	}
+	object={
+		name="railway_L10_35"
+		position={
+			954.62 10.49 720.88 
+		}
+		rotation={
+			0 -152.7748 0 
+		}
+	}
+	object={
+		name="railway_L10_36"
+		position={
+			885.59 10.39 854.71 
+		}
+		rotation={
+			0 27.6032 0 
+		}
+	}
+	object={
+		name="railway_L10_37"
+		position={
+			942.54 10.49 743.03 
+		}
+		rotation={
+			0 27.0458 0 
+		}
+	}
+}
+type={
+	type="prykarpattia_railway_L15_entity"
+	use_animation=no
+	scale=1.000000
+	always_visible=yes
+	object={
+		name="railway_L15_1"
+		position={
+			1141.56 10.79 556.99 
+		}
+		rotation={
+			0 -156.0175 0 
+		}
+	}
+	object={
+		name="railway_L15_2"
+		position={
+			1147.56 10.79 543.24 
+		}
+		rotation={
+			0 -156.8194 0 
+		}
+	}
+	object={
+		name="railway_L15_3"
+		position={
+			1153.46 10.79 529.46 
+		}
+		rotation={
+			0 -156.8194 0 
+		}
+	}
+	object={
+		name="railway_L15_4"
+		position={
+			1097.00 10.69 593.90 
+		}
+		rotation={
+			0 73.1390 0 
+		}
+	}
+	object={
+		name="railway_L15_5"
+		position={
+			936.93 10.49 754.08 
+		}
+		rotation={
+			0 26.8246 0 
+		}
+	}
+	object={
+		name="railway_L15_6"
+		position={
+			930.12 10.59 767.45 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L15_7"
+		position={
+			923.28 10.59 780.80 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L15_8"
+		position={
+			916.44 10.59 794.15 
+		}
+		rotation={
+			0 27.1250 0 
+		}
+	}
+	object={
+		name="railway_L15_9"
+		position={
+			1104.42 10.69 591.71 
+		}
+		rotation={
+			0 71.5230 0 
+		}
+	}
+	object={
+		name="railway_L15_10"
+		position={
+			1090.13 10.69 596.25 
+		}
+		rotation={
+			0 73.2462 0 
+		}
+	}
+	object={
+		name="railway_L15_11"
+		position={
+			990.95 10.39 648.32 
+		}
+		rotation={
+			0 27.3216 0 
+		}
+	}
+	object={
+		name="railway_L15_12"
+		position={
+			984.12 10.49 661.67 
+		}
+		rotation={
+			0 26.8508 0 
+		}
+	}
+	object={
+		name="railway_L15_13"
+		position={
+			977.33 10.49 675.05 
+		}
+		rotation={
+			0 26.9745 0 
+		}
+	}
+	object={
+		name="railway_L15_14"
+		position={
+			970.47 10.49 688.39 
+		}
+		rotation={
+			0 27.4732 0 
+		}
+	}
+	object={
+		name="railway_L15_15"
+		position={
+			1101.26 10.69 592.33 
+		}
+		rotation={
+			0 72.8061 0 
+		}
+	}
+	object={
+		name="railway_L15_16"
+		position={
+			1086.92 10.69 596.73 
+		}
+		rotation={
+			0 73.0900 0 
+		}
+	}
+	object={
+		name="railway_L15_17"
+		position={
+			1072.57 10.69 601.09 
+		}
+		rotation={
+			0 73.1117 0 
+		}
+	}
+	object={
+		name="railway_L15_18"
+		position={
+			1058.22 10.69 605.45 
+		}
+		rotation={
+			0 73.1179 0 
+		}
+	}
+	object={
+		name="railway_L15_19"
+		position={
+			1043.86 10.59 609.80 
+		}
+		rotation={
+			0 73.1911 0 
+		}
+	}
+	object={
+		name="railway_L15_20"
+		position={
+			1029.59 10.59 614.38 
+		}
+		rotation={
+			0 71.2244 0 
+		}
+	}
+	object={
+		name="railway_L15_21"
+		position={
+			879.01 10.39 867.49 
+		}
+		rotation={
+			0 26.8806 0 
+		}
+	}
+	object={
+		name="railway_L15_22"
+		position={
+			872.48 10.49 880.99 
+		}
+		rotation={
+			0 24.7814 0 
+		}
+	}
+	object={
+		name="railway_L15_23"
+		position={
+			864.35 10.59 899.26 
+		}
+		rotation={
+			0 23.6711 0 
+		}
+	}
+	object={
+		name="railway_L15_24"
+		position={
+			858.30 10.59 912.98 
+		}
+		rotation={
+			0 23.8349 0 
+		}
+	}
+	object={
+		name="railway_L15_25"
+		position={
+			1297.99 11.19 466.29 
+		}
+		rotation={
+			0 -105.6916 0 
+		}
+	}
+	object={
+		name="railway_L15_26"
+		position={
+			1313.92 11.29 460.49 
+		}
+		rotation={
+			0 -113.6908 0 
+		}
+	}
+	object={
+		name="railway_L15_27"
+		position={
+			1366.57 11.39 438.64 
+		}
+		rotation={
+			0 -112.4447 0 
+		}
+	}
+	object={
+		name="railway_L15_28"
+		position={
+			1380.43 11.39 432.92 
+		}
+		rotation={
+			0 -112.4514 0 
+		}
+	}
+	object={
+		name="railway_L15_29"
+		position={
+			1456.29 11.59 384.18 
+		}
+		rotation={
+			0 -109.7484 0 
+		}
+	}
+	object={
+		name="railway_L15_30"
+		position={
+			1480.01 11.69 373.81 
+		}
+		rotation={
+			0 -120.9872 0 
+		}
+	}
+	object={
+		name="railway_L15_31"
+		position={
+			1498.70 11.79 357.56 
+		}
+		rotation={
+			0 -139.9474 0 
+		}
+	}
+	object={
+		name="railway_L15_32"
+		position={
+			378.78 11.49 818.63 
+		}
+		rotation={
+			0 -34.3999 0 
+		}
+	}
+	object={
+		name="railway_L15_33"
+		position={
+			387.26 11.39 831.00 
+		}
+		rotation={
+			0 -34.3999 0 
+		}
+	}
+	object={
+		name="railway_L15_34"
+		position={
+			395.68 11.39 843.42 
+		}
+		rotation={
+			0 -33.8937 0 
+		}
+	}
+	object={
+		name="railway_L15_35"
+		position={
+			407.63 11.29 865.24 
+		}
+		rotation={
+			0 -21.2982 0 
+		}
+	}
+	object={
+		name="railway_L15_36"
+		position={
+			412.86 11.29 879.30 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L15_37"
+		position={
+			417.86 11.19 893.44 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L15_38"
+		position={
+			422.86 11.19 907.58 
+		}
+		rotation={
+			0 -19.4750 0 
+		}
+	}
+	object={
+		name="railway_L15_39"
+		position={
+			899.29 10.39 828.36 
+		}
+		rotation={
+			0 24.8873 0 
+		}
+	}
+	object={
+		name="railway_L15_40"
+		position={
+			1527.46 11.79 322.42 
+		}
+		rotation={
+			0 38.9823 0 
+		}
+	}
+	object={
+		name="railway_L15_41"
+		position={
+			1517.90 11.69 334.32 
+		}
+		rotation={
+			0 -139.4143 0 
+		}
+	}
+	object={
+		name="railway_L15_42"
+		position={
+			1527.48 11.69 322.79 
+		}
+		rotation={
+			0 -141.1060 0 
+		}
+	}
+	object={
+		name="railway_L15_43"
+		position={
+			1549.11 11.89 302.23 
+		}
+		rotation={
+			0 -126.8156 0 
+		}
+	}
+	object={
+		name="railway_L15_44"
+		position={
+			1561.25 11.79 293.44 
+		}
+		rotation={
+			0 -125.0087 0 
+		}
+	}
+	object={
+		name="railway_L15_45"
+		position={
+			1588.02 12.09 264.54 
+		}
+		rotation={
+			0 -150.4000 0 
+		}
+	}
+	object={
+		name="railway_L15_46"
+		position={
+			1595.43 12.09 251.50 
+		}
+		rotation={
+			0 -150.3919 0 
+		}
+	}
+	object={
+		name="railway_L15_47"
+		position={
+			1602.84 12.09 238.46 
+		}
+		rotation={
+			0 -150.3919 0 
+		}
+	}
+	object={
+		name="railway_L15_48"
+		position={
+			1610.27 12.09 225.43 
+		}
+		rotation={
+			0 -150.2786 0 
+		}
+	}
+	object={
+		name="railway_L15_49"
+		position={
+			1617.75 12.09 212.43 
+		}
+		rotation={
+			0 -149.8407 0 
+		}
+	}
+	object={
+		name="railway_L15_50"
+		position={
+			1626.08 11.99 199.99 
+		}
+		rotation={
+			0 -142.5644 0 
+		}
+	}
+	object={
+		name="railway_L15_51"
+		position={
+			1635.29 11.99 188.16 
+		}
+		rotation={
+			0 -141.6201 0 
+		}
+	}
+	object={
+		name="railway_L15_52"
+		position={
+			1652.67 12.09 166.20 
+		}
+		rotation={
+			0 -141.7283 0 
+		}
+	}
+	object={
+		name="railway_L15_53"
+		position={
+			1661.60 12.09 154.16 
+		}
+		rotation={
+			0 -145.1399 0 
+		}
+	}
+	object={
+		name="railway_L15_54"
+		position={
+			1261.53 11.09 467.01 
+		}
+		rotation={
+			0 -82.2674 0 
+		}
+	}
+	object={
+		name="railway_L15_55"
+		position={
+			1185.88 10.79 491.42 
+		}
+		rotation={
+			0 -116.5956 0 
+		}
+	}
+	object={
+		name="railway_L15_56"
+		position={
+			1199.39 10.79 484.92 
+		}
+		rotation={
+			0 -114.8112 0 
+		}
+	}
+	object={
+		name="railway_L15_57"
+		position={
+			947.50 10.49 734.02 
+		}
+		rotation={
+			0 -152.2420 0 
+		}
+	}
+	object={
+		name="railway_L15_58"
+		position={
+			954.44 10.49 720.73 
+		}
+		rotation={
+			0 -152.6533 0 
+		}
+	}
+	object={
+		name="railway_L15_59"
+		position={
+			961.15 10.39 707.36 
+		}
+		rotation={
+			0 -154.0498 0 
+		}
+	}
+	object={
+		name="railway_L15_60"
+		position={
+			948.82 10.49 731.94 
+		}
+		rotation={
+			0 -152.0376 0 
+		}
+	}
+	object={
+		name="railway_L15_61"
+		position={
+			891.50 10.39 843.70 
+		}
+		rotation={
+			0 28.6421 0 
+		}
+	}
+	object={
+		name="railway_L15_62"
+		position={
+			963.01 10.39 703.15 
+		}
+		rotation={
+			0 26.0750 0 
+		}
+	}
+	object={
+		name="railway_L15_63"
+		position={
+			956.30 10.49 716.57 
+		}
+		rotation={
+			0 27.0450 0 
+		}
+	}
+	object={
+		name="railway_L15_64"
+		position={
+			949.49 10.49 729.93 
+		}
+		rotation={
+			0 26.9635 0 
+		}
+	}
+	object={
+		name="railway_L15_65"
+		position={
+			961.81 10.39 705.27 
+		}
+		rotation={
+			0 27.0439 0 
+		}
+	}
+	object={
+		name="railway_L15_66"
+		position={
+			954.99 10.49 718.63 
+		}
+		rotation={
+			0 27.0447 0 
+		}
+	}
+	object={
+		name="railway_L15_67"
+		position={
+			948.17 10.49 731.99 
+		}
+		rotation={
+			0 27.0458 0 
+		}
+	}
+	object={
+		name="railway_L15_68"
+		position={
+			1533.01 11.69 315.78 
+		}
+		rotation={
+			0 41.7890 0 
+		}
+	}
+	object={
+		name="railway_L15_69"
+		position={
+			1523.32 11.69 327.21 
+		}
+		rotation={
+			0 38.8459 0 
+		}
+	}
+}

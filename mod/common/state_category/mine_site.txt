@@ -1,0 +1,8 @@
+state_categories={
+	mine_site = {
+		local_building_slots = 1
+	
+		color = { 207 123 6 }
+
+	}
+}

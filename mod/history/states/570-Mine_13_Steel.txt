@@ -1,0 +1,22 @@
+state = {
+	id = 570
+	name = "STATE_570"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		steel = 35
+	}
+	history = {
+		owner = KSR
+		add_core_of = KSR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3817
+	}
+	local_supplies = 0.0
+}

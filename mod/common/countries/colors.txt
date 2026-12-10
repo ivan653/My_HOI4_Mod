@@ -105,27 +105,7 @@ YVA = {
 	color_ui = rgb { 255 177 24 }
 }
 
-MLD = {
-	color = rgb { 230 126 34 }
-	color_ui = rgb { 254 150 58 }
-}
-
-UHR = {
-	color = rgb { 155 89 182 }
-	color_ui = rgb { 179 113 206 }
-}
-
-LKH = {
-	color = rgb { 192 57 43 }
-	color_ui = rgb { 216 81 67 }
-}
-
-SKP = {
-	color = rgb { 241 196 15 }
-	color_ui = rgb { 255 220 39 }
-}
-
-SRA = {
-	color = rgb { 125 206 160 }
-	color_ui = rgb { 149 230 184 }
+NVL = {
+	color = rgb { 125 7 98 }
+	color_ui = rgb { 149 31 122 }
 }

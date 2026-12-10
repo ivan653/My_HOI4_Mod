@@ -1,5 +1,5 @@
 guiTypes = {
-	# 1. Floating Alert Icon under the topbar (mimics vanilla incoming diplomatic request)
+	# 1. Floating Alert Icon under the topbar
 	containerWindowType = {
 		name = "roshen_trade_alert_container"
 		position = { x = 1030 y = 38 }
@@ -33,7 +33,7 @@ guiTypes = {
 		}
 	}
 
-	# 2. Vanilla-style Incoming Offer / Deal Configuration Window (Non-functional Mockup)
+	# 2. Vanilla-style Interactive Deal Window
 	containerWindowType = {
 		name = "roshen_trade_mockup_window"
 		position = { x = -263 y = -306 }
@@ -67,14 +67,14 @@ guiTypes = {
 			format = center
 		}
 
-		# Vanilla-style category icons row
+		# Top category buttons — clicking any opens the popup model selector
 		buttonType = {
 			name = "infantry_button"
 			position = { x = 86 y = 128 }
 			quadTextureSprite = "GFX_add_prod_inf_art_line"
 			clicksound = click_default
 			frame = 1
-			pdx_tooltip = "ROSHEN_MOCKUP_CAT_INF_TT"
+			pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
 		}
 
 		buttonType = {
@@ -83,7 +83,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_add_prod_armour_line"
 			clicksound = click_default
 			frame = 1
-			pdx_tooltip = "ROSHEN_MOCKUP_CAT_RES_TT"
+			pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
 		}
 
 		buttonType = {
@@ -92,7 +92,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_add_prod_aircraft_line"
 			clicksound = click_default
 			frame = 1
-			pdx_tooltip = "ROSHEN_MOCKUP_CAT_IND_TT"
+			pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
 		}
 
 		buttonType = {
@@ -101,7 +101,7 @@ guiTypes = {
 			quadTextureSprite = "GFX_add_prod_naval_line"
 			clicksound = click_default
 			frame = 1
-			pdx_tooltip = "ROSHEN_MOCKUP_CAT_CONV_TT"
+			pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
 		}
 
 		buttonType = {
@@ -111,88 +111,236 @@ guiTypes = {
 			buttonFont = "hoi_16mbs"
 			Orientation = "UPPER_LEFT"
 			buttonText = "ROSHEN_MOCKUP_CLEAR"
+			clicksound = click_default
 		}
 
-		# Center inner panel with border (matches vanilla lend_leases_window)
+		# Center inner panel
 		containerWindowType = {
 			name = "offer_items_panel"
 			position = { x = 12 y = 175 }
 			size = { width = 503 height = 312 }
-			margin = { top = 15 bottom = 15 right = 10 left = 10 }
+			margin = { top = 15 bottom = 15 right = 8 left = 8 }
 
 			background = {
 				name = "Background"
 				spriteType = "GFX_tiled_window2_1b_border"
 			}
 
-			# Mockup Row 1: Infantry Equipment
+			# --- VANILLA LEND-LEASE RECTANGULAR EQUIPMENT CARD (487x72) ---
+			containerWindowType = {
+				name = "lend_lease_card"
+				position = { x = 8 y = 14 }
+				size = { width = 487 height = 72 }
+
+				buttonType = {
+					name = "card_select_btn"
+					spriteType = "GFX_lendlease_big_bg"
+					position = { x = 0 y = 0 }
+					pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
+					clicksound = click_default
+				}
+
+				# Dynamic equipment/item icons (exact vanilla lend-lease position & scale)
+				iconType = {
+					name = "icon_inf_1"
+					spriteType = "GFX_infantry_weapons_medium"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.8
+				}
+				iconType = {
+					name = "icon_inf_2"
+					spriteType = "GFX_improved_infantry_weapons_medium"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.8
+				}
+				iconType = {
+					name = "icon_art_1"
+					spriteType = "GFX_gw_artillery_medium"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.8
+				}
+				iconType = {
+					name = "icon_tank_1"
+					spriteType = "GFX_gwtank_medium"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.8
+				}
+				iconType = {
+					name = "icon_fuel"
+					spriteType = "GFX_topbar_fuel_bar"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.9
+				}
+				iconType = {
+					name = "icon_civ"
+					spriteType = "GFX_add_prod_naval_line"
+					position = { x = 90 y = 48 }
+					centerposition = yes
+					alwaystransparent = yes
+					scale = 0.9
+				}
+
+				instantTextboxType = {
+					name = "equipment_name"
+					position = { x = 8 y = 4 }
+					font = "hoi_18mbs"
+					text = "[GetRoshenMockupItemName]"
+					maxWidth = 165
+					maxHeight = 28
+					fixedsize = yes
+					format = center
+					alwaystransparent = yes
+				}
+
+				# Vanilla-style Once / Weekly toggle buttons on the card
+				buttonType = {
+					name = "btn_term_once"
+					position = { x = 211 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "ROSHEN_BTN_ONCE"
+					clicksound = click_default
+				}
+
+				buttonType = {
+					name = "btn_term_weekly"
+					position = { x = 286 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "ROSHEN_BTN_WEEKLY"
+					clicksound = click_default
+				}
+
+				buttonType = {
+					name = "btn_open_list"
+					position = { x = 365 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "ROSHEN_BTN_LIST"
+					pdx_tooltip = "ROSHEN_MOCKUP_OPEN_SELECTOR_TT"
+					clicksound = click_default
+				}
+
+				# Vanilla-style - / number box / +
+				buttonType = {
+					name = "btn_qty_sub"
+					quadTextureSprite = "GFX_zoom_out"
+					position = { x = 188 y = 38 }
+					scale = 0.9
+					clicksound = click_default
+				}
+
+				iconType = {
+					name = "amount_bg"
+					position = { x = 215 y = 36 }
+					quadTextureSprite = "GFX_generic_text_bg_60"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "value_box"
+					position = { x = 218 y = 40 }
+					font = "hoi_18mbs"
+					text = "[?roshen_mockup_unit_display|0]"
+					maxWidth = 54
+					maxHeight = 22
+					format = center
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "btn_qty_add"
+					quadTextureSprite = "GFX_zoom_in"
+					position = { x = 277 y = 38 }
+					scale = 0.9
+					clicksound = click_default
+				}
+
+				instantTextboxType = {
+					name = "deal_description"
+					position = { x = 307 y = 39 }
+					font = "hoi_16mbs"
+					text = "[GetRoshenMockupTermName]"
+					maxWidth = 170
+					maxHeight = 26
+					format = center
+					alwaystransparent = yes
+				}
+			}
+
+			# --- CHOCOLATE OFFER ROW ---
 			instantTextboxType = {
-				name = "row_1_label"
-				position = { x = 16 y = 20 }
+				name = "lbl_offer"
+				position = { x = 18 y = 118 }
 				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_1"
-				maxWidth = 310
+				text = "ROSHEN_MOCKUP_LBL_OFFER"
+				maxWidth = 170
 				maxHeight = 26
 				format = left
 			}
-			instantTextboxType = {
-				name = "row_1_price"
-				position = { x = 330 y = 20 }
-				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_1_PRICE"
-				maxWidth = 150
-				maxHeight = 26
-				format = right
+
+			buttonType = {
+				name = "btn_offer_sub"
+				quadTextureSprite = "GFX_zoom_out"
+				position = { x = 195 y = 116 }
+				scale = 0.95
+				clicksound = click_default
 			}
 
-			# Mockup Row 2: Steel Resource Contract
+			iconType = {
+				name = "offer_bg"
+				position = { x = 224 y = 114 }
+				quadTextureSprite = "GFX_generic_text_bg_60"
+				alwaystransparent = yes
+			}
+
 			instantTextboxType = {
-				name = "row_2_label"
-				position = { x = 16 y = 80 }
+				name = "val_offer"
+				position = { x = 227 y = 118 }
 				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_2"
-				maxWidth = 310
+				text = "[?roshen_mockup_offer|0]"
+				maxWidth = 54
+				maxHeight = 22
+				format = center
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "btn_offer_add"
+				quadTextureSprite = "GFX_zoom_in"
+				position = { x = 288 y = 116 }
+				scale = 0.95
+				clicksound = click_default
+			}
+
+			instantTextboxType = {
+				name = "val_offer_unit"
+				position = { x = 320 y = 118 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_OFFER_UNIT"
+				maxWidth = 160
 				maxHeight = 26
 				format = left
 			}
-			instantTextboxType = {
-				name = "row_2_price"
-				position = { x = 330 y = 80 }
-				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_2_PRICE"
-				maxWidth = 150
-				maxHeight = 26
-				format = right
-			}
 
-			# Mockup Row 3: Civilian Factory Lease
+			# --- MARKET VALUE SUMMARY ---
 			instantTextboxType = {
-				name = "row_3_label"
-				position = { x = 16 y = 140 }
-				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_3"
-				maxWidth = 310
-				maxHeight = 26
-				format = left
-			}
-			instantTextboxType = {
-				name = "row_3_price"
-				position = { x = 330 y = 140 }
-				font = "hoi_18mbs"
-				text = "ROSHEN_MOCKUP_ROW_3_PRICE"
-				maxWidth = 150
-				maxHeight = 26
-				format = right
-			}
-
-			# Mockup Notice
-			instantTextboxType = {
-				name = "mockup_note"
-				position = { x = 16 y = 220 }
+				name = "val_market_summary"
+				position = { x = 18 y = 185 }
 				font = "hoi_16mbs"
-				text = "ROSHEN_MOCKUP_NOTE"
+				text = "ROSHEN_MOCKUP_MARKET_SUMMARY"
 				maxWidth = 465
-				maxHeight = 60
+				maxHeight = 80
 				format = center
 			}
 		}
@@ -209,7 +357,7 @@ guiTypes = {
 			name = "diplo_reply"
 			position = { x = 110 y = 505 }
 			font = "hoi_24header"
-			text = "ROSHEN_MOCKUP_AI_REPLY"
+			text = "[GetRoshenMockupAiReply]"
 			maxWidth = 315
 			maxHeight = 40
 			format = center
@@ -245,6 +393,254 @@ guiTypes = {
 			Orientation = "LOWER_LEFT"
 			buttonText = "ROSHEN_MOCKUP_DECLINE"
 			clicksound = click_close
+		}
+	}
+
+	# 3. Popup Model Selector Window (vanilla GFX_lendlease_small_bg rectangular cards)
+	containerWindowType = {
+		name = "roshen_trade_selector_popup"
+		position = { x = 275 y = -260 }
+		size = { width = 366 height = 520 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "selector_title"
+			position = { x = 16 y = 14 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_SELECTOR_TITLE"
+			maxWidth = 300
+			maxHeight = 24
+			format = left
+		}
+
+		buttonType = {
+			name = "selector_close_btn"
+			position = { x = 328 y = 10 }
+			quadTextureSprite = "GFX_closebutton_small_2"
+			clicksound = click_close
+		}
+
+		# Card 1: Infantry Equipment I
+		buttonType = {
+			name = "pick_inf_1"
+			position = { x = 14 y = 48 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_inf_1_icon"
+			spriteType = "GFX_infantry_weapons_medium"
+			position = { x = 104 y = 96 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		instantTextboxType = {
+			name = "pick_inf_1_name"
+			position = { x = 22 y = 52 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_INF_1"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_inf_1_desc"
+			position = { x = 196 y = 62 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_INF_1_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Card 2: Infantry Equipment II
+		buttonType = {
+			name = "pick_inf_2"
+			position = { x = 14 y = 124 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_inf_2_icon"
+			spriteType = "GFX_improved_infantry_weapons_medium"
+			position = { x = 104 y = 172 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		instantTextboxType = {
+			name = "pick_inf_2_name"
+			position = { x = 22 y = 128 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_INF_2"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_inf_2_desc"
+			position = { x = 196 y = 138 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_INF_2_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Card 3: Artillery I
+		buttonType = {
+			name = "pick_art_1"
+			position = { x = 14 y = 200 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_art_1_icon"
+			spriteType = "GFX_gw_artillery_medium"
+			position = { x = 104 y = 248 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		instantTextboxType = {
+			name = "pick_art_1_name"
+			position = { x = 22 y = 204 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_ART_1"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_art_1_desc"
+			position = { x = 196 y = 214 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_ART_1_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Card 4: Light Tank I
+		buttonType = {
+			name = "pick_tank_1"
+			position = { x = 14 y = 276 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_tank_1_icon"
+			spriteType = "GFX_gwtank_medium"
+			position = { x = 104 y = 324 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.8
+		}
+		instantTextboxType = {
+			name = "pick_tank_1_name"
+			position = { x = 22 y = 280 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_TANK_1"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_tank_1_desc"
+			position = { x = 196 y = 290 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_TANK_1_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Card 5: Fuel
+		buttonType = {
+			name = "pick_fuel"
+			position = { x = 14 y = 352 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_fuel_icon"
+			spriteType = "GFX_topbar_fuel_bar"
+			position = { x = 104 y = 400 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.9
+		}
+		instantTextboxType = {
+			name = "pick_fuel_name"
+			position = { x = 22 y = 356 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_FUEL"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_fuel_desc"
+			position = { x = 196 y = 366 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_FUEL_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Card 6: Civilian Factory
+		buttonType = {
+			name = "pick_civ"
+			position = { x = 14 y = 428 }
+			quadTextureSprite = "GFX_lendlease_small_bg"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "pick_civ_icon"
+			spriteType = "GFX_add_prod_naval_line"
+			position = { x = 104 y = 476 }
+			centerposition = yes
+			alwaystransparent = yes
+			scale = 0.9
+		}
+		instantTextboxType = {
+			name = "pick_civ_name"
+			position = { x = 22 y = 432 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_ITEM_CIV"
+			maxWidth = 165
+			maxHeight = 28
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "pick_civ_desc"
+			position = { x = 196 y = 442 }
+			font = "hoi_16mbs"
+			text = "ROSHEN_CARD_CIV_DESC"
+			maxWidth = 148
+			maxHeight = 44
+			format = center
+			alwaystransparent = yes
 		}
 	}
 }

@@ -12,12 +12,12 @@ scripted_gui = {
 		effects = {
 			roshen_trade_alert_btn_click = {
 				if = {
-					limit = {
-						has_country_flag = roshen_trade_mockup_open
-					}
+					limit = { has_country_flag = roshen_trade_mockup_open }
 					clr_country_flag = roshen_trade_mockup_open
+					clr_country_flag = roshen_selector_open
 				}
 				else = {
+					roshen_init_mockup_deal = yes
 					set_country_flag = roshen_trade_mockup_open
 				}
 			}
@@ -33,14 +33,129 @@ scripted_gui = {
 			has_country_flag = roshen_trade_mockup_open
 		}
 
+		triggers = {
+			icon_inf_1_visible = { check_variable = { roshen_mockup_item = 1 } }
+			icon_inf_2_visible = { check_variable = { roshen_mockup_item = 2 } }
+			icon_art_1_visible = { check_variable = { roshen_mockup_item = 3 } }
+			icon_tank_1_visible = { check_variable = { roshen_mockup_item = 4 } }
+			icon_fuel_visible = { check_variable = { roshen_mockup_item = 5 } }
+			icon_civ_visible = { check_variable = { roshen_mockup_item = 6 } }
+		}
+
+		properties = {
+			accept_icon = {
+				frame = roshen_mockup_accept_frame
+			}
+		}
+
 		effects = {
+			infantry_button_click = { set_country_flag = roshen_selector_open }
+			armor_button_click = { set_country_flag = roshen_selector_open }
+			air_button_click = { set_country_flag = roshen_selector_open }
+			naval_button_click = { set_country_flag = roshen_selector_open }
+			card_select_btn_click = { set_country_flag = roshen_selector_open }
+			btn_open_list_click = { set_country_flag = roshen_selector_open }
+
+			btn_clear_all_click = {
+				roshen_reset_mockup_deal = yes
+			}
+			btn_term_once_click = {
+				set_variable = { roshen_mockup_term = 1 }
+				roshen_recalc_mockup_deal = yes
+			}
+			btn_term_weekly_click = {
+				add_to_variable = { roshen_mockup_term = 1 }
+				if = {
+					limit = {
+						OR = {
+							check_variable = { roshen_mockup_term < 2 }
+							check_variable = { roshen_mockup_term > 4 }
+						}
+					}
+					set_variable = { roshen_mockup_term = 2 }
+				}
+				roshen_recalc_mockup_deal = yes
+			}
+			btn_qty_sub_click = {
+				if = {
+					limit = { check_variable = { roshen_mockup_qty > 1 } }
+					subtract_from_variable = { roshen_mockup_qty = 1 }
+				}
+				roshen_recalc_mockup_deal = yes
+			}
+			btn_qty_add_click = {
+				if = {
+					limit = { check_variable = { roshen_mockup_qty < 10 } }
+					add_to_variable = { roshen_mockup_qty = 1 }
+				}
+				roshen_recalc_mockup_deal = yes
+			}
+			btn_offer_sub_click = {
+				subtract_from_variable = { roshen_mockup_offer = 5 }
+				if = {
+					limit = { check_variable = { roshen_mockup_offer < 5 } }
+					set_variable = { roshen_mockup_offer = 5 }
+				}
+				roshen_recalc_mockup_deal = yes
+			}
+			btn_offer_add_click = {
+				add_to_variable = { roshen_mockup_offer = 5 }
+				roshen_recalc_mockup_deal = yes
+			}
 			send_button_click = {
 				clr_country_flag = roshen_trade_mockup_open
+				clr_country_flag = roshen_selector_open
 				clr_country_flag = roshen_incoming_offer_pending
 			}
 			cancel_button_click = {
 				clr_country_flag = roshen_trade_mockup_open
+				clr_country_flag = roshen_selector_open
 				clr_country_flag = roshen_incoming_offer_pending
+			}
+		}
+	}
+
+	roshen_trade_selector_popup_gui = {
+		context_type = player_context
+		window_name = "roshen_trade_selector_popup"
+
+		visible = {
+			is_ai = no
+			has_country_flag = roshen_trade_mockup_open
+			has_country_flag = roshen_selector_open
+		}
+
+		effects = {
+			selector_close_btn_click = { clr_country_flag = roshen_selector_open }
+			pick_inf_1_click = {
+				set_variable = { roshen_mockup_item = 1 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
+			}
+			pick_inf_2_click = {
+				set_variable = { roshen_mockup_item = 2 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
+			}
+			pick_art_1_click = {
+				set_variable = { roshen_mockup_item = 3 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
+			}
+			pick_tank_1_click = {
+				set_variable = { roshen_mockup_item = 4 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
+			}
+			pick_fuel_click = {
+				set_variable = { roshen_mockup_item = 5 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
+			}
+			pick_civ_click = {
+				set_variable = { roshen_mockup_item = 6 }
+				clr_country_flag = roshen_selector_open
+				roshen_recalc_mockup_deal = yes
 			}
 		}
 	}

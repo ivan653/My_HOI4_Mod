@@ -1,4 +1,4 @@
-capital = 46
+capital = 30
 oob = "HLS_1936"
 
 set_research_slots = 3

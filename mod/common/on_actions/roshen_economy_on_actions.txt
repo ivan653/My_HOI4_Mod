@@ -6,6 +6,9 @@ on_actions = {
 				add_dynamic_modifier = {
 					modifier = roshen_economy_deficit_modifier
 				}
+				add_dynamic_modifier = {
+					modifier = roshen_tax_rate_modifier
+				}
 			}
 		}
 	}
@@ -13,6 +16,13 @@ on_actions = {
 	on_weekly = {
 		effect = {
 			roshen_weekly_tick = yes
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			ROOT = { roshen_recalculate_economy = yes }
+			FROM = { roshen_recalculate_economy = yes }
 		}
 	}
 }

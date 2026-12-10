@@ -1,0 +1,22 @@
+state = {
+	id = 566
+	name = "STATE_566"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		coal = 25
+	}
+	history = {
+		owner = OTN
+		add_core_of = OTN
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3814
+	}
+	local_supplies = 0.0
+}

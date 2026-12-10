@@ -1,0 +1,22 @@
+state = {
+	id = 567
+	name = "STATE_567"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		tungsten = 47
+	}
+	history = {
+		owner = TRH
+		add_core_of = TRH
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		1021
+	}
+	local_supplies = 0.0
+}

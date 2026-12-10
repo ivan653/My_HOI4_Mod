@@ -1,8 +1,9 @@
 ﻿l_english:
  roshen_economy_category:0 "Roshen Chocolate Economy"
- roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nWeekly Income: §G+[?roshen_weekly_income|1]§! (Base + Civilian Factories)\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nTotal Weekly Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
+ roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§! (Pop: [?roshen_total_pop|0])\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + §G2.0§!\nTotal Weekly Income: §G+[?roshen_weekly_income|1]§!\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nTotal Weekly Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
 
  roshen_economy_deficit_modifier:0 "Roshen Chocolate Deficit"
+ roshen_tax_rate_modifier:0 "Roshen Population Tax Policy"
 
  roshen_emergency_levy:0 "Emergency Roshen Levy"
  roshen_emergency_levy_desc:0 "Collect an emergency confectionery tax from local merchants and warehouses to replenish the state treasury."
@@ -19,7 +20,26 @@
  roshen_cost_60_tt:0 "Requires at least §Y60§! Roshen Chocolates."
 
  ROSHEN_TOPBAR_VALUE:0 "[?roshen_chocolates|0]"
- ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nWeekly Income: §G+[?roshen_weekly_income|1]§!\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nUsed to maintain battalions, field low-manpower mercenary units, and fund economic investments."
+ ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§!\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nArmy Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\n§GClick to open Tax & Economy Policy window.§!"
+
+ ROSHEN_TAX_WIN_TITLE:0 "Roshen Tax & Economy"
+ ROSHEN_TAX_STATS_TEXT:0 "Controlled Population: §Y[?roshen_total_pop|0]§!\nCitizen Weekly Earnings (10 pop = 1 Roshen): §Y[?roshen_pop_earnings|1]§!\nWeekly Tax Revenue: §G+[?roshen_tax_income|1]§! Roshen\nIndustry + Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nArmy & Mercenary Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§! Roshen"
+ ROSHEN_TAX_RATE_HEADER:0 "Citizen Income Tax Rate: §Y[?roshen_tax_rate|0]%§!"
+ ROSHEN_TAX_SUB_5_TT:0 "Decrease tax rate by §G5%§!"
+ ROSHEN_TAX_ADD_5_TT:0 "Increase tax rate by §R5%§!"
+ ROSHEN_TAX_SET_0:0 "Set tax rate to §G0%§!"
+ ROSHEN_TAX_SET_10:0 "Set tax rate to §G10%§!"
+ ROSHEN_TAX_SET_20:0 "Set tax rate to §Y20%§! (Base)"
+ ROSHEN_TAX_SET_30:0 "Set tax rate to §Y30%§!"
+ ROSHEN_TAX_SET_40:0 "Set tax rate to §Y40%§!"
+ ROSHEN_TAX_SET_50:0 "Set tax rate to §R50%§!"
+ ROSHEN_TAX_SET_60:0 "Set tax rate to §R60%§!"
+ ROSHEN_TAX_SET_70:0 "Set tax rate to §R70%§!"
+ ROSHEN_TAX_SET_80:0 "Set tax rate to §R80%§!"
+ ROSHEN_TAX_SET_90:0 "Set tax rate to §R90%§!"
+ ROSHEN_TAX_SET_100:0 "Set tax rate to §R100%§!"
+ ROSHEN_TAX_MODIFIERS_TEXT:0 "Tax Policy Effects (neutral at 20%):\nStability: §Y[?roshen_tax_stab_disp|+1]%§!   |   War Support: §Y[?roshen_tax_ws_disp|+1]%§!"
+ ROSHEN_TAX_RESET_BTN:0 "Base (20%)"
 
  mercenary_infantry:0 "Mercenary Infantry (§R0.60§! Roshen/w)"
  infantry:0 "Infantry (§R0.15§! Roshen/w)"

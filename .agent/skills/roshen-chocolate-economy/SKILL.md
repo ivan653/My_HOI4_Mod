@@ -1,0 +1,50 @@
+---
+name: roshen-chocolate-economy
+description: Architecture, formulas, UI components, and modding rules for the Roshen Chocolate Economy (currency, population income tax slider, battalion upkeep, deficit penalties, and chocolate trade/treaty systems).
+---
+
+# Roshen Chocolate Economy — Workspace Skill
+
+This skill documents the **Roshen Chocolate Economy** in `mod/`, including population taxes, industry income, battalion upkeep, custom Scripted GUI windows, and HOI4 scripting rules specific to this system.
+
+## Core Files
+- **Scripted Effects:** `mod/common/scripted_effects/roshen_economy_effects.txt` (`roshen_init_economy`, `roshen_recalculate_economy`, `roshen_weekly_tick`)
+- **On Actions:** `mod/common/on_actions/roshen_economy_on_actions.txt` (`on_startup`, `on_weekly`, `on_state_control_changed`)
+- **Dynamic Modifiers:** `mod/common/dynamic_modifiers/roshen_economy_modifiers.txt` (`roshen_economy_deficit_modifier`, `roshen_tax_rate_modifier`)
+- **Topbar & Tax Slider GUI:** `mod/interface/roshen_economy_topbar.gui`, `mod/interface/roshen_economy.gfx`, `mod/common/scripted_guis/roshen_economy_scripted_gui.txt`
+- **Economy Decisions:** `mod/common/decisions/roshen_economy_decisions.txt`, `mod/common/decisions/categories/roshen_economy_categories.txt`
+- **Trade & Treaties Demo:** `mod/common/decisions/roshen_trade_demo_decisions.txt`, `mod/common/scripted_effects/roshen_trade_demo_effects.txt`, `mod/common/decisions/categories/roshen_trade_demo_categories.txt`
+- **Trade Offer UI Mockup:** `mod/interface/roshen_trade_mockup.gui`, `mod/common/scripted_guis/roshen_trade_mockup_scripted_gui.txt`, `mod/common/scripted_effects/roshen_trade_mockup_effects.txt`, `mod/common/scripted_localisation/roshen_trade_mockup_loc.txt`
+- **Localisation (UTF-8 with BOM):** `mod/localisation/english/roshen_economy_l_english.yml`, `roshen_trade_demo_l_english.yml`, `roshen_trade_mockup_l_english.yml`
+
+## Economic Formulas
+
+### 1. Population Income Tax
+- Every **10 controlled citizens** earn **1 Roshen Chocolate / week** (`roshen_pop_earnings = sum(state_population / 10)` across `every_controlled_state`).
+- Tax rate variable: `roshen_tax_rate` (default `20`, range `0..100`, adjustable in steps of `5%` or `10%` via the custom slider UI).
+- Weekly tax revenue: `roshen_tax_income = roshen_pop_earnings * roshen_tax_rate / 100`.
+- Dynamic modifier (`roshen_tax_rate_modifier`, neutral at `20%`):
+  - `stability_factor = (20 - roshen_tax_rate) * 0.005` (`+10%` at `0%` tax, `0%` at `20%`, `-40%` at `100%`).
+  - `war_support_factor = (20 - roshen_tax_rate) * 0.0025` (`+5%` at `0%` tax, `0%` at `20%`, `-20%` at `100%`).
+- Recalculated automatically on `on_startup`, `on_weekly`, `on_state_control_changed`, and whenever the player moves the tax slider.
+
+### 2. Industry & Base Income
+- Base state income: `2.0` Roshen/week.
+- Civilian factory income: `roshen_civ_income = num_of_civilian_factories * 1.5`.
+- Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income`.
+
+### 3. Battalion Upkeep & Deficit
+- **Regular battalions:** `0.15` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`).
+- **Mercenary battalions (`mercenary_infantry`):** `0.60` Roshen/week per battalion.
+- **Deficit (`roshen_chocolates < 0`):** Sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`).
+
+## Custom Tax Slider UI
+- Clicking the Roshen Chocolate balance in the topbar (`roshen_topbar_btn`) toggles `roshen_tax_window_open`.
+- The slider uses vanilla `GFX_slider_202` (202px track) + `GFX_scroll_drager` moved dynamically via `properties = { tax_slider_handle = { x = roshen_tax_slider_x } }` where `roshen_tax_slider_x = roshen_tax_rate * 2`.
+- Supports `-5%` / `+5%` buttons (`GFX_zoom_out` / `GFX_zoom_in`), 11 clickable 10% zones along the track (`0%..100%`), quick presets (`0%, 20%, 50%, 80%, 100%`), and `Base (20%)` reset.
+
+## Critical HOI4 Scripting Rules for This System
+1. **NEVER use `>=` or `<=` in `check_variable`:** Clausewitz fails to parse them and breaks brace-matching for the rest of the file. Always use `check_variable = { var = X value = Y compare = greater_than_or_equals }` (or `less_than_or_equals`).
+2. **Always write `.yml` localisation in UTF-8 with BOM (`utf-8-sig`).**
+3. **Equipment transfers:** Prefer `add_equipment_to_stockpile` (`amount = -N` on seller, `amount = N producer = FROM` on buyer) for instant guaranteed transfers. Note that DLC Tank/Plane Designer custom variants cannot be enumerated in Scripted GUI (only base types/chassis).
+4. **Console testing:** Close any selected state window before running `eval_effect`, or wrap with an explicit country tag (e.g., `eval_effect STR = { set_variable = { roshen_chocolates = 500 } }`).

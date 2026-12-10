@@ -1,11 +1,14 @@
 state = {
-	id = 202
-	name = "STATE_202"
-	state_category = pastoral
-	manpower = 10
+	id = 575
+	name = "STATE_575"
+	state_category = mine_site
+	manpower = 120
+	resources = {
+		chromium = 31
+	}
 	history = {
-		owner = TRH
-		add_core_of = TRH
+		owner = SDL
+		add_core_of = SDL
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +16,7 @@ state = {
 		}
 	}
 	provinces = {
-		1021
+		3820
 	}
 	local_supplies = 0.0
 }
