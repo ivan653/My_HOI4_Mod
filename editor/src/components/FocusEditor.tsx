@@ -143,8 +143,12 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
 
   const addNewFocus = () => {
     if (!currentTree) return;
-    const baseNum = currentTree.focuses.length + 1;
-    const newId = `${currentTree.id}_focus_${baseNum}`;
+    const existingIds = new Set(currentTree.focuses.map((f) => f.id));
+    let n = currentTree.focuses.length + 1;
+    while (existingIds.has(`${currentTree.id}_focus_${n}`)) {
+      n++;
+    }
+    const newId = `${currentTree.id}_focus_${n}`;
     const newFocus: FocusNodeData = {
       id: newId,
       icon: 'GFX_goal_generic_construct_civ_factory',
@@ -172,7 +176,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         op: '=',
         children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
       },
-      locName: `Новий фокус ${baseNum}`,
+      locName: `Новий фокус ${n}`,
       locDesc: '',
     };
     updateCurrentTree((tree) => ({ ...tree, focuses: [...tree.focuses, newFocus] }));
@@ -577,7 +581,19 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                       const idToRemove = selectedFocus.id;
                       updateCurrentTree((t) => ({
                         ...t,
-                        focuses: t.focuses.filter((f) => f.id !== idToRemove),
+                        focuses: t.focuses
+                          .filter((f) => f.id !== idToRemove)
+                          .map((f) => ({
+                            ...f,
+                            relative_position_id:
+                              f.relative_position_id === idToRemove ? '' : f.relative_position_id,
+                            prerequisites: (f.prerequisites || [])
+                              .map((g) => g.filter((pid) => pid !== idToRemove))
+                              .filter((g) => g.length > 0),
+                            mutually_exclusive: (f.mutually_exclusive || []).filter(
+                              (mid) => mid !== idToRemove
+                            ),
+                          })),
                       }));
                       setSelectedId(null);
                     }}
