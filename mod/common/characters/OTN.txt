@@ -10,11 +10,17 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = oligarchism
+			ideology = liberalism
 			desc = OTN_character_1_desc
 			traits = { }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = OTN_character_1_advisor
+			cost = 150
+			traits = { silent_workhorse }
 		}
 	}
 }

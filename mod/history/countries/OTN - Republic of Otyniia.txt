@@ -8,6 +8,8 @@ set_war_support = 0.30
 set_technology = {
 	infantry_weapons = 1
 }
+recruit_character = OTN_character_1
+
 
 set_politics = {
 	ruling_party = democratic
