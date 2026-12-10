@@ -56,6 +56,32 @@ ROAD_SPECS = [
 ]
 
 
+def make_gravel_texture(photo_path: Path, tw: int = 128, th: int = 256, gain: float = 0.82,
+                        soil_rgb: tuple[int, int, int] = (58, 52, 44)) -> Image.Image:
+    """Seamless-tiling gravel road texture from a real photo (1:2 aspect so gravel is not stretched along the road).
+    Center 80% (u 0.1..0.9) is the road surface; outer 10% strips are darkened verge for the skirts."""
+    im = Image.open(photo_path).convert("RGB")
+    cw = im.height * tw // th
+    left = (im.width - cw) // 2
+    im = im.crop((left, 0, left + cw, im.height)).resize((tw, th), Image.Resampling.LANCZOS)
+    a = np.asarray(im, dtype=np.float32)
+
+    wy = 0.5 - 0.5 * np.cos(np.linspace(0, 2 * np.pi, th, endpoint=False))
+    wx = 0.5 - 0.5 * np.cos(np.linspace(0, 2 * np.pi, tw, endpoint=False))
+    mask = (wy[:, None] * wx[None, :])[..., None]
+    rolled = np.roll(a, (th // 2, tw // 2), axis=(0, 1))
+    tile = (a * mask + rolled * (1.0 - mask)) * gain
+
+    soil = np.array(soil_rgb, dtype=np.float32)
+    u = (np.arange(tw) + 0.5) / tw
+    d_edge = np.minimum(u, 1.0 - u)
+    edge = np.where(d_edge < 0.1, 0.35 + 0.5 * np.clip((0.1 - d_edge) / 0.1, 0, 1), 0.0)[None, :, None]
+    tile = tile * (1.0 - edge) + soil * edge
+
+    out = np.dstack([np.clip(tile, 0, 255).astype(np.uint8), np.full((th, tw), 255, np.uint8)])
+    return Image.fromarray(out, mode="RGBA")
+
+
 def make_road_textures(out_dir: Path, kind: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     tw, th = 64, 64
@@ -70,14 +96,29 @@ def make_road_textures(out_dir: Path, kind: str) -> None:
         d.rectangle([30, 8, 33, 28], fill=(225, 228, 232, 255))
         d.rectangle([30, 40, 33, 59], fill=(225, 228, 232, 255))
     elif kind == "tertiary":
-        d.rectangle([0, 0, tw - 1, th - 1], fill=(34, 36, 40, 255))
-        d.rectangle([7, 0, tw - 8, th - 1], fill=(88, 92, 98, 255))
+        photo_path = PROJECT_DIR / "tools" / "textures" / "asphalt_road.jpg"
+        if photo_path.exists():
+            diff = make_gravel_texture(photo_path, 128, 208, gain=0.78, soil_rgb=(30, 32, 34))
+            tw, th = diff.size
+        else:
+            d.rectangle([0, 0, tw - 1, th - 1], fill=(34, 36, 40, 255))
+            d.rectangle([7, 0, tw - 8, th - 1], fill=(88, 92, 98, 255))
     elif kind == "unclassified":
-        d.rectangle([0, 0, tw - 1, th - 1], fill=(56, 50, 42, 255))
-        d.rectangle([8, 0, tw - 9, th - 1], fill=(138, 126, 106, 255))
-    else:  # residential
-        d.rectangle([0, 0, tw - 1, th - 1], fill=(42, 44, 48, 255))
-        d.rectangle([8, 0, tw - 9, th - 1], fill=(104, 106, 112, 255))
+        photo_path = PROJECT_DIR / "tools" / "textures" / "gravel_road.jpg"
+        if photo_path.exists():
+            diff = make_gravel_texture(photo_path, 128, 256)
+            tw, th = diff.size
+        else:
+            d.rectangle([0, 0, tw - 1, th - 1], fill=(56, 50, 42, 255))
+            d.rectangle([8, 0, tw - 9, th - 1], fill=(138, 126, 106, 255))
+    else:  # residential: same gravel photo texture as unclassified (taller tile since the strip is narrower)
+        photo_path = PROJECT_DIR / "tools" / "textures" / "gravel_road.jpg"
+        if photo_path.exists():
+            diff = make_gravel_texture(photo_path, 128, 400)
+            tw, th = diff.size
+        else:
+            d.rectangle([0, 0, tw - 1, th - 1], fill=(42, 44, 48, 255))
+            d.rectangle([8, 0, tw - 9, th - 1], fill=(104, 106, 112, 255))
 
     # Flat normal and completely matte specular (R=G=B=0, A=0 -> zero glare)
     norm = Image.new("RGBA", (tw, th), (128, 128, 255, 255))

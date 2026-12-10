@@ -1,0 +1,250 @@
+guiTypes = {
+	# 1. Floating Alert Icon under the topbar (mimics vanilla incoming diplomatic request)
+	containerWindowType = {
+		name = "roshen_trade_alert_container"
+		position = { x = 1030 y = 38 }
+		size = { width = 43 height = 38 }
+		Orientation = UPPER_LEFT
+		clipping = no
+
+		buttonType = {
+			name = "roshen_trade_alert_btn"
+			quadTextureSprite = "GFX_global_diplorequest_icons"
+			position = { x = 0 y = 0 }
+			frame = 1
+			pdx_tooltip = "ROSHEN_MOCKUP_ALERT_TT"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "roshen_trade_alert_glow"
+			spriteType = "GFX_yellow_alert_glow"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "roshen_trade_alert_choco_badge"
+			spriteType = "GFX_roshen_chocolate_icon"
+			position = { x = 10 y = 24 }
+			scale = 0.65
+			alwaystransparent = yes
+		}
+	}
+
+	# 2. Vanilla-style Incoming Offer / Deal Configuration Window (Non-functional Mockup)
+	containerWindowType = {
+		name = "roshen_trade_mockup_window"
+		position = { x = -263 y = -306 }
+		size = { width = 527 height = 612 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_diplo_action_lend_lease_bg"
+		}
+
+		instantTextboxType = {
+			name = "title"
+			position = { x = 0 y = 28 }
+			font = "hoi_24header"
+			text = "ROSHEN_MOCKUP_TITLE"
+			maxWidth = 527
+			maxHeight = 28
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "subtitle"
+			position = { x = 20 y = 78 }
+			font = "hoi_18mbs"
+			text = "ROSHEN_MOCKUP_SUBTITLE"
+			maxWidth = 487
+			maxHeight = 24
+			format = center
+		}
+
+		# Vanilla-style category icons row
+		buttonType = {
+			name = "infantry_button"
+			position = { x = 86 y = 128 }
+			quadTextureSprite = "GFX_add_prod_inf_art_line"
+			clicksound = click_default
+			frame = 1
+			pdx_tooltip = "ROSHEN_MOCKUP_CAT_INF_TT"
+		}
+
+		buttonType = {
+			name = "armor_button"
+			position = { x = 167 y = 128 }
+			quadTextureSprite = "GFX_add_prod_armour_line"
+			clicksound = click_default
+			frame = 1
+			pdx_tooltip = "ROSHEN_MOCKUP_CAT_RES_TT"
+		}
+
+		buttonType = {
+			name = "air_button"
+			position = { x = 248 y = 128 }
+			quadTextureSprite = "GFX_add_prod_aircraft_line"
+			clicksound = click_default
+			frame = 1
+			pdx_tooltip = "ROSHEN_MOCKUP_CAT_IND_TT"
+		}
+
+		buttonType = {
+			name = "naval_button"
+			position = { x = 329 y = 128 }
+			quadTextureSprite = "GFX_add_prod_naval_line"
+			clicksound = click_default
+			frame = 1
+			pdx_tooltip = "ROSHEN_MOCKUP_CAT_CONV_TT"
+		}
+
+		buttonType = {
+			name = "btn_clear_all"
+			position = { x = 410 y = 135 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			Orientation = "UPPER_LEFT"
+			buttonText = "ROSHEN_MOCKUP_CLEAR"
+		}
+
+		# Center inner panel with border (matches vanilla lend_leases_window)
+		containerWindowType = {
+			name = "offer_items_panel"
+			position = { x = 12 y = 175 }
+			size = { width = 503 height = 312 }
+			margin = { top = 15 bottom = 15 right = 10 left = 10 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_window2_1b_border"
+			}
+
+			# Mockup Row 1: Infantry Equipment
+			instantTextboxType = {
+				name = "row_1_label"
+				position = { x = 16 y = 20 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_1"
+				maxWidth = 310
+				maxHeight = 26
+				format = left
+			}
+			instantTextboxType = {
+				name = "row_1_price"
+				position = { x = 330 y = 20 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_1_PRICE"
+				maxWidth = 150
+				maxHeight = 26
+				format = right
+			}
+
+			# Mockup Row 2: Steel Resource Contract
+			instantTextboxType = {
+				name = "row_2_label"
+				position = { x = 16 y = 80 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_2"
+				maxWidth = 310
+				maxHeight = 26
+				format = left
+			}
+			instantTextboxType = {
+				name = "row_2_price"
+				position = { x = 330 y = 80 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_2_PRICE"
+				maxWidth = 150
+				maxHeight = 26
+				format = right
+			}
+
+			# Mockup Row 3: Civilian Factory Lease
+			instantTextboxType = {
+				name = "row_3_label"
+				position = { x = 16 y = 140 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_3"
+				maxWidth = 310
+				maxHeight = 26
+				format = left
+			}
+			instantTextboxType = {
+				name = "row_3_price"
+				position = { x = 330 y = 140 }
+				font = "hoi_18mbs"
+				text = "ROSHEN_MOCKUP_ROW_3_PRICE"
+				maxWidth = 150
+				maxHeight = 26
+				format = right
+			}
+
+			# Mockup Notice
+			instantTextboxType = {
+				name = "mockup_note"
+				position = { x = 16 y = 220 }
+				font = "hoi_16mbs"
+				text = "ROSHEN_MOCKUP_NOTE"
+				maxWidth = 465
+				maxHeight = 60
+				format = center
+			}
+		}
+
+		# Vanilla AI response bar
+		iconType = {
+			name = "diplo_response_bg"
+			position = { x = 30 y = 500 }
+			quadTextureSprite = "GFX_diplo_response_bg"
+			pdx_tooltip = "ROSHEN_MOCKUP_AI_TT"
+		}
+
+		instantTextBoxType = {
+			name = "diplo_reply"
+			position = { x = 110 y = 505 }
+			font = "hoi_24header"
+			text = "ROSHEN_MOCKUP_AI_REPLY"
+			maxWidth = 315
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "accept_icon"
+			position = { x = 425 y = 510 }
+			spriteType = "GFX_accept_decline_icon"
+			frame = 2
+			alwaystransparent = yes
+		}
+
+		# Bottom Accept / Decline buttons
+		buttonType = {
+			name = "send_button"
+			position = { x = 350 y = -60 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			Orientation = "LOWER_LEFT"
+			buttonText = "ROSHEN_MOCKUP_ACCEPT"
+			clicksound = click_send
+			shortcut = "RETURN"
+		}
+
+		buttonType = {
+			name = "cancel_button"
+			position = { x = 70 y = -60 }
+			shortcut = "ESCAPE"
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			Orientation = "LOWER_LEFT"
+			buttonText = "ROSHEN_MOCKUP_DECLINE"
+			clicksound = click_close
+		}
+	}
+}

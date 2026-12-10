@@ -1,0 +1,47 @@
+scripted_gui = {
+	roshen_trade_alert_gui = {
+		context_type = player_context
+		window_name = "roshen_trade_alert_container"
+		parent_window_token = top_bar
+
+		visible = {
+			is_ai = no
+			has_country_flag = roshen_incoming_offer_pending
+		}
+
+		effects = {
+			roshen_trade_alert_btn_click = {
+				if = {
+					limit = {
+						has_country_flag = roshen_trade_mockup_open
+					}
+					clr_country_flag = roshen_trade_mockup_open
+				}
+				else = {
+					set_country_flag = roshen_trade_mockup_open
+				}
+			}
+		}
+	}
+
+	roshen_trade_mockup_gui = {
+		context_type = player_context
+		window_name = "roshen_trade_mockup_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = roshen_trade_mockup_open
+		}
+
+		effects = {
+			send_button_click = {
+				clr_country_flag = roshen_trade_mockup_open
+				clr_country_flag = roshen_incoming_offer_pending
+			}
+			cancel_button_click = {
+				clr_country_flag = roshen_trade_mockup_open
+				clr_country_flag = roshen_incoming_offer_pending
+			}
+		}
+	}
+}
