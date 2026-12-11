@@ -102,6 +102,44 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
                     Увійти в GitHub (через браузер)
                   </button>
                 )}
+                {(status.lastError.includes('unmerged') ||
+                  status.lastError.includes('conflict') ||
+                  status.lastError.includes('CONFLICT') ||
+                  status.branch === 'HEAD') && (
+                  <div className="flex gap-1 pt-1">
+                    <button
+                      disabled={busy}
+                      onClick={async () => {
+                        if (!confirm('Скинути локальні конфліктні зміни та взяти версію з GitHub?')) return;
+                        setBusy(true);
+                        try {
+                          setStatus(await api.resolveGit('reset_to_remote'));
+                          onPulled?.();
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                      className="flex-1 rounded bg-sky-500/20 py-1 text-[10px] font-semibold text-sky-200 hover:bg-sky-500/30"
+                    >
+                      Взяти з GitHub
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={async () => {
+                        setBusy(true);
+                        try {
+                          setStatus(await api.resolveGit('keep_mine'));
+                          onPulled?.();
+                        } finally {
+                          setBusy(false);
+                        }
+                      }}
+                      className="flex-1 rounded bg-amber-500/20 py-1 text-[10px] font-semibold text-amber-200 hover:bg-amber-500/30"
+                    >
+                      Залишити мої
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 

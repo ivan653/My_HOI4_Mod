@@ -165,6 +165,8 @@ export const api = {
   syncGit: (message?: string) =>
     request<GitStatus>('/api/git/sync', { method: 'POST', body: JSON.stringify({ message }) }),
   loginGit: () => request<GitStatus>('/api/git/login', { method: 'POST' }),
+  resolveGit: (mode: 'reset_to_remote' | 'keep_mine') =>
+    request<GitStatus>('/api/git/resolve', { method: 'POST', body: JSON.stringify({ mode }) }),
   setGitAutoSync: (enabled: boolean) =>
     request<{ autoSyncEnabled: boolean }>('/api/git/auto-sync', {
       method: 'POST',

@@ -211,6 +211,55 @@ export async function loginGitInteractive() {
   return getGitStatus();
 }
 
+export async function resolveGitConflict(mode = 'reset_to_remote') {
+  state.syncing = true;
+  state.lastError = null;
+  try {
+    try {
+      await runGitAsync(['rebase', '--abort']);
+    } catch {
+      // not in rebase
+    }
+    try {
+      await runGitAsync(['merge', '--abort']);
+    } catch {
+      // not in merge
+    }
+    try {
+      await runGitAsync(['checkout', 'main']);
+    } catch {
+      // already on main or other branch
+    }
+
+    if (mode === 'keep_mine') {
+      await runGitAsync(['add', 'mod/', '.gitignore']);
+      const porcelain = await runGitAsync(['status', '--porcelain', 'mod/', '.gitignore']);
+      if (porcelain) {
+        await runGitAsync(['commit', '-m', 'Mod Studio: збереження локальних змін']);
+      }
+      await runGitAsync(['fetch', 'origin']);
+      try {
+        await runGitAsync(['merge', '-X', 'ours', '--no-edit', 'origin/main']);
+      } catch {
+        // ignore if already up to date
+      }
+      await runGitAsync(['push', '-u', 'origin', 'main']);
+      state.lastMessage = 'Конфлікт вирішено (залишено ваші зміни)!';
+    } else {
+      await runGitAsync(['fetch', 'origin']);
+      await runGitAsync(['reset', '--hard', 'origin/main']);
+      await runGitAsync(['clean', '-fd', 'mod/']);
+      state.lastMessage = 'Оновлено до останньої версії з GitHub!';
+    }
+    state.lastSyncAt = new Date().toISOString();
+  } catch (err) {
+    state.lastError = err.stderr || err.message || String(err);
+  } finally {
+    state.syncing = false;
+  }
+  return getGitStatus();
+}
+
 export async function pullFromRemote() {
   const st = getGitStatus();
   if (!st.isRepo || !st.remoteUrl) return st;
