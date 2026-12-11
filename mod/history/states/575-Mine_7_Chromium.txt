@@ -2,10 +2,7 @@ state = {
 	id = 575
 	name = "STATE_575"
 	state_category = mine_site
-	manpower = 120
-	resources = {
-		chromium = 31
-	}
+	manpower = 13
 	history = {
 		owner = SDL
 		add_core_of = SDL

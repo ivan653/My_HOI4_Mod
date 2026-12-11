@@ -1,0 +1,193 @@
+STR_init_sra_variables = {
+	set_variable = { sra_west_divisions = 5 }
+	set_variable = { sra_west_arm_clicks = 0 }
+	set_variable = { sra_west_exp = 1 }
+	set_variable = { sra_west_loyalty = 0 }
+
+	set_variable = { sra_east_divisions = 5 }
+	set_variable = { sra_east_arm_clicks = 0 }
+	set_variable = { sra_east_exp = 1 }
+}
+
+STR_ensure_sra_template = {
+	SRA = {
+		if = {
+			limit = { NOT = { has_country_flag = SRA_template_created } }
+			set_country_flag = SRA_template_created
+			division_template = {
+				name = "Strupkiv Reunification Army Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
+}
+
+STR_spawn_sra_unit_west = {
+	if = {
+		limit = { check_variable = { var = STR.sra_west_exp value = 5 compare = greater_than_or_equals } }
+		create_unit = {
+			division = "name = \"SRA West Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_west_exp value = 4 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA West Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_west_exp value = 3 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA West Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_west_exp value = 2 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA West Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else = {
+		create_unit = {
+			division = "name = \"SRA West Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+}
+
+STR_spawn_sra_unit_east = {
+	if = {
+		limit = { check_variable = { var = STR.sra_east_exp value = 5 compare = greater_than_or_equals } }
+		create_unit = {
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_east_exp value = 4 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_east_exp value = 3 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = STR.sra_east_exp value = 2 compare = equals } }
+		create_unit = {
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+	else = {
+		create_unit = {
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+			owner = SRA
+		}
+	}
+}
+
+STR_spawn_sra_west_uprising = {
+	hidden_effect = {
+		if = { limit = { 579 = { is_owned_by = HLS } } 579 = { add_core_of = SRA transfer_state_to = SRA } }
+		if = { limit = { 422 = { is_owned_by = HLS } } 422 = { add_core_of = SRA transfer_state_to = SRA } }
+		STR_ensure_sra_template = yes
+		set_temp_variable = { spawn_count = STR.sra_west_divisions }
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = spawn_count value = 0 compare = greater_than }
+			}
+			subtract_from_temp_variable = { spawn_count = 1 }
+			if = {
+				limit = {
+					579 = { is_owned_by = SRA }
+					422 = { is_owned_by = SRA }
+				}
+				random_list = {
+					50 = { 579 = { STR_spawn_sra_unit_west = yes } }
+					50 = { 422 = { STR_spawn_sra_unit_west = yes } }
+				}
+			}
+			else_if = {
+				limit = { 579 = { is_owned_by = SRA } }
+				579 = { STR_spawn_sra_unit_west = yes }
+			}
+			else_if = {
+				limit = { 422 = { is_owned_by = SRA } }
+				422 = { STR_spawn_sra_unit_west = yes }
+			}
+		}
+		SRA = {
+			if = {
+				limit = {
+					exists = yes
+					country_exists = HLS
+					NOT = { has_war_with = HLS }
+				}
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+STR_spawn_sra_east_uprising = {
+	hidden_effect = {
+		if = { limit = { 580 = { is_owned_by = BDN } } 580 = { add_core_of = SRA transfer_state_to = SRA } }
+		if = { limit = { 462 = { is_owned_by = BDN } } 462 = { add_core_of = SRA transfer_state_to = SRA } }
+		STR_ensure_sra_template = yes
+		set_temp_variable = { spawn_count = STR.sra_east_divisions }
+		while_loop_effect = {
+			limit = {
+				check_variable = { var = spawn_count value = 0 compare = greater_than }
+			}
+			subtract_from_temp_variable = { spawn_count = 1 }
+			if = {
+				limit = {
+					580 = { is_owned_by = SRA }
+					462 = { is_owned_by = SRA }
+				}
+				random_list = {
+					50 = { 580 = { STR_spawn_sra_unit_east = yes } }
+					50 = { 462 = { STR_spawn_sra_unit_east = yes } }
+				}
+			}
+			else_if = {
+				limit = { 580 = { is_owned_by = SRA } }
+				580 = { STR_spawn_sra_unit_east = yes }
+			}
+			else_if = {
+				limit = { 462 = { is_owned_by = SRA } }
+				462 = { STR_spawn_sra_unit_east = yes }
+			}
+		}
+		SRA = {
+			if = {
+				limit = {
+					exists = yes
+					country_exists = BDN
+					NOT = { has_war_with = BDN }
+				}
+				declare_war_on = {
+					target = BDN
+					type = annex_everything
+				}
+			}
+		}
+	}
+}

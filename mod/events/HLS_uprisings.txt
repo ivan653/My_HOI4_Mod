@@ -70,10 +70,27 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_sra_done
 						NOT = { owns_state = 204 }
+						STR = { has_country_flag = STR_sra_support_unlocked }
 					}
 				}
 				set_country_flag = HLS_uprising_sra_done
 				country_event = { id = holoskiv_uprising.5 }
+			}
+		}
+
+		STR = {
+			if = {
+				limit = {
+					has_country_flag = STR_sra_support_unlocked
+					NOT = { has_country_flag = STR_hls_civil_war_event_fired }
+					NOT = { has_country_flag = STR_sra_west_resolved }
+					OR = {
+						579 = { is_owned_by = HLS }
+						422 = { is_owned_by = HLS }
+					}
+				}
+				set_country_flag = STR_hls_civil_war_event_fired
+				country_event = { id = str_sra.10 days = 1 }
 			}
 		}
 

@@ -73,12 +73,12 @@ BIOME_WEIGHT = {
 }
 
 
-def extract_settlement(stem: str) -> str:
+def extract_settlement(stem: str) -> str | None:
     name = stem.split("-", 1)[1] if "-" in stem else stem
     for key in sorted(CENSUS_2001.keys(), key=len, reverse=True):
         if name == key or name.startswith(key + "_"):
             return key
-    raise KeyError(f"Cannot map state stem '{stem}' to a known settlement")
+    return None
 
 
 def main() -> None:
@@ -167,6 +167,16 @@ def main() -> None:
         else:
             meta["biome"] = meta["base_biome"]
         meta["area"] = area_map.get(sid, 1)
+
+    # Resolve any non-settlement states (e.g. Mine_*) to an adjacent state's settlement
+    for sid, meta in states.items():
+        if meta["settlement"] is None:
+            same_owner = [states[n]["settlement"] for n in adj[sid] if states[n]["settlement"] and states[n]["owner"] == meta["owner"]]
+            any_nb = [states[n]["settlement"] for n in adj[sid] if states[n]["settlement"]]
+            candidates = same_owner or any_nb
+            if not candidates:
+                raise KeyError(f"Cannot infer settlement for state {sid} ({meta['path'].stem})")
+            meta["settlement"] = Counter(candidates).most_common(1)[0][0]
 
     # Group states by settlement and distribute census_2001 * 10
     by_settlement: dict[str, list[int]] = {}

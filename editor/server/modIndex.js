@@ -424,7 +424,12 @@ export function saveFocusTreeFile(relFile, trees) {
   const rootChildren = [];
   for (const tree of trees) {
     if (tree.isShared) {
+      // Deduplicate focuses by id (keep the last/newest definition)
+      const dedupedMap = new Map();
       for (const foc of tree.focuses) {
+        if (foc.id) dedupedMap.set(foc.id, foc);
+      }
+      for (const foc of dedupedMap.values()) {
         rootChildren.push(serializeFocusBlock(foc, 'shared_focus'));
       }
       continue;

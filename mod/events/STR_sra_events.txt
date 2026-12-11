@@ -1,0 +1,268 @@
+add_namespace = str_sra
+
+# 1. Ultimatum to Holoskiv (HLS)
+country_event = {
+	id = str_sra.1
+	title = str_sra.1.t
+	desc = str_sra.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# Cede states peacefully
+	option = {
+		name = str_sra.1.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		if = {
+			limit = { owns_state = 579 }
+			579 = {
+				add_core_of = STR
+				transfer_state_to = STR
+			}
+		}
+		if = {
+			limit = { owns_state = 422 }
+			422 = {
+				add_core_of = STR
+				transfer_state_to = STR
+			}
+		}
+		STR = {
+			set_country_flag = STR_sra_west_resolved
+			country_event = { id = str_sra.5 }
+		}
+	}
+
+	# Refuse ultimatum
+	option = {
+		name = str_sra.1.b
+		ai_chance = {
+			base = 80
+		}
+		STR = {
+			set_country_flag = STR_hls_refused_ultimatum
+			country_event = { id = str_sra.2 }
+		}
+	}
+}
+
+# 2. Holoskiv Refuses Ultimatum -> STR unlocks uprising decision
+country_event = {
+	id = str_sra.2
+	title = str_sra.2.t
+	desc = str_sra.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.2.a
+		custom_effect_tooltip = str_sra.2.tt
+	}
+}
+
+# 3. Ultimatum to Bodnariv (BDN)
+country_event = {
+	id = str_sra.3
+	title = str_sra.3.t
+	desc = str_sra.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# Cede states peacefully
+	option = {
+		name = str_sra.3.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 2
+				STR = { strength_ratio = { tag = BDN ratio > 1.5 } }
+			}
+		}
+		if = {
+			limit = { owns_state = 580 }
+			580 = {
+				add_core_of = STR
+				transfer_state_to = STR
+			}
+		}
+		if = {
+			limit = { owns_state = 462 }
+			462 = {
+				add_core_of = STR
+				transfer_state_to = STR
+			}
+		}
+		STR = {
+			set_country_flag = STR_sra_east_resolved
+			country_event = { id = str_sra.6 }
+		}
+	}
+
+	# Refuse ultimatum
+	option = {
+		name = str_sra.3.b
+		ai_chance = {
+			base = 75
+		}
+		STR = {
+			set_country_flag = STR_bdn_refused_ultimatum
+			country_event = { id = str_sra.4 }
+		}
+	}
+}
+
+# 4. Bodnariv Refuses Ultimatum -> STR unlocks uprising decision
+country_event = {
+	id = str_sra.4
+	title = str_sra.4.t
+	desc = str_sra.4.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.4.a
+		custom_effect_tooltip = str_sra.4.tt
+	}
+}
+
+# 5. Holoskiv Accepted Ultimatum
+country_event = {
+	id = str_sra.5
+	title = str_sra.5.t
+	desc = str_sra.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.5.a
+	}
+}
+
+# 6. Bodnariv Accepted Ultimatum
+country_event = {
+	id = str_sra.6
+	title = str_sra.6.t
+	desc = str_sra.6.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.6.a
+	}
+}
+
+# 10. Holoskiv Civil War Begins -> SRA West proposes uprising to STR
+country_event = {
+	id = str_sra.10
+	title = str_sra.10.t
+	desc = str_sra.10.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	# Option A: Support immediate uprising
+	option = {
+		name = str_sra.10.a
+		ai_chance = {
+			base = 60
+		}
+		set_country_flag = STR_sra_west_resolved
+		STR_spawn_sra_west_uprising = yes
+		# Chance rebels coordinate/submit to STR depends on sra_west_loyalty
+		if = {
+			limit = {
+				check_variable = { var = sra_west_loyalty value = 60 compare = greater_than_or_equals }
+			}
+			SRA = { give_military_access = STR }
+			STR = {
+				if = {
+					limit = {
+						country_exists = HLS
+						NOT = { has_war_with = HLS }
+					}
+					declare_war_on = {
+						target = HLS
+						type = take_state_focus
+						generator = { 579 422 }
+					}
+				}
+			}
+			custom_effect_tooltip = str_sra.10.a.obey_tt
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = sra_west_loyalty value = 30 compare = greater_than_or_equals }
+			}
+			random_list = {
+				50 = {
+					SRA = { give_military_access = STR }
+					STR = {
+						if = {
+							limit = {
+								country_exists = HLS
+								NOT = { has_war_with = HLS }
+							}
+							declare_war_on = {
+								target = HLS
+								type = take_state_focus
+								generator = { 579 422 }
+							}
+						}
+					}
+				}
+				50 = {
+					custom_effect_tooltip = str_sra.10.independent_tt
+				}
+			}
+		}
+		else = {
+			custom_effect_tooltip = str_sra.10.independent_tt
+		}
+	}
+
+	# Option B: Order rebels to hold off and wait
+	option = {
+		name = str_sra.10.b
+		ai_chance = {
+			base = 40
+		}
+		# Chance rebels obey order to wait depends on sra_west_loyalty
+		if = {
+			limit = {
+				check_variable = { var = sra_west_loyalty value = 60 compare = greater_than_or_equals }
+			}
+			custom_effect_tooltip = str_sra.10.b.wait_tt
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = sra_west_loyalty value = 30 compare = greater_than_or_equals }
+			}
+			random_list = {
+				50 = {
+					custom_effect_tooltip = str_sra.10.b.wait_tt
+				}
+				50 = {
+					set_country_flag = STR_sra_west_resolved
+					STR_spawn_sra_west_uprising = yes
+					custom_effect_tooltip = str_sra.10.defy_tt
+				}
+			}
+		}
+		else = {
+			random_list = {
+				20 = {
+					custom_effect_tooltip = str_sra.10.b.wait_tt
+				}
+				80 = {
+					set_country_flag = STR_sra_west_resolved
+					STR_spawn_sra_west_uprising = yes
+					custom_effect_tooltip = str_sra.10.defy_tt
+				}
+			}
+		}
+	}
+}

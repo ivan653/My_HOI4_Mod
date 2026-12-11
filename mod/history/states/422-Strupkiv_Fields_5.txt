@@ -2,19 +2,18 @@ state = {
 	id = 422
 	name = "STATE_422"
 	state_category = rural
-	manpower = 1343
+	manpower = 126
 	history = {
-		owner = STR
-		add_core_of = STR
+		owner = HLS
+		add_core_of = HLS
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2935 2 } # Transfiguration Monastery
 	}
 	provinces = {
-		2935 2958 2974 3000 3003 3030
+		2927 2958 3000 3030
 	}
 	local_supplies = 0.0
 }

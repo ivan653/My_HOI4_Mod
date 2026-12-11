@@ -1,0 +1,237 @@
+STR_sra_west_category = {
+	STR_sra_west_arm_fighters = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		days_re_enable = 7
+
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+			OR = {
+				579 = { is_owned_by = HLS }
+				422 = { is_owned_by = HLS }
+			}
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+			add_to_variable = { sra_west_arm_clicks = 1 }
+			if = {
+				limit = {
+					check_variable = { var = sra_west_arm_clicks value = 3 compare = greater_than_or_equals }
+				}
+				set_variable = { sra_west_arm_clicks = 0 }
+				add_to_variable = { sra_west_divisions = 1 }
+				custom_effect_tooltip = STR_sra_west_add_div_tt
+			}
+			else = {
+				custom_effect_tooltip = STR_sra_west_arm_progress_tt
+			}
+			add_to_variable = { sra_west_loyalty = 10 }
+			clamp_variable = {
+				var = sra_west_loyalty
+				min = 0
+				max = 100
+			}
+			custom_effect_tooltip = STR_sra_west_loyalty_up_tt
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	STR_sra_west_train_fighters = {
+		icon = generic_army_support
+		cost = 15
+		days_re_enable = 15
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_sra_west_max_exp_tt
+				check_variable = { var = sra_west_exp value = 5 compare = less_than }
+			}
+			OR = {
+				579 = { is_owned_by = HLS }
+				422 = { is_owned_by = HLS }
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { sra_west_exp = 1 }
+			add_to_variable = { sra_west_loyalty = 10 }
+			clamp_variable = {
+				var = sra_west_loyalty
+				min = 0
+				max = 100
+			}
+			custom_effect_tooltip = STR_sra_west_train_tt
+			custom_effect_tooltip = STR_sra_west_loyalty_up_tt
+		}
+
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	STR_sra_west_launch_uprising = {
+		icon = generic_ignite_civil_war
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = STR_hls_refused_ultimatum
+		}
+
+		available = {
+			OR = {
+				579 = { is_owned_by = HLS }
+				422 = { is_owned_by = HLS }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = STR_sra_west_resolved
+			STR_spawn_sra_west_uprising = yes
+			SRA = {
+				if = {
+					limit = { exists = yes }
+					give_military_access = STR
+				}
+			}
+			STR = {
+				if = {
+					limit = {
+						country_exists = HLS
+						NOT = { has_war_with = HLS }
+					}
+					declare_war_on = {
+						target = HLS
+						type = take_state_focus
+						generator = { 579 422 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+}
+
+STR_sra_east_category = {
+	STR_sra_east_arm_fighters = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		days_re_enable = 7
+
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+			OR = {
+				580 = { is_owned_by = BDN }
+				462 = { is_owned_by = BDN }
+			}
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+			add_to_variable = { sra_east_arm_clicks = 1 }
+			if = {
+				limit = {
+					check_variable = { var = sra_east_arm_clicks value = 3 compare = greater_than_or_equals }
+				}
+				set_variable = { sra_east_arm_clicks = 0 }
+				add_to_variable = { sra_east_divisions = 1 }
+				custom_effect_tooltip = STR_sra_east_add_div_tt
+			}
+			else = {
+				custom_effect_tooltip = STR_sra_east_arm_progress_tt
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	STR_sra_east_train_fighters = {
+		icon = generic_army_support
+		cost = 15
+		days_re_enable = 15
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = STR_sra_east_max_exp_tt
+				check_variable = { var = sra_east_exp value = 5 compare = less_than }
+			}
+			OR = {
+				580 = { is_owned_by = BDN }
+				462 = { is_owned_by = BDN }
+			}
+		}
+
+		complete_effect = {
+			add_to_variable = { sra_east_exp = 1 }
+			custom_effect_tooltip = STR_sra_east_train_tt
+		}
+
+		ai_will_do = {
+			base = 3
+		}
+	}
+
+	STR_sra_east_launch_uprising = {
+		icon = generic_ignite_civil_war
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = STR_bdn_refused_ultimatum
+		}
+
+		available = {
+			OR = {
+				580 = { is_owned_by = BDN }
+				462 = { is_owned_by = BDN }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = STR_sra_east_resolved
+			STR_spawn_sra_east_uprising = yes
+			SRA = {
+				if = {
+					limit = { exists = yes }
+					give_military_access = STR
+				}
+			}
+			STR = {
+				if = {
+					limit = {
+						country_exists = BDN
+						NOT = { has_war_with = BDN }
+					}
+					declare_war_on = {
+						target = BDN
+						type = take_state_focus
+						generator = { 580 462 }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
+}

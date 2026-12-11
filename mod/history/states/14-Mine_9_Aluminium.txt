@@ -2,10 +2,7 @@ state = {
 	id = 14
 	name = "STATE_14"
 	state_category = mine_site
-	manpower = 120
-	resources = {
-		aluminium = 39
-	}
+	manpower = 62
 	history = {
 		owner = OKC
 		add_core_of = OKC

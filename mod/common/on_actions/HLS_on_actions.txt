@@ -4,7 +4,7 @@ on_actions = {
 			HLS = {
 				country_event = {
 					id = holoskiv_uprising.0
-					days = 10
+					days = 40
 				}
 			}
 		}

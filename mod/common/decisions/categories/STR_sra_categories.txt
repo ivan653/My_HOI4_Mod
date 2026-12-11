@@ -1,0 +1,27 @@
+STR_sra_west_category = {
+	icon = generic_independence
+	priority = 90
+
+	allowed = {
+		original_tag = STR
+	}
+
+	visible = {
+		has_country_flag = STR_sra_support_unlocked
+		NOT = { has_country_flag = STR_sra_west_resolved }
+	}
+}
+
+STR_sra_east_category = {
+	icon = generic_independence
+	priority = 89
+
+	allowed = {
+		original_tag = STR
+	}
+
+	visible = {
+		has_country_flag = STR_sra_support_unlocked
+		NOT = { has_country_flag = STR_sra_east_resolved }
+	}
+}
