@@ -31,4 +31,21 @@ characters = {
 			traits = { silent_workhorse }
 		}
 	}
+	BDN_character_3 = {
+		name = BDN_character_3
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BDN_character_3
+			}
+			army = {
+				large = GFX_portrait_BDN_character_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BDN_character_3_advisor
+			cost = 150
+			traits = { silent_workhorse }
+		}
+	}
 }

@@ -13,7 +13,9 @@ add_ideas = {
 	peasant_grain_trade
 }
 
-recruit_character = BDN_viktor_koreneplid
+recruit_character = BDN_viktor_koreneplidrecruit_character = BDN_character_3
+
+
 
 set_politics = {
 	ruling_party = neutrality
