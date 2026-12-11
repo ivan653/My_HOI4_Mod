@@ -112,7 +112,8 @@ export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshI
         }
       }
       if (Object.keys(locEntries).length > 0) {
-        await api.upsertLocalisation(locEntries);
+        const base = currentFile.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'events';
+        await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
       setStatus('Події та локалізацію збережено!');
       onRefreshIndex();

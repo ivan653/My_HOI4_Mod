@@ -9,6 +9,10 @@ import {
   RefreshCw,
   X,
   Check,
+  Save,
+  CheckCircle2,
+  Factory,
+  Gem,
 } from 'lucide-react';
 import type { ModIndex, StateInfo } from '../types';
 import { api } from '../api';
@@ -19,14 +23,39 @@ interface StateMapExplorerProps {
   selectedStateId?: number | null;
   onPickState?: (state: StateInfo) => void;
   onClose?: () => void;
+  onRefreshIndex?: () => void;
   modal?: boolean;
 }
+
+const STATE_CATEGORIES = [
+  'wasteland', 'enclave', 'tiny_island', 'pastoral', 'rural',
+  'town', 'large_town', 'city', 'large_city', 'metropolis', 'megalopolis',
+];
+
+const RESOURCE_LABELS: [string, string][] = [
+  ['steel', 'Сталь (steel)'],
+  ['oil', 'Нафта (oil)'],
+  ['aluminium', 'Алюміній'],
+  ['rubber', 'Гума (rubber)'],
+  ['tungsten', 'Вольфрам'],
+  ['chromium', 'Хром'],
+];
+
+const BUILDING_LABELS: [string, string][] = [
+  ['infrastructure', 'Інфраструктура'],
+  ['industrial_complex', 'Цивільні фабрики'],
+  ['arms_factory', 'Військові заводи'],
+  ['dockyard', 'Верфі'],
+  ['air_base', 'Авіабаза'],
+  ['anti_air_building', 'ППО'],
+];
 
 export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
   modIndex,
   selectedStateId = null,
   onPickState,
   onClose,
+  onRefreshIndex,
   modal = false,
 }) => {
   const [search, setSearch] = useState('');
@@ -39,6 +68,33 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
   >({});
   const [mapDims, setMapDims] = useState({ width: 1024, height: 512 });
   const [cacheBust, setCacheBust] = useState(0);
+
+  // Editable state details (for standalone map editor mode)
+  const [editState, setEditState] = useState<{
+    id: number;
+    file: string;
+    locName: string;
+    state_category: string;
+    manpower: number;
+    owner: string;
+    cores: string[];
+    buildings: Record<string, number>;
+    resources: Record<string, number>;
+  } | null>(null);
+  const [savingState, setSavingState] = useState(false);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (modal || !activeId) {
+      setEditState(null);
+      return;
+    }
+    setSaveMsg(null);
+    api
+      .getStateDetails(activeId)
+      .then((d) => setEditState(d))
+      .catch(() => setEditState(null));
+  }, [activeId, modal]);
 
   // Pan & zoom
   const [zoom, setZoom] = useState(1);
@@ -399,6 +455,171 @@ export const StateMapExplorer: React.FC<StateMapExplorerProps> = ({
             </div>
           )}
         </div>
+
+        {/* Right State Editor Drawer (standalone mode only) */}
+        {!modal && editState && (
+          <div className="w-80 shrink-0 overflow-y-auto border-l border-slate-800 bg-slate-900/90 p-4">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h4 className="text-sm font-bold text-white">
+                  #{editState.id} — {editState.locName}
+                </h4>
+                <div className="font-mono text-[10px] text-slate-400">{editState.file}</div>
+              </div>
+              <button
+                disabled={savingState}
+                onClick={async () => {
+                  setSavingState(true);
+                  setSaveMsg(null);
+                  try {
+                    const prevOwner = activeState?.owner;
+                    await api.saveStateDetails(editState.id, editState);
+                    if (prevOwner !== editState.owner) {
+                      await api.getStateCentroids(true);
+                      setCacheBust((v) => v + 1);
+                    }
+                    onRefreshIndex?.();
+                    setSaveMsg('Збережено!');
+                  } catch (e) {
+                    setSaveMsg(`Помилка: ${String(e)}`);
+                  } finally {
+                    setSavingState(false);
+                  }
+                }}
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
+              >
+                <Save className="h-3.5 w-3.5" /> Зберегти
+              </button>
+            </div>
+
+            {saveMsg && (
+              <div className="mb-3 flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1.5 text-xs text-emerald-300">
+                <CheckCircle2 className="h-3.5 w-3.5" /> {saveMsg}
+              </div>
+            )}
+
+            <div className="space-y-4">
+              {/* Owner & Category & Manpower */}
+              <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                <div>
+                  <label className="mb-1 block text-[11px] text-slate-400">Власник (owner)</label>
+                  <CountrySelect
+                    value={editState.owner}
+                    onChange={(tag) => setEditState({ ...editState, owner: tag })}
+                    countries={countries}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="mb-1 block text-[11px] text-slate-400">Населення</label>
+                    <input
+                      type="number"
+                      value={editState.manpower}
+                      onChange={(e) =>
+                        setEditState({ ...editState, manpower: Number(e.target.value) || 0 })
+                      }
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] text-slate-400">Категорія</label>
+                    <select
+                      value={editState.state_category}
+                      onChange={(e) =>
+                        setEditState({ ...editState, state_category: e.target.value })
+                      }
+                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white"
+                    >
+                      {STATE_CATEGORIES.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1 block text-[11px] text-slate-400">
+                    Національні права / Cores (через кому)
+                  </label>
+                  <input
+                    type="text"
+                    value={editState.cores.join(', ')}
+                    onChange={(e) =>
+                      setEditState({
+                        ...editState,
+                        cores: e.target.value
+                          .toUpperCase()
+                          .split(',')
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-amber-200"
+                  />
+                </div>
+              </div>
+
+              {/* Buildings */}
+              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+                  <Factory className="h-3.5 w-3.5 text-amber-400" /> Стартові будівлі
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {BUILDING_LABELS.map(([k, lbl]) => (
+                    <div key={k}>
+                      <label className="mb-0.5 block text-[10px] text-slate-400">{lbl}</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={editState.buildings[k] ?? 0}
+                        onChange={(e) =>
+                          setEditState({
+                            ...editState,
+                            buildings: {
+                              ...editState.buildings,
+                              [k]: Math.max(0, Number(e.target.value) || 0),
+                            },
+                          })
+                        }
+                        className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-white"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Resources */}
+              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+                  <Gem className="h-3.5 w-3.5 text-sky-400" /> Ресурси стейту
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {RESOURCE_LABELS.map(([k, lbl]) => (
+                    <div key={k}>
+                      <label className="mb-0.5 block text-[10px] text-slate-400">{lbl}</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={editState.resources[k] ?? 0}
+                        onChange={(e) =>
+                          setEditState({
+                            ...editState,
+                            resources: {
+                              ...editState.resources,
+                              [k]: Math.max(0, Number(e.target.value) || 0),
+                            },
+                          })
+                        }
+                        className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-sky-200"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

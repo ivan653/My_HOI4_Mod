@@ -9,6 +9,8 @@ import {
   RefreshCw,
   Users,
   Map as MapIcon,
+  Landmark,
+  Swords,
 } from 'lucide-react';
 import { api } from './api';
 import type { ModIndex } from './types';
@@ -18,15 +20,19 @@ import { DecisionsEditor } from './components/DecisionsEditor';
 import { IdeasAndScriptsEditor } from './components/IdeasAndScriptsEditor';
 import { CharactersAndFlagsEditor } from './components/CharactersAndFlagsEditor';
 import { StateMapExplorer } from './components/StateMapExplorer';
+import { CountryHistoryEditor } from './components/CountryHistoryEditor';
+import { OobEditor } from './components/OobEditor';
 import { LocalisationEditor, ValidatorPanel } from './components/LocalisationAndValidator';
 import { GitWidget } from './components/GitWidget';
 
 type TabId =
+  | 'country'
   | 'focuses'
   | 'events'
   | 'decisions'
   | 'scripts'
   | 'characters'
+  | 'oob'
   | 'map'
   | 'localisation'
   | 'validator';
@@ -35,6 +41,7 @@ export default function App() {
   const [tab, setTab] = useState<TabId>('focuses');
   const [modIndex, setModIndex] = useState<ModIndex | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [pullVersion, setPullVersion] = useState(0);
 
   const refreshIndex = useCallback(() => {
     api
@@ -51,11 +58,13 @@ export default function App() {
   }, [refreshIndex]);
 
   const navItems: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'country', label: 'Країна (1936)', icon: Landmark },
     { id: 'focuses', label: 'Фокуси', icon: Network },
     { id: 'events', label: 'Події', icon: Newspaper },
     { id: 'decisions', label: 'Рішення', icon: Scale },
     { id: 'scripts', label: 'Духи та Скрипти', icon: Sparkles },
     { id: 'characters', label: 'Персонажі й Прапори', icon: Users },
+    { id: 'oob', label: 'Армія (OOB)', icon: Swords },
     { id: 'map', label: 'Карта стейтів', icon: MapIcon },
     { id: 'localisation', label: 'Локалізація', icon: Languages },
     { id: 'validator', label: 'Перевірка моду', icon: ShieldCheck },
@@ -100,7 +109,12 @@ export default function App() {
 
         {/* Mod Index & Git Summary */}
         <div className="hidden space-y-2 md:block">
-          <GitWidget onPulled={refreshIndex} />
+          <GitWidget
+            onPulled={() => {
+              refreshIndex();
+              setPullVersion((v) => v + 1);
+            }}
+          />
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-[11px] text-slate-400">
           <div className="mb-1.5 flex items-center justify-between">
             <span className="font-semibold text-slate-200">Індекс моду</span>
@@ -143,7 +157,10 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-hidden">
+      <main key={pullVersion} className="flex-1 overflow-hidden">
+        {tab === 'country' && (
+          <CountryHistoryEditor modIndex={modIndex} onRefreshIndex={refreshIndex} />
+        )}
         {tab === 'focuses' && <FocusEditor modIndex={modIndex} onRefreshIndex={refreshIndex} />}
         {tab === 'events' && <EventsEditor modIndex={modIndex} onRefreshIndex={refreshIndex} />}
         {tab === 'decisions' && (
@@ -155,7 +172,10 @@ export default function App() {
         {tab === 'characters' && (
           <CharactersAndFlagsEditor modIndex={modIndex} onRefreshIndex={refreshIndex} />
         )}
-        {tab === 'map' && <StateMapExplorer modIndex={modIndex} />}
+        {tab === 'oob' && <OobEditor modIndex={modIndex} onRefreshIndex={refreshIndex} />}
+        {tab === 'map' && (
+          <StateMapExplorer modIndex={modIndex} onRefreshIndex={refreshIndex} />
+        )}
         {tab === 'localisation' && <LocalisationEditor />}
         {tab === 'validator' && <ValidatorPanel />}
       </main>

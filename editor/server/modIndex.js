@@ -129,7 +129,7 @@ export function getModIndex() {
       const owner = getProp(hist, 'owner') || '';
       const cores = getProps(hist, 'add_core_of');
       const provs = getBlock(st, 'provinces');
-      const provincesCount = (provs?.children || []).filter((c) => c.type === 'value').length;
+      const provinceIds = (provs?.children || []).filter((c) => c.type === 'value').map((c) => Number(c.value));
       states.push({
         id: Number(id),
         key: nameKey,
@@ -138,7 +138,8 @@ export function getModIndex() {
         manpower,
         category,
         cores,
-        provincesCount,
+        provincesCount: provinceIds.length,
+        provinces: provinceIds,
         file: path.relative(MOD_ROOT, f),
       });
     }
@@ -257,11 +258,25 @@ export function getModIndex() {
 // ============================================================================
 // FOCUS TREES
 // ============================================================================
+const KNOWN_FOCUS_KEYS = new Set([
+  'id', 'icon', 'x', 'y', 'relative_position_id', 'cost',
+  'prerequisite', 'mutually_exclusive', 'available_if_capitulated',
+  'cancel_if_invalid', 'continue_if_invalid', 'search_filters',
+  'available', 'bypass', 'select_effect', 'completion_reward', 'ai_will_do',
+]);
+
 function parseFocusBlock(foc, loc) {
   const fid = getProp(foc, 'id') || '';
   const prerequisites = getBlocks(foc, 'prerequisite').map((p) => getProps(p, 'focus'));
   const mutuallyExclusive = getBlocks(foc, 'mutually_exclusive').flatMap((m) =>
     getProps(m, 'focus')
+  );
+  const sfBlock = getBlock(foc, 'search_filters');
+  const search_filters = (sfBlock?.children || [])
+    .filter((c) => c.type === 'value')
+    .map((c) => String(c.value));
+  const extraChildren = (foc.children || []).filter(
+    (c) => c.type !== 'comment' && c.key && !KNOWN_FOCUS_KEYS.has(c.key)
   );
   return {
     id: fid,
@@ -272,6 +287,7 @@ function parseFocusBlock(foc, loc) {
     cost: Number(getProp(foc, 'cost') ?? 10),
     prerequisites,
     mutually_exclusive: mutuallyExclusive,
+    search_filters,
     available_if_capitulated: getProp(foc, 'available_if_capitulated') === 'yes',
     cancel_if_invalid: getProp(foc, 'cancel_if_invalid') !== 'no',
     continue_if_invalid: getProp(foc, 'continue_if_invalid') === 'yes',
@@ -285,6 +301,7 @@ function parseFocusBlock(foc, loc) {
       op: '=',
       children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
     },
+    extraChildren,
     locName: loc[fid]?.value || '',
     locDesc: loc[`${fid}_desc`]?.value || '',
   };
@@ -333,6 +350,20 @@ function serializeFocusBlock(foc, blockKey = 'focus') {
   if (foc.available_if_capitulated) {
     fChildren.push({ type: 'prop', key: 'available_if_capitulated', op: '=', value: 'yes' });
   }
+  if (foc.cancel_if_invalid === false) {
+    fChildren.push({ type: 'prop', key: 'cancel_if_invalid', op: '=', value: 'no' });
+  }
+  if (foc.continue_if_invalid) {
+    fChildren.push({ type: 'prop', key: 'continue_if_invalid', op: '=', value: 'yes' });
+  }
+  if ((foc.search_filters || []).length > 0) {
+    fChildren.push({
+      type: 'block',
+      key: 'search_filters',
+      op: '=',
+      children: foc.search_filters.map((sf) => ({ type: 'value', value: sf })),
+    });
+  }
   if (foc.available?.children?.length > 0) {
     fChildren.push({ ...foc.available, key: 'available', op: '=' });
   }
@@ -344,6 +375,9 @@ function serializeFocusBlock(foc, blockKey = 'focus') {
   }
   if (foc.ai_will_do?.children?.length > 0) {
     fChildren.push({ ...foc.ai_will_do, key: 'ai_will_do', op: '=' });
+  }
+  if ((foc.extraChildren || []).length > 0) {
+    fChildren.push(...foc.extraChildren);
   }
   fChildren.push({
     type: 'block',
@@ -466,7 +500,11 @@ export function saveFocusTreeFile(relFile, trees) {
       ],
     });
 
+    const dedupedTreeMap = new Map();
     for (const foc of tree.focuses) {
+      if (foc.id) dedupedTreeMap.set(foc.id, foc);
+    }
+    for (const foc of dedupedTreeMap.values()) {
       children.push(serializeFocusBlock(foc, 'focus'));
     }
 
@@ -617,6 +655,13 @@ export function loadDecisionFiles() {
     categories.push({ file: rel, categories: items });
   }
 
+  const KNOWN_DECISION_KEYS = new Set([
+    'icon', 'cost', 'days_remove', 'days_re_enable', 'fire_only_once',
+    'is_good', 'days_mission_timeout', 'allowed', 'available', 'visible',
+    'target_trigger', 'modifier', 'complete_effect', 'remove_effect',
+    'timeout_effect', 'ai_will_do',
+  ]);
+
   const decisionFiles = [];
   for (const f of listTxtFiles(decDir)) {
     const rel = path.relative(MOD_ROOT, f);
@@ -641,6 +686,8 @@ export function loadDecisionFiles() {
             allowed: getBlock(d, 'allowed') || { type: 'block', key: 'allowed', op: '=', children: [] },
             available: getBlock(d, 'available') || { type: 'block', key: 'available', op: '=', children: [] },
             visible: getBlock(d, 'visible') || { type: 'block', key: 'visible', op: '=', children: [] },
+            target_trigger: getBlock(d, 'target_trigger') || { type: 'block', key: 'target_trigger', op: '=', children: [] },
+            modifier: getBlock(d, 'modifier') || { type: 'block', key: 'modifier', op: '=', children: [] },
             complete_effect: getBlock(d, 'complete_effect') || {
               type: 'block',
               key: 'complete_effect',
@@ -665,6 +712,9 @@ export function loadDecisionFiles() {
               op: '=',
               children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }],
             },
+            extraChildren: (d.children || []).filter(
+              (c) => c.type !== 'comment' && c.key && !KNOWN_DECISION_KEYS.has(c.key)
+            ),
             locName: loc[d.key]?.value || '',
             locDesc: loc[`${d.key}_desc`]?.value || '',
           })),
@@ -714,9 +764,11 @@ export function saveDecisionFile(relFile, groups) {
           ch.push({ type: 'prop', key: 'days_mission_timeout', op: '=', value: String(d.days_mission_timeout) });
           ch.push({ type: 'prop', key: 'is_good', op: '=', value: d.is_good ? 'yes' : 'no' });
         }
+        if (d.target_trigger?.children?.length > 0) ch.push({ ...d.target_trigger, key: 'target_trigger', op: '=' });
         if (d.allowed?.children?.length > 0) ch.push({ ...d.allowed, key: 'allowed', op: '=' });
         if (d.available?.children?.length > 0) ch.push({ ...d.available, key: 'available', op: '=' });
         if (d.visible?.children?.length > 0) ch.push({ ...d.visible, key: 'visible', op: '=' });
+        if (d.modifier?.children?.length > 0) ch.push({ ...d.modifier, key: 'modifier', op: '=' });
         if (d.complete_effect?.children?.length > 0) {
           ch.push({ ...d.complete_effect, key: 'complete_effect', op: '=' });
         }
@@ -728,6 +780,9 @@ export function saveDecisionFile(relFile, groups) {
         }
         if (d.ai_will_do?.children?.length > 0) {
           ch.push({ ...d.ai_will_do, key: 'ai_will_do', op: '=' });
+        }
+        if ((d.extraChildren || []).length > 0) {
+          ch.push(...d.extraChildren);
         }
         return { type: 'block', key: d.id, op: '=', children: ch };
       }),
@@ -758,6 +813,9 @@ export function loadIdeaFiles() {
               const modifiers = (modBlock?.children || [])
                 .filter((m) => m.type === 'prop')
                 .map((m) => ({ key: m.key, value: m.value }));
+              const KNOWN_IDEA_KEYS = new Set([
+                'picture', 'removal_cost', 'allowed', 'allowed_civil_war', 'modifier',
+              ]);
               return {
                 id: i.key,
                 picture: getProp(i, 'picture') || 'generic_goods_red_bonus',
@@ -775,6 +833,9 @@ export function loadIdeaFiles() {
                   children: [{ type: 'prop', key: 'always', op: '=', value: 'yes' }],
                 },
                 modifiers,
+                extraChildren: (i.children || []).filter(
+                  (c) => c.type !== 'comment' && c.key && !KNOWN_IDEA_KEYS.has(c.key)
+                ),
                 locName: loc[i.key]?.value || '',
                 locDesc: loc[`${i.key}_desc`]?.value || '',
               };
@@ -828,6 +889,7 @@ export function saveIdeaFile(relFile, categories) {
                   value: String(m.value),
                 })),
               },
+              ...(idea.extraChildren || []),
             ];
             return { type: 'block', key: idea.id, op: '=', children: ch };
           }),
@@ -1210,4 +1272,403 @@ export function syncCountryHistory(tag, { recruitedIds = [], removeIds = [], rul
 
   fs.writeFileSync(filePath, text, 'utf8');
   return path.relative(MOD_ROOT, filePath);
+}
+
+// ============================================================================
+// STATE DETAILS & EDITING (history/states/*.txt)
+// ============================================================================
+export function findStateFile(stateId) {
+  const dir = path.join(MOD_ROOT, 'history', 'states');
+  if (!fs.existsSync(dir)) return null;
+  const prefix = `${Number(stateId)}-`;
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.txt'));
+  const match = files.find((f) => f.startsWith(prefix) || f === `${Number(stateId)}.txt`);
+  return match ? path.join(dir, match) : null;
+}
+
+export function loadStateDetails(stateId) {
+  const filePath = findStateFile(stateId);
+  if (!filePath) return null;
+  const ast = parseClausewitz(fs.readFileSync(filePath, 'utf8'));
+  const st = getBlock(ast, 'state');
+  if (!st) return null;
+  const hist = getBlock(st, 'history');
+  const bld = getBlock(hist, 'buildings');
+  const res = getBlock(st, 'resources');
+  const loc = loadAllLocalisation('english').merged;
+  const nameKey = getProp(st, 'name') || `STATE_${stateId}`;
+
+  const resources = {};
+  for (const r of ['steel', 'oil', 'aluminium', 'rubber', 'tungsten', 'chromium']) {
+    resources[r] = Number(getProp(res, r) ?? 0);
+  }
+
+  const buildings = {
+    infrastructure: Number(getProp(bld, 'infrastructure') ?? 0),
+    industrial_complex: Number(getProp(bld, 'industrial_complex') ?? 0),
+    arms_factory: Number(getProp(bld, 'arms_factory') ?? 0),
+    dockyard: Number(getProp(bld, 'dockyard') ?? 0),
+    air_base: Number(getProp(bld, 'air_base') ?? 0),
+    anti_air_building: Number(getProp(bld, 'anti_air_building') ?? 0),
+  };
+
+  return {
+    id: Number(getProp(st, 'id') ?? stateId),
+    file: path.relative(MOD_ROOT, filePath),
+    nameKey,
+    locName: loc[nameKey]?.value || path.basename(filePath, '.txt').replace(/^\d+-/, '').replace(/_/g, ' '),
+    state_category: getProp(st, 'state_category') || 'rural',
+    manpower: Number(getProp(st, 'manpower') ?? 0),
+    owner: getProp(hist, 'owner') || '',
+    cores: getProps(hist, 'add_core_of'),
+    buildings,
+    resources,
+  };
+}
+
+export function saveStateDetails(stateId, payload) {
+  const filePath = findStateFile(stateId);
+  if (!filePath) throw new Error(`State #${stateId} file not found`);
+  const ast = parseClausewitz(fs.readFileSync(filePath, 'utf8'));
+  const st = getBlock(ast, 'state');
+  if (!st) throw new Error('Invalid state file');
+
+  const setOrAddProp = (block, key, val) => {
+    const existing = block.children.find((c) => c.type === 'prop' && c.key === key);
+    if (existing) existing.value = String(val);
+    else block.children.push({ type: 'prop', key, op: '=', value: String(val) });
+  };
+
+  if (payload.state_category) setOrAddProp(st, 'state_category', payload.state_category);
+  if (payload.manpower !== undefined) setOrAddProp(st, 'manpower', Math.max(1, Number(payload.manpower) || 1));
+
+  // Resources block
+  const resEntries = Object.entries(payload.resources || {}).filter(([, v]) => Number(v) > 0);
+  const resIdx = st.children.findIndex((c) => c.type === 'block' && c.key === 'resources');
+  if (resEntries.length > 0) {
+    const resBlock = {
+      type: 'block',
+      key: 'resources',
+      op: '=',
+      children: resEntries.map(([k, v]) => ({ type: 'prop', key: k, op: '=', value: String(Number(v)) })),
+    };
+    if (resIdx !== -1) st.children[resIdx] = resBlock;
+    else st.children.splice(3, 0, resBlock);
+  } else if (resIdx !== -1) {
+    st.children.splice(resIdx, 1);
+  }
+
+  // History block
+  let hist = getBlock(st, 'history');
+  if (!hist) {
+    hist = { type: 'block', key: 'history', op: '=', children: [] };
+    st.children.push(hist);
+  }
+  if (payload.owner !== undefined) setOrAddProp(hist, 'owner', payload.owner);
+
+  if (Array.isArray(payload.cores)) {
+    hist.children = hist.children.filter((c) => !(c.type === 'prop' && c.key === 'add_core_of'));
+    const ownerIdx = hist.children.findIndex((c) => c.type === 'prop' && c.key === 'owner');
+    const coreNodes = payload.cores
+      .filter(Boolean)
+      .map((tag) => ({ type: 'prop', key: 'add_core_of', op: '=', value: tag }));
+    hist.children.splice(ownerIdx >= 0 ? ownerIdx + 1 : 0, 0, ...coreNodes);
+  }
+
+  let bld = getBlock(hist, 'buildings');
+  if (!bld) {
+    bld = { type: 'block', key: 'buildings', op: '=', children: [] };
+    hist.children.push(bld);
+  }
+  for (const [k, v] of Object.entries(payload.buildings || {})) {
+    const num = Math.max(0, Number(v) || 0);
+    const idx = bld.children.findIndex((c) => c.type === 'prop' && c.key === k);
+    if (num > 0 || k === 'infrastructure' || k === 'industrial_complex' || k === 'arms_factory') {
+      if (idx !== -1) bld.children[idx].value = String(num);
+      else bld.children.push({ type: 'prop', key: k, op: '=', value: String(num) });
+    } else if (idx !== -1) {
+      bld.children.splice(idx, 1);
+    }
+  }
+
+  fs.writeFileSync(filePath, serializeClausewitz(ast), 'utf8');
+  return path.relative(MOD_ROOT, filePath);
+}
+
+// ============================================================================
+// COUNTRY STARTING HISTORY (history/countries/*.txt)
+// ============================================================================
+export function loadCountryHistoryFull(tag) {
+  const filePath = findCountryHistoryFile(tag);
+  if (!filePath) return null;
+  const ast = parseClausewitz(fs.readFileSync(filePath, 'utf8'));
+  const politics = getBlock(ast, 'set_politics');
+  const pops = getBlock(ast, 'set_popularities');
+  const ideasBlock = getBlock(ast, 'add_ideas');
+
+  return {
+    tag: String(tag).toUpperCase(),
+    file: path.relative(MOD_ROOT, filePath),
+    capital: Number(getProp(ast, 'capital') ?? 1),
+    oob: getProp(ast, 'oob') || '',
+    research_slots: Number(getProp(ast, 'set_research_slots') ?? 2),
+    stability: Number(getProp(ast, 'set_stability') ?? 0.5),
+    war_support: Number(getProp(ast, 'set_war_support') ?? 0.3),
+    ruling_party: getProp(politics, 'ruling_party') || 'neutrality',
+    last_election: getProp(politics, 'last_election') || '1936.1.1',
+    election_frequency: Number(getProp(politics, 'election_frequency') ?? 48),
+    elections_allowed: getProp(politics, 'elections_allowed') === 'yes',
+    popularities: {
+      democratic: Number(getProp(pops, 'democratic') ?? 25),
+      neutrality: Number(getProp(pops, 'neutrality') ?? 25),
+      communism: Number(getProp(pops, 'communism') ?? 25),
+      fascism: Number(getProp(pops, 'fascism') ?? 25),
+    },
+    ideas: (ideasBlock?.children || []).filter((c) => c.type === 'value').map((c) => String(c.value)),
+    recruited_characters: getProps(ast, 'recruit_character'),
+  };
+}
+
+export function saveCountryHistoryFull(tag, data) {
+  const filePath = findCountryHistoryFile(tag);
+  if (!filePath) throw new Error(`History file for ${tag} not found`);
+  const ast = parseClausewitz(fs.readFileSync(filePath, 'utf8'));
+
+  const setProp = (block, key, value, quoted = false) => {
+    const node = block.children.find((c) => c.type === 'prop' && c.key === key);
+    if (node) {
+      node.value = String(value);
+      if (quoted) node.quoted = true;
+    } else {
+      block.children.unshift({ type: 'prop', key, op: '=', value: String(value), quoted });
+    }
+  };
+
+  setProp(ast, 'capital', Number(data.capital) || 1);
+  if (data.oob !== undefined) setProp(ast, 'oob', data.oob, true);
+  setProp(ast, 'set_research_slots', Math.max(1, Number(data.research_slots) || 2));
+  setProp(ast, 'set_stability', Number(data.stability ?? 0.5).toFixed(2));
+  setProp(ast, 'set_war_support', Number(data.war_support ?? 0.3).toFixed(2));
+
+  // add_ideas
+  const ideasIdx = ast.children.findIndex((c) => c.type === 'block' && c.key === 'add_ideas');
+  const ideaList = (data.ideas || []).filter(Boolean);
+  if (ideaList.length > 0) {
+    const blk = {
+      type: 'block',
+      key: 'add_ideas',
+      op: '=',
+      children: ideaList.map((id) => ({ type: 'value', value: id })),
+    };
+    if (ideasIdx !== -1) ast.children[ideasIdx] = blk;
+    else ast.children.push(blk);
+  } else if (ideasIdx !== -1) {
+    ast.children.splice(ideasIdx, 1);
+  }
+
+  // set_politics
+  let pol = getBlock(ast, 'set_politics');
+  if (!pol) {
+    pol = { type: 'block', key: 'set_politics', op: '=', children: [] };
+    ast.children.push(pol);
+  }
+  setProp(pol, 'ruling_party', data.ruling_party || 'neutrality');
+  setProp(pol, 'last_election', data.last_election || '1936.1.1', true);
+  setProp(pol, 'election_frequency', Number(data.election_frequency) || 48);
+  setProp(pol, 'elections_allowed', data.elections_allowed ? 'yes' : 'no');
+
+  // set_popularities
+  let pops = getBlock(ast, 'set_popularities');
+  if (!pops) {
+    pops = { type: 'block', key: 'set_popularities', op: '=', children: [] };
+    ast.children.push(pops);
+  }
+  pops.children = [
+    { type: 'prop', key: 'democratic', op: '=', value: String(Number(data.popularities?.democratic ?? 25)) },
+    { type: 'prop', key: 'neutrality', op: '=', value: String(Number(data.popularities?.neutrality ?? 25)) },
+    { type: 'prop', key: 'communism', op: '=', value: String(Number(data.popularities?.communism ?? 25)) },
+    { type: 'prop', key: 'fascism', op: '=', value: String(Number(data.popularities?.fascism ?? 25)) },
+  ];
+
+  fs.writeFileSync(filePath, serializeClausewitz(ast), 'utf8');
+  return path.relative(MOD_ROOT, filePath);
+}
+
+// ============================================================================
+// DYNAMIC MODIFIERS (common/dynamic_modifiers/*.txt)
+// ============================================================================
+export function loadDynamicModifiers() {
+  const dir = path.join(MOD_ROOT, 'common', 'dynamic_modifiers');
+  const loc = loadAllLocalisation('english').merged;
+  return listTxtFiles(dir).map((f) => {
+    const rel = path.relative(MOD_ROOT, f);
+    const ast = parseClausewitz(fs.readFileSync(f, 'utf8'));
+    const items = ast.children
+      .filter((n) => n.type === 'block' && n.key)
+      .map((b) => {
+        const icon = getProp(b, 'icon') || '';
+        const enable = getBlock(b, 'enable') || {
+          type: 'block',
+          key: 'enable',
+          op: '=',
+          children: [{ type: 'prop', key: 'always', op: '=', value: 'yes' }],
+        };
+        const modifiers = (b.children || [])
+          .filter((c) => c.type === 'prop' && c.key !== 'icon')
+          .map((c) => ({ key: c.key, value: String(c.value ?? '') }));
+        return {
+          id: b.key,
+          icon,
+          enable,
+          modifiers,
+          locName: loc[b.key]?.value || '',
+        };
+      });
+    return { file: rel, items };
+  });
+}
+
+export function saveDynamicModifiersFile(relFile, items) {
+  const fullPath = path.join(MOD_ROOT, relFile);
+  ensureDir(path.dirname(fullPath));
+  const root = {
+    type: 'root',
+    children: items.map((item) => {
+      const ch = [];
+      if (item.icon) ch.push({ type: 'prop', key: 'icon', op: '=', value: item.icon });
+      if (item.enable?.children?.length > 0) ch.push({ ...item.enable, key: 'enable', op: '=' });
+      for (const m of item.modifiers || []) {
+        if (m.key) ch.push({ type: 'prop', key: m.key, op: '=', value: String(m.value ?? '0') });
+      }
+      return { type: 'block', key: item.id, op: '=', children: ch };
+    }),
+  };
+  fs.writeFileSync(fullPath, serializeClausewitz(root), 'utf8');
+}
+
+// ============================================================================
+// OOB & DIVISION TEMPLATES (history/units/*.txt)
+// ============================================================================
+export function loadOobFiles() {
+  const dir = path.join(MOD_ROOT, 'history', 'units');
+  return listTxtFiles(dir).map((f) => {
+    const rel = path.relative(MOD_ROOT, f);
+    const tagGuess = path.basename(f, '.txt').split('_')[0].toUpperCase();
+    const ast = parseClausewitz(fs.readFileSync(f, 'utf8'));
+
+    const parseGridUnits = (blk) =>
+      (blk?.children || [])
+        .filter((c) => c.type === 'block' && c.key)
+        .map((u) => ({
+          type: u.key,
+          x: Number(getProp(u, 'x') ?? 0),
+          y: Number(getProp(u, 'y') ?? 0),
+        }));
+
+    const KNOWN_TPL_KEYS = new Set(['name', 'division_names_group', 'is_locked', 'priority', 'regiments', 'support']);
+    const templates = getBlocks(ast, 'division_template').map((t) => ({
+      name: getProp(t, 'name') || 'New Division',
+      division_names_group: getProp(t, 'division_names_group') || '',
+      is_locked: getProp(t, 'is_locked') === 'yes',
+      priority: Number(getProp(t, 'priority') ?? 1),
+      regiments: parseGridUnits(getBlock(t, 'regiments')),
+      support: parseGridUnits(getBlock(t, 'support')),
+      extraChildren: (t.children || []).filter((c) => c.type !== 'comment' && c.key && !KNOWN_TPL_KEYS.has(c.key)),
+    }));
+
+    const unitsBlock = getBlock(ast, 'units');
+    const KNOWN_DIV_KEYS = new Set([
+      'name', 'location', 'division_template',
+      'start_experience_factor', 'start_equipment_factor', 'start_manpower_factor',
+    ]);
+    const divisions = getBlocks(unitsBlock, 'division').map((d) => ({
+      name: getProp(d, 'name') || '1st Division',
+      location: Number(getProp(d, 'location') ?? 1),
+      division_template: getProp(d, 'division_template') || templates[0]?.name || '',
+      start_experience_factor: Number(getProp(d, 'start_experience_factor') ?? 0.2),
+      start_equipment_factor: Number(getProp(d, 'start_equipment_factor') ?? 1.0),
+      start_manpower_factor: getProp(d, 'start_manpower_factor') !== undefined ? Number(getProp(d, 'start_manpower_factor')) : null,
+      extraChildren: (d.children || []).filter((c) => c.type !== 'comment' && c.key && !KNOWN_DIV_KEYS.has(c.key)),
+    }));
+
+    const extraBlocks = (ast.children || []).filter(
+      (c) => c.type !== 'comment' && c.key !== 'division_template' && c.key !== 'units'
+    );
+
+    return { file: rel, tag: tagGuess, templates, divisions, extraBlocks };
+  });
+}
+
+export function saveOobFile(relFile, { templates = [], divisions = [], extraBlocks = [] }) {
+  const fullPath = path.join(MOD_ROOT, relFile);
+  ensureDir(path.dirname(fullPath));
+
+  const children = [];
+
+  for (const tpl of templates) {
+    const tCh = [{ type: 'prop', key: 'name', op: '=', value: tpl.name, quoted: true }];
+    if (tpl.division_names_group) {
+      tCh.push({ type: 'prop', key: 'division_names_group', op: '=', value: tpl.division_names_group });
+    }
+    if (tpl.is_locked) tCh.push({ type: 'prop', key: 'is_locked', op: '=', value: 'yes' });
+    if (tpl.priority !== undefined && tpl.priority !== 1) {
+      tCh.push({ type: 'prop', key: 'priority', op: '=', value: String(tpl.priority) });
+    }
+    tCh.push({
+      type: 'block',
+      key: 'regiments',
+      op: '=',
+      children: (tpl.regiments || []).map((r) => ({
+        type: 'block',
+        key: r.type,
+        op: '=',
+        children: [
+          { type: 'prop', key: 'x', op: '=', value: String(r.x) },
+          { type: 'prop', key: 'y', op: '=', value: String(r.y) },
+        ],
+      })),
+    });
+    if ((tpl.support || []).length > 0) {
+      tCh.push({
+        type: 'block',
+        key: 'support',
+        op: '=',
+        children: tpl.support.map((s) => ({
+          type: 'block',
+          key: s.type,
+          op: '=',
+          children: [
+            { type: 'prop', key: 'x', op: '=', value: String(s.x) },
+            { type: 'prop', key: 'y', op: '=', value: String(s.y) },
+          ],
+        })),
+      });
+    }
+    if ((tpl.extraChildren || []).length > 0) tCh.push(...tpl.extraChildren);
+    children.push({ type: 'block', key: 'division_template', op: '=', children: tCh });
+  }
+
+  children.push({
+    type: 'block',
+    key: 'units',
+    op: '=',
+    children: divisions.map((d) => {
+      const dCh = [
+        { type: 'prop', key: 'name', op: '=', value: d.name, quoted: true },
+        { type: 'prop', key: 'location', op: '=', value: String(Number(d.location) || 1) },
+        { type: 'prop', key: 'division_template', op: '=', value: d.division_template, quoted: true },
+        { type: 'prop', key: 'start_experience_factor', op: '=', value: String(d.start_experience_factor ?? 0.2) },
+        { type: 'prop', key: 'start_equipment_factor', op: '=', value: String(d.start_equipment_factor ?? 1.0) },
+      ];
+      if (d.start_manpower_factor !== null && d.start_manpower_factor !== undefined) {
+        dCh.push({ type: 'prop', key: 'start_manpower_factor', op: '=', value: String(d.start_manpower_factor) });
+      }
+      if ((d.extraChildren || []).length > 0) dCh.push(...d.extraChildren);
+      return { type: 'block', key: 'division', op: '=', children: dCh };
+    }),
+  });
+
+  if (extraBlocks.length > 0) children.push(...extraBlocks);
+
+  fs.writeFileSync(fullPath, serializeClausewitz({ type: 'root', children }), 'utf8');
 }

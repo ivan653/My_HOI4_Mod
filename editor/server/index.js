@@ -25,6 +25,14 @@ import {
   deleteModFile,
   getCountryHistoryMeta,
   syncCountryHistory,
+  loadStateDetails,
+  saveStateDetails,
+  loadCountryHistoryFull,
+  saveCountryHistoryFull,
+  loadDynamicModifiers,
+  saveDynamicModifiersFile,
+  loadOobFiles,
+  saveOobFile,
 } from './modIndex.js';
 import {
   resolveFlagPath,
@@ -466,6 +474,88 @@ app.post('/api/git/login', async (_req, res) => {
 app.post('/api/git/resolve', async (req, res) => {
   try {
     res.json(await resolveGitConflict(req.body?.mode || 'reset_to_remote'));
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+// State Details & Editing
+app.get('/api/states/:id', (req, res) => {
+  try {
+    const details = loadStateDetails(Number(req.params.id));
+    if (!details) return res.status(404).json({ error: 'State not found' });
+    res.json(details);
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/states/:id', (req, res) => {
+  try {
+    const rel = saveStateDetails(Number(req.params.id), req.body || {});
+    scheduleAutoSync(`Стейт #${req.params.id}: оновлено ${rel}`);
+    res.json({ ok: true, file: rel });
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+// Country Starting History (1936)
+app.get('/api/country-history/:tag', (req, res) => {
+  try {
+    const data = loadCountryHistoryFull(req.params.tag);
+    if (!data) return res.status(404).json({ error: 'Country history not found' });
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/country-history/:tag', (req, res) => {
+  try {
+    const rel = saveCountryHistoryFull(req.params.tag, req.body || {});
+    scheduleAutoSync(`Країна ${req.params.tag}: оновлено ${rel}`);
+    res.json({ ok: true, file: rel });
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+// Dynamic Modifiers
+app.get('/api/dynamic_modifiers', (_req, res) => {
+  try {
+    res.json(loadDynamicModifiers());
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/dynamic_modifiers/save', (req, res) => {
+  try {
+    const { file, items } = req.body;
+    saveDynamicModifiersFile(file, items);
+    scheduleAutoSync(`Динамічні модифікатори: оновлено ${file}`);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+// OOB & Division Templates
+app.get('/api/oob', (_req, res) => {
+  try {
+    res.json(loadOobFiles());
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/oob/save', (req, res) => {
+  try {
+    const { file, templates, divisions, extraBlocks } = req.body;
+    saveOobFile(file, { templates, divisions, extraBlocks });
+    scheduleAutoSync(`Армія (OOB): оновлено ${file}`);
+    res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }

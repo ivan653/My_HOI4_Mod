@@ -18,6 +18,7 @@ export interface StateInfo {
   category: string;
   cores: string[];
   provincesCount: number;
+  provinces?: number[];
   file: string;
 }
 
@@ -85,6 +86,7 @@ export interface FocusNodeData {
   cost: number;
   prerequisites: string[][];
   mutually_exclusive: string[];
+  search_filters?: string[];
   available_if_capitulated: boolean;
   cancel_if_invalid: boolean;
   continue_if_invalid: boolean;
@@ -93,12 +95,15 @@ export interface FocusNodeData {
   select_effect: AstNode;
   completion_reward: AstNode;
   ai_will_do: AstNode;
+  extraChildren?: AstNode[];
   locName: string;
   locDesc: string;
 }
 
 export interface FocusTreeData {
   id: string;
+  isShared?: boolean;
+  shared_focuses?: string[];
   default: boolean;
   reset_on_civilwar: boolean;
   country: AstNode;
@@ -164,10 +169,13 @@ export interface DecisionData {
   allowed: AstNode;
   available: AstNode;
   visible: AstNode;
+  target_trigger?: AstNode;
+  modifier?: AstNode;
   complete_effect: AstNode;
   remove_effect: AstNode;
   timeout_effect: AstNode;
   ai_will_do: AstNode;
+  extraChildren?: AstNode[];
   locName: string;
   locDesc: string;
 }
@@ -184,6 +192,7 @@ export interface IdeaData {
   allowed: AstNode;
   allowed_civil_war: AstNode;
   modifiers: { key: string; value: string | number }[];
+  extraChildren?: AstNode[];
   locName: string;
   locDesc: string;
 }

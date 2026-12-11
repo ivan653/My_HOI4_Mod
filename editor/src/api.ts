@@ -172,4 +172,97 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ enabled }),
     }),
+
+  getStateDetails: (id: number) =>
+    request<{
+      id: number;
+      file: string;
+      nameKey: string;
+      locName: string;
+      state_category: string;
+      manpower: number;
+      owner: string;
+      cores: string[];
+      buildings: Record<string, number>;
+      resources: Record<string, number>;
+    }>(`/api/states/${id}`),
+  saveStateDetails: (id: number, payload: Record<string, unknown>) =>
+    request<{ ok: boolean; file: string }>(`/api/states/${id}`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getCountryHistory: (tag: string) =>
+    request<{
+      tag: string;
+      file: string;
+      capital: number;
+      oob: string;
+      research_slots: number;
+      stability: number;
+      war_support: number;
+      ruling_party: string;
+      last_election: string;
+      election_frequency: number;
+      elections_allowed: boolean;
+      popularities: { democratic: number; neutrality: number; communism: number; fascism: number };
+      ideas: string[];
+      recruited_characters: string[];
+    }>(`/api/country-history/${encodeURIComponent(tag)}`),
+  saveCountryHistory: (tag: string, payload: Record<string, unknown>) =>
+    request<{ ok: boolean; file: string }>(`/api/country-history/${encodeURIComponent(tag)}`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getDynamicModifiers: () =>
+    request<
+      {
+        file: string;
+        items: {
+          id: string;
+          icon: string;
+          enable: AstNode;
+          modifiers: { key: string; value: string }[];
+          locName: string;
+        }[];
+      }[]
+    >('/api/dynamic_modifiers'),
+  saveDynamicModifiers: (file: string, items: unknown[]) =>
+    request<{ ok: boolean }>('/api/dynamic_modifiers/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, items }),
+    }),
+
+  getOobFiles: () =>
+    request<
+      {
+        file: string;
+        tag: string;
+        templates: {
+          name: string;
+          division_names_group: string;
+          is_locked: boolean;
+          priority: number;
+          regiments: { type: string; x: number; y: number }[];
+          support: { type: string; x: number; y: number }[];
+          extraChildren?: AstNode[];
+        }[];
+        divisions: {
+          name: string;
+          location: number;
+          division_template: string;
+          start_experience_factor: number;
+          start_equipment_factor: number;
+          start_manpower_factor: number | null;
+          extraChildren?: AstNode[];
+        }[];
+        extraBlocks?: AstNode[];
+      }[]
+    >('/api/oob'),
+  saveOobFile: (file: string, payload: { templates: unknown[]; divisions: unknown[]; extraBlocks?: unknown[] }) =>
+    request<{ ok: boolean }>('/api/oob/save', {
+      method: 'POST',
+      body: JSON.stringify({ file, ...payload }),
+    }),
 };

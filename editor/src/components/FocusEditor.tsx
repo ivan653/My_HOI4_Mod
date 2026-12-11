@@ -115,6 +115,36 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
   const selectedFocus = currentTree?.focuses.find((f) => f.id === selectedId) || null;
   const currentTreeTag = detectTreeTag(currentFile?.file || '', currentTree, modIndex?.countries);
 
+  // Index all shared focus branches across all files (root ID + bounding box)
+  const sharedBranches = useMemo(() => {
+    const out: { id: string; file: string; name: string; minX: number; maxX: number; minY: number; maxY: number }[] = [];
+    for (const f of files) {
+      for (const t of f.trees) {
+        if (!t.isShared || t.focuses.length === 0) continue;
+        const pos = resolvePositions(t.focuses);
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const p of pos.values()) {
+          if (p.absX < minX) minX = p.absX;
+          if (p.absX > maxX) maxX = p.absX;
+          if (p.absY < minY) minY = p.absY;
+          if (p.absY > maxY) maxY = p.absY;
+        }
+        // Root focus is the one without prerequisites (or first focus)
+        const root = t.focuses.find((foc) => !foc.prerequisites?.length) || t.focuses[0];
+        out.push({
+          id: root.id,
+          file: f.file,
+          name: root.locName || root.id,
+          minX: Number.isFinite(minX) ? minX : 0,
+          maxX: Number.isFinite(maxX) ? maxX : 0,
+          minY: Number.isFinite(minY) ? minY : 0,
+          maxY: Number.isFinite(maxY) ? maxY : 0,
+        });
+      }
+    }
+    return out;
+  }, [files]);
+
   const positions = useMemo(
     () => (currentTree ? resolvePositions(currentTree.focuses) : new Map()),
     [currentTree]
@@ -228,6 +258,51 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     setSelectedId(null);
   };
 
+  const createNewSharedBranch = () => {
+    const raw = prompt('Назва нової спільної гілки (напр. roshen_economy або air_reform):', 'shared_branch');
+    if (!raw) return;
+    const clean = raw.trim().replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+    const rootId = `SHARED_${clean.toUpperCase()}_start`;
+    const xStr = prompt('Початкова координата X на загальному полотні (напр. 26):', '26');
+    const startX = Number(xStr) || 26;
+    const file = `common/national_focus/shared_${clean}.txt`;
+    const newTree: FocusTreeData = {
+      id: rootId,
+      isShared: true,
+      default: false,
+      reset_on_civilwar: false,
+      country: { type: 'block', key: 'country', op: '=', children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }] },
+      continuous_focus_position: { x: 50, y: 1000 },
+      focuses: [
+        {
+          id: rootId,
+          icon: 'GFX_goal_generic_construct_civ_factory',
+          x: startX,
+          y: 0,
+          relative_position_id: '',
+          cost: 5,
+          prerequisites: [],
+          mutually_exclusive: [],
+          search_filters: [],
+          available_if_capitulated: false,
+          cancel_if_invalid: true,
+          continue_if_invalid: false,
+          available: { type: 'block', key: 'available', op: '=', children: [] },
+          bypass: { type: 'block', key: 'bypass', op: '=', children: [] },
+          select_effect: { type: 'block', key: 'select_effect', op: '=', children: [] },
+          completion_reward: { type: 'block', key: 'completion_reward', op: '=', children: [{ type: 'prop', key: 'add_political_power', op: '=', value: '50' }] },
+          ai_will_do: { type: 'block', key: 'ai_will_do', op: '=', children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }] },
+          locName: `Спільна гілка: ${clean}`,
+          locDesc: '',
+        },
+      ],
+    };
+    setFiles((prev) => [...prev, { file, trees: [newTree] }]);
+    setFileIdx(files.length);
+    setTreeIdx(0);
+    setSelectedId(rootId);
+  };
+
   const deleteCurrentFile = async () => {
     if (!currentFile) return;
     if (!confirm(`Видалити файл дерева фокусів "${currentFile.file}"?`)) return;
@@ -254,7 +329,8 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         }
       }
       if (Object.keys(locEntries).length > 0) {
-        await api.upsertLocalisation(locEntries);
+        const base = currentFile.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'focuses';
+        await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
       setStatus('Збережено у mod/ + локалізацію!');
       onRefreshIndex();
@@ -335,6 +411,15 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             Нове дерево
           </button>
 
+          <button
+            onClick={createNewSharedBranch}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-xs text-sky-300 hover:bg-sky-500/20"
+            title="Створити спільну гілку (shared_focus)"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Нова спільна гілка
+          </button>
+
           {currentFile && !currentTree?.default && (
             <button
               onClick={deleteCurrentFile}
@@ -353,6 +438,52 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             <Plus className="h-3.5 w-3.5" />
             Додати фокус
           </button>
+
+          {currentTree && !currentTree.isShared && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2 py-1">
+              <span className="text-[10px] font-semibold text-slate-400">Спільні гілки:</span>
+              {(currentTree.shared_focuses || []).map((sf) => (
+                <span
+                  key={sf}
+                  className="inline-flex items-center gap-1 rounded bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] text-sky-200"
+                >
+                  {sf}
+                  <button
+                    onClick={() =>
+                      updateCurrentTree((t) => ({
+                        ...t,
+                        shared_focuses: (t.shared_focuses || []).filter((x) => x !== sf),
+                      }))
+                    }
+                    className="hover:text-white"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+              <select
+                value=""
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  const val = e.target.value;
+                  updateCurrentTree((t) => ({
+                    ...t,
+                    shared_focuses: Array.from(new Set([...(t.shared_focuses || []), val])),
+                  }));
+                }}
+                className="rounded bg-slate-900 px-1.5 py-0.5 text-[11px] text-sky-300 focus:outline-none"
+              >
+                <option value="">+ Підключити...</option>
+                {sharedBranches
+                  .filter((b) => !(currentTree.shared_focuses || []).includes(b.id))
+                  .map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name} ({b.id}, x={b.minX}..{b.maxX})
+                    </option>
+                  ))}
+              </select>
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -472,6 +603,31 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                 })}
               </g>
             </svg>
+
+            {/* Reserved Zones for ALL attached Shared Focus Branches */}
+            {(currentTree?.shared_focuses || []).map((sfId) => {
+              const info = sharedBranches.find((b) => b.id === sfId);
+              const minX = info ? info.minX : 12;
+              const maxX = info ? info.maxX : 24;
+              const minY = info ? info.minY : 0;
+              const maxY = info ? info.maxY : 5;
+              return (
+                <div
+                  key={sfId}
+                  style={{
+                    left: minX * CELL_W,
+                    top: minY * CELL_H,
+                    width: (maxX - minX) * CELL_W + NODE_W,
+                    height: (maxY - minY) * CELL_H + NODE_H,
+                  }}
+                  className="pointer-events-none absolute rounded-2xl border-2 border-dashed border-sky-500/35 bg-sky-500/5 p-3"
+                >
+                  <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-semibold text-sky-300">
+                    {sfId} (x = {minX}..{maxX}, y = {minY}..{maxY})
+                  </span>
+                </div>
+              );
+            })}
 
             {/* Focus Nodes with Real GFX Icons + Reward Summary Badges */}
             {currentTree?.focuses.map((foc) => {
@@ -817,7 +973,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
 
                 <div className="pt-1">
                   <label className="mb-1 block text-[11px] text-slate-400">
-                    Взаємовиключні фокуси
+                    Взаємовиключні фокуси (симетрично A ↔ B)
                   </label>
                   <div className="flex flex-wrap gap-1">
                     {selectedFocus.mutually_exclusive.map((mid) => (
@@ -827,12 +983,27 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                       >
                         {mid}
                         <button
-                          onClick={() =>
-                            updateSelectedFocus((f) => ({
-                              ...f,
-                              mutually_exclusive: f.mutually_exclusive.filter((x) => x !== mid),
-                            }))
-                          }
+                          onClick={() => {
+                            const curId = selectedFocus.id;
+                            updateCurrentTree((t) => ({
+                              ...t,
+                              focuses: t.focuses.map((f) => {
+                                if (f.id === curId) {
+                                  return {
+                                    ...f,
+                                    mutually_exclusive: f.mutually_exclusive.filter((x) => x !== mid),
+                                  };
+                                }
+                                if (f.id === mid) {
+                                  return {
+                                    ...f,
+                                    mutually_exclusive: f.mutually_exclusive.filter((x) => x !== curId),
+                                  };
+                                }
+                                return f;
+                              }),
+                            }));
+                          }}
                         >
                           ×
                         </button>
@@ -843,11 +1014,18 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                       onChange={(e) => {
                         if (!e.target.value) return;
                         const val = e.target.value;
-                        updateSelectedFocus((f) => ({
-                          ...f,
-                          mutually_exclusive: f.mutually_exclusive.includes(val)
-                            ? f.mutually_exclusive
-                            : [...f.mutually_exclusive, val],
+                        const curId = selectedFocus.id;
+                        updateCurrentTree((t) => ({
+                          ...t,
+                          focuses: t.focuses.map((f) => {
+                            if (f.id === curId && !f.mutually_exclusive.includes(val)) {
+                              return { ...f, mutually_exclusive: [...f.mutually_exclusive, val] };
+                            }
+                            if (f.id === val && !f.mutually_exclusive.includes(curId)) {
+                              return { ...f, mutually_exclusive: [...f.mutually_exclusive, curId] };
+                            }
+                            return f;
+                          }),
                         }));
                       }}
                       className="rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-300"
@@ -861,6 +1039,50 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                           </option>
                         ))}
                     </select>
+                  </div>
+                </div>
+
+                {/* Search Filters */}
+                <div className="pt-2">
+                  <label className="mb-1 block text-[11px] text-slate-400">
+                    Фільтри пошуку в грі (search_filters)
+                  </label>
+                  <div className="flex flex-wrap gap-1">
+                    {[
+                      ['FOCUS_FILTER_POLITICAL', 'Політика'],
+                      ['FOCUS_FILTER_INDUSTRY', 'Економіка'],
+                      ['FOCUS_FILTER_STABILITY', 'Стабільність'],
+                      ['FOCUS_FILTER_WAR_SUPPORT', 'Війна'],
+                      ['FOCUS_FILTER_MANPOWER', 'Рекрути'],
+                      ['FOCUS_FILTER_RESEARCH', 'Наука'],
+                      ['FOCUS_FILTER_ANNEXATION', 'Експансія'],
+                    ].map(([code, lbl]) => {
+                      const active = (selectedFocus.search_filters || []).includes(code);
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() =>
+                            updateSelectedFocus((f) => {
+                              const prev = f.search_filters || [];
+                              return {
+                                ...f,
+                                search_filters: active
+                                  ? prev.filter((x) => x !== code)
+                                  : [...prev, code],
+                              };
+                            })
+                          }
+                          className={`rounded px-2 py-0.5 text-[10px] font-medium transition ${
+                            active
+                              ? 'bg-amber-500/25 text-amber-200 ring-1 ring-amber-500/40'
+                              : 'bg-slate-900 text-slate-400 hover:bg-slate-800'
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

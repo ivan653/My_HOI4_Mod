@@ -137,7 +137,8 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
         }
       }
       if (Object.keys(locEntries).length > 0) {
-        await api.upsertLocalisation(locEntries);
+        const base = currentFile?.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'decisions';
+        await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
       setStatus('Рішення та категорії збережено!');
       onRefreshIndex();
@@ -363,6 +364,21 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
               </div>
 
               <ScriptBuilder
+                title="Цільова країна — таргетоване рішення (target_trigger)"
+                mode="trigger"
+                ast={
+                  currentDecision.target_trigger || {
+                    type: 'block',
+                    key: 'target_trigger',
+                    op: '=',
+                    children: [],
+                  }
+                }
+                onChange={(next) => updateDecision((d) => ({ ...d, target_trigger: next }))}
+                modIndex={modIndex}
+              />
+
+              <ScriptBuilder
                 title="Доступно (available)"
                 mode="trigger"
                 ast={currentDecision.available}
@@ -375,6 +391,21 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
                 mode="trigger"
                 ast={currentDecision.visible}
                 onChange={(next) => updateDecision((d) => ({ ...d, visible: next }))}
+                modIndex={modIndex}
+              />
+
+              <ScriptBuilder
+                title="Тимчасові модифікатори поки рішення активне (modifier)"
+                mode="any"
+                ast={
+                  currentDecision.modifier || {
+                    type: 'block',
+                    key: 'modifier',
+                    op: '=',
+                    children: [],
+                  }
+                }
+                onChange={(next) => updateDecision((d) => ({ ...d, modifier: next }))}
                 modIndex={modIndex}
               />
 

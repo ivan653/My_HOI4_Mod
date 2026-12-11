@@ -360,7 +360,35 @@ export function ensureStateMap(force = false) {
   const mapPng = path.join(CACHE_DIR, 'state_map.png');
   const gridPng = path.join(CACHE_DIR, 'state_id_grid.png');
   const centroidsJson = path.join(CACHE_DIR, 'state_centroids.json');
-  if (force || !fs.existsSync(mapPng) || !fs.existsSync(gridPng) || !fs.existsSync(centroidsJson)) {
+
+  let stale = force || !fs.existsSync(mapPng) || !fs.existsSync(gridPng) || !fs.existsSync(centroidsJson);
+  if (!stale) {
+    const cacheMtime = fs.statSync(mapPng).mtimeMs;
+    const watchFiles = [
+      path.join(MOD_ROOT, 'map', 'provinces.bmp'),
+      path.join(MOD_ROOT, 'map', 'definition.csv'),
+      path.join(MOD_ROOT, 'common', 'countries', 'colors.txt'),
+    ];
+    for (const wf of watchFiles) {
+      if (fs.existsSync(wf) && fs.statSync(wf).mtimeMs > cacheMtime) {
+        stale = true;
+        break;
+      }
+    }
+    if (!stale) {
+      const statesDir = path.join(MOD_ROOT, 'history', 'states');
+      if (fs.existsSync(statesDir)) {
+        for (const f of fs.readdirSync(statesDir)) {
+          if (f.endsWith('.txt') && fs.statSync(path.join(statesDir, f)).mtimeMs > cacheMtime) {
+            stale = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  if (stale) {
     execFileSync(getPythonBin(), [HELPER_PY, 'build-state-map', MOD_ROOT, CACHE_DIR]);
   }
   return { mapPng, gridPng, centroidsJson };

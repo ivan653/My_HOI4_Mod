@@ -192,7 +192,10 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
         if (c.locDesc) locEntries[`${c.id}_desc`] = c.locDesc;
       }
       if (Object.keys(locEntries).length > 0) {
-        await api.upsertLocalisation(locEntries);
+        await api.upsertLocalisation(
+          locEntries,
+          `localisation/english/${curFile.tag}_characters_l_english.yml`
+        );
       }
       setStatus('Персонажів та локалізацію збережено!');
       onRefreshIndex();

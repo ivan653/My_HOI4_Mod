@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Save, Trash2, CheckCircle2, Sparkles, Zap, Code, Image as ImageIcon, SlidersHorizontal } from 'lucide-react';
-import type { IdeaData, IdeaFile, ModIndex, OnActionFile, ScriptedFile } from '../types';
+import type { AstNode, IdeaData, IdeaFile, ModIndex, OnActionFile, ScriptedFile } from '../types';
 import { api } from '../api';
 import { ON_ACTION_HOOKS } from '../data/hoi4Catalog';
 import { ALL_HOI4_MODIFIERS } from '../data/hoi4Modifiers';
@@ -13,10 +13,27 @@ interface Props {
 }
 
 export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
-  const [subTab, setSubTab] = useState<'ideas' | 'on_actions' | 'scripted_effects' | 'scripted_triggers'>('ideas');
+  const [subTab, setSubTab] = useState<
+    'ideas' | 'dynamic_modifiers' | 'on_actions' | 'scripted_effects' | 'scripted_triggers'
+  >('ideas');
   const [ideaFiles, setIdeaFiles] = useState<IdeaFile[]>([]);
   const [ideaFileIdx, setIdeaFileIdx] = useState(0);
   const [ideaIdx, setIdeaIdx] = useState(0);
+
+  const [dynFiles, setDynFiles] = useState<
+    {
+      file: string;
+      items: {
+        id: string;
+        icon: string;
+        enable: AstNode;
+        modifiers: { key: string; value: string }[];
+        locName: string;
+      }[];
+    }[]
+  >([]);
+  const [dynFileIdx, setDynFileIdx] = useState(0);
+  const [dynIdx, setDynIdx] = useState(0);
 
   const [onActionFiles, setOnActionFiles] = useState<OnActionFile[]>([]);
   const [oaFileIdx, setOaFileIdx] = useState(0);
@@ -34,6 +51,7 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
   useEffect(() => {
     api.getIdeas().then(setIdeaFiles);
     api.getOnActions().then(setOnActionFiles);
+    api.getDynamicModifiers().then(setDynFiles);
   }, []);
 
   useEffect(() => {
@@ -66,6 +84,10 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
     );
   };
 
+  // Dynamic modifiers helpers
+  const curDynFile = dynFiles[dynFileIdx];
+  const curDyn = curDynFile?.items[dynIdx] || null;
+
   // On-Actions helpers
   const curOaFile = onActionFiles[oaFileIdx];
   const curOa = curOaFile?.actions[oaIdx] || null;
@@ -88,6 +110,16 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
           }
         }
         if (Object.keys(locEntries).length) await api.upsertLocalisation(locEntries);
+      } else if (subTab === 'dynamic_modifiers' && curDynFile) {
+        await api.saveDynamicModifiers(curDynFile.file, curDynFile.items);
+        const locEntries: Record<string, string> = {};
+        for (const d of curDynFile.items) {
+          if (d.locName) locEntries[d.id] = d.locName;
+        }
+        if (Object.keys(locEntries).length) {
+          const base = curDynFile.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'dynamic_modifiers';
+          await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
+        }
       } else if (subTab === 'on_actions' && curOaFile) {
         await api.saveOnActions(curOaFile.file, curOaFile.actions);
       } else if ((subTab === 'scripted_effects' || subTab === 'scripted_triggers') && curScFile) {
@@ -108,6 +140,7 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'ideas', label: 'Національні духи (Ідеї)', icon: Sparkles },
+            { id: 'dynamic_modifiers', label: 'Динамічні модифікатори', icon: SlidersHorizontal },
             { id: 'on_actions', label: 'Тригери гри (On Actions)', icon: Zap },
             { id: 'scripted_effects', label: 'Макроси дій (Scripted Effects)', icon: Code },
             { id: 'scripted_triggers', label: 'Макроси умов (Scripted Triggers)', icon: Code },
@@ -390,6 +423,232 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
         </div>
       )}
 
+      {/* DYNAMIC MODIFIERS VIEW */}
+      {subTab === 'dynamic_modifiers' && (
+        <div className="flex flex-1 overflow-hidden">
+          <div className="w-72 shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/50 p-3">
+            {dynFiles.length > 0 && (
+              <select
+                value={dynFileIdx}
+                onChange={(e) => {
+                  setDynFileIdx(Number(e.target.value));
+                  setDynIdx(0);
+                }}
+                className="mb-2 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-200"
+              >
+                {dynFiles.map((f, i) => (
+                  <option key={f.file} value={i}>
+                    {f.file}
+                  </option>
+                ))}
+              </select>
+            )}
+            <button
+              onClick={() => {
+                const name = prompt('ID нового динамічного модифікатора (напр. OTN_constitution_mod):', 'my_dynamic_mod');
+                if (!name) return;
+                const clean = name.trim().replace(/[^A-Za-z0-9_]/g, '');
+                const newItem = {
+                  id: clean,
+                  icon: 'GFX_idea_generic_pp_unity_bonus',
+                  enable: {
+                    type: 'block' as const,
+                    key: 'enable',
+                    op: '=' as const,
+                    children: [{ type: 'prop' as const, key: 'always', op: '=' as const, value: 'yes' }],
+                  },
+                  modifiers: [{ key: 'stability_factor', value: '0.05' }],
+                  locName: clean,
+                };
+                if (curDynFile) {
+                  setDynFiles((prev) =>
+                    prev.map((f, i) => (i === dynFileIdx ? { ...f, items: [...f.items, newItem] } : f))
+                  );
+                  setDynIdx(curDynFile.items.length);
+                } else {
+                  setDynFiles([{ file: 'common/dynamic_modifiers/mod_dynamic_modifiers.txt', items: [newItem] }]);
+                  setDynFileIdx(0);
+                  setDynIdx(0);
+                }
+              }}
+              className="mb-3 flex w-full items-center justify-center gap-1 rounded-lg bg-amber-500/15 py-1.5 text-xs font-medium text-amber-300"
+            >
+              <Plus className="h-3.5 w-3.5" /> Додати дин. модифікатор
+            </button>
+
+            <div className="space-y-1.5">
+              {curDynFile?.items.map((d, idx) => (
+                <button
+                  key={`${d.id}-${idx}`}
+                  onClick={() => setDynIdx(idx)}
+                  className={`flex w-full flex-col rounded-lg border px-3 py-2 text-left ${
+                    idx === dynIdx
+                      ? 'border-amber-500/60 bg-amber-500/10'
+                      : 'border-slate-800 bg-slate-950/60'
+                  }`}
+                >
+                  <span className="truncate text-xs font-semibold text-white">{d.locName || d.id}</span>
+                  <span className="truncate font-mono text-[10px] text-slate-400">
+                    {d.id} · {d.modifiers.length} полів
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-6">
+            {curDyn && (
+              <div className="mx-auto max-w-3xl space-y-5">
+                <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-[11px] text-slate-400">Назва у грі</label>
+                    <input
+                      type="text"
+                      value={curDyn.locName}
+                      onChange={(e) =>
+                        setDynFiles((prev) =>
+                          prev.map((f, fi) =>
+                            fi === dynFileIdx
+                              ? {
+                                  ...f,
+                                  items: f.items.map((it, ii) =>
+                                    ii === dynIdx ? { ...it, locName: e.target.value } : it
+                                  ),
+                                }
+                              : f
+                          )
+                        )
+                      }
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-[11px] text-slate-400">Технічний ID</label>
+                    <input
+                      type="text"
+                      value={curDyn.id}
+                      onChange={(e) =>
+                        setDynFiles((prev) =>
+                          prev.map((f, fi) =>
+                            fi === dynFileIdx
+                              ? {
+                                  ...f,
+                                  items: f.items.map((it, ii) =>
+                                    ii === dynIdx ? { ...it, id: e.target.value } : it
+                                  ),
+                                }
+                              : f
+                          )
+                        )
+                      }
+                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-amber-300"
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                  <div className="mb-3 flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-white">
+                      Модифікатори (значення або назва змінної, напр. roshen_tax_stability_mod)
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setModPickerOpen(true)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950"
+                    >
+                      <Plus className="h-3.5 w-3.5" /> Додати поле
+                    </button>
+                  </div>
+                  <div className="space-y-2">
+                    {curDyn.modifiers.map((m, mi) => (
+                      <div
+                        key={mi}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+                      >
+                        <span className="font-mono text-xs text-slate-200">{m.key}</span>
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={m.value}
+                            onChange={(e) =>
+                              setDynFiles((prev) =>
+                                prev.map((f, fi) =>
+                                  fi === dynFileIdx
+                                    ? {
+                                        ...f,
+                                        items: f.items.map((it, ii) =>
+                                          ii === dynIdx
+                                            ? {
+                                                ...it,
+                                                modifiers: it.modifiers.map((mod, idx) =>
+                                                  idx === mi ? { ...mod, value: e.target.value } : mod
+                                                ),
+                                              }
+                                            : it
+                                        ),
+                                      }
+                                    : f
+                                )
+                              )
+                            }
+                            className="w-48 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-xs text-amber-300"
+                          />
+                          <button
+                            onClick={() =>
+                              setDynFiles((prev) =>
+                                prev.map((f, fi) =>
+                                  fi === dynFileIdx
+                                    ? {
+                                        ...f,
+                                        items: f.items.map((it, ii) =>
+                                          ii === dynIdx
+                                            ? {
+                                                ...it,
+                                                modifiers: it.modifiers.filter((_, idx) => idx !== mi),
+                                              }
+                                            : it
+                                        ),
+                                      }
+                                    : f
+                                )
+                              )
+                            }
+                            className="rounded p-1 text-slate-500 hover:text-rose-400"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <ScriptBuilder
+                  title="Умова активації (enable)"
+                  mode="trigger"
+                  ast={curDyn.enable}
+                  onChange={(next) =>
+                    setDynFiles((prev) =>
+                      prev.map((f, fi) =>
+                        fi === dynFileIdx
+                          ? {
+                              ...f,
+                              items: f.items.map((it, ii) =>
+                                ii === dynIdx ? { ...it, enable: next } : it
+                              ),
+                            }
+                          : f
+                      )
+                    )
+                  }
+                  modIndex={modIndex}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ON ACTIONS VIEW */}
       {subTab === 'on_actions' && (
         <div className="flex flex-1 overflow-hidden">
@@ -597,12 +856,29 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
       <ModifierPickerModal
         open={modPickerOpen}
         onClose={() => setModPickerOpen(false)}
-        onSelect={(key, defaultVal) =>
-          updateCurIdea((i) => ({
-            ...i,
-            modifiers: [...i.modifiers, { key, value: defaultVal }],
-          }))
-        }
+        onSelect={(key, defaultVal) => {
+          if (subTab === 'dynamic_modifiers') {
+            setDynFiles((prev) =>
+              prev.map((f, fi) =>
+                fi === dynFileIdx
+                  ? {
+                      ...f,
+                      items: f.items.map((it, ii) =>
+                        ii === dynIdx
+                          ? { ...it, modifiers: [...it.modifiers, { key, value: defaultVal }] }
+                          : it
+                      ),
+                    }
+                  : f
+              )
+            );
+          } else {
+            updateCurIdea((i) => ({
+              ...i,
+              modifiers: [...i.modifiers, { key, value: defaultVal }],
+            }));
+          }
+        }}
       />
 
       <IconPickerModal
