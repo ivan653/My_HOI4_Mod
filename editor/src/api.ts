@@ -265,4 +265,38 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ file, ...payload }),
     }),
+
+  getHoi4SyncStatus: () =>
+    request<{
+      enabled: boolean;
+      mode: 'link' | 'copy';
+      targetModDir: string;
+      descriptorName: string;
+      descriptorExists: boolean;
+      targetDirExists: boolean;
+      lastSyncAt: string | null;
+      lastError: string | null;
+    }>('/api/hoi4-sync/status'),
+  updateHoi4SyncConfig: (patch: { enabled?: boolean; mode?: 'link' | 'copy'; targetModDir?: string }) =>
+    request<{
+      enabled: boolean;
+      mode: 'link' | 'copy';
+      targetModDir: string;
+      descriptorName: string;
+      descriptorExists: boolean;
+      targetDirExists: boolean;
+      lastSyncAt: string | null;
+      lastError: string | null;
+    }>('/api/hoi4-sync/config', { method: 'POST', body: JSON.stringify(patch) }),
+  runHoi4Sync: () =>
+    request<{
+      enabled: boolean;
+      mode: 'link' | 'copy';
+      targetModDir: string;
+      descriptorName: string;
+      descriptorExists: boolean;
+      targetDirExists: boolean;
+      lastSyncAt: string | null;
+      lastError: string | null;
+    }>('/api/hoi4-sync/run', { method: 'POST' }),
 };

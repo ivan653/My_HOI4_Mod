@@ -8,6 +8,7 @@ import {
   AlertCircle,
   RefreshCw,
   X,
+  FolderSync,
 } from 'lucide-react';
 import { api } from '../api';
 import type { GitStatus } from '../types';
@@ -21,12 +22,26 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
   const [token, setToken] = useState('');
   const [busy, setBusy] = useState(false);
 
+  const [hoi4Sync, setHoi4Sync] = useState<{
+    enabled: boolean;
+    mode: 'link' | 'copy';
+    targetModDir: string;
+    descriptorExists: boolean;
+    lastError: string | null;
+  } | null>(null);
+  const [hoi4SettingsOpen, setHoi4SettingsOpen] = useState(false);
+  const [hoi4DirInput, setHoi4DirInput] = useState('');
+
   const refresh = () => {
     api.getGitStatus().then((st) => {
       setStatus(st);
       setRemoteUrl((prev) => prev || st.remoteUrl || '');
       setUserName((prev) => prev || st.userName || '');
       setUserEmail((prev) => prev || st.userEmail || '');
+    });
+    api.getHoi4SyncStatus().then((hs) => {
+      setHoi4Sync(hs);
+      setHoi4DirInput((prev) => prev || hs.targetModDir || '');
     });
   };
 
@@ -199,6 +214,127 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
           </div>
         )}
       </div>
+
+      {/* HOI4 Mod Folder Auto-Sync Card */}
+      {hoi4Sync && (
+        <div className="hidden rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-[11px] text-slate-300 md:block">
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="flex items-center gap-1.5 font-semibold text-slate-200">
+              <FolderSync className="h-3.5 w-3.5 text-emerald-400" />
+              Папка модів HOI4
+            </span>
+            <button
+              onClick={() => setHoi4SettingsOpen(true)}
+              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+              title="Налаштувати папку модів HOI4"
+            >
+              <Settings2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <label className="mb-2 flex cursor-pointer items-center gap-1.5 text-[10px] text-slate-300">
+            <input
+              type="checkbox"
+              checked={hoi4Sync.enabled}
+              onChange={async (e) => {
+                setHoi4Sync(await api.updateHoi4SyncConfig({ enabled: e.target.checked }));
+              }}
+              className="rounded border-slate-700 bg-slate-900"
+            />
+            Авто-підтягувати у HOI4
+          </label>
+
+          {hoi4Sync.lastError && (
+            <div className="mb-1.5 rounded bg-rose-500/10 p-1 text-[10px] text-rose-300">
+              {hoi4Sync.lastError}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10px] text-slate-400">
+              {hoi4Sync.descriptorExists ? 'Підключено ✓' : 'Не підключено'}
+            </span>
+            <button
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true);
+                try {
+                  setHoi4Sync(await api.runHoi4Sync());
+                } finally {
+                  setBusy(false);
+                }
+              }}
+              className="rounded-lg bg-emerald-600/25 px-2.5 py-1 text-[10px] font-medium text-emerald-300 hover:bg-emerald-600/35"
+            >
+              Оновити в HOI4
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* HOI4 Mod Folder Settings Modal */}
+      {hoi4SettingsOpen && hoi4Sync && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white">Папка модів HOI4 (Launcher)</h3>
+              <button
+                onClick={() => setHoi4SettingsOpen(false)}
+                className="rounded p-1 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs text-slate-400">
+                  Шлях до папки `Hearts of Iron IV/mod`
+                </label>
+                <input
+                  type="text"
+                  value={hoi4DirInput}
+                  onChange={(e) => setHoi4DirInput(e.target.value)}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-amber-200"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs text-slate-400">Спосіб синхронізації</label>
+                <select
+                  value={hoi4Sync.mode}
+                  onChange={async (e) => {
+                    setHoi4Sync(
+                      await api.updateHoi4SyncConfig({ mode: e.target.value as 'link' | 'copy' })
+                    );
+                  }}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+                >
+                  <option value="link">Пряме посилання (.mod → папка репозиторію, миттєво)</option>
+                  <option value="copy">Повне копіювання файлів у папку модів HOI4</option>
+                </select>
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  onClick={() => setHoi4SettingsOpen(false)}
+                  className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300"
+                >
+                  Закрити
+                </button>
+                <button
+                  onClick={async () => {
+                    setHoi4Sync(
+                      await api.updateHoi4SyncConfig({ targetModDir: hoi4DirInput, enabled: true })
+                    );
+                    setHoi4SettingsOpen(false);
+                  }}
+                  className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
+                >
+                  Зберегти й оновити
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Git Setup Modal */}
       {setupOpen && (

@@ -300,6 +300,12 @@ export async function syncToRemote(message = 'Mod Studio: автоматичне
     }
     state.lastSyncAt = new Date().toISOString();
     state.lastMessage = st.remoteUrl ? 'Синхронізовано з Git' : 'Збережено локальний коміт';
+    try {
+      const { syncToHoi4Folder } = await import('./hoi4Sync.js');
+      syncToHoi4Folder(false);
+    } catch {
+      // ignore
+    }
   } catch (err) {
     state.lastError = err.stderr || err.message || String(err);
   } finally {

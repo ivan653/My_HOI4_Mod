@@ -56,6 +56,11 @@ import {
   loginGitInteractive,
   resolveGitConflict,
 } from './gitSync.js';
+import {
+  getHoi4SyncStatus,
+  updateHoi4SyncConfig,
+  syncToHoi4Folder,
+} from './hoi4Sync.js';
 import { parseClausewitz, serializeClausewitz } from './clausewitz.js';
 import { validateMod } from './validator.js';
 
@@ -449,7 +454,9 @@ app.post('/api/git/setup', async (req, res) => {
 
 app.post('/api/git/pull', async (_req, res) => {
   try {
-    res.json(await pullFromRemote());
+    const st = await pullFromRemote();
+    syncToHoi4Folder(false);
+    res.json(st);
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }
@@ -473,7 +480,36 @@ app.post('/api/git/login', async (_req, res) => {
 
 app.post('/api/git/resolve', async (req, res) => {
   try {
-    res.json(await resolveGitConflict(req.body?.mode || 'reset_to_remote'));
+    const st = await resolveGitConflict(req.body?.mode || 'reset_to_remote');
+    syncToHoi4Folder(false);
+    res.json(st);
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+// HOI4 Paradox Mod Folder Auto-Sync
+app.get('/api/hoi4-sync/status', (_req, res) => {
+  try {
+    res.json(getHoi4SyncStatus());
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/hoi4-sync/config', (req, res) => {
+  try {
+    const st = updateHoi4SyncConfig(req.body || {});
+    if (st.enabled) syncToHoi4Folder(true);
+    res.json(getHoi4SyncStatus());
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/hoi4-sync/run', (_req, res) => {
+  try {
+    res.json(syncToHoi4Folder(true));
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }
@@ -582,4 +618,5 @@ if (fs.existsSync(distDir)) {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`[HOI4 Mod Studio API] Listening on http://localhost:${PORT}`);
   console.log(`[HOI4 Mod Studio API] Mod root: ${MOD_ROOT}`);
+  syncToHoi4Folder(false);
 });
