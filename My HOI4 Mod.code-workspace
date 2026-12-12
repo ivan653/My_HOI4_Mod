@@ -8,6 +8,9 @@
 		},
 		{
 			"path": "../../.local/share/Paradox Interactive/Hearts of Iron IV"
+		},
+		{
+			"path": "../Documents/Paradox Interactive/Hearts of Iron IV"
 		}
 	],
 	"settings": {}
