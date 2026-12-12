@@ -69,3 +69,24 @@ These technical constraints were discovered and verified while debugging the cus
 - **Rivers (`rivers.bmp`):** Strictly 1-pixel-wide, 4-connected paths (no 2×2 blocks, no diagonal jumps), starting with index `0` (green source) and terminating adjacent to index `254` (water).
 - **Documentation Language:** Always write all project instructions, lore documents, and technical notes in **English**.
 - **Automatic Skill Updates:** Whenever significant new technical experience, engine invariants, or workflow fixes are discovered during a task, automatically update the relevant `.agent/skills/*/SKILL.md` file with the new findings.
+
+---
+
+## Core Gameplay Mechanics
+
+### 1. Roshen Chocolate Economy & State Budget Allocation
+- **Currency & Income:** `roshen_chocolates` treasury updated weekly via `roshen_weekly_tick` (`on_weekly`). Weekly income = Base (`2.0`) + Civilian Factories (`1.5` each) + Population Income Tax (`10 controlled citizens = 1 Roshen/week` gross, taxed at `roshen_tax_rate` `0..100%`, neutral at `20%`).
+- **Budget Allocation (`0..200%`, step `10%`, neutral at `100%`):**
+  - **Army (`roshen_army_funding`):** Base `0.30` Roshen/battalion (modified by army doctrine). Scales `army_org_factor`, `army_attack_factor`, and `experience_gain_army_factor`.
+  - **Social Welfare (`roshen_social_funding`):** Base `roshen_total_pop * 0.004`. Scales `stability_factor`, `monthly_population`, and **Migration Prestige** (`-15..+15`).
+  - **Law Enforcement (`roshen_police_funding`):** Base `roshen_total_pop * 0.003`. Scales `political_power_factor`, `resistance_growth`, and **Migration Crime** (`+15..-15`).
+  - **Mercenary Wages (`roshen_merc_funding`):** Unlocked by `SHARED_ARMY_mercenaries` (`roshen_merc_budget_unlocked`). Base `1.20` Roshen/battalion (`mercenary_infantry`). Scales `army_org_factor` and `breakthrough_factor`.
+- **Deficit & AI:** Negative `roshen_chocolates` activates `roshen_economy_deficit_modifier`. AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`.
+- **UI & Key Files:** Unified Economy & Budget window (`roshen_tax_window`, opened from topbar) in `mod/interface/roshen_economy_topbar.gui`, `mod/common/scripted_guis/roshen_economy_scripted_gui.txt`, `mod/common/scripted_effects/roshen_economy_effects.txt`, `mod/common/dynamic_modifiers/roshen_economy_modifiers.txt`.
+
+### 2. Migration Control Mechanic
+- **Unlock & UI:** Unlocked by `SHARED_SHARED_MIGRATION_FOCUS_start` (`migration_init = yes`, flag `migration_control_unlocked`), revealing `migration_control_category` with custom progress bars (`mod/interface/migration_gui.gui`, `mod/common/scripted_guis/migration_scripted_gui.txt`).
+- **Equilibrium-Drift Model:** Both **State Prestige** (`mig_prestige`, `0..100`) and **National Crime** (`mig_crime`, `0..100`) drift weekly by up to `±2` toward calculated equilibrium targets (`mig_prestige_target`, `mig_crime_target`).
+- **Prestige & Manpower:** Target prestige depends on ideology, stability, Roshen economy/taxes/social welfare, war & war duration (`mig_war_weeks`), and permanent focus/decision bonuses (`mig_prestige_perm_bonus`). Above `25` prestige, grants `weekly_manpower = (mig_prestige - 25) * 2` (up to `+150/week`).
+- **Crime & Penalties:** Target crime rises with migration inflow pressure, low stability, and war, and decreases with law enforcement funding and permanent reductions (`mig_crime_perm_reduction`). Above `20` crime, applies `stability_factor` and `industrial_capacity_factory` penalties via `migration_control_modifier`.
+- **Key Files:** `mod/common/scripted_effects/migration_scripted_effects.txt`, `mod/common/dynamic_modifiers/migration_dynamic_modifiers.txt`, `mod/common/decisions/migration_decisions.txt`, `mod/common/national_focus/shared_shared_migration_focus.txt`.

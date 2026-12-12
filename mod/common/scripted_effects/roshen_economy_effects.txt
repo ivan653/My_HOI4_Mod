@@ -103,9 +103,9 @@ roshen_recalculate_economy = {
 	set_temp_variable = { reg_bats = total_bats }
 	subtract_from_temp_variable = { reg_bats = merc_bats }
 
-	# 5. Regular Battalion Base Upkeep (0.15 per battalion * doctrine multiplier)
+	# 5. Regular Battalion Base Upkeep (0.30 per battalion * doctrine multiplier)
 	set_variable = { roshen_regular_upkeep = reg_bats }
-	multiply_variable = { roshen_regular_upkeep = 0.15 }
+	multiply_variable = { roshen_regular_upkeep = 0.30 }
 
 	if = {
 		limit = {
@@ -138,9 +138,9 @@ roshen_recalculate_economy = {
 		multiply_variable = { roshen_regular_upkeep = 0.6 }
 	}
 
-	# 6. Mercenary Battalion Base Upkeep (0.60 per battalion — 4x regular base cost)
+	# 6. Mercenary Battalion Base Upkeep (1.20 per battalion — 4x regular base cost)
 	set_variable = { roshen_merc_upkeep = merc_bats }
-	multiply_variable = { roshen_merc_upkeep = 0.60 }
+	multiply_variable = { roshen_merc_upkeep = 1.20 }
 
 	# 7. Budget Sector Costs (scaled smoothly by 0..200% funding)
 	# 7a. Army

@@ -34,8 +34,8 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 - Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income`.
 
 ### 3. Battalion Upkeep & Deficit
-- **Regular battalions:** `0.15` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`).
-- **Mercenary battalions (`mercenary_infantry`):** `0.60` Roshen/week per battalion.
+- **Regular battalions:** `0.30` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`).
+- **Mercenary battalions (`mercenary_infantry`):** `1.20` Roshen/week per battalion.
 - **Deficit (`roshen_chocolates < 0`):** Sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`).
 
 ## Custom Tax Slider UI
