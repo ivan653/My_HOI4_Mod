@@ -1,0 +1,37 @@
+﻿l_english:
+ migration_control_category:0 "Migration Control"
+ migration_control_category_desc:0 "Manage state prestige to attract migrants and keep national-based crime under control."
+ migration_control_modifier:0 "Migration Control"
+
+ MIG_PRESTIGE_LABEL:0 "State Prestige"
+ MIG_PRESTIGE_VAL:0 "[?mig_prestige|0] / 100  (Target: [?mig_prestige_target|0])"
+ MIG_WEEKLY_MANPOWER_VAL:0 "Weekly Manpower: §G+[?mig_weekly_manpower|0]§!"
+
+ MIG_CRIME_LABEL:0 "National Crime"
+ MIG_CRIME_VAL:0 "[?mig_crime|0] / 100  (Target: [?mig_crime_target|0])"
+ MIG_CRIME_PENALTY_VAL:0 "Stability: §R[?mig_crime_stab_disp|1+]%§!  Output: §R[?mig_crime_ic_disp|1+]%§!"
+
+ MIG_PRESTIGE_TT:0 "§YState Prestige§! determines weekly migration inflow.\n\nCurrent: §Y[?mig_prestige|0]§! -> Target: §Y[?mig_prestige_target|0]§!\n\n§HEquilibrium Factors:§!\nBase: §G+35§!\nPermanent Focuses/Decisions: §G[?mig_prestige_perm_bonus|0+]§!\nGovernment Regime: [?mig_prestige_regime_mod|0+]\nStability: [?mig_prestige_stab_mod|1+]\nEconomy & Taxes: [?mig_prestige_econ_mod|1+]\nWar & Duration ([?mig_war_weeks|0]w): [?mig_prestige_war_mod|1+]"
+
+ MIG_CRIME_TT:0 "§YNational Crime§! rises with rapid migration inflow, low stability, and war.\n\nCurrent: §Y[?mig_crime|0]§! -> Target: §Y[?mig_crime_target|0]§!\n\nPermanent Reduction: §G-[?mig_crime_perm_reduction|0]§!\nPenalties apply above 20 crime."
+
+ migration_unlock_tt:0 "Unlocks the §YMigration Control§! decision category and weekly migration mechanics."
+ migration_assimilation_focus_tt:0 "Permanently increases Target Prestige by §G+5§!, reduces Target Crime by §G-8§!, and unlocks §YEstablish Integration Centers§!."
+ migration_court_focus_tt:0 "Permanently increases Target Prestige by §G+5§!, reduces Target Crime by §G-10§!, and unlocks §YAnti-Corruption Tribunals§!."
+ migration_enlightenment_focus_tt:0 "Permanently increases Target Prestige by §G+10§! and unlocks §YCultural Promotion Campaign§!."
+
+ mig_establish_integration_centers:0 "Establish Integration Centers"
+ mig_establish_integration_centers_desc:0 "Build dedicated centers to help newcomers adapt and reduce ethnic tensions."
+ mig_establish_integration_centers_tt:0 "Permanently increases Target Prestige by §G+5§! and reduces Target Crime by §G-8§!."
+
+ mig_anti_corruption_tribunals:0 "Anti-Corruption Tribunals"
+ mig_anti_corruption_tribunals_desc:0 "Deploy impartial courts to dismantle ethnic crime networks and protect newcomers."
+ mig_anti_corruption_tribunals_tt:0 "Permanently reduces Target Crime by §G-7§! and immediately lowers National Crime by §G-8§!."
+
+ mig_cultural_promotion_campaign:0 "Cultural Promotion Campaign"
+ mig_cultural_promotion_campaign_desc:0 "Advertise our state abroad to attract skilled and willing migrants."
+ mig_cultural_promotion_campaign_tt:0 "Immediately increases State Prestige by §G+10§!."
+
+ mig_police_crackdown:0 "Anti-Crime Police Operation"
+ mig_police_crackdown_desc:0 "Deploy law enforcement to curb organized crime."
+ mig_police_crackdown_tt:0 "Immediately reduces National Crime by §G-12§!."

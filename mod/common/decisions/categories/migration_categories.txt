@@ -1,0 +1,14 @@
+migration_control_category = {
+	icon = generic_immigration
+	priority = 85
+
+	scripted_gui = migration_control_ui
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		has_country_flag = migration_control_unlocked
+	}
+}

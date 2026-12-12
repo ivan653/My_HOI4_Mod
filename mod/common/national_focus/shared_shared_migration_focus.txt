@@ -1,0 +1,76 @@
+shared_focus = {
+	id = SHARED_SHARED_MIGRATION_FOCUS_start
+	icon = GFX_goal_continuous_increase_nu
+	x = 30
+	y = 0
+	cost = 5
+	ai_will_do = {
+		factor = 1
+	}
+	completion_reward = {
+		migration_init = yes
+		custom_effect_tooltip = migration_unlock_tt
+	}
+}
+shared_focus = {
+	id = SHARED_SHARED_MIGRATION_FOCUS_start_focus_2
+	icon = GFX_goal_continuous_increase_nu
+	x = 0
+	y = 1
+	relative_position_id = SHARED_SHARED_MIGRATION_FOCUS_start
+	cost = 10
+	prerequisite = {
+		focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	completion_reward = {
+		add_to_variable = { mig_prestige_perm_bonus = 5 }
+		add_to_variable = { mig_crime_perm_reduction = 8 }
+		set_country_flag = migration_assimilation_unlocked
+		migration_recalculate = yes
+		custom_effect_tooltip = migration_assimilation_focus_tt
+	}
+}
+shared_focus = {
+	id = SHARED_SHARED_MIGRATION_FOCUS_start_focus_3
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -2
+	y = 1
+	relative_position_id = SHARED_SHARED_MIGRATION_FOCUS_start
+	cost = 10
+	prerequisite = {
+		focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	completion_reward = {
+		add_to_variable = { mig_prestige_perm_bonus = 5 }
+		add_to_variable = { mig_crime_perm_reduction = 10 }
+		set_country_flag = migration_court_unlocked
+		migration_recalculate = yes
+		custom_effect_tooltip = migration_court_focus_tt
+	}
+}
+shared_focus = {
+	id = SHARED_SHARED_MIGRATION_FOCUS_start_focus_4
+	icon = GFX_goal_generic_construct_civ_factory
+	x = 2
+	y = 1
+	relative_position_id = SHARED_SHARED_MIGRATION_FOCUS_start
+	cost = 10
+	prerequisite = {
+		focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	completion_reward = {
+		add_to_variable = { mig_prestige_perm_bonus = 10 }
+		set_country_flag = migration_enlightenment_unlocked
+		migration_recalculate = yes
+		custom_effect_tooltip = migration_enlightenment_focus_tt
+	}
+}

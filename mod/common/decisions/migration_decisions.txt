@@ -1,0 +1,102 @@
+migration_control_category = {
+
+	# Unlocked by SHARED_SHARED_MIGRATION_FOCUS_start_focus_2 (Assimilation)
+	mig_establish_integration_centers = {
+		icon = generic_civil_support
+		cost = 50
+		fire_only_once = yes
+
+		available = {
+			has_war = no
+		}
+
+		visible = {
+			has_country_flag = migration_assimilation_unlocked
+		}
+
+		complete_effect = {
+			add_to_variable = { mig_prestige_perm_bonus = 5 }
+			add_to_variable = { mig_crime_perm_reduction = 8 }
+			migration_recalculate = yes
+			custom_effect_tooltip = mig_establish_integration_centers_tt
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# Unlocked by SHARED_SHARED_MIGRATION_FOCUS_start_focus_3 (The Fairest Court)
+	mig_anti_corruption_tribunals = {
+		icon = generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = migration_court_unlocked
+		}
+
+		complete_effect = {
+			add_to_variable = { mig_crime_perm_reduction = 7 }
+			subtract_from_variable = { mig_crime = 8 }
+			migration_recalculate = yes
+			custom_effect_tooltip = mig_anti_corruption_tribunals_tt
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# Unlocked by SHARED_SHARED_MIGRATION_FOCUS_start_focus_4 (Enlightenment Program)
+	mig_cultural_promotion_campaign = {
+		icon = generic_nationalism
+		cost = 35
+		days_remove = 30
+		days_re_enable = 90
+
+		visible = {
+			has_country_flag = migration_enlightenment_unlocked
+		}
+
+		complete_effect = {
+			add_to_variable = { mig_prestige = 10 }
+			migration_recalculate = yes
+			custom_effect_tooltip = mig_cultural_promotion_campaign_tt
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	# Base repeatable anti-crime campaign
+	mig_police_crackdown = {
+		icon = generic_police_action
+		cost = 25
+		days_remove = 30
+		days_re_enable = 60
+
+		visible = {
+			has_country_flag = migration_control_unlocked
+		}
+
+		available = {
+			check_variable = { mig_crime > 15 }
+		}
+
+		complete_effect = {
+			subtract_from_variable = { mig_crime = 12 }
+			migration_recalculate = yes
+			custom_effect_tooltip = mig_police_crackdown_tt
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 3
+				check_variable = { mig_crime > 40 }
+			}
+		}
+	}
+}

@@ -1,0 +1,10 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = migration_control_unlocked }
+				migration_weekly_tick = yes
+			}
+		}
+	}
+}

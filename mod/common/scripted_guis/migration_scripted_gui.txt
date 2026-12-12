@@ -1,0 +1,19 @@
+scripted_gui = {
+	migration_control_ui = {
+		context_type = decision_category
+		window_name = "migration_control_ui_window"
+
+		visible = {
+			has_country_flag = migration_control_unlocked
+		}
+
+		properties = {
+			prestige_bar = {
+				frame = mig_prestige_frame
+			}
+			crime_bar = {
+				frame = mig_crime_frame
+			}
+		}
+	}
+}

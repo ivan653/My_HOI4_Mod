@@ -1,0 +1,13 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_migration_prestige_bar"
+		texturefile = "gfx/interface/migration_prestige_bar.tga"
+		noOfFrames = 51
+	}
+
+	spriteType = {
+		name = "GFX_migration_crime_bar"
+		texturefile = "gfx/interface/migration_crime_bar.tga"
+		noOfFrames = 51
+	}
+}

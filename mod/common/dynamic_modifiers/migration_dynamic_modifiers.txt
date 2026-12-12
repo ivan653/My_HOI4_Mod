@@ -1,0 +1,11 @@
+migration_control_modifier = {
+	enable = {
+		has_country_flag = migration_control_unlocked
+	}
+
+	icon = GFX_idea_generic_manpower_bonus
+
+	weekly_manpower = mig_weekly_manpower
+	stability_factor = mig_crime_stab_penalty
+	industrial_capacity_factory = mig_crime_ic_penalty
+}

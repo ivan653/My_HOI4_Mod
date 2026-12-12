@@ -1,0 +1,217 @@
+# ==============================================================================
+# MIGRATION CONTROL SYSTEM — SCRIPTED EFFECTS
+# ==============================================================================
+# Call `migration_init = yes` from the unlocking national focus.
+# Permanent bonuses from focuses/decisions should modify:
+#   - mig_prestige_perm_bonus (positive = higher prestige equilibrium)
+#   - mig_crime_perm_reduction (positive = lower crime equilibrium)
+# Instant one-off shifts can modify `mig_prestige` or `mig_crime` directly,
+# then call `migration_recalculate = yes`.
+
+migration_init = {
+	set_country_flag = migration_control_unlocked
+
+	set_variable = { mig_prestige = 40 }
+	set_variable = { mig_crime = 15 }
+	set_variable = { mig_prestige_perm_bonus = 0 }
+	set_variable = { mig_crime_perm_reduction = 0 }
+	set_variable = { mig_war_weeks = 0 }
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = migration_control_modifier } } }
+		add_dynamic_modifier = { modifier = migration_control_modifier }
+	}
+
+	migration_recalculate = yes
+}
+
+migration_recalculate = {
+	clamp_variable = { var = mig_prestige min = 0 max = 100 }
+	clamp_variable = { var = mig_crime min = 0 max = 100 }
+
+	# --------------------------------------------------------------------------
+	# 1. PRESTIGE TARGET EQUILIBRIUM (0..100)
+	# --------------------------------------------------------------------------
+	set_variable = { mig_prestige_target = 35 } # Base
+
+	# Permanent bonuses from focuses & decisions
+	add_to_variable = { mig_prestige_target = mig_prestige_perm_bonus }
+
+	# Government / Ideology factor
+	set_variable = { mig_prestige_regime_mod = 0 }
+	if = {
+		limit = { has_government = democratic }
+		set_variable = { mig_prestige_regime_mod = 15 }
+	}
+	else_if = {
+		limit = { has_government = neutrality }
+		set_variable = { mig_prestige_regime_mod = 5 }
+	}
+	else_if = {
+		limit = { has_government = communism }
+		set_variable = { mig_prestige_regime_mod = -5 }
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		set_variable = { mig_prestige_regime_mod = -10 }
+	}
+	add_to_variable = { mig_prestige_target = mig_prestige_regime_mod }
+
+	# Stability factor: (stability - 0.5) * 30 => -15 to +15
+	set_variable = { mig_prestige_stab_mod = stability }
+	subtract_from_variable = { mig_prestige_stab_mod = 0.5 }
+	multiply_variable = { mig_prestige_stab_mod = 30 }
+	add_to_variable = { mig_prestige_target = mig_prestige_stab_mod }
+
+	# Economic factor (integrated with Roshen Chocolate Economy)
+	set_variable = { mig_prestige_econ_mod = 0 }
+	if = {
+		limit = { has_variable = roshen_weekly_net }
+		if = {
+			limit = { check_variable = { roshen_weekly_net > 0 } }
+			add_to_variable = { mig_prestige_econ_mod = 5 }
+		}
+		else_if = {
+			limit = { check_variable = { roshen_weekly_net < 0 } }
+			add_to_variable = { mig_prestige_econ_mod = -5 }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = roshen_chocolates
+			check_variable = { roshen_chocolates < 0 }
+		}
+		add_to_variable = { mig_prestige_econ_mod = -10 }
+	}
+	if = {
+		limit = { has_variable = roshen_tax_rate }
+		# Neutral at 20% tax; lower taxes attract migrants, high taxes deter them
+		set_temp_variable = { tax_diff = 20 }
+		subtract_from_temp_variable = { tax_diff = roshen_tax_rate }
+		multiply_temp_variable = { tax_diff = 0.25 }
+		clamp_temp_variable = { var = tax_diff min = -10 max = 5 }
+		add_to_variable = { mig_prestige_econ_mod = tax_diff }
+	}
+	add_to_variable = { mig_prestige_target = mig_prestige_econ_mod }
+
+	# War & war duration factor: -10 base at war + -0.5 per week (up to -20 extra)
+	set_variable = { mig_prestige_war_mod = 0 }
+	if = {
+		limit = { has_war = yes }
+		set_variable = { mig_prestige_war_mod = -10 }
+	}
+	set_temp_variable = { war_dur_pen = mig_war_weeks }
+	multiply_temp_variable = { war_dur_pen = -0.5 }
+	clamp_temp_variable = { var = war_dur_pen min = -20 max = 0 }
+	add_to_variable = { mig_prestige_war_mod = war_dur_pen }
+	add_to_variable = { mig_prestige_target = mig_prestige_war_mod }
+
+	clamp_variable = { var = mig_prestige_target min = 0 max = 100 }
+
+	# --------------------------------------------------------------------------
+	# 2. NATIONAL CRIME TARGET EQUILIBRIUM (0..100)
+	# --------------------------------------------------------------------------
+	set_variable = { mig_crime_target = 10 }
+	subtract_from_variable = { mig_crime_target = mig_crime_perm_reduction }
+
+	# Higher prestige -> higher migration inflow -> integration pressure
+	set_temp_variable = { inflow_pressure = mig_prestige }
+	multiply_temp_variable = { inflow_pressure = 0.35 }
+	add_to_variable = { mig_crime_target = inflow_pressure }
+
+	# Low stability increases crime
+	if = {
+		limit = { check_variable = { stability < 0.6 } }
+		set_temp_variable = { stab_crime = 0.6 }
+		subtract_from_temp_variable = { stab_crime = stability }
+		multiply_temp_variable = { stab_crime = 30 }
+		add_to_variable = { mig_crime_target = stab_crime }
+	}
+
+	# War increases crime
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { mig_crime_target = 10 }
+	}
+
+	clamp_variable = { var = mig_crime_target min = 0 max = 100 }
+
+	# --------------------------------------------------------------------------
+	# 3. DYNAMIC MODIFIER OUTPUTS
+	# --------------------------------------------------------------------------
+	# Weekly manpower: 0 below 25 prestige; 2 per point above 25 (max 150/week at 100)
+	set_variable = { mig_weekly_manpower = mig_prestige }
+	subtract_from_variable = { mig_weekly_manpower = 25 }
+	if = {
+		limit = { check_variable = { mig_weekly_manpower < 0 } }
+		set_variable = { mig_weekly_manpower = 0 }
+	}
+	multiply_variable = { mig_weekly_manpower = 2 }
+	round_variable = mig_weekly_manpower
+
+	# Crime penalties: 0 below 20 crime; scales up to -16% stability & -12% factory output
+	set_variable = { mig_crime_stab_penalty = 0 }
+	set_variable = { mig_crime_ic_penalty = 0 }
+	if = {
+		limit = { check_variable = { mig_crime > 20 } }
+		set_temp_variable = { crime_excess = mig_crime }
+		subtract_from_temp_variable = { crime_excess = 20 }
+
+		set_variable = { mig_crime_stab_penalty = crime_excess }
+		multiply_variable = { mig_crime_stab_penalty = -0.002 }
+
+		set_variable = { mig_crime_ic_penalty = crime_excess }
+		multiply_variable = { mig_crime_ic_penalty = -0.0015 }
+	}
+
+	# Display percentages for tooltips
+	set_variable = { mig_crime_stab_disp = mig_crime_stab_penalty }
+	multiply_variable = { mig_crime_stab_disp = 100 }
+	set_variable = { mig_crime_ic_disp = mig_crime_ic_penalty }
+	multiply_variable = { mig_crime_ic_disp = 100 }
+
+	# --------------------------------------------------------------------------
+	# 4. UI PROGRESS BAR FRAMES (1..51)
+	# --------------------------------------------------------------------------
+	set_variable = { mig_prestige_frame = mig_prestige }
+	divide_variable = { mig_prestige_frame = 2 }
+	round_variable = mig_prestige_frame
+	add_to_variable = { mig_prestige_frame = 1 }
+	clamp_variable = { var = mig_prestige_frame min = 1 max = 51 }
+
+	set_variable = { mig_crime_frame = mig_crime }
+	divide_variable = { mig_crime_frame = 2 }
+	round_variable = mig_crime_frame
+	add_to_variable = { mig_crime_frame = 1 }
+	clamp_variable = { var = mig_crime_frame min = 1 max = 51 }
+}
+
+migration_weekly_tick = {
+	# Update war duration counter
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { mig_war_weeks = 1 }
+	}
+	else = {
+		subtract_from_variable = { mig_war_weeks = 2 }
+	}
+	clamp_variable = { var = mig_war_weeks min = 0 max = 40 }
+
+	# Recalculate targets before drifting
+	migration_recalculate = yes
+
+	# Drift prestige toward target by up to +/- 2 per week
+	set_temp_variable = { p_diff = mig_prestige_target }
+	subtract_from_temp_variable = { p_diff = mig_prestige }
+	clamp_temp_variable = { var = p_diff min = -2 max = 2 }
+	add_to_variable = { mig_prestige = p_diff }
+
+	# Drift crime toward target by up to +/- 2 per week
+	set_temp_variable = { c_diff = mig_crime_target }
+	subtract_from_temp_variable = { c_diff = mig_crime }
+	clamp_temp_variable = { var = c_diff min = -2 max = 2 }
+	add_to_variable = { mig_crime = c_diff }
+
+	# Refresh outputs and UI frames
+	migration_recalculate = yes
+}

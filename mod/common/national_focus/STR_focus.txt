@@ -10,6 +10,7 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	shared_focus = SHARED_ARMY_reform
+	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
 	continuous_focus_position = {
 		x = 50
 		y = 1000
@@ -159,23 +160,36 @@ focus_tree = {
 		prerequisite = {
 			focus = str_focus_tree_focus_6
 		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		bypass = {
 			OR = {
-				NOT = { country_exists = HLS }
+				NOT = {
+					country_exists = HLS
+				}
 				has_country_flag = STR_sra_west_resolved
 				AND = {
-					NOT = { 579 = { is_owned_by = HLS } }
-					NOT = { 422 = { is_owned_by = HLS } }
+					NOT = {
+						579 = {
+							is_owned_by = HLS
+						}
+					}
+					NOT = {
+						422 = {
+							is_owned_by = HLS
+						}
+					}
 				}
 			}
 		}
-		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
 		}
 		completion_reward = {
 			HLS = {
-				country_event = { id = str_sra.1 days = 1 }
+				country_event = {
+					id = str_sra.1
+					days = 1
+				}
 			}
 			custom_effect_tooltip = STR_ultimatum_holoskiv_tt
 		}
@@ -190,23 +204,36 @@ focus_tree = {
 		prerequisite = {
 			focus = str_focus_tree_focus_6
 		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		bypass = {
 			OR = {
-				NOT = { country_exists = BDN }
+				NOT = {
+					country_exists = BDN
+				}
 				has_country_flag = STR_sra_east_resolved
 				AND = {
-					NOT = { 580 = { is_owned_by = BDN } }
-					NOT = { 462 = { is_owned_by = BDN } }
+					NOT = {
+						580 = {
+							is_owned_by = BDN
+						}
+					}
+					NOT = {
+						462 = {
+							is_owned_by = BDN
+						}
+					}
 				}
 			}
 		}
-		search_filters = { FOCUS_FILTER_ANNEXATION }
 		ai_will_do = {
 			factor = 5
 		}
 		completion_reward = {
 			BDN = {
-				country_event = { id = str_sra.3 days = 1 }
+				country_event = {
+					id = str_sra.3
+					days = 1
+				}
 			}
 			custom_effect_tooltip = STR_ultimatum_bodnariv_tt
 		}

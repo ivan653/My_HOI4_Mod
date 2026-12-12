@@ -1,0 +1,98 @@
+guiTypes = {
+	containerWindowType = {
+		name = "migration_control_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 145 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		# ------------------------------------------------------------------
+		# STATE PRESTIGE SECTION
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "prestige_title"
+			position = { x = 18 y = 10 }
+			font = "hoi_18mbs"
+			text = "MIG_PRESTIGE_LABEL"
+			maxWidth = 220
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "MIG_PRESTIGE_TT"
+		}
+
+		instantTextboxType = {
+			name = "prestige_value"
+			position = { x = 250 y = 10 }
+			font = "hoi_18mbs"
+			text = "MIG_PRESTIGE_VAL"
+			maxWidth = 220
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "MIG_PRESTIGE_TT"
+		}
+
+		iconType = {
+			name = "prestige_bar"
+			spriteType = "GFX_migration_prestige_bar"
+			position = { x = 18 y = 36 }
+			pdx_tooltip = "MIG_PRESTIGE_TT"
+		}
+
+		instantTextboxType = {
+			name = "prestige_manpower_info"
+			position = { x = 195 y = 35 }
+			font = "hoi_16mbs"
+			text = "MIG_WEEKLY_MANPOWER_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "MIG_PRESTIGE_TT"
+		}
+
+		# ------------------------------------------------------------------
+		# NATIONAL CRIME SECTION
+		# ------------------------------------------------------------------
+		instantTextboxType = {
+			name = "crime_title"
+			position = { x = 18 y = 72 }
+			font = "hoi_18mbs"
+			text = "MIG_CRIME_LABEL"
+			maxWidth = 220
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "MIG_CRIME_TT"
+		}
+
+		instantTextboxType = {
+			name = "crime_value"
+			position = { x = 250 y = 72 }
+			font = "hoi_18mbs"
+			text = "MIG_CRIME_VAL"
+			maxWidth = 220
+			maxHeight = 22
+			format = right
+			pdx_tooltip = "MIG_CRIME_TT"
+		}
+
+		iconType = {
+			name = "crime_bar"
+			spriteType = "GFX_migration_crime_bar"
+			position = { x = 18 y = 98 }
+			pdx_tooltip = "MIG_CRIME_TT"
+		}
+
+		instantTextboxType = {
+			name = "crime_penalty_info"
+			position = { x = 195 y = 97 }
+			font = "hoi_16mbs"
+			text = "MIG_CRIME_PENALTY_VAL"
+			maxWidth = 275
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "MIG_CRIME_TT"
+		}
+	}
+}
