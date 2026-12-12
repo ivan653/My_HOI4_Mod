@@ -9,6 +9,12 @@ on_actions = {
 				add_dynamic_modifier = {
 					modifier = roshen_tax_rate_modifier
 				}
+				add_dynamic_modifier = {
+					modifier = roshen_budget_modifier
+				}
+				add_dynamic_modifier = {
+					modifier = roshen_merc_budget_modifier
+				}
 			}
 		}
 	}

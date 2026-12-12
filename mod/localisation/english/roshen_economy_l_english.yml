@@ -1,9 +1,12 @@
 ﻿l_english:
  roshen_economy_category:0 "Roshen Chocolate Economy"
- roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§! (Pop: [?roshen_total_pop|0])\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + §G2.0§!\nTotal Weekly Income: §G+[?roshen_weekly_income|1]§!\nRegular Battalions Upkeep: §R-[?roshen_regular_upkeep|1]§!\nMercenary Battalions Upkeep: §R-[?roshen_merc_upkeep|1]§!\nTotal Weekly Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
+ roshen_economy_category_desc:0 "Treasury Balance: §Y[?roshen_chocolates|1]§! Roshen Chocolates\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§! (Pop: [?roshen_total_pop|0])\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + §G2.0§!\nTotal Weekly Income: §G+[?roshen_weekly_income|1]§!\nArmy Budget ([?roshen_army_funding|0]%): §R-[?roshen_army_cost|1]§!\nSocial Welfare ([?roshen_social_funding|0]%): §R-[?roshen_social_cost|1]§!\nLaw Enforcement ([?roshen_police_funding|0]%): §R-[?roshen_police_cost|1]§!\nMercenary Wages ([?roshen_merc_funding|0]%): §R-[?roshen_merc_cost|1]§!\nTotal Weekly Expenses: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\nIf your balance drops below 0, your army suffers organization, attack, and stability penalties."
 
  roshen_economy_deficit_modifier:0 "Roshen Chocolate Deficit"
  roshen_tax_rate_modifier:0 "Roshen Population Tax Policy"
+ roshen_budget_modifier:0 "State Budget Allocation"
+ roshen_merc_budget_modifier:0 "Mercenary Wage Policy"
+ roshen_merc_budget_unlock_tt:0 "Unlocks the §YMercenary Wages§! funding slider in the §YBudget§! tab."
 
  roshen_emergency_levy:0 "Emergency Roshen Levy"
  roshen_emergency_levy_desc:0 "Collect an emergency confectionery tax from local merchants and warehouses to replenish the state treasury."
@@ -20,10 +23,15 @@
  roshen_cost_60_tt:0 "Requires at least §Y60§! Roshen Chocolates."
 
  ROSHEN_TOPBAR_VALUE:0 "[?roshen_chocolates|0]"
- ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§!\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nArmy Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\n§GClick to open Tax & Economy Policy window.§!"
+ ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§!\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nTotal Budget Expenses: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\n§GClick to open Tax & Budget window.§!"
+
+ ROSHEN_TAB_TAXES:0 "Taxes"
+ ROSHEN_TAB_TAXES_ACTIVE:0 "§YTaxes§!"
+ ROSHEN_TAB_BUDGET:0 "Budget"
+ ROSHEN_TAB_BUDGET_ACTIVE:0 "§YBudget§!"
 
  ROSHEN_TAX_WIN_TITLE:0 "Roshen Tax & Economy"
- ROSHEN_TAX_STATS_TEXT:0 "Controlled Population: §Y[?roshen_total_pop|0]§!\nCitizen Weekly Earnings (10 pop = 1 Roshen): §Y[?roshen_pop_earnings|1]§!\nWeekly Tax Revenue: §G+[?roshen_tax_income|1]§! Roshen\nIndustry + Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nArmy & Mercenary Upkeep: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§! Roshen"
+ ROSHEN_TAX_STATS_TEXT:0 "Controlled Population: §Y[?roshen_total_pop|0]§!\nCitizen Weekly Earnings (10 pop = 1 Roshen): §Y[?roshen_pop_earnings|1]§!\nWeekly Tax Revenue: §G+[?roshen_tax_income|1]§! Roshen\nIndustry + Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nTotal Budget Expenses: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§! Roshen"
  ROSHEN_TAX_RATE_HEADER:0 "Citizen Income Tax Rate: §Y[?roshen_tax_rate|0]%§!"
  ROSHEN_TAX_SUB_5_TT:0 "Decrease tax rate by §G5%§!"
  ROSHEN_TAX_ADD_5_TT:0 "Increase tax rate by §R5%§!"
@@ -41,7 +49,36 @@
  ROSHEN_TAX_MODIFIERS_TEXT:0 "Tax Policy Effects (neutral at 20%):\nStability: §Y[?roshen_tax_stab_disp|+1]%§!   |   War Support: §Y[?roshen_tax_ws_disp|+1]%§!"
  ROSHEN_TAX_RESET_BTN:0 "Base (20%)"
 
+ ROSHEN_BUDGET_WIN_TITLE:0 "State Budget Allocation"
+ ROSHEN_BUDGET_SUMMARY_TEXT:0 "Treasury: §Y[?roshen_chocolates|1]§!   |   Income: §G+[?roshen_weekly_income|1]§!\nTotal Expenses: §R-[?roshen_weekly_upkeep|1]§!   |   Net: §Y[?roshen_weekly_net|+1]§! / week"
+ ROSHEN_BUDGET_SUB_10_TT:0 "Decrease funding by §Y10%§! (min 0%)"
+ ROSHEN_BUDGET_ADD_10_TT:0 "Increase funding by §Y10%§! (max 200%)"
+ ROSHEN_BUDGET_RESET_BTN:0 "Reset (100%)"
+
+ ROSHEN_BUDGET_ARMY_LABEL:0 "Army  §Y[?roshen_army_funding|0]%§!  (§R-[?roshen_army_cost|1]§!/w)"
+ ROSHEN_BUDGET_ARMY_PCT:0 "§Y[?roshen_army_funding|0]%§!"
+ ROSHEN_BUDGET_ARMY_EFF:0 "Org: §Y[?roshen_budget_army_org_disp|+1]%§!  |  Atk: §Y[?roshen_budget_army_att_disp|+1]%§!  |  XP: §Y[?roshen_budget_army_xp_disp|+1]%§!"
+ ROSHEN_BUDGET_ARMY_TT:0 "§YArmy Funding: [?roshen_army_funding|0]%§! (0% - 200%)\nOrg: §Y[?roshen_budget_army_org_disp|+1]%§!  |  Atk: §Y[?roshen_budget_army_att_disp|+1]%§!  |  XP: §Y[?roshen_budget_army_xp_disp|+1]%§!\n\nBase 100% cost depends on regular battalions & army doctrine."
+
+ ROSHEN_BUDGET_SOCIAL_LABEL:0 "Social Welfare  §Y[?roshen_social_funding|0]%§!  (§R-[?roshen_social_cost|1]§!/w)"
+ ROSHEN_BUDGET_SOCIAL_PCT:0 "§Y[?roshen_social_funding|0]%§!"
+ ROSHEN_BUDGET_SOCIAL_EFF:0 "Stab: §Y[?roshen_budget_social_stab_disp|+1]%§!  |  Pop: §Y[?roshen_budget_social_pop_disp|+1]%§!  |  Prestige: §Y[?roshen_budget_mig_prestige|+1]§!"
+ ROSHEN_BUDGET_SOCIAL_TT:0 "§YSocial Welfare: [?roshen_social_funding|0]%§! (0% - 200%)\nStab: §Y[?roshen_budget_social_stab_disp|+1]%§!  |  Pop: §Y[?roshen_budget_social_pop_disp|+1]%§!  |  Prestige: §Y[?roshen_budget_mig_prestige|+1]§!\n\nScales with controlled population."
+
+ ROSHEN_BUDGET_POLICE_LABEL:0 "Law Enforcement  §Y[?roshen_police_funding|0]%§!  (§R-[?roshen_police_cost|1]§!/w)"
+ ROSHEN_BUDGET_POLICE_PCT:0 "§Y[?roshen_police_funding|0]%§!"
+ ROSHEN_BUDGET_POLICE_EFF:0 "PP: §Y[?roshen_budget_police_pp_disp|+1]%§!  |  Res: §Y[?roshen_budget_police_res_disp|+1]%§!  |  Crime: §Y[?roshen_budget_mig_crime|+1]§!"
+ ROSHEN_BUDGET_POLICE_TT:0 "§YLaw Enforcement: [?roshen_police_funding|0]%§! (0% - 200%)\nPP: §Y[?roshen_budget_police_pp_disp|+1]%§!  |  Res: §Y[?roshen_budget_police_res_disp|+1]%§!  |  Crime: §Y[?roshen_budget_mig_crime|+1]§!\n\nScales with controlled population."
+
+ ROSHEN_BUDGET_MERC_LABEL:0 "Mercenary Wages  §Y[?roshen_merc_funding|0]%§!  (§R-[?roshen_merc_cost|1]§!/w)"
+ ROSHEN_BUDGET_MERC_PCT:0 "§Y[?roshen_merc_funding|0]%§!"
+ ROSHEN_BUDGET_MERC_EFF:0 "Org: §Y[?roshen_budget_merc_org_disp|+1]%§!  |  Breakthrough: §Y[?roshen_budget_merc_brk_disp|+1]%§!"
+ ROSHEN_BUDGET_MERC_TT:0 "§YMercenary Wages: [?roshen_merc_funding|0]%§! (0% - 200%)\nOrg: §Y[?roshen_budget_merc_org_disp|+1]%§!  |  Breakthrough: §Y[?roshen_budget_merc_brk_disp|+1]%§!\n\nUnlocked by the Mercenaries army focus."
+
  mercenary_infantry:0 "Mercenary Infantry (§R0.60§! Roshen/w)"
  infantry:0 "Infantry (§R0.15§! Roshen/w)"
  mercenary_infantry_desc:0 "§YWeekly Upkeep:§! §R0.60§! Roshen Chocolates/week\nContracted foreign and irregular fighters. Requires only 150 domestic manpower per battalion, but demands heavy weekly Roshen Chocolate upkeep."
  infantry_desc:0 "§YWeekly Upkeep:§! §R0.15§! Roshen Chocolates/week (base, modified by Army Doctrine)"
+ ROSHEN_TAX_BAR_LABEL:0 "Population Tax  §Y[?roshen_tax_rate|0]%§!  (§G+[?roshen_tax_income|1]§!/w)"
+ ROSHEN_TAX_BAR_TT:0 "§YPopulation Income Tax: [?roshen_tax_rate|0]%§! (0% - 100%, base 20%)\nStability: §Y[?roshen_tax_stab_disp|+1]%§!  |  War Support: §Y[?roshen_tax_ws_disp|+1]%§!\n\nControlled Pop: §Y[?roshen_total_pop|0]§!  |  Industry + Base: §G+[?roshen_civ_income|1]§! + 2.0"
+ ROSHEN_ECONOMY_RESET_BTN:0 "Reset All"

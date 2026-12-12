@@ -3,4 +3,16 @@ spriteTypes = {
 		name = "GFX_roshen_chocolate_icon"
 		texturefile = "gfx/interface/roshen_chocolate_icon.tga"
 	}
+
+	spriteType = {
+		name = "GFX_roshen_budget_bar"
+		texturefile = "gfx/interface/roshen_budget_bar.tga"
+		noOfFrames = 21
+	}
+
+	spriteType = {
+		name = "GFX_roshen_tax_bar"
+		texturefile = "gfx/interface/roshen_tax_bar.tga"
+		noOfFrames = 21
+	}
 }

@@ -31,9 +31,30 @@ scripted_gui = {
 			has_country_flag = roshen_tax_window_open
 		}
 
+		triggers = {
+			merc_budget_row_visible = {
+				OR = {
+					has_completed_focus = SHARED_ARMY_mercenaries
+					has_country_flag = roshen_merc_budget_unlocked
+				}
+			}
+		}
+
 		properties = {
-			tax_slider_handle = {
-				x = roshen_tax_slider_x
+			tax_rate_bar = {
+				frame = roshen_tax_bar_frame
+			}
+			budget_army_bar = {
+				frame = roshen_army_bar_frame
+			}
+			budget_social_bar = {
+				frame = roshen_social_bar_frame
+			}
+			budget_police_bar = {
+				frame = roshen_police_bar_frame
+			}
+			budget_merc_bar = {
+				frame = roshen_merc_bar_frame
 			}
 		}
 
@@ -41,6 +62,7 @@ scripted_gui = {
 			tax_close_btn_click = {
 				clr_country_flag = roshen_tax_window_open
 			}
+
 			tax_sub_5_btn_click = {
 				subtract_from_variable = { roshen_tax_rate = 5 }
 				roshen_recalculate_economy = yes
@@ -49,26 +71,49 @@ scripted_gui = {
 				add_to_variable = { roshen_tax_rate = 5 }
 				roshen_recalculate_economy = yes
 			}
-			tax_tick_0_click = { set_variable = { roshen_tax_rate = 0 } roshen_recalculate_economy = yes }
-			tax_tick_10_click = { set_variable = { roshen_tax_rate = 10 } roshen_recalculate_economy = yes }
-			tax_tick_20_click = { set_variable = { roshen_tax_rate = 20 } roshen_recalculate_economy = yes }
-			tax_tick_30_click = { set_variable = { roshen_tax_rate = 30 } roshen_recalculate_economy = yes }
-			tax_tick_40_click = { set_variable = { roshen_tax_rate = 40 } roshen_recalculate_economy = yes }
-			tax_tick_50_click = { set_variable = { roshen_tax_rate = 50 } roshen_recalculate_economy = yes }
-			tax_tick_60_click = { set_variable = { roshen_tax_rate = 60 } roshen_recalculate_economy = yes }
-			tax_tick_70_click = { set_variable = { roshen_tax_rate = 70 } roshen_recalculate_economy = yes }
-			tax_tick_80_click = { set_variable = { roshen_tax_rate = 80 } roshen_recalculate_economy = yes }
-			tax_tick_90_click = { set_variable = { roshen_tax_rate = 90 } roshen_recalculate_economy = yes }
-			tax_tick_100_click = { set_variable = { roshen_tax_rate = 100 } roshen_recalculate_economy = yes }
 
-			tax_preset_0_click = { set_variable = { roshen_tax_rate = 0 } roshen_recalculate_economy = yes }
-			tax_preset_20_click = { set_variable = { roshen_tax_rate = 20 } roshen_recalculate_economy = yes }
-			tax_preset_50_click = { set_variable = { roshen_tax_rate = 50 } roshen_recalculate_economy = yes }
-			tax_preset_80_click = { set_variable = { roshen_tax_rate = 80 } roshen_recalculate_economy = yes }
-			tax_preset_100_click = { set_variable = { roshen_tax_rate = 100 } roshen_recalculate_economy = yes }
+			budget_army_sub_btn_click = {
+				subtract_from_variable = { roshen_army_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+			budget_army_add_btn_click = {
+				add_to_variable = { roshen_army_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
 
-			tax_reset_btn_click = {
+			budget_social_sub_btn_click = {
+				subtract_from_variable = { roshen_social_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+			budget_social_add_btn_click = {
+				add_to_variable = { roshen_social_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+
+			budget_police_sub_btn_click = {
+				subtract_from_variable = { roshen_police_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+			budget_police_add_btn_click = {
+				add_to_variable = { roshen_police_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+
+			budget_merc_sub_btn_click = {
+				subtract_from_variable = { roshen_merc_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+			budget_merc_add_btn_click = {
+				add_to_variable = { roshen_merc_funding = 10 }
+				roshen_recalculate_economy = yes
+			}
+
+			budget_reset_btn_click = {
 				set_variable = { roshen_tax_rate = 20 }
+				set_variable = { roshen_army_funding = 100 }
+				set_variable = { roshen_social_funding = 100 }
+				set_variable = { roshen_police_funding = 100 }
+				set_variable = { roshen_merc_funding = 100 }
 				roshen_recalculate_economy = yes
 			}
 		}

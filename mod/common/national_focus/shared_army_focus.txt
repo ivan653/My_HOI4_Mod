@@ -329,6 +329,9 @@ shared_focus = {
 	completion_reward = {
 		add_manpower = 5000
 		add_ideas = shared_army_mercenaries_1
+		set_country_flag = roshen_merc_budget_unlocked
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = roshen_merc_budget_unlock_tt
 	}
 }
 

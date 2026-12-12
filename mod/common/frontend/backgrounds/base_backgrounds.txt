@@ -1,0 +1,5 @@
+# Custom mod loading screens and main menu backgrounds (replaces vanilla + DLC list)
+load_1 = {}
+load_2 = {}
+load_3 = {}
+load_4 = {}

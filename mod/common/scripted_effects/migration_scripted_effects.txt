@@ -92,6 +92,10 @@ migration_recalculate = {
 		clamp_temp_variable = { var = tax_diff min = -10 max = 5 }
 		add_to_variable = { mig_prestige_econ_mod = tax_diff }
 	}
+	if = {
+		limit = { has_variable = roshen_budget_mig_prestige }
+		add_to_variable = { mig_prestige_econ_mod = roshen_budget_mig_prestige }
+	}
 	add_to_variable = { mig_prestige_target = mig_prestige_econ_mod }
 
 	# War & war duration factor: -10 base at war + -0.5 per week (up to -20 extra)
@@ -132,6 +136,12 @@ migration_recalculate = {
 	if = {
 		limit = { has_war = yes }
 		add_to_variable = { mig_crime_target = 10 }
+	}
+
+	# Law Enforcement budget effect (-15 at 200%, +15 at 0%)
+	if = {
+		limit = { has_variable = roshen_budget_mig_crime }
+		add_to_variable = { mig_crime_target = roshen_budget_mig_crime }
 	}
 
 	clamp_variable = { var = mig_crime_target min = 0 max = 100 }

@@ -19,3 +19,29 @@ roshen_tax_rate_modifier = {
 	stability_factor = roshen_tax_stability_mod
 	war_support_factor = roshen_tax_war_support_mod
 }
+
+roshen_budget_modifier = {
+	enable = {
+		always = yes
+	}
+
+	army_org_factor = roshen_budget_army_org
+	army_attack_factor = roshen_budget_army_attack
+	experience_gain_army_factor = roshen_budget_army_xp
+	stability_factor = roshen_budget_social_stab
+	monthly_population = roshen_budget_social_pop
+	political_power_factor = roshen_budget_police_pp
+	resistance_growth = roshen_budget_police_res
+}
+
+roshen_merc_budget_modifier = {
+	enable = {
+		OR = {
+			has_completed_focus = SHARED_ARMY_mercenaries
+			has_country_flag = roshen_merc_budget_unlocked
+		}
+	}
+
+	army_org_factor = roshen_budget_merc_org
+	breakthrough_factor = roshen_budget_merc_breakthrough
+}
