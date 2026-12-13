@@ -14,12 +14,42 @@ export interface StateInfo {
   key?: string;
   name: string;
   owner: string;
+  controller?: string;
   manpower: number;
   category: string;
+  impassable?: boolean;
+  demilitarized?: boolean;
+  localSupplies?: number;
   cores: string[];
+  claims?: string[];
+  resources?: Record<string, number>;
+  buildings?: Record<string, number>;
+  victoryPointsTotal?: number;
   provincesCount: number;
   provinces?: number[];
   file: string;
+}
+
+export interface StateDetails {
+  id: number;
+  file: string;
+  nameKey: string;
+  locName: string;
+  state_category: string;
+  manpower: number;
+  local_supplies: number;
+  buildings_max_level_factor: number;
+  impassable: boolean;
+  owner: string;
+  controller: string;
+  set_demilitarized_zone: boolean;
+  cores: string[];
+  claims: string[];
+  provinces: number[];
+  buildings: Record<string, number>;
+  provinceBuildings: Record<string, Record<string, number>>;
+  victory_points: { province: number; value: number }[];
+  resources: Record<string, number>;
 }
 
 export interface ModIndex {

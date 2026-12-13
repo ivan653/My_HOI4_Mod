@@ -173,19 +173,7 @@ export const api = {
       body: JSON.stringify({ enabled }),
     }),
 
-  getStateDetails: (id: number) =>
-    request<{
-      id: number;
-      file: string;
-      nameKey: string;
-      locName: string;
-      state_category: string;
-      manpower: number;
-      owner: string;
-      cores: string[];
-      buildings: Record<string, number>;
-      resources: Record<string, number>;
-    }>(`/api/states/${id}`),
+  getStateDetails: (id: number) => request<import('./types').StateDetails>(`/api/states/${id}`),
   saveStateDetails: (id: number, payload: Record<string, unknown>) =>
     request<{ ok: boolean; file: string }>(`/api/states/${id}`, {
       method: 'POST',

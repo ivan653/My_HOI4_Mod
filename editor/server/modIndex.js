@@ -115,7 +115,7 @@ export function getModIndex() {
     }
   }
 
-  // 2. States (with owner, manpower, cores, category)
+  // 2. States (with owner, manpower, cores, claims, category, resources, buildings, VPs)
   const states = [];
   for (const f of listTxtFiles(path.join(MOD_ROOT, 'history', 'states'))) {
     const ast = parseClausewitz(fs.readFileSync(f, 'utf8'));
@@ -125,9 +125,43 @@ export function getModIndex() {
       const nameKey = getProp(st, 'name');
       const manpower = Number(getProp(st, 'manpower') ?? 0);
       const category = getProp(st, 'state_category') || 'rural';
+      const impassable = getProp(st, 'impassable') === 'yes';
+      const localSupplies = Number(getProp(st, 'local_supplies') ?? 0);
+      const resBlock = getBlock(st, 'resources');
+      const resources = {};
+      for (const r of ['steel', 'oil', 'aluminium', 'rubber', 'tungsten', 'chromium', 'coal']) {
+        const val = Number(getProp(resBlock, r) ?? 0);
+        if (val > 0) resources[r] = val;
+      }
       const hist = getBlock(st, 'history');
       const owner = getProp(hist, 'owner') || '';
+      const controller = getProp(hist, 'controller') || '';
+      const demilitarized = getProp(hist, 'set_demilitarized_zone') === 'yes';
       const cores = getProps(hist, 'add_core_of');
+      const claims = getProps(hist, 'add_claim_by');
+      const bld = getBlock(hist, 'buildings');
+      const buildings = {};
+      for (const b of [
+        'infrastructure',
+        'industrial_complex',
+        'arms_factory',
+        'dockyard',
+        'air_base',
+        'anti_air_building',
+        'radar_station',
+        'synthetic_refinery',
+        'fuel_silo',
+        'rocket_site',
+        'nuclear_reactor',
+      ]) {
+        const val = Number(getProp(bld, b) ?? 0);
+        if (val > 0) buildings[b] = val;
+      }
+      let victoryPointsTotal = 0;
+      for (const vpBlock of getBlocks(hist, 'victory_points')) {
+        const vals = (vpBlock.children || []).filter((c) => c.type === 'value').map((c) => Number(c.value));
+        if (vals.length >= 2 && Number.isFinite(vals[1])) victoryPointsTotal += vals[1];
+      }
       const provs = getBlock(st, 'provinces');
       const provinceIds = (provs?.children || []).filter((c) => c.type === 'value').map((c) => Number(c.value));
       states.push({
@@ -135,9 +169,17 @@ export function getModIndex() {
         key: nameKey,
         name: loc.merged[nameKey]?.value || path.basename(f, '.txt').replace(/^\d+-/, '').replace(/_/g, ' ') || `State ${id}`,
         owner,
+        controller,
         manpower,
         category,
+        impassable,
+        demilitarized,
+        localSupplies,
         cores,
+        claims,
+        resources,
+        buildings,
+        victoryPointsTotal,
         provincesCount: provinceIds.length,
         provinces: provinceIds,
         file: path.relative(MOD_ROOT, f),
@@ -1295,22 +1337,60 @@ export function loadStateDetails(stateId) {
   const hist = getBlock(st, 'history');
   const bld = getBlock(hist, 'buildings');
   const res = getBlock(st, 'resources');
+  const provsBlock = getBlock(st, 'provinces');
   const loc = loadAllLocalisation('english').merged;
   const nameKey = getProp(st, 'name') || `STATE_${stateId}`;
 
   const resources = {};
-  for (const r of ['steel', 'oil', 'aluminium', 'rubber', 'tungsten', 'chromium']) {
+  for (const r of ['steel', 'oil', 'aluminium', 'rubber', 'tungsten', 'chromium', 'coal']) {
     resources[r] = Number(getProp(res, r) ?? 0);
   }
 
-  const buildings = {
-    infrastructure: Number(getProp(bld, 'infrastructure') ?? 0),
-    industrial_complex: Number(getProp(bld, 'industrial_complex') ?? 0),
-    arms_factory: Number(getProp(bld, 'arms_factory') ?? 0),
-    dockyard: Number(getProp(bld, 'dockyard') ?? 0),
-    air_base: Number(getProp(bld, 'air_base') ?? 0),
-    anti_air_building: Number(getProp(bld, 'anti_air_building') ?? 0),
-  };
+  const stateBuildingKeys = [
+    'infrastructure',
+    'industrial_complex',
+    'arms_factory',
+    'dockyard',
+    'air_base',
+    'anti_air_building',
+    'radar_station',
+    'synthetic_refinery',
+    'fuel_silo',
+    'rocket_site',
+    'nuclear_reactor',
+  ];
+  const buildings = {};
+  for (const k of stateBuildingKeys) {
+    buildings[k] = Number(getProp(bld, k) ?? 0);
+  }
+
+  const provinceBuildings = {};
+  if (bld) {
+    for (const child of bld.children) {
+      if (child.type === 'block' && /^\d+$/.test(child.key || '')) {
+        const pid = String(child.key);
+        const pb = {};
+        for (const pk of ['naval_base', 'bunker', 'coastal_bunker', 'supply_node']) {
+          const val = Number(getProp(child, pk) ?? 0);
+          if (val > 0) pb[pk] = val;
+        }
+        if (Object.keys(pb).length > 0) provinceBuildings[pid] = pb;
+      }
+    }
+  }
+
+  const victory_points = [];
+  for (const vpBlock of getBlocks(hist, 'victory_points')) {
+    const vals = (vpBlock.children || []).filter((c) => c.type === 'value').map((c) => Number(c.value));
+    if (vals.length >= 2 && Number.isFinite(vals[0]) && Number.isFinite(vals[1])) {
+      victory_points.push({ province: vals[0], value: vals[1] });
+    }
+  }
+
+  const provinces = (provsBlock?.children || [])
+    .filter((c) => c.type === 'value')
+    .map((c) => Number(c.value))
+    .filter((n) => Number.isFinite(n));
 
   return {
     id: Number(getProp(st, 'id') ?? stateId),
@@ -1319,9 +1399,18 @@ export function loadStateDetails(stateId) {
     locName: loc[nameKey]?.value || path.basename(filePath, '.txt').replace(/^\d+-/, '').replace(/_/g, ' '),
     state_category: getProp(st, 'state_category') || 'rural',
     manpower: Number(getProp(st, 'manpower') ?? 0),
+    local_supplies: Number(getProp(st, 'local_supplies') ?? 0),
+    buildings_max_level_factor: Number(getProp(st, 'buildings_max_level_factor') ?? 1),
+    impassable: getProp(st, 'impassable') === 'yes',
     owner: getProp(hist, 'owner') || '',
+    controller: getProp(hist, 'controller') || '',
+    set_demilitarized_zone: getProp(hist, 'set_demilitarized_zone') === 'yes',
     cores: getProps(hist, 'add_core_of'),
+    claims: getProps(hist, 'add_claim_by'),
+    provinces,
     buildings,
+    provinceBuildings,
+    victory_points,
     resources,
   };
 }
@@ -1338,9 +1427,38 @@ export function saveStateDetails(stateId, payload) {
     if (existing) existing.value = String(val);
     else block.children.push({ type: 'prop', key, op: '=', value: String(val) });
   };
+  const removeProp = (block, key) => {
+    block.children = block.children.filter((c) => !(c.type === 'prop' && c.key === key));
+  };
 
   if (payload.state_category) setOrAddProp(st, 'state_category', payload.state_category);
   if (payload.manpower !== undefined) setOrAddProp(st, 'manpower', Math.max(1, Number(payload.manpower) || 1));
+  if (payload.local_supplies !== undefined) setOrAddProp(st, 'local_supplies', Number(payload.local_supplies || 0).toFixed(1));
+  if (payload.buildings_max_level_factor !== undefined) {
+    const factor = Number(payload.buildings_max_level_factor);
+    if (Number.isFinite(factor) && factor !== 1) {
+      setOrAddProp(st, 'buildings_max_level_factor', factor.toFixed(2));
+    } else {
+      removeProp(st, 'buildings_max_level_factor');
+    }
+  }
+  if (payload.impassable !== undefined) {
+    if (payload.impassable) setOrAddProp(st, 'impassable', 'yes');
+    else removeProp(st, 'impassable');
+  }
+
+  // Provinces list
+  if (Array.isArray(payload.provinces) && payload.provinces.length > 0) {
+    const cleanProvs = [...new Set(payload.provinces.map((p) => Number(p)).filter((p) => Number.isFinite(p) && p > 0))];
+    if (cleanProvs.length > 0) {
+      let provsBlock = getBlock(st, 'provinces');
+      if (!provsBlock) {
+        provsBlock = { type: 'block', key: 'provinces', op: '=', children: [] };
+        st.children.push(provsBlock);
+      }
+      provsBlock.children = cleanProvs.map((p) => ({ type: 'value', value: String(p) }));
+    }
+  }
 
   // Resources block
   const resEntries = Object.entries(payload.resources || {}).filter(([, v]) => Number(v) > 0);
@@ -1365,14 +1483,52 @@ export function saveStateDetails(stateId, payload) {
     st.children.push(hist);
   }
   if (payload.owner !== undefined) setOrAddProp(hist, 'owner', payload.owner);
+  if (payload.controller !== undefined) {
+    const ctrl = String(payload.controller || '').trim().toUpperCase();
+    if (ctrl && ctrl !== payload.owner) setOrAddProp(hist, 'controller', ctrl);
+    else removeProp(hist, 'controller');
+  }
+  if (payload.set_demilitarized_zone !== undefined) {
+    if (payload.set_demilitarized_zone) setOrAddProp(hist, 'set_demilitarized_zone', 'yes');
+    else removeProp(hist, 'set_demilitarized_zone');
+  }
 
   if (Array.isArray(payload.cores)) {
     hist.children = hist.children.filter((c) => !(c.type === 'prop' && c.key === 'add_core_of'));
     const ownerIdx = hist.children.findIndex((c) => c.type === 'prop' && c.key === 'owner');
-    const coreNodes = payload.cores
-      .filter(Boolean)
+    const coreNodes = [...new Set(payload.cores.map((t) => String(t).trim().toUpperCase()).filter(Boolean))]
       .map((tag) => ({ type: 'prop', key: 'add_core_of', op: '=', value: tag }));
     hist.children.splice(ownerIdx >= 0 ? ownerIdx + 1 : 0, 0, ...coreNodes);
+  }
+
+  if (Array.isArray(payload.claims)) {
+    hist.children = hist.children.filter((c) => !(c.type === 'prop' && c.key === 'add_claim_by'));
+    const anchorIdx = hist.children.reduce(
+      (acc, c, idx) => (c.type === 'prop' && (c.key === 'owner' || c.key === 'add_core_of') ? idx : acc),
+      -1
+    );
+    const claimNodes = [...new Set(payload.claims.map((t) => String(t).trim().toUpperCase()).filter(Boolean))]
+      .map((tag) => ({ type: 'prop', key: 'add_claim_by', op: '=', value: tag }));
+    hist.children.splice(anchorIdx >= 0 ? anchorIdx + 1 : 0, 0, ...claimNodes);
+  }
+
+  if (Array.isArray(payload.victory_points)) {
+    hist.children = hist.children.filter((c) => !(c.type === 'block' && c.key === 'victory_points'));
+    for (const vp of payload.victory_points) {
+      const prov = Number(vp?.province);
+      const val = Number(vp?.value);
+      if (Number.isFinite(prov) && prov > 0 && Number.isFinite(val) && val > 0) {
+        hist.children.push({
+          type: 'block',
+          key: 'victory_points',
+          op: '=',
+          children: [
+            { type: 'value', value: String(prov) },
+            { type: 'value', value: String(val) },
+          ],
+        });
+      }
+    }
   }
 
   let bld = getBlock(hist, 'buildings');
@@ -1391,7 +1547,45 @@ export function saveStateDetails(stateId, payload) {
     }
   }
 
+  if (payload.provinceBuildings && typeof payload.provinceBuildings === 'object') {
+    bld.children = bld.children.filter((c) => !(c.type === 'block' && /^\d+$/.test(c.key || '')));
+    for (const [pid, pb] of Object.entries(payload.provinceBuildings)) {
+      if (!/^\d+$/.test(pid) || !pb || typeof pb !== 'object') continue;
+      const entries = Object.entries(pb).filter(([, val]) => Number(val) > 0);
+      if (entries.length > 0) {
+        bld.children.push({
+          type: 'block',
+          key: pid,
+          op: '=',
+          children: entries.map(([k, val]) => ({
+            type: 'prop',
+            key: k,
+            op: '=',
+            value: String(Math.max(0, Number(val) || 0)),
+          })),
+        });
+      }
+    }
+  }
+
   fs.writeFileSync(filePath, serializeClausewitz(ast), 'utf8');
+
+  // Update localisation name if changed
+  if (typeof payload.locName === 'string' && payload.locName.trim()) {
+    const nameKey = getProp(st, 'name') || `STATE_${stateId}`;
+    const loc = loadAllLocalisation('english');
+    const existing = loc.merged[nameKey];
+    if (existing && existing.value !== payload.locName.trim()) {
+      const locFile = path.join(MOD_ROOT, existing.file);
+      const parsed = parseLocalisationFile(locFile);
+      parsed.entries[nameKey] = {
+        value: payload.locName.trim(),
+        version: parsed.entries[nameKey]?.version || '0',
+      };
+      writeLocalisationFile(locFile, parsed.language, parsed.entries);
+    }
+  }
+
   return path.relative(MOD_ROOT, filePath);
 }
 
