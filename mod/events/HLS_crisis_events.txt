@@ -1,0 +1,624 @@
+add_namespace = hls_crisis
+
+# ============================================================
+# 1. Underground Counter-Raid Loop (HLS Force Mode)
+# ============================================================
+country_event = {
+	id = hls_crisis.1
+	title = hls_crisis.1.t
+	desc = hls_crisis.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		OR = {
+			AND = { has_country_flag = HLS_mld_force_mode NOT = { has_country_flag = HLS_mld_resolved } }
+			AND = { has_country_flag = HLS_uhr_force_mode NOT = { has_country_flag = HLS_uhr_resolved } }
+			AND = { has_country_flag = HLS_lkh_force_mode NOT = { has_country_flag = HLS_lkh_resolved } }
+			AND = { has_country_flag = HLS_skp_force_mode NOT = { has_country_flag = HLS_skp_resolved } }
+			AND = { has_country_flag = HLS_sra_force_mode NOT = { has_country_flag = HLS_sra_resolved } }
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_state = {
+				limit = {
+					has_state_flag = HLS_gov_control
+					OR = {
+						AND = { has_state_flag = HLS_village_mld HLS = { has_country_flag = HLS_mld_force_mode NOT = { has_country_flag = HLS_mld_resolved } } }
+						AND = { has_state_flag = HLS_village_uhr HLS = { has_country_flag = HLS_uhr_force_mode NOT = { has_country_flag = HLS_uhr_resolved } } }
+						AND = { has_state_flag = HLS_village_lkh HLS = { has_country_flag = HLS_lkh_force_mode NOT = { has_country_flag = HLS_lkh_resolved } } }
+						AND = { has_state_flag = HLS_village_skp HLS = { has_country_flag = HLS_skp_force_mode NOT = { has_country_flag = HLS_skp_resolved } } }
+						AND = { has_state_flag = HLS_village_sra HLS = { has_country_flag = HLS_sra_force_mode NOT = { has_country_flag = HLS_sra_resolved } } }
+					}
+				}
+				clr_state_flag = HLS_gov_control
+				set_state_flag = HLS_sep_control
+			}
+			country_event = { id = hls_crisis.1 days = 35 }
+		}
+	}
+
+	option = {
+		name = hls_crisis.1.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = hls_crisis.1.tt
+	}
+}
+
+# ============================================================
+# 2. Compromise Mode — Periodic Village Demands (11..15)
+# ============================================================
+country_event = {
+	id = hls_crisis.11
+	title = hls_crisis.11.t
+	desc = hls_crisis.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		has_country_flag = HLS_mld_compromise_mode
+		NOT = { has_country_flag = HLS_mld_resolved }
+	}
+
+	immediate = {
+		hidden_effect = { country_event = { id = hls_crisis.11 days = 42 } }
+	}
+
+	option = {
+		name = hls_crisis.demand.accept
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_to_variable = { HLS_trust_mld = 15 }
+		clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_mld_up_15_tt
+	}
+
+	option = {
+		name = hls_crisis.demand.reject
+		ai_chance = { factor = 40 }
+		add_to_variable = { HLS_trust_mld = -15 }
+		clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_mld_down_15_tt
+	}
+}
+
+country_event = {
+	id = hls_crisis.12
+	title = hls_crisis.12.t
+	desc = hls_crisis.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		has_country_flag = HLS_uhr_compromise_mode
+		NOT = { has_country_flag = HLS_uhr_resolved }
+	}
+
+	immediate = {
+		hidden_effect = { country_event = { id = hls_crisis.12 days = 42 } }
+	}
+
+	option = {
+		name = hls_crisis.demand.accept
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_to_variable = { HLS_trust_uhr = 15 }
+		clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_uhr_up_15_tt
+	}
+
+	option = {
+		name = hls_crisis.demand.reject
+		ai_chance = { factor = 40 }
+		add_to_variable = { HLS_trust_uhr = -15 }
+		clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_uhr_down_15_tt
+	}
+}
+
+country_event = {
+	id = hls_crisis.13
+	title = hls_crisis.13.t
+	desc = hls_crisis.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		has_country_flag = HLS_lkh_compromise_mode
+		NOT = { has_country_flag = HLS_lkh_resolved }
+	}
+
+	immediate = {
+		hidden_effect = { country_event = { id = hls_crisis.13 days = 42 } }
+	}
+
+	option = {
+		name = hls_crisis.demand.accept
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_to_variable = { HLS_trust_lkh = 15 }
+		clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_lkh_up_15_tt
+	}
+
+	option = {
+		name = hls_crisis.demand.reject
+		ai_chance = { factor = 40 }
+		add_to_variable = { HLS_trust_lkh = -15 }
+		clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_lkh_down_15_tt
+	}
+}
+
+country_event = {
+	id = hls_crisis.14
+	title = hls_crisis.14.t
+	desc = hls_crisis.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		has_country_flag = HLS_skp_compromise_mode
+		NOT = { has_country_flag = HLS_skp_resolved }
+	}
+
+	immediate = {
+		hidden_effect = { country_event = { id = hls_crisis.14 days = 42 } }
+	}
+
+	option = {
+		name = hls_crisis.demand.accept
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_to_variable = { HLS_trust_skp = 15 }
+		clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_skp_up_15_tt
+	}
+
+	option = {
+		name = hls_crisis.demand.reject
+		ai_chance = { factor = 40 }
+		add_to_variable = { HLS_trust_skp = -15 }
+		clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_skp_down_15_tt
+	}
+}
+
+country_event = {
+	id = hls_crisis.15
+	title = hls_crisis.15.t
+	desc = hls_crisis.15.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	trigger = {
+		tag = HLS
+		has_country_flag = HLS_sra_compromise_mode
+		NOT = { has_country_flag = HLS_sra_resolved }
+	}
+
+	immediate = {
+		hidden_effect = { country_event = { id = hls_crisis.15 days = 42 } }
+	}
+
+	option = {
+		name = hls_crisis.demand.accept
+		ai_chance = { factor = 60 }
+		add_political_power = -25
+		add_to_variable = { HLS_trust_sra = 15 }
+		clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_sra_up_15_tt
+	}
+
+	option = {
+		name = hls_crisis.demand.reject
+		ai_chance = { factor = 40 }
+		add_to_variable = { HLS_trust_sra = -15 }
+		clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
+		custom_effect_tooltip = HLS_trust_sra_down_15_tt
+	}
+}
+
+# ============================================================
+# 3. Final Compromise Settlement Events (21..25)
+# ============================================================
+country_event = {
+	id = hls_crisis.21
+	title = hls_crisis.21.t
+	desc = hls_crisis.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.settlement.accept
+		ai_chance = { factor = 75 }
+		set_country_flag = HLS_mld_resolved
+		set_country_flag = HLS_uprising_mld_done
+		every_owned_state = {
+			limit = { has_state_flag = HLS_village_mld }
+			add_core_of = MLD
+			transfer_state_to = MLD
+		}
+		if = {
+			limit = { check_variable = { HLS_trust_mld > 89 } }
+			set_autonomy = { target = MLD autonomy_state = autonomy_integrated_puppet }
+			MLD = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_mld > 69 } }
+			set_autonomy = { target = MLD autonomy_state = autonomy_puppet }
+			MLD = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_mld > 49 } }
+			set_autonomy = { target = MLD autonomy_state = autonomy_colony }
+			MLD = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_mld > 29 } }
+			set_autonomy = { target = MLD autonomy_state = autonomy_dominion }
+			MLD = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else = {
+			MLD = { drop_cosmetic_tag = yes }
+		}
+	}
+
+	option = {
+		name = hls_crisis.settlement.refuse
+		ai_chance = { factor = 25 }
+		HLS_launch_force_mld = yes
+	}
+}
+
+country_event = {
+	id = hls_crisis.22
+	title = hls_crisis.22.t
+	desc = hls_crisis.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.settlement.accept
+		ai_chance = { factor = 75 }
+		set_country_flag = HLS_uhr_resolved
+		set_country_flag = HLS_uprising_uhr_done
+		every_owned_state = {
+			limit = { has_state_flag = HLS_village_uhr }
+			add_core_of = UHR
+			transfer_state_to = UHR
+		}
+		if = {
+			limit = { check_variable = { HLS_trust_uhr > 89 } }
+			set_autonomy = { target = UHR autonomy_state = autonomy_integrated_puppet }
+			UHR = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_uhr > 69 } }
+			set_autonomy = { target = UHR autonomy_state = autonomy_puppet }
+			UHR = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_uhr > 49 } }
+			set_autonomy = { target = UHR autonomy_state = autonomy_colony }
+			UHR = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_uhr > 29 } }
+			set_autonomy = { target = UHR autonomy_state = autonomy_dominion }
+			UHR = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else = {
+			UHR = { drop_cosmetic_tag = yes }
+		}
+	}
+
+	option = {
+		name = hls_crisis.settlement.refuse
+		ai_chance = { factor = 25 }
+		HLS_launch_force_uhr = yes
+	}
+}
+
+country_event = {
+	id = hls_crisis.23
+	title = hls_crisis.23.t
+	desc = hls_crisis.23.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.settlement.accept
+		ai_chance = { factor = 75 }
+		set_country_flag = HLS_lkh_resolved
+		set_country_flag = HLS_uprising_lkh_done
+		every_owned_state = {
+			limit = { has_state_flag = HLS_village_lkh }
+			add_core_of = LKH
+			transfer_state_to = LKH
+		}
+		if = {
+			limit = { check_variable = { HLS_trust_lkh > 89 } }
+			set_autonomy = { target = LKH autonomy_state = autonomy_integrated_puppet }
+			LKH = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_lkh > 69 } }
+			set_autonomy = { target = LKH autonomy_state = autonomy_puppet }
+			LKH = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_lkh > 49 } }
+			set_autonomy = { target = LKH autonomy_state = autonomy_colony }
+			LKH = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_lkh > 29 } }
+			set_autonomy = { target = LKH autonomy_state = autonomy_dominion }
+			LKH = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else = {
+			LKH = { drop_cosmetic_tag = yes }
+		}
+	}
+
+	option = {
+		name = hls_crisis.settlement.refuse
+		ai_chance = { factor = 25 }
+		HLS_launch_force_lkh = yes
+	}
+}
+
+country_event = {
+	id = hls_crisis.24
+	title = hls_crisis.24.t
+	desc = hls_crisis.24.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.settlement.accept
+		ai_chance = { factor = 75 }
+		set_country_flag = HLS_skp_resolved
+		set_country_flag = HLS_uprising_skp_done
+		every_owned_state = {
+			limit = { has_state_flag = HLS_village_skp }
+			add_core_of = SKP
+			transfer_state_to = SKP
+		}
+		if = {
+			limit = { check_variable = { HLS_trust_skp > 89 } }
+			set_autonomy = { target = SKP autonomy_state = autonomy_integrated_puppet }
+			SKP = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_skp > 69 } }
+			set_autonomy = { target = SKP autonomy_state = autonomy_puppet }
+			SKP = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_skp > 49 } }
+			set_autonomy = { target = SKP autonomy_state = autonomy_colony }
+			SKP = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_skp > 29 } }
+			set_autonomy = { target = SKP autonomy_state = autonomy_dominion }
+			SKP = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else = {
+			SKP = { drop_cosmetic_tag = yes }
+		}
+	}
+
+	option = {
+		name = hls_crisis.settlement.refuse
+		ai_chance = { factor = 25 }
+		HLS_launch_force_skp = yes
+	}
+}
+
+country_event = {
+	id = hls_crisis.25
+	title = hls_crisis.25.t
+	desc = hls_crisis.25.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.settlement.accept
+		ai_chance = { factor = 75 }
+		set_country_flag = HLS_sra_resolved
+		set_country_flag = HLS_uprising_sra_done
+		every_owned_state = {
+			limit = { has_state_flag = HLS_village_sra }
+			add_core_of = SRA
+			transfer_state_to = SRA
+		}
+		if = {
+			limit = { check_variable = { HLS_trust_sra > 89 } }
+			set_autonomy = { target = SRA autonomy_state = autonomy_integrated_puppet }
+			SRA = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_sra > 69 } }
+			set_autonomy = { target = SRA autonomy_state = autonomy_puppet }
+			SRA = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_sra > 49 } }
+			set_autonomy = { target = SRA autonomy_state = autonomy_colony }
+			SRA = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else_if = {
+			limit = { check_variable = { HLS_trust_sra > 29 } }
+			set_autonomy = { target = SRA autonomy_state = autonomy_dominion }
+			SRA = { set_cosmetic_tag = HLS_subject_color }
+		}
+		else = {
+			SRA = { drop_cosmetic_tag = yes }
+		}
+	}
+
+	option = {
+		name = hls_crisis.settlement.refuse
+		ai_chance = { factor = 25 }
+		HLS_launch_force_sra = yes
+	}
+}
+
+# ============================================================
+# 4. Separatist Player Events (30..31)
+# ============================================================
+country_event = {
+	id = hls_crisis.30
+	title = hls_crisis.30.t
+	desc = hls_crisis.30.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = hls_commune_subject
+		has_country_flag = HLS_sep_armed_mode
+		is_subject_of = HLS
+	}
+
+	immediate = {
+		hidden_effect = {
+			HLS = {
+				random_owned_state = {
+					limit = {
+						has_state_flag = HLS_sep_control
+						OR = {
+							AND = { has_state_flag = HLS_village_mld ROOT = { tag = MLD } }
+							AND = { has_state_flag = HLS_village_uhr ROOT = { tag = UHR } }
+							AND = { has_state_flag = HLS_village_lkh ROOT = { tag = LKH } }
+							AND = { has_state_flag = HLS_village_skp ROOT = { tag = SKP } }
+							AND = { has_state_flag = HLS_village_sra ROOT = { tag = SRA } }
+						}
+					}
+					clr_state_flag = HLS_sep_control
+					set_state_flag = HLS_gov_control
+				}
+			}
+			country_event = { id = hls_crisis.30 days = 35 }
+		}
+	}
+
+	option = {
+		name = hls_crisis.30.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = hls_crisis.30.tt
+	}
+}
+
+country_event = {
+	id = hls_crisis.31
+	title = hls_crisis.31.t
+	desc = hls_crisis.31.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.31.a
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { check_variable = { HLS_sep_trust > 89 } }
+			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_integrated_puppet } }
+			set_cosmetic_tag = HLS_subject_color
+			clr_country_flag = hls_commune_subject
+		}
+		else_if = {
+			limit = { check_variable = { HLS_sep_trust > 69 } }
+			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			set_cosmetic_tag = HLS_subject_color
+			clr_country_flag = hls_commune_subject
+		}
+		else_if = {
+			limit = { check_variable = { HLS_sep_trust > 49 } }
+			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_colony } }
+			set_cosmetic_tag = HLS_subject_color
+			clr_country_flag = hls_commune_subject
+		}
+		else_if = {
+			limit = { check_variable = { HLS_sep_trust > 29 } }
+			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
+			set_cosmetic_tag = HLS_subject_color
+			clr_country_flag = hls_commune_subject
+		}
+		else = {
+			HLS = { end_puppet = ROOT }
+			drop_cosmetic_tag = yes
+			clr_country_flag = hls_commune_subject
+			custom_effect_tooltip = hls_crisis.31.free_tt
+		}
+	}
+
+	option = {
+		name = hls_crisis.31.b
+		ai_chance = { factor = 30 }
+		if = { limit = { tag = MLD } HLS_launch_force_mld = yes }
+		if = { limit = { tag = UHR } HLS_launch_force_uhr = yes }
+		if = { limit = { tag = LKH } HLS_launch_force_lkh = yes }
+		if = { limit = { tag = SKP } HLS_launch_force_skp = yes }
+		if = { limit = { tag = SRA } HLS_launch_force_sra = yes }
+	}
+}
+
+# ============================================================
+# 5. Popup Event: Choose Separatist Village (40)
+# ============================================================
+country_event = {
+	id = hls_crisis.40
+	title = hls_crisis.40.t
+	desc = hls_crisis.40.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = hls_crisis.40.mld
+		ai_chance = { factor = 20 }
+		set_country_flag = HLS_switched_to_separatist
+		set_country_flag = HLS_mld_started
+		MLD = { change_tag_from = HLS }
+	}
+
+	option = {
+		name = hls_crisis.40.uhr
+		ai_chance = { factor = 20 }
+		set_country_flag = HLS_switched_to_separatist
+		set_country_flag = HLS_uhr_started
+		UHR = { change_tag_from = HLS }
+	}
+
+	option = {
+		name = hls_crisis.40.lkh
+		ai_chance = { factor = 20 }
+		set_country_flag = HLS_switched_to_separatist
+		set_country_flag = HLS_lkh_started
+		LKH = { change_tag_from = HLS }
+	}
+
+	option = {
+		name = hls_crisis.40.skp
+		ai_chance = { factor = 20 }
+		set_country_flag = HLS_switched_to_separatist
+		set_country_flag = HLS_skp_started
+		SKP = { change_tag_from = HLS }
+	}
+
+	option = {
+		name = hls_crisis.40.sra
+		ai_chance = { factor = 20 }
+		set_country_flag = HLS_switched_to_separatist
+		set_country_flag = HLS_sra_started
+		SRA = { change_tag_from = HLS }
+	}
+}

@@ -1,0 +1,342 @@
+focus_tree = {
+	id = hls_separatist_focus_tree
+	country = {
+		factor = 0
+	}
+	default = no
+	reset_on_civilwar = no
+	shared_focus = SHARED_ARMY_reform
+	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
+	continuous_focus_position = {
+		x = 50
+		y = 1000
+	}
+	focus = {
+		id = HLS_SEP_self_proclaimed_council
+		icon = GFX_goal_generic_demand_territory
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_political_power = 100
+			add_ideas = HLS_commune_fervor
+		}
+	}
+	focus = {
+		id = HLS_SEP_rally_the_underground
+		icon = GFX_goal_generic_small_arms
+		x = 3
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = HLS_SEP_self_proclaimed_council
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_manpower = 1500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 350
+				producer = HLS
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_village_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 5
+		y = 1
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_self_proclaimed_council
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_seek_external_friends
+		icon = GFX_goal_generic_improve_relations
+		x = 7
+		y = 1
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_self_proclaimed_council
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_to_variable = {
+				roshen_chocolates = 150
+			}
+			custom_effect_tooltip = HLS_add_150_roshen_tt
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					country_exists = STR
+				}
+				add_opinion_modifier = {
+					target = STR
+					modifier = medium_increase
+				}
+			}
+			if = {
+				limit = {
+					country_exists = OTN
+				}
+				add_opinion_modifier = {
+					target = OTN
+					modifier = medium_increase
+				}
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_united_village_front
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 2
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_rally_the_underground
+		}
+		prerequisite = {
+			focus = HLS_SEP_village_workshops
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 5
+		}
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = HLS_SEP_peoples_assembly
+		icon = GFX_goal_support_democracy
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_united_village_front
+		}
+		mutually_exclusive = {
+			focus = HLS_SEP_march_on_holoskiv
+			focus = HLS_SEP_pragmatic_autonomy
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		available = {
+			NOT = {
+				has_autonomy_state = autonomy_hls_self_proclaimed_commune
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.20
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_free_commune_charter
+		icon = GFX_goal_generic_scientific_exchange
+		x = 2
+		y = 4
+		cost = 10
+		prerequisite = {
+			focus = HLS_SEP_peoples_assembly
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 3
+		}
+		completion_reward = {
+			add_research_slot = 1
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_march_on_holoskiv
+		icon = GFX_goal_generic_major_war
+		x = 5
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_united_village_front
+		}
+		mutually_exclusive = {
+			focus = HLS_SEP_peoples_assembly
+			focus = HLS_SEP_pragmatic_autonomy
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			is_subject = no
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			add_war_support = 0.15
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.15
+			}
+			if = {
+				limit = {
+					country_exists = HLS
+					NOT = {
+						has_war_with = HLS
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = HLS
+				}
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_claim_holoskiv_legacy
+		icon = GFX_goal_generic_territory_or_war
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = {
+			focus = HLS_SEP_march_on_holoskiv
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			add_manpower = 2500
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = HLS_SEP_pragmatic_autonomy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = HLS_SEP_united_village_front
+		}
+		mutually_exclusive = {
+			focus = HLS_SEP_peoples_assembly
+			focus = HLS_SEP_march_on_holoskiv
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		available = {
+			NOT = {
+				has_autonomy_state = autonomy_hls_self_proclaimed_commune
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = HLS_SEP_prosperous_canton
+		icon = GFX_goal_generic_consumer_goods
+		x = 8
+		y = 4
+		cost = 10
+		prerequisite = {
+			focus = HLS_SEP_pragmatic_autonomy
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			add_to_variable = {
+				roshen_chocolates = 300
+			}
+			custom_effect_tooltip = HLS_add_300_roshen_tt
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
