@@ -1,0 +1,32 @@
+HLS_separatism_crisis_category = {
+	icon = generic_political_actions
+	priority = 90
+
+	allowed = {
+		original_tag = HLS
+	}
+
+	visible = {
+		has_country_flag = HLS_chose_loyalist
+	}
+}
+
+HLS_sep_village_crisis_category = {
+	icon = generic_crisis
+	priority = 95
+
+	allowed = {
+		OR = {
+			original_tag = MLD
+			original_tag = UHR
+			original_tag = LKH
+			original_tag = SKP
+			original_tag = SRA
+		}
+	}
+
+	visible = {
+		has_country_flag = hls_commune_subject
+		is_subject_of = HLS
+	}
+}

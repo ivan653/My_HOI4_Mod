@@ -1,10 +1,44 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# Tag all separatist village states with village flags and initial underground control
+			100 = { set_state_flag = HLS_village_mld set_state_flag = HLS_sep_control }
+			388 = { set_state_flag = HLS_village_mld set_state_flag = HLS_sep_control }
+			490 = { set_state_flag = HLS_village_mld set_state_flag = HLS_sep_control }
+
+			19  = { set_state_flag = HLS_village_uhr set_state_flag = HLS_sep_control }
+			17  = { set_state_flag = HLS_village_uhr set_state_flag = HLS_sep_control }
+			469 = { set_state_flag = HLS_village_uhr set_state_flag = HLS_sep_control }
+			203 = { set_state_flag = HLS_village_uhr set_state_flag = HLS_sep_control }
+			373 = { set_state_flag = HLS_village_uhr set_state_flag = HLS_sep_control }
+
+			22  = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			23  = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			25  = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			26  = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			337 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			409 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			429 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			464 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			475 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			506 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+			554 = { set_state_flag = HLS_village_lkh set_state_flag = HLS_sep_control }
+
+			92  = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+			93  = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+			210 = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+			356 = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+			447 = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+			72  = { set_state_flag = HLS_village_skp set_state_flag = HLS_sep_control }
+
+			579 = { set_state_flag = HLS_village_sra set_state_flag = HLS_sep_control }
+			422 = { set_state_flag = HLS_village_sra set_state_flag = HLS_sep_control }
+
+			# Fallback uprising check after 210 days if HLS ignores any village
 			HLS = {
 				country_event = {
 					id = holoskiv_uprising.0
-					days = 40
+					days = 210
 				}
 			}
 		}

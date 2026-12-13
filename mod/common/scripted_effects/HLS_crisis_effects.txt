@@ -1,0 +1,286 @@
+# ============================================================
+# Holoskiv Separatism Crisis — Scripted Effects
+# ============================================================
+
+# Launch Force Uprising for a given village (transfers remaining HLS_sep_control states)
+HLS_launch_force_mld = {
+	HLS = {
+		set_country_flag = HLS_mld_resolved
+		set_country_flag = HLS_uprising_mld_done
+		every_owned_state = {
+			limit = {
+				has_state_flag = HLS_village_mld
+				has_state_flag = HLS_sep_control
+			}
+			add_core_of = MLD
+			transfer_state_to = MLD
+		}
+	}
+	MLD = {
+		if = {
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject_of = HLS }
+				HLS = { end_puppet = MLD }
+				clr_country_flag = hls_commune_subject
+			}
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_country_flag = MLD_oob_loaded } }
+				set_country_flag = MLD_oob_loaded
+				load_oob = "MLD_uprising"
+			}
+			if = {
+				limit = { NOT = { has_war_with = HLS } }
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+HLS_launch_force_uhr = {
+	HLS = {
+		set_country_flag = HLS_uhr_resolved
+		set_country_flag = HLS_uprising_uhr_done
+		every_owned_state = {
+			limit = {
+				has_state_flag = HLS_village_uhr
+				has_state_flag = HLS_sep_control
+			}
+			add_core_of = UHR
+			transfer_state_to = UHR
+		}
+	}
+	UHR = {
+		if = {
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject_of = HLS }
+				HLS = { end_puppet = UHR }
+				clr_country_flag = hls_commune_subject
+			}
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_country_flag = UHR_oob_loaded } }
+				set_country_flag = UHR_oob_loaded
+				load_oob = "UHR_uprising"
+			}
+			if = {
+				limit = { NOT = { has_war_with = HLS } }
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+HLS_launch_force_lkh = {
+	HLS = {
+		set_country_flag = HLS_lkh_resolved
+		set_country_flag = HLS_uprising_lkh_done
+		every_owned_state = {
+			limit = {
+				has_state_flag = HLS_village_lkh
+				has_state_flag = HLS_sep_control
+			}
+			add_core_of = LKH
+			transfer_state_to = LKH
+		}
+	}
+	LKH = {
+		if = {
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject_of = HLS }
+				HLS = { end_puppet = LKH }
+				clr_country_flag = hls_commune_subject
+			}
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_country_flag = LKH_oob_loaded } }
+				set_country_flag = LKH_oob_loaded
+				load_oob = "LKH_uprising"
+			}
+			if = {
+				limit = { NOT = { has_war_with = HLS } }
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+HLS_launch_force_skp = {
+	HLS = {
+		set_country_flag = HLS_skp_resolved
+		set_country_flag = HLS_uprising_skp_done
+		every_owned_state = {
+			limit = {
+				has_state_flag = HLS_village_skp
+				has_state_flag = HLS_sep_control
+			}
+			add_core_of = SKP
+			transfer_state_to = SKP
+		}
+	}
+	SKP = {
+		if = {
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject_of = HLS }
+				HLS = { end_puppet = SKP }
+				clr_country_flag = hls_commune_subject
+			}
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_country_flag = SKP_oob_loaded } }
+				set_country_flag = SKP_oob_loaded
+				load_oob = "SKP_uprising"
+			}
+			if = {
+				limit = { NOT = { has_war_with = HLS } }
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+HLS_launch_force_sra = {
+	HLS = {
+		set_country_flag = HLS_sra_resolved
+		set_country_flag = HLS_uprising_sra_done
+		every_owned_state = {
+			limit = {
+				has_state_flag = HLS_village_sra
+				has_state_flag = HLS_sep_control
+			}
+			add_core_of = SRA
+			transfer_state_to = SRA
+		}
+	}
+	SRA = {
+		if = {
+			limit = { exists = yes }
+			if = {
+				limit = { is_subject_of = HLS }
+				HLS = { end_puppet = SRA }
+				clr_country_flag = hls_commune_subject
+			}
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_country_flag = SRA_oob_loaded } }
+				set_country_flag = SRA_oob_loaded
+				load_oob = "SRA_uprising"
+			}
+			if = {
+				limit = { NOT = { has_war_with = HLS } }
+				declare_war_on = {
+					target = HLS
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+# Switch player from HLS to chosen separatist commune (subject of HLS during peacetime prep)
+HLS_switch_to_commune_setup = {
+	HLS = {
+		set_country_flag = HLS_chose_loyalist
+		if = {
+			limit = { NOT = { has_completed_focus = HLS_defend_holoskiv } }
+			complete_national_focus = HLS_defend_holoskiv
+		}
+	}
+}
+
+# Proclaim Self-Proclaimed Communes for ALL 5 villages (regardless of player choice)
+HLS_proclaim_all_communes = {
+	HLS = {
+		if = {
+			limit = { owns_state = 100 NOT = { country_exists = MLD } }
+			100 = { add_core_of = MLD transfer_state_to = MLD set_state_flag = HLS_sep_control }
+			MLD = {
+				set_country_flag = hls_commune_subject
+				set_country_flag = hls_commune_mld
+				set_cosmetic_tag = HLS_subject_color
+				load_focus_tree = hls_separatist_focus_tree
+			}
+			set_autonomy = {
+				target = MLD
+				autonomy_state = autonomy_hls_self_proclaimed_commune
+				freedom_level = 0.5
+			}
+		}
+		if = {
+			limit = { owns_state = 19 NOT = { country_exists = UHR } }
+			19 = { add_core_of = UHR transfer_state_to = UHR set_state_flag = HLS_sep_control }
+			UHR = {
+				set_country_flag = hls_commune_subject
+				set_country_flag = hls_commune_uhr
+				set_cosmetic_tag = HLS_subject_color
+				load_focus_tree = hls_separatist_focus_tree
+			}
+			set_autonomy = {
+				target = UHR
+				autonomy_state = autonomy_hls_self_proclaimed_commune
+				freedom_level = 0.5
+			}
+		}
+		if = {
+			limit = { owns_state = 22 NOT = { country_exists = LKH } }
+			22 = { add_core_of = LKH transfer_state_to = LKH set_state_flag = HLS_sep_control }
+			LKH = {
+				set_country_flag = hls_commune_subject
+				set_country_flag = hls_commune_lkh
+				set_cosmetic_tag = HLS_subject_color
+				load_focus_tree = hls_separatist_focus_tree
+			}
+			set_autonomy = {
+				target = LKH
+				autonomy_state = autonomy_hls_self_proclaimed_commune
+				freedom_level = 0.5
+			}
+		}
+		if = {
+			limit = { owns_state = 92 NOT = { country_exists = SKP } }
+			92 = { add_core_of = SKP transfer_state_to = SKP set_state_flag = HLS_sep_control }
+			SKP = {
+				set_country_flag = hls_commune_subject
+				set_country_flag = hls_commune_skp
+				set_cosmetic_tag = HLS_subject_color
+				load_focus_tree = hls_separatist_focus_tree
+			}
+			set_autonomy = {
+				target = SKP
+				autonomy_state = autonomy_hls_self_proclaimed_commune
+				freedom_level = 0.5
+			}
+		}
+		if = {
+			limit = { owns_state = 579 NOT = { country_exists = SRA } }
+			579 = { add_core_of = SRA transfer_state_to = SRA set_state_flag = HLS_sep_control }
+			SRA = {
+				set_country_flag = hls_commune_subject
+				set_country_flag = hls_commune_sra
+				set_cosmetic_tag = HLS_subject_color
+				load_focus_tree = hls_separatist_focus_tree
+			}
+			set_autonomy = {
+				target = SRA
+				autonomy_state = autonomy_hls_self_proclaimed_commune
+				freedom_level = 0.5
+			}
+		}
+	}
+}

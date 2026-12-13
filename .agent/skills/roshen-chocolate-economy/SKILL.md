@@ -33,10 +33,13 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 - Civilian factory income: `roshen_civ_income = num_of_civilian_factories * 1.5`.
 - Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income`.
 
-### 3. Battalion Upkeep & Deficit
-- **Regular battalions:** `0.30` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`).
-- **Mercenary battalions (`mercenary_infantry`):** `1.20` Roshen/week per battalion.
-- **Deficit (`roshen_chocolates < 0`):** Sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`).
+### 3. Battalion Upkeep, State Budget Allocation & Deficit
+- **Budget Allocation (`0..200%`, step `10%`, neutral at `100%`):**
+  - **Army (`roshen_army_funding`):** Base `0.30` Roshen/week per battalion, scaled by army doctrine ideas (`shared_army_professional_*` = `×1.4`, `shared_army_mass_mob_*` = `×0.8`, `shared_army_tdf_*` = `×0.6`). Scales `army_org_factor`, `army_attack_factor`, and `experience_gain_army_factor`.
+  - **Social Welfare (`roshen_social_funding`):** Base `roshen_total_pop * 0.004`. Scales `stability_factor`, `monthly_population`, and **Migration Prestige** (`-15..+15`).
+  - **Law Enforcement (`roshen_police_funding`):** Base `roshen_total_pop * 0.003`. Scales `political_power_factor`, `resistance_growth`, and **Migration Crime** (`+15..-15`).
+  - **Mercenary Wages (`roshen_merc_funding`):** Unlocked by `SHARED_ARMY_mercenaries` (`roshen_merc_budget_unlocked`). Base `1.20` Roshen/week per battalion (`mercenary_infantry`). Scales `army_org_factor` and `breakthrough_factor`.
+- **Deficit & AI:** Negative `roshen_chocolates` sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`). AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`.
 
 ## Custom Tax Slider UI
 - Clicking the Roshen Chocolate balance in the topbar (`roshen_topbar_btn`) toggles `roshen_tax_window_open`.

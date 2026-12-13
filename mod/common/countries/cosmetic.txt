@@ -1,0 +1,4 @@
+HLS_subject_color = {
+	color = rgb { 50 217 186 }
+	color_ui = rgb { 50 217 186 }
+}
