@@ -246,15 +246,20 @@ function writeUncompressedTga(outPath, width, height, rgba) {
   header.writeUInt16LE(width, 12);
   header.writeUInt16LE(height, 14);
   header[16] = 32; // 32-bit BGRA
-  header[17] = 0x28; // top-left origin + 8 alpha bits
+  // HOI4 ignores the top-left origin bit (0x20) and always reads TGA bottom-to-top
+  header[17] = 0x08; // bottom-left origin + 8 alpha bits
 
   const bgra = Buffer.alloc(width * height * 4);
-  for (let i = 0; i < width * height; i++) {
-    const o = i * 4;
-    bgra[o] = rgba[o + 2]; // B
-    bgra[o + 1] = rgba[o + 1]; // G
-    bgra[o + 2] = rgba[o]; // R
-    bgra[o + 3] = rgba[o + 3]; // A
+  for (let y = 0; y < height; y++) {
+    const srcY = height - 1 - y;
+    for (let x = 0; x < width; x++) {
+      const si = (srcY * width + x) * 4;
+      const di = (y * width + x) * 4;
+      bgra[di] = rgba[si + 2]; // B
+      bgra[di + 1] = rgba[si + 1]; // G
+      bgra[di + 2] = rgba[si]; // R
+      bgra[di + 3] = rgba[si + 3]; // A
+    }
   }
   fs.writeFileSync(outPath, Buffer.concat([header, bgra]));
 }
