@@ -1,0 +1,4 @@
+animation = {
+	name = "barrel_plane_idle_animation"
+	file = "barrel_plane_idle.anim"
+}

@@ -1,0 +1,7 @@
+objectTypes = {
+	pdxmesh = {
+		name = "barrel_plane_mesh"
+		file = "gfx/models/units/planes/barrel_plane.mesh"
+		animation = { id = "idle" type = "barrel_plane_idle_animation" }
+	}
+}

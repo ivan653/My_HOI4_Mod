@@ -1,0 +1,49 @@
+default = {
+	small_plane_airframe_1 = {
+		pool = {
+			weight = 10
+			icons = {
+				GFX_basic_small_airframe_medium
+			}
+			models = {
+				barrel_plane_entity
+			}
+		}
+	}
+
+	small_plane_cas_airframe_1 = {
+		pool = {
+			weight = 10
+			icons = {
+				GFX_basic_small_airframe_medium
+			}
+			models = {
+				barrel_plane_entity
+			}
+		}
+	}
+
+	small_plane_nav_bomber_airframe_1 = {
+		pool = {
+			weight = 10
+			icons = {
+				GFX_basic_small_airframe_medium
+			}
+			models = {
+				barrel_plane_entity
+			}
+		}
+	}
+
+	cv_small_plane_airframe_1 = {
+		pool = {
+			weight = 10
+			icons = {
+				GFX_basic_small_airframe_medium
+			}
+			models = {
+				barrel_plane_entity
+			}
+		}
+	}
+}
