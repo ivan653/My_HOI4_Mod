@@ -47,7 +47,15 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = HLS_chose_loyalist
 			add_war_support = 0.05
+			add_command_power = 40
 			HLS_proclaim_all_communes = yes
+			hidden_effect = {
+				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_mld } 50 = {} }
+				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_uhr } 50 = {} }
+				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_lkh } 50 = {} }
+				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_skp } 50 = {} }
+				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_sra } 50 = {} }
+			}
 			custom_effect_tooltip = HLS_defend_holoskiv_tt
 		}
 	}

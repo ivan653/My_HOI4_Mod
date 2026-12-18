@@ -80,19 +80,14 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 6
+			factor = 35
 			modifier = {
 				factor = 0
-				OR = {
-					has_active_mission = HLS_force_timer_mld
-					has_active_mission = HLS_force_timer_uhr
-					has_active_mission = HLS_force_timer_lkh
-					has_active_mission = HLS_force_timer_skp
-					has_active_mission = HLS_force_timer_sra
-				}
+				has_country_flag = HLS_ai_prefer_compromise_mld
 			}
 		}
 		complete_effect = {
+			add_command_power = 25
 			set_country_flag = HLS_mld_started
 			set_country_flag = HLS_mld_force_mode
 			activate_mission = HLS_force_timer_mld
@@ -115,7 +110,11 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 4
+			factor = 35
+			modifier = {
+				factor = 3
+				has_country_flag = HLS_ai_prefer_compromise_mld
+			}
 			modifier = {
 				factor = 2
 				has_completed_focus = HLS_curb_the_oligarchs
@@ -141,7 +140,7 @@ HLS_separatism_crisis_category = {
 				}
 			}
 		}
-		days_mission_timeout = 100
+		days_mission_timeout = 120
 		is_good = no
 		complete_effect = {
 			set_country_flag = HLS_mld_resolved
@@ -213,19 +212,14 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 6
+			factor = 35
 			modifier = {
 				factor = 0
-				OR = {
-					has_active_mission = HLS_force_timer_mld
-					has_active_mission = HLS_force_timer_uhr
-					has_active_mission = HLS_force_timer_lkh
-					has_active_mission = HLS_force_timer_skp
-					has_active_mission = HLS_force_timer_sra
-				}
+				has_country_flag = HLS_ai_prefer_compromise_uhr
 			}
 		}
 		complete_effect = {
+			add_command_power = 25
 			set_country_flag = HLS_uhr_started
 			set_country_flag = HLS_uhr_force_mode
 			activate_mission = HLS_force_timer_uhr
@@ -248,7 +242,11 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 4
+			factor = 35
+			modifier = {
+				factor = 3
+				has_country_flag = HLS_ai_prefer_compromise_uhr
+			}
 			modifier = {
 				factor = 2
 				has_completed_focus = HLS_curb_the_oligarchs
@@ -274,7 +272,7 @@ HLS_separatism_crisis_category = {
 				}
 			}
 		}
-		days_mission_timeout = 100
+		days_mission_timeout = 180
 		is_good = no
 		complete_effect = {
 			set_country_flag = HLS_uhr_resolved
@@ -344,19 +342,14 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 6
+			factor = 35
 			modifier = {
 				factor = 0
-				OR = {
-					has_active_mission = HLS_force_timer_mld
-					has_active_mission = HLS_force_timer_uhr
-					has_active_mission = HLS_force_timer_lkh
-					has_active_mission = HLS_force_timer_skp
-					has_active_mission = HLS_force_timer_sra
-				}
+				has_country_flag = HLS_ai_prefer_compromise_lkh
 			}
 		}
 		complete_effect = {
+			add_command_power = 25
 			set_country_flag = HLS_lkh_started
 			set_country_flag = HLS_lkh_force_mode
 			activate_mission = HLS_force_timer_lkh
@@ -379,7 +372,11 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 4
+			factor = 35
+			modifier = {
+				factor = 3
+				has_country_flag = HLS_ai_prefer_compromise_lkh
+			}
 			modifier = {
 				factor = 2
 				has_completed_focus = HLS_curb_the_oligarchs
@@ -405,7 +402,7 @@ HLS_separatism_crisis_category = {
 				}
 			}
 		}
-		days_mission_timeout = 120
+		days_mission_timeout = 380
 		is_good = no
 		complete_effect = {
 			set_country_flag = HLS_lkh_resolved
@@ -475,19 +472,14 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 6
+			factor = 35
 			modifier = {
 				factor = 0
-				OR = {
-					has_active_mission = HLS_force_timer_mld
-					has_active_mission = HLS_force_timer_uhr
-					has_active_mission = HLS_force_timer_lkh
-					has_active_mission = HLS_force_timer_skp
-					has_active_mission = HLS_force_timer_sra
-				}
+				has_country_flag = HLS_ai_prefer_compromise_skp
 			}
 		}
 		complete_effect = {
+			add_command_power = 25
 			set_country_flag = HLS_skp_started
 			set_country_flag = HLS_skp_force_mode
 			activate_mission = HLS_force_timer_skp
@@ -510,7 +502,11 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 4
+			factor = 35
+			modifier = {
+				factor = 3
+				has_country_flag = HLS_ai_prefer_compromise_skp
+			}
 			modifier = {
 				factor = 2
 				has_completed_focus = HLS_curb_the_oligarchs
@@ -536,7 +532,7 @@ HLS_separatism_crisis_category = {
 				}
 			}
 		}
-		days_mission_timeout = 100
+		days_mission_timeout = 210
 		is_good = no
 		complete_effect = {
 			set_country_flag = HLS_skp_resolved
@@ -606,19 +602,14 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 6
+			factor = 35
 			modifier = {
 				factor = 0
-				OR = {
-					has_active_mission = HLS_force_timer_mld
-					has_active_mission = HLS_force_timer_uhr
-					has_active_mission = HLS_force_timer_lkh
-					has_active_mission = HLS_force_timer_skp
-					has_active_mission = HLS_force_timer_sra
-				}
+				has_country_flag = HLS_ai_prefer_compromise_sra
 			}
 		}
 		complete_effect = {
+			add_command_power = 25
 			set_country_flag = HLS_sra_started
 			set_country_flag = HLS_sra_force_mode
 			activate_mission = HLS_force_timer_sra
@@ -641,7 +632,11 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		ai_will_do = {
-			factor = 4
+			factor = 35
+			modifier = {
+				factor = 3
+				has_country_flag = HLS_ai_prefer_compromise_sra
+			}
 			modifier = {
 				factor = 2
 				has_completed_focus = HLS_curb_the_oligarchs

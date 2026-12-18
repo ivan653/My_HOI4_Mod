@@ -13,6 +13,7 @@
  HLS_sep_village_crisis_category_desc:0 "Choose whether to seize your homeland states by force or pressure Holoskiv at the negotiating table."
  HLS_suppress_state:0 "Suppress Underground in [From.GetName]"
  HLS_25_cp_10_pp_cost_tt:0 "25 Command Power, 10 Political Power"
+ HLS_25_cp_10_pp_cost_tt_blocked:0 "§R25 Command Power, 10 Political Power§!"
  HLS_uprising_crushed_tt:0 "All underground cells in the village were eliminated; the uprising is prevented!"
  HLS_force_mld:0 "Molodyliv: Force Suppression"
  HLS_compromise_mld:0 "Molodyliv: Open Negotiations"

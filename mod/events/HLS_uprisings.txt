@@ -10,11 +10,11 @@ country_event = {
 		tag = HLS
 		exists = yes
 		OR = {
-			AND = { NOT = { has_country_flag = HLS_uprising_mld_done } NOT = { has_country_flag = HLS_mld_started } owns_state = 100 }
-			AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } NOT = { has_country_flag = HLS_uhr_started } owns_state = 19 }
-			AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } NOT = { has_country_flag = HLS_lkh_started } owns_state = 22 }
-			AND = { NOT = { has_country_flag = HLS_uprising_skp_done } NOT = { has_country_flag = HLS_skp_started } owns_state = 92 }
-			AND = { NOT = { has_country_flag = HLS_uprising_sra_done } NOT = { has_country_flag = HLS_sra_started } owns_state = 579 }
+			AND = { NOT = { has_country_flag = HLS_uprising_mld_done } NOT = { has_country_flag = HLS_mld_started } OR = { owns_state = 100 MLD = { is_subject_of = HLS } } }
+			AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } NOT = { has_country_flag = HLS_uhr_started } OR = { owns_state = 19 UHR = { is_subject_of = HLS } } }
+			AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } NOT = { has_country_flag = HLS_lkh_started } OR = { owns_state = 22 LKH = { is_subject_of = HLS } } }
+			AND = { NOT = { has_country_flag = HLS_uprising_skp_done } NOT = { has_country_flag = HLS_skp_started } OR = { owns_state = 92 SKP = { is_subject_of = HLS } } }
+			AND = { NOT = { has_country_flag = HLS_uprising_sra_done } NOT = { has_country_flag = HLS_sra_started } OR = { owns_state = 579 SRA = { is_subject_of = HLS } } }
 		}
 	}
 
@@ -26,7 +26,7 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_mld_done
 						has_country_flag = HLS_mld_started
-						NOT = { owns_state = 100 }
+						AND = { NOT = { owns_state = 100 } NOT = { MLD = { is_subject_of = HLS } } }
 					}
 				}
 				set_country_flag = HLS_uprising_mld_done
@@ -38,7 +38,7 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_uhr_done
 						has_country_flag = HLS_uhr_started
-						NOT = { owns_state = 19 }
+						AND = { NOT = { owns_state = 19 } NOT = { UHR = { is_subject_of = HLS } } }
 					}
 				}
 				set_country_flag = HLS_uprising_uhr_done
@@ -50,7 +50,7 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_lkh_done
 						has_country_flag = HLS_lkh_started
-						NOT = { owns_state = 22 }
+						AND = { NOT = { owns_state = 22 } NOT = { LKH = { is_subject_of = HLS } } }
 					}
 				}
 				set_country_flag = HLS_uprising_lkh_done
@@ -62,7 +62,7 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_skp_done
 						has_country_flag = HLS_skp_started
-						NOT = { owns_state = 92 }
+						AND = { NOT = { owns_state = 92 } NOT = { SKP = { is_subject_of = HLS } } }
 					}
 				}
 				set_country_flag = HLS_uprising_skp_done
@@ -74,7 +74,7 @@ country_event = {
 					OR = {
 						has_country_flag = HLS_uprising_sra_done
 						has_country_flag = HLS_sra_started
-						NOT = { owns_state = 579 }
+						AND = { NOT = { owns_state = 579 } NOT = { SRA = { is_subject_of = HLS } } }
 						STR = { has_country_flag = STR_sra_support_unlocked }
 					}
 				}
@@ -102,11 +102,11 @@ country_event = {
 		if = {
 			limit = {
 				OR = {
-					AND = { NOT = { has_country_flag = HLS_uprising_mld_done } NOT = { has_country_flag = HLS_mld_started } owns_state = 100 }
-					AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } NOT = { has_country_flag = HLS_uhr_started } owns_state = 19 }
-					AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } NOT = { has_country_flag = HLS_lkh_started } owns_state = 22 }
-					AND = { NOT = { has_country_flag = HLS_uprising_skp_done } NOT = { has_country_flag = HLS_skp_started } owns_state = 92 }
-					AND = { NOT = { has_country_flag = HLS_uprising_sra_done } NOT = { has_country_flag = HLS_sra_started } owns_state = 579 }
+					AND = { NOT = { has_country_flag = HLS_uprising_mld_done } NOT = { has_country_flag = HLS_mld_started } OR = { owns_state = 100 MLD = { is_subject_of = HLS } } }
+					AND = { NOT = { has_country_flag = HLS_uprising_uhr_done } NOT = { has_country_flag = HLS_uhr_started } OR = { owns_state = 19 UHR = { is_subject_of = HLS } } }
+					AND = { NOT = { has_country_flag = HLS_uprising_lkh_done } NOT = { has_country_flag = HLS_lkh_started } OR = { owns_state = 22 LKH = { is_subject_of = HLS } } }
+					AND = { NOT = { has_country_flag = HLS_uprising_skp_done } NOT = { has_country_flag = HLS_skp_started } OR = { owns_state = 92 SKP = { is_subject_of = HLS } } }
+					AND = { NOT = { has_country_flag = HLS_uprising_sra_done } NOT = { has_country_flag = HLS_sra_started } OR = { owns_state = 579 SRA = { is_subject_of = HLS } } }
 				}
 			}
 			country_event = {
@@ -128,19 +128,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			if = { limit = { owns_state = 100 } 100 = { add_core_of = MLD transfer_state_to = MLD } }
-			if = { limit = { owns_state = 388 } 388 = { add_core_of = MLD transfer_state_to = MLD } }
-			if = { limit = { owns_state = 490 } 490 = { add_core_of = MLD transfer_state_to = MLD } }
-			MLD = {
-				if = {
-					limit = { exists = yes }
-					load_oob = "MLD_uprising"
-					declare_war_on = {
-						target = HLS
-						type = annex_everything
-					}
-				}
-			}
+			HLS_launch_force_mld = yes
 		}
 	}
 
@@ -161,21 +149,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			if = { limit = { owns_state = 19 } 19 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 17 } 17 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 469 } 469 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 203 } 203 = { add_core_of = UHR transfer_state_to = UHR } }
-			if = { limit = { owns_state = 373 } 373 = { add_core_of = UHR transfer_state_to = UHR } }
-			UHR = {
-				if = {
-					limit = { exists = yes }
-					load_oob = "UHR_uprising"
-					declare_war_on = {
-						target = HLS
-						type = annex_everything
-					}
-				}
-			}
+			HLS_launch_force_uhr = yes
 		}
 	}
 
@@ -196,27 +170,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			if = { limit = { owns_state = 22 } 22 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 23 } 23 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 25 } 25 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 26 } 26 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 337 } 337 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 409 } 409 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 429 } 429 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 464 } 464 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 475 } 475 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 506 } 506 = { add_core_of = LKH transfer_state_to = LKH } }
-			if = { limit = { owns_state = 554 } 554 = { add_core_of = LKH transfer_state_to = LKH } }
-			LKH = {
-				if = {
-					limit = { exists = yes }
-					load_oob = "LKH_uprising"
-					declare_war_on = {
-						target = HLS
-						type = annex_everything
-					}
-				}
-			}
+			HLS_launch_force_lkh = yes
 		}
 	}
 
@@ -237,22 +191,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			if = { limit = { owns_state = 92 } 92 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 93 } 93 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 210 } 210 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 356 } 356 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 447 } 447 = { add_core_of = SKP transfer_state_to = SKP } }
-			if = { limit = { owns_state = 72 } 72 = { add_core_of = SKP transfer_state_to = SKP } }
-			SKP = {
-				if = {
-					limit = { exists = yes }
-					load_oob = "SKP_uprising"
-					declare_war_on = {
-						target = HLS
-						type = annex_everything
-					}
-				}
-			}
+			HLS_launch_force_skp = yes
 		}
 	}
 
@@ -273,18 +212,7 @@ country_event = {
 
 	immediate = {
 		hidden_effect = {
-			if = { limit = { owns_state = 579 } 579 = { add_core_of = SRA transfer_state_to = SRA } }
-			if = { limit = { owns_state = 422 } 422 = { add_core_of = SRA transfer_state_to = SRA } }
-			SRA = {
-				if = {
-					limit = { exists = yes }
-					load_oob = "SRA_uprising"
-					declare_war_on = {
-						target = HLS
-						type = annex_everything
-					}
-				}
-			}
+			HLS_launch_force_sra = yes
 		}
 	}
 
