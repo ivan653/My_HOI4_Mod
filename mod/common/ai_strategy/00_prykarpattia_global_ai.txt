@@ -1,0 +1,24 @@
+prykarpattia_global_keep_army = {
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 100
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 30
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 100
+	}
+}

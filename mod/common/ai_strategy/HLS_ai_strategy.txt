@@ -1,0 +1,29 @@
+HLS_keep_garrison_army = {
+	allowed = {
+		original_tag = HLS
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 100
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 25
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 100
+	}
+}
