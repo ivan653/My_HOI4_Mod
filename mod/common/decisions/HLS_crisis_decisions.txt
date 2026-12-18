@@ -40,7 +40,7 @@ HLS_separatism_crisis_category = {
 		custom_cost_text = HLS_25_cp_10_pp_cost_tt
 		days_remove = 35
 		ai_will_do = {
-			factor = 5
+			factor = 25
 		}
 		complete_effect = {
 			hidden_effect = {
@@ -79,7 +79,19 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_active_mission = HLS_force_timer_mld
+					has_active_mission = HLS_force_timer_uhr
+					has_active_mission = HLS_force_timer_lkh
+					has_active_mission = HLS_force_timer_skp
+					has_active_mission = HLS_force_timer_sra
+				}
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_mld_started
 			set_country_flag = HLS_mld_force_mode
@@ -102,11 +114,17 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 3 }
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_mld_started
 			set_country_flag = HLS_mld_compromise_mode
-			set_variable = { HLS_trust_mld = 35 }
+			if = { limit = { NOT = { has_variable = HLS_trust_mld } } set_variable = { HLS_trust_mld = 40 } }
 			activate_mission = HLS_neg_timer_mld
 			country_event = { id = hls_crisis.11 days = 40 }
 		}
@@ -158,7 +176,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 15
 		days_re_enable = 25
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 		complete_effect = {
 			add_to_variable = { roshen_chocolates = -80 }
 			add_to_variable = { HLS_trust_mld = 12 }
@@ -175,7 +193,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 35
 		days_re_enable = 30
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 12 }
 		complete_effect = {
 			add_to_variable = { HLS_trust_mld = 15 }
 			clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
@@ -194,7 +212,19 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_active_mission = HLS_force_timer_mld
+					has_active_mission = HLS_force_timer_uhr
+					has_active_mission = HLS_force_timer_lkh
+					has_active_mission = HLS_force_timer_skp
+					has_active_mission = HLS_force_timer_sra
+				}
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_uhr_started
 			set_country_flag = HLS_uhr_force_mode
@@ -217,11 +247,17 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 3 }
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_uhr_started
 			set_country_flag = HLS_uhr_compromise_mode
-			set_variable = { HLS_trust_uhr = 35 }
+			if = { limit = { NOT = { has_variable = HLS_trust_uhr } } set_variable = { HLS_trust_uhr = 40 } }
 			activate_mission = HLS_neg_timer_uhr
 			country_event = { id = hls_crisis.12 days = 40 }
 		}
@@ -271,7 +307,7 @@ HLS_separatism_crisis_category = {
 		available = { check_variable = { roshen_chocolates > 79 } }
 		cost = 15
 		days_re_enable = 25
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 		complete_effect = {
 			add_to_variable = { roshen_chocolates = -80 }
 			add_to_variable = { HLS_trust_uhr = 12 }
@@ -288,7 +324,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 35
 		days_re_enable = 30
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 12 }
 		complete_effect = {
 			add_to_variable = { HLS_trust_uhr = 15 }
 			clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
@@ -307,7 +343,19 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_active_mission = HLS_force_timer_mld
+					has_active_mission = HLS_force_timer_uhr
+					has_active_mission = HLS_force_timer_lkh
+					has_active_mission = HLS_force_timer_skp
+					has_active_mission = HLS_force_timer_sra
+				}
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_lkh_started
 			set_country_flag = HLS_lkh_force_mode
@@ -330,11 +378,17 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 3 }
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_lkh_started
 			set_country_flag = HLS_lkh_compromise_mode
-			set_variable = { HLS_trust_lkh = 35 }
+			if = { limit = { NOT = { has_variable = HLS_trust_lkh } } set_variable = { HLS_trust_lkh = 40 } }
 			activate_mission = HLS_neg_timer_lkh
 			country_event = { id = hls_crisis.13 days = 40 }
 		}
@@ -384,7 +438,7 @@ HLS_separatism_crisis_category = {
 		available = { check_variable = { roshen_chocolates > 79 } }
 		cost = 15
 		days_re_enable = 25
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 		complete_effect = {
 			add_to_variable = { roshen_chocolates = -80 }
 			add_to_variable = { HLS_trust_lkh = 12 }
@@ -401,7 +455,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 35
 		days_re_enable = 30
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 12 }
 		complete_effect = {
 			add_to_variable = { HLS_trust_lkh = 15 }
 			clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
@@ -420,7 +474,19 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_active_mission = HLS_force_timer_mld
+					has_active_mission = HLS_force_timer_uhr
+					has_active_mission = HLS_force_timer_lkh
+					has_active_mission = HLS_force_timer_skp
+					has_active_mission = HLS_force_timer_sra
+				}
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_skp_started
 			set_country_flag = HLS_skp_force_mode
@@ -443,11 +509,17 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 3 }
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_skp_started
 			set_country_flag = HLS_skp_compromise_mode
-			set_variable = { HLS_trust_skp = 35 }
+			if = { limit = { NOT = { has_variable = HLS_trust_skp } } set_variable = { HLS_trust_skp = 40 } }
 			activate_mission = HLS_neg_timer_skp
 			country_event = { id = hls_crisis.14 days = 40 }
 		}
@@ -497,7 +569,7 @@ HLS_separatism_crisis_category = {
 		available = { check_variable = { roshen_chocolates > 79 } }
 		cost = 15
 		days_re_enable = 25
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 		complete_effect = {
 			add_to_variable = { roshen_chocolates = -80 }
 			add_to_variable = { HLS_trust_skp = 12 }
@@ -514,7 +586,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 35
 		days_re_enable = 30
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 12 }
 		complete_effect = {
 			add_to_variable = { HLS_trust_skp = 15 }
 			clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
@@ -533,7 +605,19 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_active_mission = HLS_force_timer_mld
+					has_active_mission = HLS_force_timer_uhr
+					has_active_mission = HLS_force_timer_lkh
+					has_active_mission = HLS_force_timer_skp
+					has_active_mission = HLS_force_timer_sra
+				}
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_sra_started
 			set_country_flag = HLS_sra_force_mode
@@ -556,11 +640,17 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		cost = 15
-		ai_will_do = { factor = 3 }
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
 		complete_effect = {
 			set_country_flag = HLS_sra_started
 			set_country_flag = HLS_sra_compromise_mode
-			set_variable = { HLS_trust_sra = 35 }
+			if = { limit = { NOT = { has_variable = HLS_trust_sra } } set_variable = { HLS_trust_sra = 40 } }
 			activate_mission = HLS_neg_timer_sra
 			country_event = { id = hls_crisis.15 days = 40 }
 		}
@@ -610,7 +700,7 @@ HLS_separatism_crisis_category = {
 		available = { check_variable = { roshen_chocolates > 79 } }
 		cost = 15
 		days_re_enable = 25
-		ai_will_do = { factor = 4 }
+		ai_will_do = { factor = 15 }
 		complete_effect = {
 			add_to_variable = { roshen_chocolates = -80 }
 			add_to_variable = { HLS_trust_sra = 12 }
@@ -627,7 +717,7 @@ HLS_separatism_crisis_category = {
 		}
 		cost = 35
 		days_re_enable = 30
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 12 }
 		complete_effect = {
 			add_to_variable = { HLS_trust_sra = 15 }
 			clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
@@ -637,40 +727,191 @@ HLS_separatism_crisis_category = {
 }
 
 # ============================================================
-# 3. Separatist Village Opposite Decisions (Player = Village)
+# 3. Universal Separatist Village Decisions (Player = Village)
 # ============================================================
 HLS_sep_village_crisis_category = {
 
-	HLS_SEP_mode_armed_struggle = {
-		icon = generic_ignite_civil_war
+	# --- A. Autonomy & Status Leverage ---
+	HLS_SEP_expand_autonomy = {
+		icon = generic_political_actions
 		visible = {
-			NOT = { has_country_flag = HLS_sep_mode_chosen }
+			has_country_flag = hls_commune_subject
 		}
-		cost = 10
-		ai_will_do = { factor = 5 }
+		cost = 25
+		days_re_enable = 25
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 0
+				OR = {
+					AND = { tag = MLD HLS = { has_country_flag = HLS_mld_force_mode } }
+					AND = { tag = UHR HLS = { has_country_flag = HLS_uhr_force_mode } }
+					AND = { tag = LKH HLS = { has_country_flag = HLS_lkh_force_mode } }
+					AND = { tag = SKP HLS = { has_country_flag = HLS_skp_force_mode } }
+					AND = { tag = SRA HLS = { has_country_flag = HLS_sra_force_mode } }
+				}
+			}
+		}
 		complete_effect = {
-			set_country_flag = HLS_sep_mode_chosen
-			set_country_flag = HLS_sep_armed_mode
-			activate_mission = HLS_SEP_uprising_timer
-			country_event = { id = hls_crisis.30 days = 35 }
+			add_stability = 0.05
+			add_war_support = 0.05
+			if = {
+				limit = { tag = MLD }
+				HLS = {
+					add_to_variable = { HLS_trust_mld = -15 }
+					clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = UHR }
+				HLS = {
+					add_to_variable = { HLS_trust_uhr = -15 }
+					clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = LKH }
+				HLS = {
+					add_to_variable = { HLS_trust_lkh = -15 }
+					clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = SKP }
+				HLS = {
+					add_to_variable = { HLS_trust_skp = -15 }
+					clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = SRA }
+				HLS = {
+					add_to_variable = { HLS_trust_sra = -15 }
+					clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = HLS_SEP_expand_autonomy_tt
 		}
 	}
 
-	HLS_SEP_mode_negotiations = {
+	HLS_SEP_cooperative_concessions = {
 		icon = generic_handshake
 		visible = {
-			NOT = { has_country_flag = HLS_sep_mode_chosen }
+			has_country_flag = hls_commune_subject
 		}
-		cost = 10
-		ai_will_do = { factor = 3 }
+		cost = 20
+		days_re_enable = 25
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 0
+				OR = {
+					AND = { tag = MLD HLS = { has_country_flag = HLS_mld_force_mode } }
+					AND = { tag = UHR HLS = { has_country_flag = HLS_uhr_force_mode } }
+					AND = { tag = LKH HLS = { has_country_flag = HLS_lkh_force_mode } }
+					AND = { tag = SKP HLS = { has_country_flag = HLS_skp_force_mode } }
+					AND = { tag = SRA HLS = { has_country_flag = HLS_sra_force_mode } }
+				}
+			}
+		}
 		complete_effect = {
-			set_country_flag = HLS_sep_mode_chosen
-			set_country_flag = HLS_sep_neg_mode
-			set_variable = { HLS_sep_trust = 40 }
-			activate_mission = HLS_SEP_neg_timer
+			add_to_variable = { roshen_chocolates = 60 }
+			if = {
+				limit = { tag = MLD }
+				HLS = {
+					add_to_variable = { HLS_trust_mld = 15 }
+					clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = UHR }
+				HLS = {
+					add_to_variable = { HLS_trust_uhr = 15 }
+					clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = LKH }
+				HLS = {
+					add_to_variable = { HLS_trust_lkh = 15 }
+					clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = SKP }
+				HLS = {
+					add_to_variable = { HLS_trust_skp = 15 }
+					clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
+				}
+			}
+			if = {
+				limit = { tag = SRA }
+				HLS = {
+					add_to_variable = { HLS_trust_sra = 15 }
+					clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
+				}
+			}
+			custom_effect_tooltip = HLS_SEP_cooperative_concessions_tt
 		}
 	}
 
+	HLS_SEP_finalize_status = {
+		icon = generic_form_nation
+		visible = {
+			has_country_flag = hls_commune_subject
+			is_ai = no
+		}
+		cost = 35
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			country_event = { id = hls_crisis.31 }
+		}
+	}
+
+	# --- B. Army & Defense Strengthening ---
+	HLS_SEP_recruit_militia = {
+		icon = generic_prepare_civil_war
+		visible = {
+			has_country_flag = hls_commune_subject
+		}
+		cost = 25
+		days_remove = 15
+		days_re_enable = 30
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_manpower = 500
+			add_war_support = 0.05
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 150
+				producer = HLS
+			}
+		}
+	}
+
+	HLS_SEP_fortify_commune = {
+		icon = generic_fortify_city
+		visible = {
+			has_country_flag = hls_commune_subject
+		}
+		cost = 20
+		days_remove = 20
+		days_re_enable = 45
+		ai_will_do = { factor = 6 }
+		remove_effect = {
+			add_command_power = 15
+			capital_scope = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes }
+				}
+			}
+		}
+	}
+
+	# --- C. Seizing Control Over Village States ---
 	HLS_SEP_seize_state = {
 		icon = generic_oppression
 		state_target = yes
@@ -688,11 +929,23 @@ HLS_sep_village_crisis_category = {
 			}
 		}
 		visible = {
-			has_country_flag = HLS_sep_armed_mode
+			has_country_flag = hls_commune_subject
 		}
 		cost = 20
 		days_remove = 15
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 5
+				OR = {
+					AND = { tag = MLD HLS = { has_country_flag = HLS_mld_force_mode } }
+					AND = { tag = UHR HLS = { has_country_flag = HLS_uhr_force_mode } }
+					AND = { tag = LKH HLS = { has_country_flag = HLS_lkh_force_mode } }
+					AND = { tag = SKP HLS = { has_country_flag = HLS_skp_force_mode } }
+					AND = { tag = SRA HLS = { has_country_flag = HLS_sra_force_mode } }
+				}
+			}
+		}
 		remove_effect = {
 			FROM = {
 				clr_state_flag = HLS_gov_control
@@ -704,7 +957,8 @@ HLS_sep_village_crisis_category = {
 	HLS_SEP_launch_uprising_now = {
 		icon = generic_major_war
 		visible = {
-			has_country_flag = HLS_sep_armed_mode
+			has_country_flag = hls_commune_subject
+			is_ai = no
 		}
 		cost = 25
 		ai_will_do = { factor = 0 }
@@ -714,63 +968,6 @@ HLS_sep_village_crisis_category = {
 			if = { limit = { tag = LKH } HLS_launch_force_lkh = yes }
 			if = { limit = { tag = SKP } HLS_launch_force_skp = yes }
 			if = { limit = { tag = SRA } HLS_launch_force_sra = yes }
-		}
-	}
-
-	HLS_SEP_uprising_timer = {
-		icon = generic_ignite_civil_war
-		allowed = { always = no }
-		available = { NOT = { is_subject_of = HLS } }
-		days_mission_timeout = 100
-		is_good = yes
-		timeout_effect = {
-			if = { limit = { tag = MLD } HLS_launch_force_mld = yes }
-			if = { limit = { tag = UHR } HLS_launch_force_uhr = yes }
-			if = { limit = { tag = LKH } HLS_launch_force_lkh = yes }
-			if = { limit = { tag = SKP } HLS_launch_force_skp = yes }
-			if = { limit = { tag = SRA } HLS_launch_force_sra = yes }
-		}
-	}
-
-	HLS_SEP_neg_timer = {
-		icon = generic_handshake
-		allowed = { always = no }
-		available = { NOT = { is_subject_of = HLS } }
-		days_mission_timeout = 120
-		is_good = yes
-		timeout_effect = {
-			country_event = { id = hls_crisis.31 }
-		}
-	}
-
-	HLS_SEP_build_goodwill = {
-		icon = generic_handshake
-		visible = {
-			has_country_flag = HLS_sep_neg_mode
-		}
-		cost = 25
-		days_re_enable = 25
-		ai_will_do = { factor = 4 }
-		complete_effect = {
-			add_to_variable = { HLS_sep_trust = 15 }
-			clamp_variable = { var = HLS_sep_trust min = 0 max = 100 }
-			custom_effect_tooltip = HLS_sep_trust_up_15_tt
-		}
-	}
-
-	HLS_SEP_press_demands = {
-		icon = generic_political_pressure
-		visible = {
-			has_country_flag = HLS_sep_neg_mode
-		}
-		cost = 15
-		days_re_enable = 25
-		ai_will_do = { factor = 2 }
-		complete_effect = {
-			add_political_power = 40
-			add_to_variable = { HLS_sep_trust = -15 }
-			clamp_variable = { var = HLS_sep_trust min = 0 max = 100 }
-			custom_effect_tooltip = HLS_sep_trust_down_15_tt
 		}
 	}
 }
