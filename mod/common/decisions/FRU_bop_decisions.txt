@@ -65,3 +65,137 @@ FRU_tribal_bop_category = {
 		}
 	}
 }
+
+FRU_tasks_category = {
+	FRU_kubaivka_quota_mission = {
+		icon = GFX_decision_generic_industry
+		allowed = { always = no }
+		available = {
+			num_of_military_factories > 2
+		}
+		days_mission_timeout = 120
+		is_good = no
+		fire_only_once = yes
+		complete_effect = {
+			add_political_power = 50
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		timeout_effect = {
+			add_stability = -0.05
+			add_political_power = -25
+		}
+	}
+}
+
+FRU_resources_category = {
+	FRU_extract_steel = {
+		icon = GFX_decision_steel
+		allowed = { original_tag = FRU }
+		available = {
+			controls_state = 138
+			num_of_civilian_factories_available > 1
+		}
+		visible = {
+			has_completed_focus = FRU_forest_resource_prospecting
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = yes
+		modifier = {
+			civilian_factory_use = 2
+		}
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 138
+			}
+		}
+	}
+
+	FRU_extract_rubber = {
+		icon = GFX_decision_rubber
+		allowed = { original_tag = FRU }
+		available = {
+			controls_state = 166
+			num_of_civilian_factories_available > 1
+		}
+		visible = {
+			has_completed_focus = FRU_forest_resource_prospecting
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = yes
+		modifier = {
+			civilian_factory_use = 2
+		}
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_resource = {
+				type = rubber
+				amount = 6
+				state = 166
+			}
+		}
+	}
+
+	FRU_extract_oil = {
+		icon = GFX_decision_oil
+		allowed = { original_tag = FRU }
+		available = {
+			controls_state = 156
+			num_of_civilian_factories_available > 1
+		}
+		visible = {
+			has_completed_focus = FRU_forest_resource_prospecting
+		}
+		cost = 25
+		days_remove = 75
+		fire_only_once = yes
+		modifier = {
+			civilian_factory_use = 2
+		}
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_resource = {
+				type = oil
+				amount = 6
+				state = 156
+			}
+		}
+	}
+
+	FRU_extract_coal = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = FRU }
+		available = {
+			controls_state = 173
+			num_of_civilian_factories_available > 1
+		}
+		visible = {
+			has_completed_focus = FRU_forest_resource_prospecting
+		}
+		cost = 25
+		days_remove = 60
+		fire_only_once = yes
+		modifier = {
+			civilian_factory_use = 2
+		}
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_resource = {
+				type = coal
+				amount = 8
+				state = 173
+			}
+		}
+	}
+}

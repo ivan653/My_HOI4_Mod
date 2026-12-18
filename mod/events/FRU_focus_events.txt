@@ -1,0 +1,55 @@
+add_namespace = fru_focus
+
+# Event 1: Charter of Kubaivka
+country_event = {
+	id = fru_focus.1
+	title = fru_focus.1.t
+	desc = fru_focus.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.1.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+		add_political_power = 25
+	}
+
+	option = {
+		name = fru_focus.1.b
+		ai_chance = { factor = 40 }
+		add_war_support = 0.05
+		army_experience = 15
+	}
+}
+
+# Event 2: Iron Hand of Kubaivka
+country_event = {
+	id = fru_focus.2
+	title = fru_focus.2.t
+	desc = fru_focus.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.2.a
+		ai_chance = { factor = 100 }
+		add_command_power = 25
+		army_experience = 20
+	}
+}
+
+# Event 3: We Are No Longer a Tribe, But a Civilization
+country_event = {
+	id = fru_focus.3
+	title = fru_focus.3.t
+	desc = fru_focus.3.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.3.a
+		ai_chance = { factor = 100 }
+		add_political_power = 75
+	}
+}

@@ -242,6 +242,152 @@ ideas = {
 			}
 		}
 
+		FT_aboriginal_army = {
+			picture = generic_army_problems
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = -0.10
+				army_defence_factor = -0.10
+				army_org_factor = -0.15
+			}
+		}
+
+		FRU_now_or_never_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				breakthrough_factor = 0.10
+				army_attack_factor = 0.15
+			}
+		}
+
+		FRU_common_goal_idea = {
+			picture = generic_victors_of_ww1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.05
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.10
+				army_org_factor = 0.05
+				conscription_factor = 0.10
+			}
+		}
+
+		FRU_crush_traitors_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.10
+			}
+		}
+
+		FRU_unified_forest_state_idea = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.10
+				army_core_defence_factor = 0.10
+				attrition = -0.10
+			}
+		}
+
+		FRU_iron_discipline_idea = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_defence_factor = 0.10
+				army_attack_factor = 0.05
+				training_time_factor = -0.10
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		FRU_forest_civilization_idea = {
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.10
+				research_speed_factor = 0.10
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+				political_power_factor = 0.15
+			}
+		}
+
 		peasant_grain_trade = {
 			picture = generic_agrarian_society
 

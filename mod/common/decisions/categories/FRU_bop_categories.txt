@@ -9,3 +9,30 @@ FRU_tribal_bop_category = {
 		has_power_balance = { id = FRU_tribal_bop }
 	}
 }
+
+FRU_tasks_category = {
+	icon = GFX_decision_category_generic_industry
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = FRU_timber_and_workshops
+			has_completed_focus = FRU_iron_hand_of_kubaivka
+		}
+	}
+}
+
+FRU_resources_category = {
+	icon = GFX_decision_category_generic_prospect_for_resources
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_forest_resource_prospecting
+	}
+}

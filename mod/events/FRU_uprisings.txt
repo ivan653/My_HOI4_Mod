@@ -1,0 +1,309 @@
+add_namespace = fru_uprising
+
+# 1. Krasna Tribe Uprising (FT1)
+country_event = {
+	id = fru_uprising.1
+	title = fru_uprising.1.t
+	desc = fru_uprising.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 83 state = 159 state = 161 state = 163
+						state = 171 state = 174 state = 175 state = 176
+						state = 178 state = 478 state = 574
+					}
+				}
+				add_core_of = FT1
+				remove_core_of = FRU
+				transfer_state_to = FT1
+			}
+			FT1 = {
+				if = {
+					limit = { exists = yes }
+					add_ideas = FT_aboriginal_army
+					division_template = {
+						name = "Tribal Militia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Krasna Warband\" division_template = \"Tribal Militia\" start_experience_factor = 0.2"
+							owner = FT1
+							count = 5
+						}
+					}
+					declare_war_on = {
+						target = FRU
+						type = annex_everything
+					}
+				}
+			}
+			country_event = { id = fru_uprising.2 days = 10 }
+		}
+	}
+
+	option = {
+		name = fru_uprising.1.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = fru_uprising.1.tt
+	}
+}
+
+# 2. Nadvirna Foresters Uprising (FT2)
+country_event = {
+	id = fru_uprising.2
+	title = fru_uprising.2.t
+	desc = fru_uprising.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 77 state = 155 state = 165 state = 167
+						state = 170 state = 172 state = 181 state = 182
+						state = 355 state = 425 state = 471 state = 486
+					}
+				}
+				add_core_of = FT2
+				remove_core_of = FRU
+				transfer_state_to = FT2
+			}
+			FT2 = {
+				if = {
+					limit = { exists = yes }
+					add_ideas = FT_aboriginal_army
+					division_template = {
+						name = "Tribal Militia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Nadvirna Foresters\" division_template = \"Tribal Militia\" start_experience_factor = 0.2"
+							owner = FT2
+							count = 5
+						}
+					}
+					declare_war_on = {
+						target = FRU
+						type = annex_everything
+					}
+				}
+			}
+			country_event = { id = fru_uprising.3 days = 10 }
+		}
+	}
+
+	option = {
+		name = fru_uprising.2.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = fru_uprising.2.tt
+	}
+}
+
+# 3. Chornohora Clan Uprising (FT3)
+country_event = {
+	id = fru_uprising.3
+	title = fru_uprising.3.t
+	desc = fru_uprising.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 115 state = 127 state = 128 state = 211
+						state = 241 state = 341 state = 353 state = 441
+						state = 454 state = 472 state = 503
+					}
+				}
+				add_core_of = FT3
+				remove_core_of = FRU
+				transfer_state_to = FT3
+			}
+			FT3 = {
+				if = {
+					limit = { exists = yes }
+					add_ideas = FT_aboriginal_army
+					division_template = {
+						name = "Tribal Militia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Chornohora Raiders\" division_template = \"Tribal Militia\" start_experience_factor = 0.2"
+							owner = FT3
+							count = 5
+						}
+					}
+					declare_war_on = {
+						target = FRU
+						type = annex_everything
+					}
+				}
+			}
+			country_event = { id = fru_uprising.4 days = 10 }
+		}
+	}
+
+	option = {
+		name = fru_uprising.3.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = fru_uprising.3.tt
+	}
+}
+
+# 4. Bystrytsia Tribe Uprising (FT4)
+country_event = {
+	id = fru_uprising.4
+	title = fru_uprising.4.t
+	desc = fru_uprising.4.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 129 state = 130 state = 133 state = 224
+						state = 231 state = 234 state = 238 state = 387
+						state = 515 state = 535 state = 536 state = 541
+					}
+				}
+				add_core_of = FT4
+				remove_core_of = FRU
+				transfer_state_to = FT4
+			}
+			FT4 = {
+				if = {
+					limit = { exists = yes }
+					add_ideas = FT_aboriginal_army
+					division_template = {
+						name = "Tribal Militia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Bystrytsia Band\" division_template = \"Tribal Militia\" start_experience_factor = 0.2"
+							owner = FT4
+							count = 5
+						}
+					}
+					declare_war_on = {
+						target = FRU
+						type = annex_everything
+					}
+				}
+			}
+			country_event = { id = fru_uprising.5 days = 10 }
+		}
+	}
+
+	option = {
+		name = fru_uprising.4.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = fru_uprising.4.tt
+	}
+}
+
+# 5. Hutsul Woodlanders Uprising (FT5)
+country_event = {
+	id = fru_uprising.5
+	title = fru_uprising.5.t
+	desc = fru_uprising.5.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 66 state = 131 state = 334 state = 162
+						state = 180 state = 222 state = 228 state = 239
+						state = 543 state = 544 state = 548 state = 561
+					}
+				}
+				add_core_of = FT5
+				remove_core_of = FRU
+				transfer_state_to = FT5
+			}
+			FT5 = {
+				if = {
+					limit = { exists = yes }
+					add_ideas = FT_aboriginal_army
+					division_template = {
+						name = "Tribal Militia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+						}
+					}
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Hutsul Woodlanders\" division_template = \"Tribal Militia\" start_experience_factor = 0.2"
+							owner = FT5
+							count = 5
+						}
+					}
+					declare_war_on = {
+						target = FRU
+						type = annex_everything
+					}
+				}
+			}
+			country_event = { id = fru_uprising.6 days = 1 }
+		}
+	}
+
+	option = {
+		name = fru_uprising.5.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = fru_uprising.5.tt
+	}
+}
+
+# 6. Final Stand - Now or Never!
+country_event = {
+	id = fru_uprising.6
+	title = fru_uprising.6.t
+	desc = fru_uprising.6.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = fru_uprising.6.a
+		ai_chance = { factor = 100 }
+		add_timed_idea = {
+			idea = FRU_now_or_never_idea
+			days = 90
+		}
+	}
+}

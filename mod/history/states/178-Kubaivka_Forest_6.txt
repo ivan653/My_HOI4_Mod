@@ -3,6 +3,10 @@ state = {
 	name = "STATE_178"
 	state_category = pastoral
 	manpower = 18
+	resources = {
+		oil = 4
+		steel = 3
+	}
 	history = {
 		owner = FRU
 		add_core_of = FRU

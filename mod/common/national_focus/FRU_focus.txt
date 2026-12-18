@@ -18,13 +18,13 @@ focus_tree = {
 	continuous_focus_position = { x = 50 y = 1000 }
 
 	# ==========================================================================
-	# POLITICAL BRANCH (x = 0..11)
+	# POLITICAL BRANCH (x = 0..10)
 	# ==========================================================================
 
 	focus = {
 		id = FRU_unite_the_tribes
 		icon = GFX_goal_generic_national_unity
-		x = 3
+		x = 4
 		y = 0
 		cost = 5
 
@@ -43,37 +43,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FRU_general_foresters_gathering
-		icon = GFX_goal_generic_improve_relations
-		x = 0
-		y = 1
-		relative_position_id = FRU_unite_the_tribes
-		cost = 7
-
-		prerequisite = { focus = FRU_unite_the_tribes }
-
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-			add_stability = 0.05
-			add_ideas = FRU_general_foresters_gathering_idea
-			set_power_balance = {
-				id = FRU_tribal_bop
-				left_side = FRU_bop_warlords_side
-				right_side = FRU_bop_kubaivka_side
-				set_value = 0.0
-			}
-		}
-	}
-
-	focus = {
 		id = FRU_limited_tribal_governance
 		icon = GFX_goal_generic_forceful_treaty
-		x = 7
+		x = 9
 		y = 0
 		cost = 5
 
@@ -160,7 +132,7 @@ focus_tree = {
 				every_owned_state = {
 					limit = {
 						OR = {
-							state = 66 state = 131 state = 138 state = 162
+							state = 66 state = 131 state = 334 state = 162
 							state = 180 state = 222 state = 228 state = 239
 							state = 543 state = 544 state = 548 state = 561
 						}
@@ -173,6 +145,498 @@ focus_tree = {
 					puppet = FT5
 				}
 			}
+		}
+	}
+
+	focus = {
+		id = FRU_general_foresters_gathering
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 1
+		relative_position_id = FRU_unite_the_tribes
+		cost = 7
+
+		prerequisite = { focus = FRU_unite_the_tribes }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = FRU_general_foresters_gathering_idea
+			set_power_balance = {
+				id = FRU_tribal_bop
+				left_side = FRU_bop_warlords_side
+				right_side = FRU_bop_kubaivka_side
+				set_value = 0.0
+			}
+		}
+	}
+
+	# ==========================================================================
+	# PEACEFUL CENTRALIZATION BRANCH (Left, x = 0..2)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_together_toward_common_goal
+		icon = GFX_goal_generic_alliance
+		x = -2
+		y = 1
+		relative_position_id = FRU_general_foresters_gathering
+		cost = 10
+
+		prerequisite = { focus = FRU_general_foresters_gathering }
+		mutually_exclusive = { focus = FRU_crush_the_traitors }
+
+		available = {
+			power_balance_value = {
+				id = FRU_tribal_bop
+				value > 0.70
+			}
+		}
+		cancel_if_invalid = yes
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_ideas = FRU_common_goal_idea
+		}
+	}
+
+	focus = {
+		id = FRU_kubaivka_charter
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = FRU_together_toward_common_goal
+		cost = 7
+
+		prerequisite = { focus = FRU_together_toward_common_goal }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { has_idea = FRU_forest_warlords }
+				swap_ideas = {
+					remove_idea = FRU_forest_warlords
+					add_idea = FRU_unified_forest_state_idea
+				}
+			}
+			country_event = { id = fru_focus.1 }
+		}
+	}
+
+	focus = {
+		id = FRU_forest_trade_guilds
+		icon = GFX_goal_generic_positive_trade_relations
+		x = -2
+		y = 0
+		relative_position_id = FRU_kubaivka_charter
+		cost = 7
+
+		prerequisite = { focus = FRU_kubaivka_charter }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = FRU_forest_resource_prospecting
+		icon = GFX_goal_generic_construction2
+		x = 0
+		y = 1
+		relative_position_id = FRU_forest_trade_guilds
+		cost = 7
+
+		prerequisite = { focus = FRU_forest_trade_guilds }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_forest_resource_prospecting_tt
+			add_tech_bonus = {
+				name = FRU_forest_resource_prospecting
+				bonus = 0.75
+				uses = 1
+				category = excavation_tech
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_timber_and_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_kubaivka_charter
+		cost = 7
+
+		prerequisite = { focus = FRU_kubaivka_charter }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			activate_mission = FRU_kubaivka_quota_mission
+		}
+	}
+
+	focus = {
+		id = FRU_forest_academy
+		icon = GFX_focus_research
+		x = 0
+		y = 1
+		relative_position_id = FRU_timber_and_workshops
+		cost = 10
+
+		prerequisite = { focus = FRU_timber_and_workshops }
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = {
+				name = FRU_forest_academy
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_council_of_equals
+		icon = GFX_goal_support_democracy
+		x = 0
+		y = 1
+		relative_position_id = FRU_forest_academy
+		cost = 7
+
+		prerequisite = { focus = FRU_forest_academy }
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = 0.10
+			add_manpower = 1000
+			if = {
+				limit = { has_power_balance = { id = FRU_tribal_bop } }
+				remove_power_balance = { id = FRU_tribal_bop }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# TRIBAL UPRISING / CIVIL WAR & REINTEGRATION BRANCH (Right, x = 5..7)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_crush_the_traitors
+		icon = GFX_goal_generic_major_war
+		x = 1
+		y = 1
+		relative_position_id = FRU_general_foresters_gathering
+		cost = 5
+
+		prerequisite = { focus = FRU_general_foresters_gathering }
+		mutually_exclusive = { focus = FRU_together_toward_common_goal }
+
+		available = {
+			has_country_flag = FRU_tribal_uprising_started
+			OR = {
+				has_war_with = FT1
+				has_war_with = FT2
+				has_war_with = FT3
+				has_war_with = FT4
+				has_war_with = FT5
+			}
+		}
+
+		bypass = {
+			has_country_flag = FRU_tribal_uprising_started
+			NOT = { country_exists = FT1 }
+			NOT = { country_exists = FT2 }
+			NOT = { country_exists = FT3 }
+			NOT = { country_exists = FT4 }
+			NOT = { country_exists = FT5 }
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = FRU_crush_traitors_idea
+				days = 120
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_pacify_occupied_forests
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 1
+		relative_position_id = FRU_crush_the_traitors
+		cost = 7
+
+		prerequisite = { focus = FRU_crush_the_traitors }
+
+		available = {
+			has_country_flag = FRU_tribal_uprising_started
+			NOT = { country_exists = FT1 }
+			NOT = { country_exists = FT2 }
+			NOT = { country_exists = FT3 }
+			NOT = { country_exists = FT4 }
+			NOT = { country_exists = FT5 }
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			every_owned_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_compliance = 20
+				add_resistance = -15
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_kubaivka_resettlement
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_pacify_occupied_forests
+		cost = 7
+
+		prerequisite = { focus = FRU_pacify_occupied_forests }
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_kubaivka_resettlement_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						NOT = { is_core_of = ROOT }
+						state_population > 20
+					}
+					add_manpower = -20
+				}
+				138 = {
+					add_manpower = 1200
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_reintegrate_the_tribes
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = FRU_kubaivka_resettlement
+		cost = 10
+
+		prerequisite = { focus = FRU_kubaivka_resettlement }
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 50
+			every_owned_state = {
+				limit = {
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_iron_hand_of_kubaivka
+		icon = GFX_goal_generic_demand_territory
+		x = 2
+		y = 0
+		relative_position_id = FRU_reintegrate_the_tribes
+		cost = 7
+
+		prerequisite = { focus = FRU_reintegrate_the_tribes }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = FRU_forest_warlords }
+				swap_ideas = {
+					remove_idea = FRU_forest_warlords
+					add_idea = FRU_iron_discipline_idea
+				}
+			}
+			else = {
+				add_ideas = FRU_iron_discipline_idea
+			}
+			country_event = { id = fru_focus.2 }
+			activate_mission = FRU_kubaivka_quota_mission
+		}
+	}
+
+	focus = {
+		id = FRU_industrial_mobilization_of_woods
+		icon = GFX_focus_research
+		x = 0
+		y = 1
+		relative_position_id = FRU_iron_hand_of_kubaivka
+		cost = 10
+
+		prerequisite = { focus = FRU_iron_hand_of_kubaivka }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_manpower = 1000
+		}
+	}
+
+	# ==========================================================================
+	# CAPSTONE (OR prerequisite: Council of Equals OR Industrial Mobilization)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_we_are_a_civilization
+		icon = GFX_goal_generic_propaganda
+		x = 4
+		y = 8
+		cost = 10
+
+		prerequisite = {
+			focus = FRU_council_of_equals
+			focus = FRU_industrial_mobilization_of_woods
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 25
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = FRU_forest_warlords }
+				remove_ideas = FRU_forest_warlords
+			}
+			add_ideas = FRU_forest_civilization_idea
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			country_event = { id = fru_focus.3 }
 		}
 	}
 }

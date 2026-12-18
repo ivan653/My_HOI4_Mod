@@ -1,0 +1,7 @@
+mine_574_category = {
+	icon = GFX_decision_category_generic_prospect_for_resources
+
+	visible = {
+		owns_state = 574
+	}
+}

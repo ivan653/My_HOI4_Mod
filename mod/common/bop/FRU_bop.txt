@@ -4,20 +4,17 @@ FRU_tribal_bop = {
 	right_side = FRU_bop_kubaivka_side
 	decision_category = FRU_tribal_bop_category
 
-	# -100% -> Civil War
+	# -100% -> 5-stage Tribal Uprising Event Chain
 	range = {
 		id = FRU_bop_civil_war_range
 		min = -1.0
 		max = -0.95
 		on_activate = {
 			if = {
-				limit = { has_civil_war = no }
+				limit = { NOT = { has_country_flag = FRU_tribal_uprising_started } }
+				set_country_flag = FRU_tribal_uprising_started
 				add_stability = -0.10
-				start_civil_war = {
-					ideology = fascism
-					size = 0.45
-					capital = 174
-				}
+				country_event = { id = fru_uprising.1 }
 				remove_power_balance = { id = FRU_tribal_bop }
 			}
 		}

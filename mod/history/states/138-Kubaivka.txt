@@ -3,12 +3,16 @@ state = {
 	name = "STATE_138"
 	state_category = city
 	manpower = 129
+	resources = {
+		coal = 4
+		rubber = 2
+	}
 	history = {
 		owner = FRU
 		add_core_of = FRU
 		buildings = {
 			infrastructure = 4
-			arms_factory = 0
+			arms_factory = 1
 			industrial_complex = 1
 		}
 		victory_points = { 203 1 } # Kubaivka

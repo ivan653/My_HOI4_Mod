@@ -1,0 +1,6 @@
+mine_574_collapsed_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource
+
+	state_resources_factor = -0.75
+}

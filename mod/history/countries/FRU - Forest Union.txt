@@ -1,4 +1,4 @@
-capital = 334
+capital = 138
 oob = "FRU_1936"
 
 set_research_slots = 3
