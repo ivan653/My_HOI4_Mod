@@ -242,32 +242,38 @@ country_event = {
 		set_country_flag = HLS_mld_resolved
 		set_country_flag = HLS_uprising_mld_done
 		every_owned_state = {
-			limit = { has_state_flag = HLS_village_mld }
+			limit = {
+				OR = {
+					has_state_flag = HLS_village_mld
+					is_core_of = MLD
+				}
+			}
 			add_core_of = MLD
 			transfer_state_to = MLD
 		}
 		if = {
 			limit = { check_variable = { HLS_trust_mld > 89 } }
 			set_autonomy = { target = MLD autonomy_state = autonomy_integrated_puppet }
-			MLD = { set_cosmetic_tag = HLS_subject_color }
+			MLD = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_mld > 69 } }
 			set_autonomy = { target = MLD autonomy_state = autonomy_puppet }
-			MLD = { set_cosmetic_tag = HLS_subject_color }
+			MLD = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_mld > 49 } }
 			set_autonomy = { target = MLD autonomy_state = autonomy_colony }
-			MLD = { set_cosmetic_tag = HLS_subject_color }
+			MLD = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_mld > 29 } }
 			set_autonomy = { target = MLD autonomy_state = autonomy_dominion }
-			MLD = { set_cosmetic_tag = HLS_subject_color }
+			MLD = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else = {
-			MLD = { drop_cosmetic_tag = yes }
+			end_puppet = MLD
+			MLD = { drop_cosmetic_tag = yes clr_country_flag = hls_commune_subject }
 		}
 	}
 
@@ -291,32 +297,38 @@ country_event = {
 		set_country_flag = HLS_uhr_resolved
 		set_country_flag = HLS_uprising_uhr_done
 		every_owned_state = {
-			limit = { has_state_flag = HLS_village_uhr }
+			limit = {
+				OR = {
+					has_state_flag = HLS_village_uhr
+					is_core_of = UHR
+				}
+			}
 			add_core_of = UHR
 			transfer_state_to = UHR
 		}
 		if = {
 			limit = { check_variable = { HLS_trust_uhr > 89 } }
 			set_autonomy = { target = UHR autonomy_state = autonomy_integrated_puppet }
-			UHR = { set_cosmetic_tag = HLS_subject_color }
+			UHR = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_uhr > 69 } }
 			set_autonomy = { target = UHR autonomy_state = autonomy_puppet }
-			UHR = { set_cosmetic_tag = HLS_subject_color }
+			UHR = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_uhr > 49 } }
 			set_autonomy = { target = UHR autonomy_state = autonomy_colony }
-			UHR = { set_cosmetic_tag = HLS_subject_color }
+			UHR = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_uhr > 29 } }
 			set_autonomy = { target = UHR autonomy_state = autonomy_dominion }
-			UHR = { set_cosmetic_tag = HLS_subject_color }
+			UHR = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else = {
-			UHR = { drop_cosmetic_tag = yes }
+			end_puppet = UHR
+			UHR = { drop_cosmetic_tag = yes clr_country_flag = hls_commune_subject }
 		}
 	}
 
@@ -340,32 +352,38 @@ country_event = {
 		set_country_flag = HLS_lkh_resolved
 		set_country_flag = HLS_uprising_lkh_done
 		every_owned_state = {
-			limit = { has_state_flag = HLS_village_lkh }
+			limit = {
+				OR = {
+					has_state_flag = HLS_village_lkh
+					is_core_of = LKH
+				}
+			}
 			add_core_of = LKH
 			transfer_state_to = LKH
 		}
 		if = {
 			limit = { check_variable = { HLS_trust_lkh > 89 } }
 			set_autonomy = { target = LKH autonomy_state = autonomy_integrated_puppet }
-			LKH = { set_cosmetic_tag = HLS_subject_color }
+			LKH = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_lkh > 69 } }
 			set_autonomy = { target = LKH autonomy_state = autonomy_puppet }
-			LKH = { set_cosmetic_tag = HLS_subject_color }
+			LKH = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_lkh > 49 } }
 			set_autonomy = { target = LKH autonomy_state = autonomy_colony }
-			LKH = { set_cosmetic_tag = HLS_subject_color }
+			LKH = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_lkh > 29 } }
 			set_autonomy = { target = LKH autonomy_state = autonomy_dominion }
-			LKH = { set_cosmetic_tag = HLS_subject_color }
+			LKH = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else = {
-			LKH = { drop_cosmetic_tag = yes }
+			end_puppet = LKH
+			LKH = { drop_cosmetic_tag = yes clr_country_flag = hls_commune_subject }
 		}
 	}
 
@@ -389,32 +407,38 @@ country_event = {
 		set_country_flag = HLS_skp_resolved
 		set_country_flag = HLS_uprising_skp_done
 		every_owned_state = {
-			limit = { has_state_flag = HLS_village_skp }
+			limit = {
+				OR = {
+					has_state_flag = HLS_village_skp
+					is_core_of = SKP
+				}
+			}
 			add_core_of = SKP
 			transfer_state_to = SKP
 		}
 		if = {
 			limit = { check_variable = { HLS_trust_skp > 89 } }
 			set_autonomy = { target = SKP autonomy_state = autonomy_integrated_puppet }
-			SKP = { set_cosmetic_tag = HLS_subject_color }
+			SKP = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_skp > 69 } }
 			set_autonomy = { target = SKP autonomy_state = autonomy_puppet }
-			SKP = { set_cosmetic_tag = HLS_subject_color }
+			SKP = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_skp > 49 } }
 			set_autonomy = { target = SKP autonomy_state = autonomy_colony }
-			SKP = { set_cosmetic_tag = HLS_subject_color }
+			SKP = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_skp > 29 } }
 			set_autonomy = { target = SKP autonomy_state = autonomy_dominion }
-			SKP = { set_cosmetic_tag = HLS_subject_color }
+			SKP = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else = {
-			SKP = { drop_cosmetic_tag = yes }
+			end_puppet = SKP
+			SKP = { drop_cosmetic_tag = yes clr_country_flag = hls_commune_subject }
 		}
 	}
 
@@ -438,32 +462,38 @@ country_event = {
 		set_country_flag = HLS_sra_resolved
 		set_country_flag = HLS_uprising_sra_done
 		every_owned_state = {
-			limit = { has_state_flag = HLS_village_sra }
+			limit = {
+				OR = {
+					has_state_flag = HLS_village_sra
+					is_core_of = SRA
+				}
+			}
 			add_core_of = SRA
 			transfer_state_to = SRA
 		}
 		if = {
 			limit = { check_variable = { HLS_trust_sra > 89 } }
 			set_autonomy = { target = SRA autonomy_state = autonomy_integrated_puppet }
-			SRA = { set_cosmetic_tag = HLS_subject_color }
+			SRA = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_sra > 69 } }
 			set_autonomy = { target = SRA autonomy_state = autonomy_puppet }
-			SRA = { set_cosmetic_tag = HLS_subject_color }
+			SRA = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_sra > 49 } }
 			set_autonomy = { target = SRA autonomy_state = autonomy_colony }
-			SRA = { set_cosmetic_tag = HLS_subject_color }
+			SRA = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else_if = {
 			limit = { check_variable = { HLS_trust_sra > 29 } }
 			set_autonomy = { target = SRA autonomy_state = autonomy_dominion }
-			SRA = { set_cosmetic_tag = HLS_subject_color }
+			SRA = { set_cosmetic_tag = HLS_subject_color clr_country_flag = hls_commune_subject }
 		}
 		else = {
-			SRA = { drop_cosmetic_tag = yes }
+			end_puppet = SRA
+			SRA = { drop_cosmetic_tag = yes clr_country_flag = hls_commune_subject }
 		}
 	}
 
@@ -530,25 +560,54 @@ country_event = {
 		name = hls_crisis.31.a
 		ai_chance = { factor = 70 }
 		if = {
-			limit = { check_variable = { HLS_sep_trust > 89 } }
+			limit = { tag = MLD }
+			set_temp_variable = { settled_trust = HLS.HLS_trust_mld }
+			HLS = { set_country_flag = HLS_mld_resolved set_country_flag = HLS_uprising_mld_done }
+			HLS = { every_owned_state = { limit = { OR = { has_state_flag = HLS_village_mld is_core_of = MLD } } add_core_of = MLD transfer_state_to = MLD } }
+		}
+		else_if = {
+			limit = { tag = UHR }
+			set_temp_variable = { settled_trust = HLS.HLS_trust_uhr }
+			HLS = { set_country_flag = HLS_uhr_resolved set_country_flag = HLS_uprising_uhr_done }
+			HLS = { every_owned_state = { limit = { OR = { has_state_flag = HLS_village_uhr is_core_of = UHR } } add_core_of = UHR transfer_state_to = UHR } }
+		}
+		else_if = {
+			limit = { tag = LKH }
+			set_temp_variable = { settled_trust = HLS.HLS_trust_lkh }
+			HLS = { set_country_flag = HLS_lkh_resolved set_country_flag = HLS_uprising_lkh_done }
+			HLS = { every_owned_state = { limit = { OR = { has_state_flag = HLS_village_lkh is_core_of = LKH } } add_core_of = LKH transfer_state_to = LKH } }
+		}
+		else_if = {
+			limit = { tag = SKP }
+			set_temp_variable = { settled_trust = HLS.HLS_trust_skp }
+			HLS = { set_country_flag = HLS_skp_resolved set_country_flag = HLS_uprising_skp_done }
+			HLS = { every_owned_state = { limit = { OR = { has_state_flag = HLS_village_skp is_core_of = SKP } } add_core_of = SKP transfer_state_to = SKP } }
+		}
+		else = {
+			set_temp_variable = { settled_trust = HLS.HLS_trust_sra }
+			HLS = { set_country_flag = HLS_sra_resolved set_country_flag = HLS_uprising_sra_done }
+			HLS = { every_owned_state = { limit = { OR = { has_state_flag = HLS_village_sra is_core_of = SRA } } add_core_of = SRA transfer_state_to = SRA } }
+		}
+		if = {
+			limit = { check_variable = { settled_trust > 89 } }
 			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_integrated_puppet } }
 			set_cosmetic_tag = HLS_subject_color
 			clr_country_flag = hls_commune_subject
 		}
 		else_if = {
-			limit = { check_variable = { HLS_sep_trust > 69 } }
+			limit = { check_variable = { settled_trust > 69 } }
 			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
 			set_cosmetic_tag = HLS_subject_color
 			clr_country_flag = hls_commune_subject
 		}
 		else_if = {
-			limit = { check_variable = { HLS_sep_trust > 49 } }
+			limit = { check_variable = { settled_trust > 49 } }
 			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_colony } }
 			set_cosmetic_tag = HLS_subject_color
 			clr_country_flag = hls_commune_subject
 		}
 		else_if = {
-			limit = { check_variable = { HLS_sep_trust > 29 } }
+			limit = { check_variable = { settled_trust > 29 } }
 			HLS = { set_autonomy = { target = ROOT autonomy_state = autonomy_dominion } }
 			set_cosmetic_tag = HLS_subject_color
 			clr_country_flag = hls_commune_subject

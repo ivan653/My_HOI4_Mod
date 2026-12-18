@@ -209,7 +209,9 @@ HLS_proclaim_all_communes = {
 	HLS = {
 		if = {
 			limit = { owns_state = 100 NOT = { country_exists = MLD } }
-			100 = { add_core_of = MLD transfer_state_to = MLD set_state_flag = HLS_sep_control }
+			set_variable = { HLS_trust_mld = 40 }
+			every_owned_state = { limit = { has_state_flag = HLS_village_mld } add_core_of = MLD }
+			100 = { transfer_state_to = MLD set_state_flag = HLS_sep_control }
 			MLD = {
 				set_country_flag = hls_commune_subject
 				set_country_flag = hls_commune_mld
@@ -224,7 +226,9 @@ HLS_proclaim_all_communes = {
 		}
 		if = {
 			limit = { owns_state = 19 NOT = { country_exists = UHR } }
-			19 = { add_core_of = UHR transfer_state_to = UHR set_state_flag = HLS_sep_control }
+			set_variable = { HLS_trust_uhr = 40 }
+			every_owned_state = { limit = { has_state_flag = HLS_village_uhr } add_core_of = UHR }
+			19 = { transfer_state_to = UHR set_state_flag = HLS_sep_control }
 			UHR = {
 				set_country_flag = hls_commune_subject
 				set_country_flag = hls_commune_uhr
@@ -239,7 +243,9 @@ HLS_proclaim_all_communes = {
 		}
 		if = {
 			limit = { owns_state = 22 NOT = { country_exists = LKH } }
-			22 = { add_core_of = LKH transfer_state_to = LKH set_state_flag = HLS_sep_control }
+			set_variable = { HLS_trust_lkh = 40 }
+			every_owned_state = { limit = { has_state_flag = HLS_village_lkh } add_core_of = LKH }
+			22 = { transfer_state_to = LKH set_state_flag = HLS_sep_control }
 			LKH = {
 				set_country_flag = hls_commune_subject
 				set_country_flag = hls_commune_lkh
@@ -254,7 +260,9 @@ HLS_proclaim_all_communes = {
 		}
 		if = {
 			limit = { owns_state = 92 NOT = { country_exists = SKP } }
-			92 = { add_core_of = SKP transfer_state_to = SKP set_state_flag = HLS_sep_control }
+			set_variable = { HLS_trust_skp = 40 }
+			every_owned_state = { limit = { has_state_flag = HLS_village_skp } add_core_of = SKP }
+			92 = { transfer_state_to = SKP set_state_flag = HLS_sep_control }
 			SKP = {
 				set_country_flag = hls_commune_subject
 				set_country_flag = hls_commune_skp
@@ -269,7 +277,9 @@ HLS_proclaim_all_communes = {
 		}
 		if = {
 			limit = { owns_state = 579 NOT = { country_exists = SRA } }
-			579 = { add_core_of = SRA transfer_state_to = SRA set_state_flag = HLS_sep_control }
+			set_variable = { HLS_trust_sra = 40 }
+			every_owned_state = { limit = { has_state_flag = HLS_village_sra } add_core_of = SRA }
+			579 = { transfer_state_to = SRA set_state_flag = HLS_sep_control }
 			SRA = {
 				set_country_flag = hls_commune_subject
 				set_country_flag = hls_commune_sra
