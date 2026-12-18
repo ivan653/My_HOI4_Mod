@@ -1,0 +1,67 @@
+FRU_tribal_bop_category = {
+	FRU_bop_bribe_warlords = {
+		icon = GFX_decision_generic_political_discourse
+		available = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		visible = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		cost = 35
+		days_re_enable = 30
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = FRU_tribal_bop
+				value = 0.15
+			}
+		}
+	}
+
+	FRU_bop_kubaivka_congress = {
+		icon = GFX_decision_eng_trade_unions_support
+		available = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		visible = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		cost = 50
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 12
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = FRU_tribal_bop
+				value = 0.25
+			}
+			add_stability = 0.02
+		}
+	}
+
+	FRU_bop_concede_autonomy = {
+		icon = GFX_decision_generic_civil_support
+		available = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		visible = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+		cost = 0
+		days_re_enable = 45
+		ai_will_do = {
+			factor = 1
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = FRU_tribal_bop
+				value = -0.20
+			}
+			add_political_power = 40
+			add_manpower = 500
+		}
+	}
+}

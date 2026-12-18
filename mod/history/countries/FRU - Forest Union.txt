@@ -11,6 +11,7 @@ set_technology = {
 
 add_ideas = {
 	FRU_forest_warlords
+	service_by_requirement
 }
 
 set_politics = {

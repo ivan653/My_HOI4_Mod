@@ -109,3 +109,28 @@ NVL = {
 	color = rgb { 125 7 98 }
 	color_ui = rgb { 149 31 122 }
 }
+
+FT1 = {
+	color = rgb { 64 115 62 }
+	color_ui = rgb { 88 139 86 }
+}
+
+FT2 = {
+	color = rgb { 82 132 58 }
+	color_ui = rgb { 106 156 82 }
+}
+
+FT3 = {
+	color = rgb { 48 96 72 }
+	color_ui = rgb { 72 120 96 }
+}
+
+FT4 = {
+	color = rgb { 96 122 52 }
+	color_ui = rgb { 120 146 76 }
+}
+
+FT5 = {
+	color = rgb { 54 108 88 }
+	color_ui = rgb { 78 132 112 }
+}
