@@ -1,0 +1,83 @@
+FRU_tribal_bop = {
+	initial_value = 0.0
+	left_side = FRU_bop_warlords_side
+	right_side = FRU_bop_kubaivka_side
+	decision_category = FRU_tribal_bop_category
+
+	# -100% -> Civil War
+	range = {
+		id = FRU_bop_civil_war_range
+		min = -1.0
+		max = -0.95
+		on_activate = {
+			if = {
+				limit = { has_civil_war = no }
+				add_stability = -0.10
+				start_civil_war = {
+					ideology = fascism
+					size = 0.45
+					capital = 174
+				}
+				remove_power_balance = { id = FRU_tribal_bop }
+			}
+		}
+	}
+
+	# -95% .. -45% -> Warlord Unrest
+	range = {
+		id = FRU_bop_warlord_unrest_range
+		min = -0.95
+		max = -0.45
+		modifier = {
+			stability_factor = -0.05
+			political_power_factor = -0.10
+			power_balance_weekly = -0.01
+		}
+	}
+
+	# -45% .. +45% -> Fragile Balance (slowly drifts toward warlords)
+	range = {
+		id = FRU_bop_fragile_balance_range
+		min = -0.45
+		max = 0.45
+		modifier = {
+			power_balance_weekly = -0.01
+		}
+	}
+
+	# +45% .. +95% -> Kubaivka Ascendant
+	range = {
+		id = FRU_bop_kubaivka_ascendant_range
+		min = 0.45
+		max = 0.95
+		modifier = {
+			stability_factor = 0.05
+			political_power_gain = 0.10
+			army_org_factor = 0.05
+		}
+	}
+
+	# +95% .. +100% -> Supremacy of Kubaivka (Full Bonuses)
+	range = {
+		id = FRU_bop_kubaivka_supremacy_range
+		min = 0.95
+		max = 1.0
+		modifier = {
+			stability_factor = 0.10
+			political_power_gain = 0.15
+			army_org_factor = 0.10
+			industrial_capacity_factory = 0.10
+			production_speed_buildings_factor = 0.10
+		}
+	}
+
+	side = {
+		id = FRU_bop_warlords_side
+		icon = GFX_goal_generic_demand_territory
+	}
+
+	side = {
+		id = FRU_bop_kubaivka_side
+		icon = GFX_goal_generic_national_unity
+	}
+}

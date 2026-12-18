@@ -206,6 +206,24 @@ ideas = {
 			}
 		}
 
+		FRU_general_foresters_gathering_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+			}
+		}
+
 		peasant_grain_trade = {
 			picture = generic_agrarian_society
 

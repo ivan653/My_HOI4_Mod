@@ -1,0 +1,178 @@
+focus_tree = {
+	id = fru_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRU
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	shared_focus = SHARED_ARMY_reform
+	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
+
+	continuous_focus_position = { x = 50 y = 1000 }
+
+	# ==========================================================================
+	# POLITICAL BRANCH (x = 0..11)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_unite_the_tribes
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 0
+		cost = 5
+
+		mutually_exclusive = { focus = FRU_limited_tribal_governance }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = FRU_general_foresters_gathering
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 1
+		relative_position_id = FRU_unite_the_tribes
+		cost = 7
+
+		prerequisite = { focus = FRU_unite_the_tribes }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = FRU_general_foresters_gathering_idea
+			set_power_balance = {
+				id = FRU_tribal_bop
+				left_side = FRU_bop_warlords_side
+				right_side = FRU_bop_kubaivka_side
+				set_value = 0.0
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_limited_tribal_governance
+		icon = GFX_goal_generic_forceful_treaty
+		x = 7
+		y = 0
+		cost = 5
+
+		mutually_exclusive = { focus = FRU_unite_the_tribes }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_limited_tribal_governance_tt
+			hidden_effect = {
+				# FT1 - Krasna Tribe
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 83 state = 159 state = 161 state = 163
+							state = 171 state = 174 state = 175 state = 176
+							state = 178 state = 478 state = 574
+						}
+					}
+					add_core_of = FT1
+					transfer_state_to = FT1
+				}
+				if = {
+					limit = { country_exists = FT1 }
+					puppet = FT1
+				}
+
+				# FT2 - Nadvirna Foresters
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 77 state = 155 state = 165 state = 167
+							state = 170 state = 172 state = 181 state = 182
+							state = 355 state = 425 state = 471 state = 486
+						}
+					}
+					add_core_of = FT2
+					transfer_state_to = FT2
+				}
+				if = {
+					limit = { country_exists = FT2 }
+					puppet = FT2
+				}
+
+				# FT3 - Chornohora Clan
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 115 state = 127 state = 128 state = 211
+							state = 241 state = 341 state = 353 state = 441
+							state = 454 state = 472 state = 503
+						}
+					}
+					add_core_of = FT3
+					transfer_state_to = FT3
+				}
+				if = {
+					limit = { country_exists = FT3 }
+					puppet = FT3
+				}
+
+				# FT4 - Bystrytsia Tribe
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 129 state = 130 state = 133 state = 224
+							state = 231 state = 234 state = 238 state = 387
+							state = 515 state = 535 state = 536 state = 541
+						}
+					}
+					add_core_of = FT4
+					transfer_state_to = FT4
+				}
+				if = {
+					limit = { country_exists = FT4 }
+					puppet = FT4
+				}
+
+				# FT5 - Hutsul Woodlanders
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 66 state = 131 state = 138 state = 162
+							state = 180 state = 222 state = 228 state = 239
+							state = 543 state = 544 state = 548 state = 561
+						}
+					}
+					add_core_of = FT5
+					transfer_state_to = FT5
+				}
+				if = {
+					limit = { country_exists = FT5 }
+					puppet = FT5
+				}
+			}
+		}
+	}
+}
