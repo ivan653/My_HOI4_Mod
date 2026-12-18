@@ -1,7 +1,7 @@
 autonomy_state = {
 	id = autonomy_hls_self_proclaimed_commune
 
-	is_puppet = yes
+	is_puppet = no
 	min_freedom_level = 0.5
 
 	manpower_influence = 0.0
