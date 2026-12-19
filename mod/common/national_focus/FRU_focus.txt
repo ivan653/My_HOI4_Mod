@@ -15,7 +15,7 @@ focus_tree = {
 	shared_focus = SHARED_ARMY_reform
 	shared_focus = SHARED_SHARED_MIGRATION_FOCUS_start
 
-	continuous_focus_position = { x = 50 y = 1000 }
+	continuous_focus_position = { x = 50 y = 2100 }
 
 	# ==========================================================================
 	# POLITICAL BRANCH (x = 0..10)
@@ -601,7 +601,7 @@ focus_tree = {
 
 	focus = {
 		id = FRU_we_are_a_civilization
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_goal_FRU_civilization
 		x = 4
 		y = 8
 		cost = 10
@@ -637,6 +637,480 @@ focus_tree = {
 				}
 			}
 			country_event = { id = fru_focus.3 }
+		}
+	}
+
+	# ==========================================================================
+	# POST-UNIFICATION & 4-PARTY ELECTIONS (y = 9..13, x = 1..7)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_one_union_forged
+		icon = GFX_goal_FRU_union_forged
+		x = 0
+		y = 1
+		relative_position_id = FRU_we_are_a_civilization
+		cost = 7
+
+		prerequisite = { focus = FRU_we_are_a_civilization }
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_one_union_forged_tt
+			if = {
+				limit = { has_completed_focus = FRU_council_of_equals }
+				add_ideas = FRU_legacy_of_peaceful_union
+				138 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { has_completed_focus = FRU_industrial_mobilization_of_woods }
+				add_ideas = FRU_legacy_of_iron_union
+				138 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_first_kubaivka_elections
+		icon = GFX_goal_FRU_elections
+		x = 0
+		y = 1
+		relative_position_id = FRU_one_union_forged
+		cost = 5
+
+		prerequisite = { focus = FRU_one_union_forged }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = fru_focus.4 }
+		}
+	}
+
+	# --- Party 1: Forest Veche (Democratic, x = 1) ---
+	focus = {
+		id = FRU_party_green_veche
+		icon = GFX_goal_FRU_party_veche
+		x = -3
+		y = 1
+		relative_position_id = FRU_first_kubaivka_elections
+		cost = 10
+
+		prerequisite = { focus = FRU_first_kubaivka_elections }
+		mutually_exclusive = {
+			focus = FRU_party_otaman_council
+			focus = FRU_party_woodcutters_commune
+			focus = FRU_party_iron_wolves
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			add_popularity = { ideology = democratic popularity = 0.35 }
+			add_ideas = FRU_party_veche_idea
+		}
+	}
+
+	focus = {
+		id = FRU_veche_otyniia_accord
+		icon = GFX_goal_generic_major_alliance
+		x = 0
+		y = 1
+		relative_position_id = FRU_party_green_veche
+		cost = 7
+
+		prerequisite = { focus = FRU_party_green_veche }
+
+		bypass = {
+			NOT = { country_exists = OTN }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = OTN }
+				diplomatic_relation = {
+					country = OTN
+					relation = non_aggression_pact
+					active = yes
+				}
+				add_opinion_modifier = { target = OTN modifier = large_increase }
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_veche_civic_militia
+		icon = GFX_goal_generic_defence
+		x = 0
+		y = 1
+		relative_position_id = FRU_veche_otyniia_accord
+		cost = 7
+
+		prerequisite = { focus = FRU_veche_otyniia_accord }
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_manpower = 1500
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			army_experience = 20
+		}
+	}
+
+	# --- Party 2: Council of Elders & Otamans (Neutrality, x = 3) ---
+	focus = {
+		id = FRU_party_otaman_council
+		icon = GFX_goal_FRU_party_otaman
+		x = -1
+		y = 1
+		relative_position_id = FRU_first_kubaivka_elections
+		cost = 10
+
+		prerequisite = { focus = FRU_first_kubaivka_elections }
+		mutually_exclusive = {
+			focus = FRU_party_green_veche
+			focus = FRU_party_woodcutters_commune
+			focus = FRU_party_iron_wolves
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_popularity = { ideology = neutrality popularity = 0.35 }
+			add_ideas = FRU_party_otaman_idea
+		}
+	}
+
+	focus = {
+		id = FRU_otaman_forest_forts
+		icon = GFX_goal_generic_fortify_city
+		x = 0
+		y = 1
+		relative_position_id = FRU_party_otaman_council
+		cost = 7
+
+		prerequisite = { focus = FRU_party_otaman_council }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			138 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes }
+				}
+			}
+			156 = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes }
+				}
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = FRU_otaman_guardians_of_kubaivka
+		icon = GFX_goal_generic_military_sphere
+		x = 0
+		y = 1
+		relative_position_id = FRU_otaman_forest_forts
+		cost = 7
+
+		prerequisite = { focus = FRU_otaman_forest_forts }
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_manpower = 1500
+			army_experience = 25
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# --- Party 3: Woodcutters' Commune (Communism, x = 5) ---
+	focus = {
+		id = FRU_party_woodcutters_commune
+		icon = GFX_goal_FRU_party_commune
+		x = 1
+		y = 1
+		relative_position_id = FRU_first_kubaivka_elections
+		cost = 10
+
+		prerequisite = { focus = FRU_first_kubaivka_elections }
+		mutually_exclusive = {
+			focus = FRU_party_green_veche
+			focus = FRU_party_otaman_council
+			focus = FRU_party_iron_wolves
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			add_popularity = { ideology = communism popularity = 0.35 }
+			add_ideas = FRU_party_commune_idea
+		}
+	}
+
+	focus = {
+		id = FRU_commune_collectivize_sawmills
+		icon = GFX_goal_generic_soviet_construction
+		x = 0
+		y = 1
+		relative_position_id = FRU_party_woodcutters_commune
+		cost = 7
+
+		prerequisite = { focus = FRU_party_woodcutters_commune }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = -0.05
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_commune_korshiv_solidarity
+		icon = GFX_goal_generic_war_with_comintern
+		x = 0
+		y = 1
+		relative_position_id = FRU_commune_collectivize_sawmills
+		cost = 7
+
+		prerequisite = { focus = FRU_commune_collectivize_sawmills }
+
+		bypass = {
+			NOT = { country_exists = KSR }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = KSR }
+				diplomatic_relation = {
+					country = KSR
+					relation = non_aggression_pact
+					active = yes
+				}
+				add_opinion_modifier = { target = KSR modifier = large_increase }
+			}
+			add_manpower = 2000
+		}
+	}
+
+	# --- Party 4: Iron Wolves of the Woods (Fascism, x = 7) ---
+	focus = {
+		id = FRU_party_iron_wolves
+		icon = GFX_goal_FRU_party_wolves
+		x = 3
+		y = 1
+		relative_position_id = FRU_first_kubaivka_elections
+		cost = 10
+
+		prerequisite = { focus = FRU_first_kubaivka_elections }
+		mutually_exclusive = {
+			focus = FRU_party_green_veche
+			focus = FRU_party_otaman_council
+			focus = FRU_party_woodcutters_commune
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_popularity = { ideology = fascism popularity = 0.35 }
+			add_ideas = FRU_party_wolves_idea
+		}
+	}
+
+	focus = {
+		id = FRU_wolves_war_economy
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 0
+		y = 1
+		relative_position_id = FRU_party_iron_wolves
+		cost = 7
+
+		prerequisite = { focus = FRU_party_iron_wolves }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = -0.05
+			add_manpower = 1500
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_wolves_march_north
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 0
+		y = 1
+		relative_position_id = FRU_wolves_war_economy
+		cost = 10
+
+		prerequisite = { focus = FRU_wolves_war_economy }
+
+		bypass = {
+			NOT = { country_exists = OKC }
+			NOT = { country_exists = HLS }
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = OKC }
+				create_wargoal = {
+					type = annex_everything
+					target = OKC
+				}
+			}
+			if = {
+				limit = { country_exists = HLS }
+				create_wargoal = {
+					type = annex_everything
+					target = HLS
+				}
+			}
 		}
 	}
 }

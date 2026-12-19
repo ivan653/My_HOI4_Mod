@@ -53,3 +53,20 @@ country_event = {
 		add_political_power = 75
 	}
 }
+
+# Event 4: First Kubaivka Elections Campaign
+country_event = {
+	id = fru_focus.4
+	title = fru_focus.4.t
+	desc = fru_focus.4.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.4.a
+		ai_chance = { factor = 100 }
+		add_popularity = { ideology = democratic popularity = 0.15 }
+		add_popularity = { ideology = communism popularity = 0.15 }
+		add_popularity = { ideology = fascism popularity = 0.15 }
+	}
+}

@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_goal_FRU_civilization"
+		texturefile = "gfx/interface/goals/goal_FRU_civilization.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_union_forged"
+		texturefile = "gfx/interface/goals/goal_FRU_union_forged.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_elections"
+		texturefile = "gfx/interface/goals/goal_FRU_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_party_veche"
+		texturefile = "gfx/interface/goals/goal_FRU_party_veche.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_party_otaman"
+		texturefile = "gfx/interface/goals/goal_FRU_party_otaman.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_party_commune"
+		texturefile = "gfx/interface/goals/goal_FRU_party_commune.dds"
+	}
+	spriteType = {
+		name = "GFX_goal_FRU_party_wolves"
+		texturefile = "gfx/interface/goals/goal_FRU_party_wolves.dds"
+	}
+}

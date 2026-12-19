@@ -388,6 +388,140 @@ ideas = {
 			}
 		}
 
+		FRU_legacy_of_peaceful_union = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.10
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		FRU_legacy_of_iron_union = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.10
+				army_attack_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+		}
+
+		FRU_party_veche_idea = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.15
+				research_speed_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.05
+				war_support_factor = -0.10
+				justify_war_goal_time = 0.25
+				army_attack_factor = -0.10
+			}
+		}
+
+		FRU_party_otaman_idea = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.15
+				attrition = -0.15
+				army_org_factor = 0.10
+				stability_factor = 0.10
+				industrial_capacity_factory = -0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRU_party_commune_idea = {
+			picture = generic_communism_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				conscription_factor = 0.15
+				production_speed_buildings_factor = 0.10
+				stability_factor = -0.10
+				consumer_goods_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+
+		FRU_party_wolves_idea = {
+			picture = generic_fascism_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.10
+				justify_war_goal_time = -0.25
+				war_support_factor = 0.15
+				stability_factor = -0.15
+				consumer_goods_factor = 0.05
+				research_speed_factor = -0.10
+			}
+		}
+
 		peasant_grain_trade = {
 			picture = generic_agrarian_society
 

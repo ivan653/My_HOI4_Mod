@@ -1,0 +1,80 @@
+characters = {
+	FRU_taras_lisovyi = {
+		name = FRU_taras_lisovyi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_europe_generic_4
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			desc = FRU_taras_lisovyi_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FRU_ostap_hryniuk = {
+		name = FRU_ostap_hryniuk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_europe_generic_2
+			}
+		}
+		country_leader = {
+			ideology = liberalism
+			desc = FRU_ostap_hryniuk_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FRU_petro_ruban = {
+		name = FRU_petro_ruban
+		portraits = {
+			civilian = {
+				large = GFX_portrait_europe_generic_5
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			desc = FRU_petro_ruban_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FRU_bohdanko_vovk = {
+		name = FRU_bohdanko_vovk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_europe_generic_6
+			}
+		}
+		country_leader = {
+			ideology = rexism
+			desc = FRU_bohdanko_vovk_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	FRU_character_5 = {
+		name = FRU_character_5
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FRU_character_5
+			}
+			army = {
+				large = GFX_portrait_FRU_character_5
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			desc = FRU_character_5_desc
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}
