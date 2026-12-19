@@ -224,6 +224,29 @@ ideas = {
 			}
 		}
 
+		FRU_fractured_union = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.25
+				industrial_capacity_factory = -0.15
+				army_org_factor = -0.10
+				research_speed_factor = -0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
 		FRU_general_foresters_gathering_idea = {
 			picture = generic_pp_unity_bonus
 

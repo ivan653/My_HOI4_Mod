@@ -622,6 +622,10 @@ focus_tree = {
 				limit = { has_idea = FRU_forest_warlords }
 				remove_ideas = FRU_forest_warlords
 			}
+			if = {
+				limit = { has_idea = FRU_fractured_union }
+				remove_ideas = FRU_fractured_union
+			}
 			add_ideas = FRU_forest_civilization_idea
 			138 = {
 				add_extra_state_shared_building_slots = 2

@@ -11,15 +11,15 @@ set_technology = {
 
 add_ideas = {
 	FRU_forest_warlords
+	FRU_fractured_union
 	service_by_requirement
 }
 
 recruit_character = FRU_taras_lisovyi
 recruit_character = FRU_ostap_hryniuk
 recruit_character = FRU_petro_ruban
-recruit_character = FRU_bohdanko_vovkrecruit_character = FRU_character_5
-
-
+recruit_character = FRU_bohdanko_vovk
+recruit_character = FRU_character_5
 
 set_politics = {
 	ruling_party = neutrality

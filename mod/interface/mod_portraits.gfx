@@ -59,4 +59,8 @@ spriteTypes = {
 		name = "GFX_portrait_FRU_character_5"
 		texturefile = "gfx/leaders/FRU/portrait_FRU_character_5.tga"
 	}
+	spriteType = {
+		name = "GFX_portrait_FRU_forest_council"
+		texturefile = "gfx/leaders/FRU/portrait_FRU_forest_council.dds"
+	}
 }
