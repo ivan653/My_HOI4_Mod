@@ -50,6 +50,7 @@ add_ideas = {
 }
 
 recruit_character = KSR_viktor_boiechko
+recruit_character = KSR_comrade_dymko
 
 set_politics = {
 	ruling_party = communism

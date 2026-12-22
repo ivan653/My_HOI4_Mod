@@ -8,6 +8,10 @@ spriteTypes = {
 		texturefile = "gfx/leaders/KSR/portrait_KSR_viktor_boiechko.dds"
 	}
 	spriteType = {
+		name = "GFX_portrait_KSR_comrade_dymko"
+		texturefile = "gfx/leaders/KSR/portrait_KSR_comrade_dymko.dds"
+	}
+	spriteType = {
 		name = "GFX_portrait_OKC_andrii_tkachuk"
 		texturefile = "gfx/leaders/OKC/portrait_OKC_andrii_tkachuk.dds"
 	}

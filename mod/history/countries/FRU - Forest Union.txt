@@ -26,6 +26,8 @@ recruit_character = FRU_danylo_kruk
 recruit_character = FRU_mykola_hutsul
 recruit_character = FRU_oksana_chornolis
 recruit_character = FRU_dr_disrespect
+recruit_character = FRU_korshiv_commissar
+recruit_character = FRU_korshiv_organizer
 
 set_politics = {
 	ruling_party = neutrality

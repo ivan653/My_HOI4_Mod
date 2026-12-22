@@ -14,4 +14,21 @@ characters = {
 			id = -1
 		}
 	}
+
+	KSR_comrade_dymko = {
+		name = KSR_comrade_dymko
+		portraits = {
+			army = {
+				large = GFX_portrait_KSR_comrade_dymko
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer urban_assault_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
 }

@@ -36,3 +36,16 @@ FRU_resources_category = {
 		has_completed_focus = FRU_forest_resource_prospecting
 	}
 }
+
+FRU_communist_transition_category = {
+	icon = GFX_decision_category_generic_communism
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_communist_woodcutters_commune
+		NOT = { has_government = communism }
+	}
+}
