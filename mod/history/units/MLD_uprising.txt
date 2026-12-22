@@ -4,6 +4,7 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
 	}
 }
 
@@ -39,6 +40,13 @@ units = {
 	division = {
 		name = "5th Molodyliv Rebel Militia"
 		location = 3301
+		division_template = "Molodyliv Militia"
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6th Molodyliv Rebel Militia"
+		location = 735
 		division_template = "Molodyliv Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

@@ -33,6 +33,7 @@ Before proposing or editing a focus tree for `<TAG>`, inspect:
   - Civilian factories generate `+1.5` Roshen/week each; population generates `pop / 10 * tax_rate`.
   - Regular battalions cost `0.15` Roshen/week (scaled by army doctrine), mercenaries cost `0.60` Roshen/week.
 - **Design implication:** Focuses that spawn free divisions or encourage army expansion should be paired with economic/tax/civilian-industry options or explicit upkeep trade-offs so countries don't accidentally spiral into `roshen_deficit_active`.
+- **Mid-game tag spawns:** Whenever a focus or event spawns a new tag (e.g., separatist communes), call `roshen_init_economy = yes` on it and provide a baseline `political_power_gain` if needed so micro-states do not drift into negative PP while running focuses.
 
 ### C. Shared Army Branch Coordination (`SHARED_ARMY_reform`)
 - Every country tree that includes `shared_focus = SHARED_ARMY_reform` embeds the 4-branch military doctrine tree at **`x = 18, y = 0`**, spanning **`x = 12` to `x = 24`** down to `y = 4`.
@@ -61,9 +62,10 @@ Before proposing or editing a focus tree for `<TAG>`, inspect:
    - Add `bypass = { ... }` for focuses targeting another tag or state (e.g., `NOT = { country_exists = HLS }` or `owns_state = 204`).
    - Use `available = { ... }` for war/alliance/ideology gates, and `cancel_if_invalid = yes` when prerequisites could break mid-focus.
 5. **AI & UI Polish:**
-   - Include meaningful `ai_will_do` factors/modifiers (not just `factor = 1` everywhere).
+   - Include meaningful `ai_will_do` factors/modifiers (not just `factor = 1` everywhere). For mutually exclusive AI decisions with equal weights, use a startup/focus `random_list` flag so the engine does not deterministically pick the top decision in the file.
    - Add `search_filters = { ... }` (`FOCUS_FILTER_POLITICAL`, `FOCUS_FILTER_INDUSTRY`, `FOCUS_FILTER_WAR_SUPPORT`, `FOCUS_FILTER_STABILITY`, `FOCUS_FILTER_ANNEXATION`, `FOCUS_FILTER_RESEARCH`, `FOCUS_FILTER_MANPOWER`).
    - Replace placeholder `GFX_goal_generic_construct_civ_factory` with thematic icons.
+   - Whenever a decision uses `custom_cost_text = <key>`, always define `<key>_blocked` in `.yml` localisation.
 6. **Localisation:** Write `<TAG>_focus_l_english.yml` in **UTF-8 with BOM (`utf-8-sig`)** starting with `l_english:`.
 
 ---

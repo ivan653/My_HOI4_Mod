@@ -41,9 +41,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_manpower = 1500
+			army_experience = 15
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
-				amount = 350
+				amount = 500
 				producer = HLS
 			}
 		}
@@ -135,9 +136,8 @@ focus_tree = {
 			factor = 5
 		}
 		completion_reward = {
-			add_stability = 0.10
-			add_war_support = 0.10
-			add_political_power = 50
+			HLS_SEP_update_united_front = yes
+			custom_effect_tooltip = HLS_SEP_united_village_front_tt
 		}
 	}
 	focus = {
@@ -260,6 +260,12 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_manpower = 2500
+			army_experience = 20
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 400
+				producer = HLS
+			}
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {

@@ -71,7 +71,7 @@ country_event = {
 	option = {
 		name = hls_crisis.demand.accept
 		ai_chance = { factor = 60 }
-		add_political_power = -25
+		add_political_power = -10
 		add_to_variable = { HLS_trust_mld = 15 }
 		clamp_variable = { var = HLS_trust_mld min = 0 max = 100 }
 		custom_effect_tooltip = HLS_trust_mld_up_15_tt
@@ -106,7 +106,7 @@ country_event = {
 	option = {
 		name = hls_crisis.demand.accept
 		ai_chance = { factor = 60 }
-		add_political_power = -25
+		add_political_power = -10
 		add_to_variable = { HLS_trust_uhr = 15 }
 		clamp_variable = { var = HLS_trust_uhr min = 0 max = 100 }
 		custom_effect_tooltip = HLS_trust_uhr_up_15_tt
@@ -141,7 +141,7 @@ country_event = {
 	option = {
 		name = hls_crisis.demand.accept
 		ai_chance = { factor = 60 }
-		add_political_power = -25
+		add_political_power = -10
 		add_to_variable = { HLS_trust_lkh = 15 }
 		clamp_variable = { var = HLS_trust_lkh min = 0 max = 100 }
 		custom_effect_tooltip = HLS_trust_lkh_up_15_tt
@@ -176,7 +176,7 @@ country_event = {
 	option = {
 		name = hls_crisis.demand.accept
 		ai_chance = { factor = 60 }
-		add_political_power = -25
+		add_political_power = -10
 		add_to_variable = { HLS_trust_skp = 15 }
 		clamp_variable = { var = HLS_trust_skp min = 0 max = 100 }
 		custom_effect_tooltip = HLS_trust_skp_up_15_tt
@@ -211,7 +211,7 @@ country_event = {
 	option = {
 		name = hls_crisis.demand.accept
 		ai_chance = { factor = 60 }
-		add_political_power = -25
+		add_political_power = -10
 		add_to_variable = { HLS_trust_sra = 15 }
 		clamp_variable = { var = HLS_trust_sra min = 0 max = 100 }
 		custom_effect_tooltip = HLS_trust_sra_up_15_tt

@@ -119,6 +119,7 @@ ideas = {
 				army_core_defence_factor = 0.15
 				army_org_factor = 0.10
 				political_power_factor = 0.10
+				political_power_gain = 0.35
 			}
 		}
 
@@ -137,6 +138,66 @@ ideas = {
 
 			modifier = {
 				political_power_factor = 0.10
+			}
+		}
+
+		HLS_united_front_1 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+		}
+
+		HLS_united_front_2 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+
+		HLS_united_front_3 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+
+		HLS_united_front_4 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.20
+				defense_bonus_against = 0.20
+			}
+		}
+
+		HLS_united_front_5 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
 			}
 		}
 
