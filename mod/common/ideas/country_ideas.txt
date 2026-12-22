@@ -308,6 +308,24 @@ ideas = {
 			}
 		}
 
+		FRU_children_of_the_forest = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = FRU_children_of_the_forest_tt
+			}
+		}
+
 		FRU_general_foresters_gathering_idea = {
 			picture = generic_pp_unity_bonus
 

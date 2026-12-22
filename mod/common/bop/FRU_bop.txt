@@ -4,7 +4,7 @@ FRU_tribal_bop = {
 	right_side = FRU_bop_kubaivka_side
 	decision_category = FRU_tribal_bop_category
 
-	# -100% -> 5-stage Tribal Uprising Event Chain
+	# 1. -100% .. -95% -> 5-stage Tribal Uprising Event Chain
 	range = {
 		id = FRU_bop_civil_war_range
 		min = -1.0
@@ -20,46 +20,110 @@ FRU_tribal_bop = {
 		}
 	}
 
-	# -95% .. -45% -> Warlord Unrest
+	# 2. -95% .. -70% -> Open Warlord Defiance (Critical)
+	range = {
+		id = FRU_bop_open_defiance_range
+		min = -0.95
+		max = -0.70
+		modifier = {
+			power_balance_weekly = -0.04
+			stability_factor = -0.15
+			political_power_factor = -0.25
+			army_org_factor = -0.10
+			industrial_capacity_factory = -0.10
+			consumer_goods_factor = 0.05
+		}
+		on_activate = {
+			if = {
+				limit = { NOT = { has_country_flag = FRU_bop_defiance_warned } }
+				set_country_flag = { flag = FRU_bop_defiance_warned days = 90 value = 1 }
+				country_event = { id = fru_focus.5 }
+			}
+		}
+	}
+
+	# 3. -70% .. -40% -> Warlord Unrest
 	range = {
 		id = FRU_bop_warlord_unrest_range
-		min = -0.95
-		max = -0.45
+		min = -0.70
+		max = -0.40
 		modifier = {
-			stability_factor = -0.05
-			political_power_factor = -0.10
-			power_balance_weekly = -0.01
+			power_balance_weekly = -0.03
+			stability_factor = -0.10
+			political_power_factor = -0.15
+			army_org_factor = -0.05
+			consumer_goods_factor = 0.03
 		}
 	}
 
-	# -45% .. +45% -> Fragile Balance (slowly drifts toward warlords)
+	# 4. -40% .. -15% -> Clan Friction
+	range = {
+		id = FRU_bop_clan_friction_range
+		min = -0.40
+		max = -0.15
+		modifier = {
+			power_balance_weekly = -0.025
+			stability_factor = -0.05
+			political_power_factor = -0.08
+		}
+	}
+
+	# 5. -15% .. +15% -> Fragile Forest Truce
 	range = {
 		id = FRU_bop_fragile_balance_range
-		min = -0.45
-		max = 0.45
+		min = -0.15
+		max = 0.15
 		modifier = {
-			power_balance_weekly = -0.01
+			power_balance_weekly = -0.02
 		}
 	}
 
-	# +45% .. +95% -> Kubaivka Ascendant
+	# 6. +15% .. +40% -> Kubaivka Influence
+	range = {
+		id = FRU_bop_kubaivka_influence_range
+		min = 0.15
+		max = 0.40
+		modifier = {
+			power_balance_weekly = -0.02
+			stability_factor = 0.03
+			political_power_gain = 0.05
+		}
+	}
+
+	# 7. +40% .. +70% -> Kubaivka Ascendant
 	range = {
 		id = FRU_bop_kubaivka_ascendant_range
-		min = 0.45
-		max = 0.95
+		min = 0.40
+		max = 0.70
 		modifier = {
+			power_balance_weekly = -0.025
 			stability_factor = 0.05
 			political_power_gain = 0.10
 			army_org_factor = 0.05
 		}
 	}
 
-	# +95% .. +100% -> Supremacy of Kubaivka (Full Bonuses)
+	# 8. +70% .. +95% -> Kubaivka Dominance (Unlocks Peaceful Path)
+	range = {
+		id = FRU_bop_kubaivka_dominance_range
+		min = 0.70
+		max = 0.95
+		modifier = {
+			power_balance_weekly = -0.03
+			stability_factor = 0.08
+			political_power_gain = 0.12
+			army_org_factor = 0.08
+			industrial_capacity_factory = 0.05
+		}
+	}
+
+	# 9. +95% .. +100% -> Supremacy of Kubaivka
 	range = {
 		id = FRU_bop_kubaivka_supremacy_range
 		min = 0.95
 		max = 1.0
 		modifier = {
+			power_balance_weekly = -0.02
 			stability_factor = 0.10
 			political_power_gain = 0.15
 			army_org_factor = 0.10
