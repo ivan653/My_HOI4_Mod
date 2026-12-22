@@ -111,8 +111,8 @@ country_event = {
 			}
 			country_event = {
 				id = holoskiv_uprising.0
-				days = 35
-				random_days = 35
+				days = 10
+				random_days = 10
 			}
 		}
 	}

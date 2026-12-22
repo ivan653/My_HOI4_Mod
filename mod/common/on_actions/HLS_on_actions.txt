@@ -34,12 +34,64 @@ on_actions = {
 			579 = { set_state_flag = HLS_village_sra set_state_flag = HLS_sep_control }
 			422 = { set_state_flag = HLS_village_sra set_state_flag = HLS_sep_control }
 
-			# Fallback uprising check after 210 days if HLS ignores any village
+			# Fallback uprising check after 300 days if HLS ignores any village
 			HLS = {
 				country_event = {
 					id = holoskiv_uprising.0
-					days = 210
+					days = 300
 				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_completed_focus = HLS_SEP_united_village_front }
+				HLS_SEP_update_united_front = yes
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					FROM = { tag = HLS }
+					OR = {
+						tag = MLD
+						tag = UHR
+						tag = LKH
+						tag = SKP
+						tag = SRA
+					}
+				}
+				HLS = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = MLD tag = UHR tag = LKH tag = SKP tag = SRA }
+					FROM = { OR = { tag = MLD tag = UHR tag = LKH tag = SKP tag = SRA } }
+					OR = {
+						has_country_flag = hls_commune_subject
+						FROM = { has_country_flag = hls_commune_subject }
+						AND = {
+							is_subject = no
+							FROM = { is_subject = no }
+						}
+					}
+				}
+				white_peace = FROM
 			}
 		}
 	}

@@ -57,13 +57,13 @@ roshen_recalculate_economy = {
 	clamp_variable = { var = roshen_police_funding min = 0 max = 200 }
 	clamp_variable = { var = roshen_merc_funding min = 0 max = 200 }
 
-	# 1. Population Earnings & Tax Income (10 people = 1 chocolate/week gross earnings)
+	# 1. Population Earnings & Tax Income (140 people = 1 chocolate/week gross earnings)
 	set_variable = { roshen_total_pop = 0 }
 	set_variable = { roshen_pop_earnings = 0 }
 	every_controlled_state = {
 		set_temp_variable = { st_pop = state_population }
 		add_to_variable = { PREV.roshen_total_pop = st_pop }
-		divide_temp_variable = { st_pop = 10 }
+		divide_temp_variable = { st_pop = 140 }
 		add_to_variable = { PREV.roshen_pop_earnings = st_pop }
 	}
 
@@ -148,15 +148,15 @@ roshen_recalculate_economy = {
 	multiply_variable = { roshen_army_cost = roshen_army_funding }
 	divide_variable = { roshen_army_cost = 100 }
 
-	# 7b. Social Welfare (base 100% = total_pop * 0.004)
+	# 7b. Social Welfare (base 100% = total_pop * 0.0005)
 	set_variable = { roshen_social_cost = roshen_total_pop }
-	multiply_variable = { roshen_social_cost = 0.004 }
+	multiply_variable = { roshen_social_cost = 0.0005 }
 	multiply_variable = { roshen_social_cost = roshen_social_funding }
 	divide_variable = { roshen_social_cost = 100 }
 
-	# 7c. Law Enforcement / Police (base 100% = total_pop * 0.003)
+	# 7c. Law Enforcement / Police (base 100% = total_pop * 0.00035)
 	set_variable = { roshen_police_cost = roshen_total_pop }
-	multiply_variable = { roshen_police_cost = 0.003 }
+	multiply_variable = { roshen_police_cost = 0.00035 }
 	multiply_variable = { roshen_police_cost = roshen_police_funding }
 	divide_variable = { roshen_police_cost = 100 }
 

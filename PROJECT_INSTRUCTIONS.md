@@ -57,6 +57,15 @@ These technical constraints were discovered and verified while debugging the cus
 - **Documentation Language:** Always write all project instructions, lore documents, and technical notes in **English**.
 - **Automatic Skill Updates:** Whenever significant new technical experience, engine invariants, or workflow fixes are discovered during a task, automatically update the relevant `.agent/skills/*/SKILL.md` file with the new findings.
 
+### 7. AI Army Retention & Mobilization Laws (`_manpower.txt`)
+- **AI Defines & Strategy:** Because Prykarpattia states have small populations (`675–88k`) and `0–7` military factories, vanilla `NAI` (`WANTED_UNITS_MANPOWER_DIVISOR = 21000`) causes AI countries to disband their starting divisions. Keep `mod/common/defines/01_prykarpattia_ai_defines.lua` (`WANTED_UNITS_MANPOWER_DIVISOR = 25`, `WANTED_UNITS_WEIGHT_FRONTS_WANT = 0.85`, `WANTED_UNITS_MIN_DEFENCE_FACTOR = 1.5`) and `mod/common/ai_strategy/00_prykarpattia_global_ai.txt` (`build_army = 30`).
+- **Mobilization Laws Invariant:** `mod/common/ideas/_manpower.txt` must retain `law = yes`, `use_list_view = yes` inside `mobilization_laws`, and valid `allowed` blocks on laws (never `allowed = { always = no }`, which leaves countries with `0%` mobilization and causes divisions to be deleted at `1936.01.01.13`).
+
+### 8. Custom Autonomy, Decisions & Newly Spawned Tags
+- **Custom `autonomy_state`:** Put dynamic conditions (`has_country_flag = ...`) in `can_take_level`, not `allowed` (which is cached at startup). Set `is_puppet = no` with `can_not_declare_war = yes` and `can_decline_call_to_war = yes` when subjects should not be auto-dragged into overlord wars.
+- **Decision `custom_cost_text`:** Always define both `<key>` and `<key>_blocked` in localisation `.yml` files.
+- **Mid-Game Tag Spawns:** Any country spawned after `on_startup` (e.g. separatist communes) must explicitly call `roshen_init_economy = yes` so its Roshen treasury starts at `50` instead of `0`.
+
 ---
 
 ## Core Gameplay Mechanics
@@ -71,3 +80,13 @@ These technical constraints were discovered and verified while debugging the cus
 - **Prestige & Manpower:** Target prestige depends on ideology, stability, Roshen economy/taxes/social welfare, war & war duration (`mig_war_weeks`), and permanent focus/decision bonuses (`mig_prestige_perm_bonus`). Above `25` prestige, grants `weekly_manpower = (mig_prestige - 25) * 2` (up to `+150/week`).
 - **Crime & Penalties:** Target crime rises with migration inflow pressure, low stability, and war, and decreases with law enforcement funding and permanent reductions (`mig_crime_perm_reduction`). Above `20` crime, applies `stability_factor` and `industrial_capacity_factory` penalties via `migration_control_modifier`.
 - **Key Files:** `mod/common/scripted_effects/migration_scripted_effects.txt`, `mod/common/dynamic_modifiers/migration_dynamic_modifiers.txt`, `mod/common/decisions/migration_decisions.txt`, `mod/common/national_focus/shared_shared_migration_focus.txt`.
+
+### 3. Holoskiv Separatism Crisis (`HLS` & 5 Villages)
+- **Proclamation & Side Selection:** Completing `HLS_defend_holoskiv` or `HLS_side_with_separatists` in `mod/common/national_focus/HLS_focus.txt` runs `HLS_proclaim_all_communes`, carving `MLD`, `UHR`, `LKH`, `SKP`, and `SRA` (`579`, `422`) into `autonomy_hls_self_proclaimed_commune` subjects (retaining `HLS_subject_color`). Choosing separatists opens `hls_crisis.40` to switch the player (`change_tag_from = HLS`) to a village using `HLS_separatist_focus.txt` while AI `HLS` stays on its loyalist tree.
+- **Loyalist vs. Village Decisions (`HLS_crisis_decisions.txt`):** `HLS` chooses **Force Suppression** (1 state at a time per village, `25 CP + 10 PP`, `35` days, scaled mission timers) or **Compromise** (shared `HLS_trust_<v>` variable `0..100%` resolving to `90–100%` Integrated Puppet, `70–89%` Puppet, `50–69%` Colony, `30–49%` Dominion, `0–29%` Independence, transferring all core village states). Villages have universal decisions for autonomy leverage, militia/forts, and seizing states. Ignored villages trigger fallback uprisings via `HLS_uprisings.txt`.
+
+### 4. Other Regional & Shared Mechanics in `mod/`
+- **Forest Union (`FRU`) Balance of Power:** `mod/common/bop/FRU_bop.txt`, `FRU_focus.txt`, `FRU_uprisings.txt` (5-stage tribal uprising if BoP drops below `-95%`).
+- **Strupkiv (`STR`) & `SRA` Irredentism:** `STR_focus.txt`, `STR_sra_decisions.txt`, `STR_sra_events.txt` (West `579, 422` in `HLS`; East `580, 462` in `BDN`).
+- **State `574` Mine:** `mod/common/decisions/categories/mine_categories.txt` and `mod/events/mine_events.txt`.
+- **Shared Army Doctrines (`SHARED_ARMY_reform`):** `shared_army_focus.txt`, `shared_army_ideas.txt`, and `mercenary_infantry.txt` (`x = 12..24`).

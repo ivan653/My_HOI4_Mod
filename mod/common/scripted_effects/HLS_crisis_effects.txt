@@ -2,8 +2,21 @@
 # Holoskiv Separatism Crisis — Scripted Effects
 # ============================================================
 
-# Launch Force Uprising for a given village (transfers remaining HLS_sep_control states)
+# Launch Force Uprising for a given village (transfers remaining HLS_sep_control states & scales army)
 HLS_launch_force_mld = {
+	MLD = {
+		if = {
+			limit = { NOT = { has_country_flag = MLD_template_created } }
+			set_country_flag = MLD_template_created
+			division_template = {
+				name = "Molodyliv Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+				}
+			}
+		}
+	}
 	HLS = {
 		set_country_flag = HLS_mld_resolved
 		set_country_flag = HLS_uprising_mld_done
@@ -14,6 +27,10 @@ HLS_launch_force_mld = {
 			}
 			add_core_of = MLD
 			transfer_state_to = MLD
+			create_unit = {
+				division = "name = \"Molodyliv Rebel Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+				owner = MLD
+			}
 		}
 	}
 	MLD = {
@@ -28,7 +45,16 @@ HLS_launch_force_mld = {
 			if = {
 				limit = { NOT = { has_country_flag = MLD_oob_loaded } }
 				set_country_flag = MLD_oob_loaded
-				load_oob = "MLD_uprising"
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+					create_unit = {
+						division = "name = \"2nd Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+				}
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -42,6 +68,20 @@ HLS_launch_force_mld = {
 }
 
 HLS_launch_force_uhr = {
+	UHR = {
+		if = {
+			limit = { NOT = { has_country_flag = UHR_template_created } }
+			set_country_flag = UHR_template_created
+			division_template = {
+				name = "Uhornyky Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
 	HLS = {
 		set_country_flag = HLS_uhr_resolved
 		set_country_flag = HLS_uprising_uhr_done
@@ -52,6 +92,10 @@ HLS_launch_force_uhr = {
 			}
 			add_core_of = UHR
 			transfer_state_to = UHR
+			create_unit = {
+				division = "name = \"Uhornyky Rebel Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+				owner = UHR
+			}
 		}
 	}
 	UHR = {
@@ -66,7 +110,16 @@ HLS_launch_force_uhr = {
 			if = {
 				limit = { NOT = { has_country_flag = UHR_oob_loaded } }
 				set_country_flag = UHR_oob_loaded
-				load_oob = "UHR_uprising"
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"2nd Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+				}
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -80,6 +133,20 @@ HLS_launch_force_uhr = {
 }
 
 HLS_launch_force_lkh = {
+	LKH = {
+		if = {
+			limit = { NOT = { has_country_flag = LKH_template_created } }
+			set_country_flag = LKH_template_created
+			division_template = {
+				name = "Lisnyi Khlibychyn Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
 	HLS = {
 		set_country_flag = HLS_lkh_resolved
 		set_country_flag = HLS_uprising_lkh_done
@@ -90,6 +157,10 @@ HLS_launch_force_lkh = {
 			}
 			add_core_of = LKH
 			transfer_state_to = LKH
+			create_unit = {
+				division = "name = \"Lisnyi Khlibychyn Rebel Militia\" division_template = \"Lisnyi Khlibychyn Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.70"
+				owner = LKH
+			}
 		}
 	}
 	LKH = {
@@ -104,7 +175,20 @@ HLS_launch_force_lkh = {
 			if = {
 				limit = { NOT = { has_country_flag = LKH_oob_loaded } }
 				set_country_flag = LKH_oob_loaded
-				load_oob = "LKH_uprising"
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st Lisnyi Khlibychyn Militia\" division_template = \"Lisnyi Khlibychyn Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.70"
+						owner = LKH
+					}
+					create_unit = {
+						division = "name = \"2nd Lisnyi Khlibychyn Militia\" division_template = \"Lisnyi Khlibychyn Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.70"
+						owner = LKH
+					}
+					create_unit = {
+						division = "name = \"3rd Lisnyi Khlibychyn Militia\" division_template = \"Lisnyi Khlibychyn Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.70"
+						owner = LKH
+					}
+				}
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -118,6 +202,20 @@ HLS_launch_force_lkh = {
 }
 
 HLS_launch_force_skp = {
+	SKP = {
+		if = {
+			limit = { NOT = { has_country_flag = SKP_template_created } }
+			set_country_flag = SKP_template_created
+			division_template = {
+				name = "Skopivka Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
 	HLS = {
 		set_country_flag = HLS_skp_resolved
 		set_country_flag = HLS_uprising_skp_done
@@ -128,6 +226,10 @@ HLS_launch_force_skp = {
 			}
 			add_core_of = SKP
 			transfer_state_to = SKP
+			create_unit = {
+				division = "name = \"Skopivka Rebel Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+				owner = SKP
+			}
 		}
 	}
 	SKP = {
@@ -142,7 +244,16 @@ HLS_launch_force_skp = {
 			if = {
 				limit = { NOT = { has_country_flag = SKP_oob_loaded } }
 				set_country_flag = SKP_oob_loaded
-				load_oob = "SKP_uprising"
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+					create_unit = {
+						division = "name = \"2nd Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+				}
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -156,6 +267,19 @@ HLS_launch_force_skp = {
 }
 
 HLS_launch_force_sra = {
+	SRA = {
+		if = {
+			limit = { NOT = { has_country_flag = SRA_template_created } }
+			set_country_flag = SRA_template_created
+			division_template = {
+				name = "Strupkiv Reunification Army Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+				}
+			}
+		}
+	}
 	HLS = {
 		set_country_flag = HLS_sra_resolved
 		set_country_flag = HLS_uprising_sra_done
@@ -166,6 +290,10 @@ HLS_launch_force_sra = {
 			}
 			add_core_of = SRA
 			transfer_state_to = SRA
+			create_unit = {
+				division = "name = \"SRA Border Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+				owner = SRA
+			}
 		}
 	}
 	SRA = {
@@ -180,7 +308,16 @@ HLS_launch_force_sra = {
 			if = {
 				limit = { NOT = { has_country_flag = SRA_oob_loaded } }
 				set_country_flag = SRA_oob_loaded
-				load_oob = "SRA_uprising"
+				capital_scope = {
+					create_unit = {
+						division = "name = \"1st SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+					create_unit = {
+						division = "name = \"2nd SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+				}
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -204,6 +341,31 @@ HLS_switch_to_commune_setup = {
 	}
 }
 
+# Update +5% attack/defense vs HLS per warring village for HLS_SEP_united_village_front
+HLS_SEP_update_united_front = {
+	if = {
+		limit = { has_completed_focus = HLS_SEP_united_village_front }
+		set_temp_variable = { warring_villages = 0 }
+		if = { limit = { MLD = { has_war_with = HLS } } add_to_temp_variable = { warring_villages = 1 } }
+		if = { limit = { UHR = { has_war_with = HLS } } add_to_temp_variable = { warring_villages = 1 } }
+		if = { limit = { LKH = { has_war_with = HLS } } add_to_temp_variable = { warring_villages = 1 } }
+		if = { limit = { SKP = { has_war_with = HLS } } add_to_temp_variable = { warring_villages = 1 } }
+		if = { limit = { SRA = { has_war_with = HLS } } add_to_temp_variable = { warring_villages = 1 } }
+		remove_ideas = {
+			HLS_united_front_1
+			HLS_united_front_2
+			HLS_united_front_3
+			HLS_united_front_4
+			HLS_united_front_5
+		}
+		if = { limit = { check_variable = { warring_villages = 1 } } add_ideas = HLS_united_front_1 }
+		else_if = { limit = { check_variable = { warring_villages = 2 } } add_ideas = HLS_united_front_2 }
+		else_if = { limit = { check_variable = { warring_villages = 3 } } add_ideas = HLS_united_front_3 }
+		else_if = { limit = { check_variable = { warring_villages = 4 } } add_ideas = HLS_united_front_4 }
+		else_if = { limit = { check_variable = { warring_villages = 5 } } add_ideas = HLS_united_front_5 }
+	}
+}
+
 # Proclaim Self-Proclaimed Communes for ALL 5 villages (regardless of player choice)
 HLS_proclaim_all_communes = {
 	HLS = {
@@ -217,6 +379,7 @@ HLS_proclaim_all_communes = {
 				set_country_flag = hls_commune_mld
 				set_cosmetic_tag = HLS_subject_color
 				load_focus_tree = hls_separatist_focus_tree
+				roshen_init_economy = yes
 			}
 			set_autonomy = {
 				target = MLD
@@ -234,6 +397,7 @@ HLS_proclaim_all_communes = {
 				set_country_flag = hls_commune_uhr
 				set_cosmetic_tag = HLS_subject_color
 				load_focus_tree = hls_separatist_focus_tree
+				roshen_init_economy = yes
 			}
 			set_autonomy = {
 				target = UHR
@@ -251,6 +415,7 @@ HLS_proclaim_all_communes = {
 				set_country_flag = hls_commune_lkh
 				set_cosmetic_tag = HLS_subject_color
 				load_focus_tree = hls_separatist_focus_tree
+				roshen_init_economy = yes
 			}
 			set_autonomy = {
 				target = LKH
@@ -268,6 +433,7 @@ HLS_proclaim_all_communes = {
 				set_country_flag = hls_commune_skp
 				set_cosmetic_tag = HLS_subject_color
 				load_focus_tree = hls_separatist_focus_tree
+				roshen_init_economy = yes
 			}
 			set_autonomy = {
 				target = SKP
@@ -285,6 +451,7 @@ HLS_proclaim_all_communes = {
 				set_country_flag = hls_commune_sra
 				set_cosmetic_tag = HLS_subject_color
 				load_focus_tree = hls_separatist_focus_tree
+				roshen_init_economy = yes
 			}
 			set_autonomy = {
 				target = SRA
