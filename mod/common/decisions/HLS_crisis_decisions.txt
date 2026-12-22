@@ -107,12 +107,8 @@ HLS_separatism_crisis_category = {
 		ai_will_do = {
 			factor = 200
 			modifier = {
-				factor = 3
-				has_country_flag = HLS_ai_prefer_compromise_mld
-			}
-			modifier = {
-				factor = 2
-				has_completed_focus = HLS_curb_the_oligarchs
+				factor = 0
+				NOT = { has_country_flag = HLS_ai_prefer_compromise_mld }
 			}
 		}
 		complete_effect = {
@@ -221,12 +217,8 @@ HLS_separatism_crisis_category = {
 		ai_will_do = {
 			factor = 200
 			modifier = {
-				factor = 3
-				has_country_flag = HLS_ai_prefer_compromise_uhr
-			}
-			modifier = {
-				factor = 2
-				has_completed_focus = HLS_curb_the_oligarchs
+				factor = 0
+				NOT = { has_country_flag = HLS_ai_prefer_compromise_uhr }
 			}
 		}
 		complete_effect = {
@@ -333,12 +325,8 @@ HLS_separatism_crisis_category = {
 		ai_will_do = {
 			factor = 200
 			modifier = {
-				factor = 3
-				has_country_flag = HLS_ai_prefer_compromise_lkh
-			}
-			modifier = {
-				factor = 2
-				has_completed_focus = HLS_curb_the_oligarchs
+				factor = 0
+				NOT = { has_country_flag = HLS_ai_prefer_compromise_lkh }
 			}
 		}
 		complete_effect = {
@@ -445,12 +433,8 @@ HLS_separatism_crisis_category = {
 		ai_will_do = {
 			factor = 200
 			modifier = {
-				factor = 3
-				has_country_flag = HLS_ai_prefer_compromise_skp
-			}
-			modifier = {
-				factor = 2
-				has_completed_focus = HLS_curb_the_oligarchs
+				factor = 0
+				NOT = { has_country_flag = HLS_ai_prefer_compromise_skp }
 			}
 		}
 		complete_effect = {
@@ -557,12 +541,8 @@ HLS_separatism_crisis_category = {
 		ai_will_do = {
 			factor = 200
 			modifier = {
-				factor = 3
-				has_country_flag = HLS_ai_prefer_compromise_sra
-			}
-			modifier = {
-				factor = 2
-				has_completed_focus = HLS_curb_the_oligarchs
+				factor = 0
+				NOT = { has_country_flag = HLS_ai_prefer_compromise_sra }
 			}
 		}
 		complete_effect = {

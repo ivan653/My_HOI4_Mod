@@ -50,11 +50,22 @@ focus_tree = {
 			add_command_power = 40
 			HLS_proclaim_all_communes = yes
 			hidden_effect = {
-				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_mld } 50 = {} }
-				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_uhr } 50 = {} }
-				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_lkh } 50 = {} }
-				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_skp } 50 = {} }
-				random_list = { 50 = { set_country_flag = HLS_ai_prefer_compromise_sra } 50 = {} }
+				random_list = {
+					35 = {
+						set_country_flag = HLS_ai_prefer_compromise_mld
+						set_country_flag = HLS_ai_prefer_compromise_uhr
+						set_country_flag = HLS_ai_prefer_compromise_lkh
+						set_country_flag = HLS_ai_prefer_compromise_skp
+						set_country_flag = HLS_ai_prefer_compromise_sra
+					}
+					40 = {
+						set_country_flag = HLS_ai_prefer_compromise_skp
+						set_country_flag = HLS_ai_prefer_compromise_lkh
+					}
+					25 = {
+						set_country_flag = HLS_ai_doctrine_force
+					}
+				}
 			}
 			custom_effect_tooltip = HLS_defend_holoskiv_tt
 		}
