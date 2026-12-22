@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_FRU_tribal_uprising"
+		texturefile = "gfx/event_pictures/report_event_FRU_tribal_uprising.dds"
+	}
+}

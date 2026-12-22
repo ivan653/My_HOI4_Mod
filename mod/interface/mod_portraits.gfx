@@ -63,4 +63,40 @@ spriteTypes = {
 		name = "GFX_portrait_FRU_forest_council"
 		texturefile = "gfx/leaders/FRU/portrait_FRU_forest_council.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_FRU_danylo_kruk"
+		texturefile = "gfx/leaders/FRU/portrait_FRU_danylo_kruk.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FRU_mykola_hutsul"
+		texturefile = "gfx/leaders/FRU/portrait_FRU_mykola_hutsul.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FRU_oksana_chornolis"
+		texturefile = "gfx/leaders/FRU/portrait_FRU_oksana_chornolis.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FRU_dr_disrespect"
+		texturefile = "gfx/leaders/FRU/portrait_FRU_dr_disrespect.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FT1_leader"
+		texturefile = "gfx/leaders/FT1/portrait_FT1_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FT2_leader"
+		texturefile = "gfx/leaders/FT2/portrait_FT2_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FT3_leader"
+		texturefile = "gfx/leaders/FT3/portrait_FT3_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FT4_leader"
+		texturefile = "gfx/leaders/FT4/portrait_FT4_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_FT5_leader"
+		texturefile = "gfx/leaders/FT5/portrait_FT5_leader.dds"
+	}
 }

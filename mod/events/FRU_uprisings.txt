@@ -5,7 +5,7 @@ country_event = {
 	id = fru_uprising.1
 	title = fru_uprising.1.t
 	desc = fru_uprising.1.d
-	picture = GFX_report_event_generic_riot
+	picture = GFX_report_event_FRU_tribal_uprising
 	is_triggered_only = yes
 
 	immediate = {
@@ -13,9 +13,9 @@ country_event = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 83 state = 159 state = 161 state = 163
-						state = 171 state = 174 state = 175 state = 176
-						state = 178 state = 478 state = 574
+						state = 77 state = 83 state = 161 state = 163
+						state = 165 state = 170 state = 171 state = 172
+						state = 175 state = 176 state = 182
 					}
 				}
 				add_core_of = FT1
@@ -63,7 +63,7 @@ country_event = {
 	id = fru_uprising.2
 	title = fru_uprising.2.t
 	desc = fru_uprising.2.d
-	picture = GFX_report_event_generic_riot
+	picture = GFX_report_event_FRU_tribal_uprising
 	is_triggered_only = yes
 
 	immediate = {
@@ -71,9 +71,10 @@ country_event = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 77 state = 155 state = 165 state = 167
-						state = 170 state = 172 state = 181 state = 182
-						state = 355 state = 425 state = 471 state = 486
+						state = 66 state = 129 state = 130 state = 131
+						state = 133 state = 222 state = 515 state = 535
+						state = 541 state = 543 state = 544 state = 548
+						state = 561
 					}
 				}
 				add_core_of = FT2
@@ -121,7 +122,7 @@ country_event = {
 	id = fru_uprising.3
 	title = fru_uprising.3.t
 	desc = fru_uprising.3.d
-	picture = GFX_report_event_generic_riot
+	picture = GFX_report_event_FRU_tribal_uprising
 	is_triggered_only = yes
 
 	immediate = {
@@ -129,9 +130,10 @@ country_event = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 115 state = 127 state = 128 state = 211
-						state = 241 state = 341 state = 353 state = 441
-						state = 454 state = 472 state = 503
+						state = 221 state = 228 state = 234 state = 238
+						state = 239 state = 334 state = 353 state = 382
+						state = 387 state = 440 state = 446 state = 453
+						state = 480
 					}
 				}
 				add_core_of = FT3
@@ -179,7 +181,7 @@ country_event = {
 	id = fru_uprising.4
 	title = fru_uprising.4.t
 	desc = fru_uprising.4.d
-	picture = GFX_report_event_generic_riot
+	picture = GFX_report_event_FRU_tribal_uprising
 	is_triggered_only = yes
 
 	immediate = {
@@ -187,9 +189,9 @@ country_event = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 129 state = 130 state = 133 state = 224
-						state = 231 state = 234 state = 238 state = 387
-						state = 515 state = 535 state = 536 state = 541
+						state = 127 state = 128 state = 211 state = 224
+						state = 231 state = 241 state = 341 state = 441
+						state = 454 state = 472 state = 503 state = 536
 					}
 				}
 				add_core_of = FT4
@@ -237,7 +239,7 @@ country_event = {
 	id = fru_uprising.5
 	title = fru_uprising.5.t
 	desc = fru_uprising.5.d
-	picture = GFX_report_event_generic_riot
+	picture = GFX_report_event_FRU_tribal_uprising
 	is_triggered_only = yes
 
 	immediate = {
@@ -245,9 +247,9 @@ country_event = {
 			every_owned_state = {
 				limit = {
 					OR = {
-						state = 66 state = 131 state = 334 state = 162
-						state = 180 state = 222 state = 228 state = 239
-						state = 543 state = 544 state = 548 state = 561
+						state = 115 state = 155 state = 167 state = 177
+						state = 181 state = 355 state = 425 state = 471
+						state = 486
 					}
 				}
 				add_core_of = FT5

@@ -1,10 +1,10 @@
 ﻿l_english:
  mine_574_category:0 "Mine #2 (Steel) Operations"
- mine_574_category_desc:0 "Deepen the iron and steel shafts at Mine #2 in State 574. Pushing deeper yields more steel—but carries a 5% risk of a catastrophic tunnel collapse."
+ mine_574_category_desc:0 "Deepen the iron and steel shafts at Mine #2 in State 574. Pushing deeper yields more steel—but carries a 10% risk of a catastrophic tunnel collapse."
  mine_574_deepen_steel_mine:0 "Excavate Deeper at Mine #2"
- mine_574_deepen_steel_mine_desc:0 "Assign 1 civilian factory for 45 days to expand the steel shafts (+5 Steel). There is a 5% chance the mine collapses, cutting local resources by 75%."
+ mine_574_deepen_steel_mine_desc:0 "Assign 1 civilian factory for 45 days to expand the steel shafts (+5 Steel). There is a 10% chance the mine collapses, cutting local resources by 710%."
  mine_574_collapsed_modifier:0 "Collapsed Steel Mine"
  mine_events.1.t:0 "Catastrophic Collapse at Mine #2!"
  mine_events.1.d:0 "While crews were blasting deeper into the lower shafts of Mine #2, the main support timbers gave way. Tons of rock buried the primary steel veins, crippling extraction."
  mine_events.1.a:0 "A disaster for our industry!"
- mine_events.1.tt:0 "§YMine #2 (State 574)§! receives §RCollapsed Steel Mine§! (§R-75%§! available resources)."
+ mine_events.1.tt:0 "§YMine #2 (State 574)§! receives §RCollapsed Steel Mine§! (§R-710%§! available resources)."

@@ -3,7 +3,7 @@ characters = {
 		name = FRU_taras_lisovyi
 		portraits = {
 			civilian = {
-				large = GFX_portrait_europe_generic_4
+				large = GFX_portrait_FRU_forest_council
 			}
 		}
 		country_leader = {
@@ -75,6 +75,74 @@ characters = {
 			traits = { }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	FRU_danylo_kruk = {
+		name = FRU_danylo_kruk
+		portraits = {
+			army = {
+				large = GFX_portrait_FRU_danylo_kruk
+			}
+		}
+		field_marshal = {
+			traits = { ranger }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	FRU_mykola_hutsul = {
+		name = FRU_mykola_hutsul
+		portraits = {
+			army = {
+				large = GFX_portrait_FRU_mykola_hutsul
+			}
+		}
+		corps_commander = {
+			traits = { ranger commando }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	FRU_oksana_chornolis = {
+		name = FRU_oksana_chornolis
+		portraits = {
+			army = {
+				large = GFX_portrait_FRU_oksana_chornolis
+			}
+		}
+		corps_commander = {
+			traits = { ranger infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	FRU_dr_disrespect = {
+		name = FRU_dr_disrespect
+		portraits = {
+			army = {
+				large = GFX_portrait_FRU_dr_disrespect
+			}
+		}
+		field_marshal = {
+			traits = { offensive_doctrine aggressive_assaulter ranger }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
 		}
 	}
 }

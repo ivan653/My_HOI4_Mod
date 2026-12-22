@@ -1,0 +1,16 @@
+characters = {
+	FT1_leader = {
+		name = FT1_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FT1_leader
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

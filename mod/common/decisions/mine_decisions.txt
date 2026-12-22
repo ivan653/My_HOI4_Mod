@@ -26,14 +26,14 @@ mine_574_category = {
 		}
 		remove_effect = {
 			random_list = {
-				95 = {
+				90 = {
 					add_resource = {
 						type = steel
 						amount = 5
 						state = 574
 					}
 				}
-				5 = {
+				10 = {
 					574 = {
 						set_state_flag = mine_574_collapsed
 						add_dynamic_modifier = { modifier = mine_574_collapsed_modifier }

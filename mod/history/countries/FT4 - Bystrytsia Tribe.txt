@@ -19,3 +19,5 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
+
+recruit_character = FT4_leader
