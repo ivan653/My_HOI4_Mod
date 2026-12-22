@@ -1,0 +1,158 @@
+OKC_narcotics_trade_category = {
+	OKC_push_narcotics_to_neighbor = {
+		icon = GFX_decision_generic_political_discourse
+
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		available = {
+			FROM = {
+				NOT = { has_country_flag = OKC_smuggling_halted_flag }
+			}
+		}
+
+		cost = 20
+		days_re_enable = 60
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			add_political_power = 50
+			add_timed_idea = {
+				idea = OKC_drug_profits_idea
+				days = 60
+			}
+			FROM = {
+				if = {
+					limit = { has_idea = OKC_neighbor_addiction_1 }
+					swap_ideas = {
+						remove_idea = OKC_neighbor_addiction_1
+						add_idea = OKC_neighbor_addiction_2
+					}
+					country_event = { id = okc_narcotics.2 days = 1 }
+				}
+				else_if = {
+					limit = { has_idea = OKC_neighbor_addiction_2 }
+					add_stability = -0.05
+					country_event = { id = okc_narcotics.2 days = 1 }
+				}
+				else = {
+					add_ideas = OKC_neighbor_addiction_1
+					country_event = { id = okc_narcotics.1 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+OKC_counter_narcotics_category = {
+	OKC_counter_border_crackdown = {
+		icon = GFX_decision_generic_police_action
+
+		available = {
+			OR = {
+				has_idea = OKC_neighbor_addiction_1
+				has_idea = OKC_neighbor_addiction_2
+			}
+		}
+
+		cost = 35
+		days_remove = 45
+		days_re_enable = 30
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		remove_effect = {
+			if = {
+				limit = { has_idea = OKC_neighbor_addiction_2 }
+				swap_ideas = {
+					remove_idea = OKC_neighbor_addiction_2
+					add_idea = OKC_neighbor_addiction_1
+				}
+			}
+			else_if = {
+				limit = { has_idea = OKC_neighbor_addiction_1 }
+				remove_ideas = OKC_neighbor_addiction_1
+			}
+			OKC = {
+				country_event = { id = okc_narcotics.3 days = 1 }
+			}
+		}
+	}
+
+	OKC_counter_diplomatic_ultimatum = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			country_exists = OKC
+			NOT = { has_war_with = OKC }
+			OR = {
+				has_idea = OKC_neighbor_addiction_1
+				has_idea = OKC_neighbor_addiction_2
+			}
+		}
+
+		cost = 40
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		complete_effect = {
+			OKC = {
+				country_event = { id = okc_narcotics.4 days = 1 }
+			}
+		}
+	}
+
+	OKC_counter_declare_drug_war = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			country_exists = OKC
+			NOT = { has_war_with = OKC }
+			OR = {
+				has_idea = OKC_neighbor_addiction_2
+				has_country_flag = OKC_refused_ultimatum
+			}
+		}
+
+		cost = 25
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 3
+				has_idea = OKC_neighbor_addiction_2
+			}
+		}
+
+		complete_effect = {
+			if = {
+				limit = { has_idea = OKC_neighbor_addiction_1 }
+				remove_ideas = OKC_neighbor_addiction_1
+			}
+			if = {
+				limit = { has_idea = OKC_neighbor_addiction_2 }
+				remove_ideas = OKC_neighbor_addiction_2
+			}
+			clr_country_flag = OKC_refused_ultimatum
+			add_war_support = 0.10
+			declare_war_on = {
+				target = OKC
+				type = annex_everything
+			}
+		}
+	}
+}

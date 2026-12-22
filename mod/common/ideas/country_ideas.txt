@@ -606,6 +606,87 @@ ideas = {
 			}
 		}
 
+		OKC_narcotics_syndicate_idea = {
+			picture = generic_spy_intel
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.03
+				stability_factor = -0.05
+			}
+		}
+
+		OKC_drug_profits_idea = {
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+			}
+		}
+
+		OKC_neighbor_addiction_1 = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+				army_org_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		OKC_neighbor_addiction_2 = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.20
+				political_power_factor = -0.20
+				army_org_factor = -0.10
+				industrial_capacity_factory = -0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
 		peasant_grain_trade = {
 			picture = generic_agrarian_society
 

@@ -1,0 +1,106 @@
+add_namespace = okc_narcotics
+
+# 1. Victim notified of Stage 1 narcotics influx from OKC
+country_event = {
+	id = okc_narcotics.1
+	title = okc_narcotics.1.t
+	desc = okc_narcotics.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = okc_narcotics.1.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.03
+		add_opinion_modifier = { target = OKC modifier = medium_decrease }
+	}
+}
+
+# 2. Victim suffers Stage 2 addiction riots & unrest
+country_event = {
+	id = okc_narcotics.2
+	title = okc_narcotics.2.t
+	desc = okc_narcotics.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = okc_narcotics.2.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.05
+		add_political_power = -25
+		add_opinion_modifier = { target = OKC modifier = large_decrease }
+	}
+}
+
+# 3. OKC notified that a neighbor cracked down on shipments
+country_event = {
+	id = okc_narcotics.3
+	title = okc_narcotics.3.t
+	desc = okc_narcotics.3.d
+	picture = GFX_report_event_generic_police
+	is_triggered_only = yes
+
+	option = {
+		name = okc_narcotics.3.a
+		ai_chance = { factor = 100 }
+		add_political_power = -20
+	}
+}
+
+# 4. OKC receives diplomatic ultimatum from an affected neighbor (FROM)
+country_event = {
+	id = okc_narcotics.4
+	title = okc_narcotics.4.t
+	desc = okc_narcotics.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# Back down
+	option = {
+		name = okc_narcotics.4.a
+		ai_chance = { factor = 35 }
+		add_political_power = -30
+		FROM = {
+			set_country_flag = { flag = OKC_smuggling_halted_flag days = 180 value = 1 }
+			if = {
+				limit = { has_idea = OKC_neighbor_addiction_1 }
+				remove_ideas = OKC_neighbor_addiction_1
+			}
+			if = {
+				limit = { has_idea = OKC_neighbor_addiction_2 }
+				remove_ideas = OKC_neighbor_addiction_2
+			}
+		}
+	}
+
+	# Refuse the ultimatum!
+	option = {
+		name = okc_narcotics.4.b
+		ai_chance = { factor = 65 }
+		add_political_power = 20
+		FROM = {
+			set_country_flag = OKC_refused_ultimatum
+			country_event = { id = okc_narcotics.5 days = 1 }
+		}
+	}
+}
+
+# 5. Victim notified OKC refused ultimatum -> gains war goal & unlocks War on Drugs decision
+country_event = {
+	id = okc_narcotics.5
+	title = okc_narcotics.5.t
+	desc = okc_narcotics.5.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_narcotics.5.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.10
+		create_wargoal = {
+			type = annex_everything
+			target = OKC
+		}
+	}
+}
