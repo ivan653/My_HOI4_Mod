@@ -672,6 +672,25 @@ ideas = {
 			}
 		}
 
+		FRU_bop_stabilized_councils_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				power_balance_weekly = 0.008
+				political_power_gain = 0.10
+			}
+		}
+
 		OKC_narcotics_syndicate_idea = {
 			picture = generic_spy_intel
 

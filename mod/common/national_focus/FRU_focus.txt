@@ -178,6 +178,65 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+		id = FRU_curb_warlord_councils
+		icon = GFX_goal_generic_political_pressure
+		x = -1
+		y = 1
+		relative_position_id = FRU_general_foresters_gathering
+		cost = 5
+
+		prerequisite = { focus = FRU_general_foresters_gathering }
+
+		available = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_power_balance_value = {
+				id = FRU_tribal_bop
+				value = 0.20
+			}
+			add_ideas = FRU_bop_stabilized_councils_idea
+		}
+	}
+
+	focus = {
+		id = FRU_win_over_village_elders
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 1
+		relative_position_id = FRU_general_foresters_gathering
+		cost = 5
+
+		prerequisite = { focus = FRU_general_foresters_gathering }
+
+		available = {
+			has_power_balance = { id = FRU_tribal_bop }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_power_balance_value = {
+				id = FRU_tribal_bop
+				value = 0.20
+			}
+			add_stability = 0.03
+			custom_effect_tooltip = FRU_win_over_village_elders_tt
+		}
+	}
+
 	# ==========================================================================
 	# PEACEFUL CENTRALIZATION BRANCH (Left, x = 0..2)
 	# ==========================================================================
@@ -186,11 +245,15 @@ focus_tree = {
 		id = FRU_together_toward_common_goal
 		icon = GFX_goal_generic_alliance
 		x = -2
-		y = 1
+		y = 2
 		relative_position_id = FRU_general_foresters_gathering
 		cost = 10
 
-		prerequisite = { focus = FRU_general_foresters_gathering }
+		prerequisite = {
+			focus = FRU_general_foresters_gathering
+			focus = FRU_curb_warlord_councils
+			focus = FRU_win_over_village_elders
+		}
 		mutually_exclusive = { focus = FRU_crush_the_traitors }
 
 		available = {
@@ -417,11 +480,15 @@ focus_tree = {
 		id = FRU_crush_the_traitors
 		icon = GFX_goal_generic_major_war
 		x = 1
-		y = 1
+		y = 2
 		relative_position_id = FRU_general_foresters_gathering
 		cost = 5
 
-		prerequisite = { focus = FRU_general_foresters_gathering }
+		prerequisite = {
+			focus = FRU_general_foresters_gathering
+			focus = FRU_curb_warlord_councils
+			focus = FRU_win_over_village_elders
+		}
 		mutually_exclusive = { focus = FRU_together_toward_common_goal }
 
 		available = {
@@ -541,6 +608,18 @@ focus_tree = {
 
 		prerequisite = { focus = FRU_kubaivka_resettlement }
 
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRU_reintegrate_compliance_tt
+				all_owned_state = {
+					limit = {
+						NOT = { is_core_of = ROOT }
+					}
+					compliance > 29.9
+				}
+			}
+		}
+
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_STABILITY }
 
 		ai_will_do = {
@@ -629,7 +708,7 @@ focus_tree = {
 		id = FRU_we_are_a_civilization
 		icon = GFX_goal_FRU_civilization
 		x = 4
-		y = 8
+		y = 9
 		cost = 10
 
 		prerequisite = {
