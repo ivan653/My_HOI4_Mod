@@ -1,0 +1,93 @@
+scripted_gui = {
+	hls_crisis_loyalist_ui = {
+		context_type = decision_category
+		window_name = "hls_crisis_loyalist_ui_window"
+
+		visible = {
+			tag = HLS
+			has_country_flag = HLS_chose_loyalist
+		}
+
+		triggers = {
+			# --- MLD ---
+			trust_bar_mld_visible = { has_country_flag = HLS_mld_compromise_mode NOT = { has_country_flag = HLS_mld_resolved } }
+			pacify_bar_mld_visible = { has_country_flag = HLS_mld_force_mode NOT = { has_country_flag = HLS_mld_resolved } }
+			detail_mld_visible = { has_country_flag = HLS_mld_started NOT = { has_country_flag = HLS_mld_resolved } }
+			resolved_mld_visible = { has_country_flag = HLS_mld_resolved }
+			btn_force_mld_visible = { NOT = { has_country_flag = HLS_mld_started } NOT = { has_country_flag = HLS_mld_resolved } }
+			btn_talks_mld_visible = { NOT = { has_country_flag = HLS_mld_started } NOT = { has_country_flag = HLS_mld_resolved } }
+
+			# --- UHR ---
+			trust_bar_uhr_visible = { has_country_flag = HLS_uhr_compromise_mode NOT = { has_country_flag = HLS_uhr_resolved } }
+			pacify_bar_uhr_visible = { has_country_flag = HLS_uhr_force_mode NOT = { has_country_flag = HLS_uhr_resolved } }
+			detail_uhr_visible = { has_country_flag = HLS_uhr_started NOT = { has_country_flag = HLS_uhr_resolved } }
+			resolved_uhr_visible = { has_country_flag = HLS_uhr_resolved }
+			btn_force_uhr_visible = { NOT = { has_country_flag = HLS_uhr_started } NOT = { has_country_flag = HLS_uhr_resolved } }
+			btn_talks_uhr_visible = { NOT = { has_country_flag = HLS_uhr_started } NOT = { has_country_flag = HLS_uhr_resolved } }
+
+			# --- LKH ---
+			trust_bar_lkh_visible = { has_country_flag = HLS_lkh_compromise_mode NOT = { has_country_flag = HLS_lkh_resolved } }
+			pacify_bar_lkh_visible = { has_country_flag = HLS_lkh_force_mode NOT = { has_country_flag = HLS_lkh_resolved } }
+			detail_lkh_visible = { has_country_flag = HLS_lkh_started NOT = { has_country_flag = HLS_lkh_resolved } }
+			resolved_lkh_visible = { has_country_flag = HLS_lkh_resolved }
+			btn_force_lkh_visible = { NOT = { has_country_flag = HLS_lkh_started } NOT = { has_country_flag = HLS_lkh_resolved } }
+			btn_talks_lkh_visible = { NOT = { has_country_flag = HLS_lkh_started } NOT = { has_country_flag = HLS_lkh_resolved } }
+
+			# --- SKP ---
+			trust_bar_skp_visible = { has_country_flag = HLS_skp_compromise_mode NOT = { has_country_flag = HLS_skp_resolved } }
+			pacify_bar_skp_visible = { has_country_flag = HLS_skp_force_mode NOT = { has_country_flag = HLS_skp_resolved } }
+			detail_skp_visible = { has_country_flag = HLS_skp_started NOT = { has_country_flag = HLS_skp_resolved } }
+			resolved_skp_visible = { has_country_flag = HLS_skp_resolved }
+			btn_force_skp_visible = { NOT = { has_country_flag = HLS_skp_started } NOT = { has_country_flag = HLS_skp_resolved } }
+			btn_talks_skp_visible = { NOT = { has_country_flag = HLS_skp_started } NOT = { has_country_flag = HLS_skp_resolved } }
+
+			# --- SRA ---
+			trust_bar_sra_visible = { has_country_flag = HLS_sra_compromise_mode NOT = { has_country_flag = HLS_sra_resolved } }
+			pacify_bar_sra_visible = { has_country_flag = HLS_sra_force_mode NOT = { has_country_flag = HLS_sra_resolved } }
+			detail_sra_visible = { has_country_flag = HLS_sra_started NOT = { has_country_flag = HLS_sra_resolved } }
+			resolved_sra_visible = { has_country_flag = HLS_sra_resolved }
+			btn_force_sra_visible = { NOT = { has_country_flag = HLS_sra_started } NOT = { has_country_flag = HLS_sra_resolved } }
+			btn_talks_sra_visible = { NOT = { has_country_flag = HLS_sra_started } NOT = { has_country_flag = HLS_sra_resolved } }
+		}
+
+		effects = {
+			btn_force_mld_click = { HLS_start_force_mld = yes }
+			btn_talks_mld_click = { HLS_start_compromise_mld = yes }
+			btn_force_uhr_click = { HLS_start_force_uhr = yes }
+			btn_talks_uhr_click = { HLS_start_compromise_uhr = yes }
+			btn_force_lkh_click = { HLS_start_force_lkh = yes }
+			btn_talks_lkh_click = { HLS_start_compromise_lkh = yes }
+			btn_force_skp_click = { HLS_start_force_skp = yes }
+			btn_talks_skp_click = { HLS_start_compromise_skp = yes }
+			btn_force_sra_click = { HLS_start_force_sra = yes }
+			btn_talks_sra_click = { HLS_start_compromise_sra = yes }
+		}
+
+		properties = {
+			trust_bar_mld = { frame = HLS_trust_frame_mld }
+			pacify_bar_mld = { frame = HLS_pacified_frame_mld }
+			trust_bar_uhr = { frame = HLS_trust_frame_uhr }
+			pacify_bar_uhr = { frame = HLS_pacified_frame_uhr }
+			trust_bar_lkh = { frame = HLS_trust_frame_lkh }
+			pacify_bar_lkh = { frame = HLS_pacified_frame_lkh }
+			trust_bar_skp = { frame = HLS_trust_frame_skp }
+			pacify_bar_skp = { frame = HLS_pacified_frame_skp }
+			trust_bar_sra = { frame = HLS_trust_frame_sra }
+			pacify_bar_sra = { frame = HLS_pacified_frame_sra }
+		}
+	}
+
+	hls_crisis_sep_ui = {
+		context_type = decision_category
+		window_name = "hls_crisis_sep_ui_window"
+
+		visible = {
+			has_country_flag = hls_commune_subject
+			is_subject_of = HLS
+		}
+
+		properties = {
+			sep_trust_bar = { frame = sep_trust_frame }
+		}
+	}
+}

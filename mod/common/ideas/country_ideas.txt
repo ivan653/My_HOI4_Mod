@@ -123,6 +123,26 @@ ideas = {
 			}
 		}
 
+		HLS_weakened_insurgency = {
+			picture = generic_morale_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = -0.20
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+			}
+		}
+
 		mod_spirit_12 = {
 			picture = generic_goods_red_bonus
 

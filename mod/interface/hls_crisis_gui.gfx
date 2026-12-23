@@ -1,0 +1,19 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_hls_trust_bar"
+		texturefile = "gfx/interface/hls_trust_bar.tga"
+		noOfFrames = 51
+	}
+
+	spriteType = {
+		name = "GFX_hls_trust_bar_wide"
+		texturefile = "gfx/interface/hls_trust_bar_wide.tga"
+		noOfFrames = 51
+	}
+
+	spriteType = {
+		name = "GFX_hls_pacify_bar"
+		texturefile = "gfx/interface/hls_pacify_bar.tga"
+		noOfFrames = 51
+	}
+}

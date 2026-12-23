@@ -1,0 +1,189 @@
+# ============================================================
+# Holoskiv Separatism Crisis — Scripted Localisation
+# ============================================================
+
+# --- Loyalist Mode Badges ---
+defined_text = {
+	name = GetHLSVillageMode_mld
+	text = { trigger = { has_country_flag = HLS_mld_resolved } localization_key = HLS_UI_MODE_DONE }
+	text = { trigger = { has_country_flag = HLS_mld_force_mode } localization_key = HLS_UI_MODE_FORCE }
+	text = { trigger = { has_country_flag = HLS_mld_compromise_mode } localization_key = HLS_UI_MODE_TALKS }
+	text = { localization_key = HLS_UI_MODE_WAIT }
+}
+
+defined_text = {
+	name = GetHLSVillageMode_uhr
+	text = { trigger = { has_country_flag = HLS_uhr_resolved } localization_key = HLS_UI_MODE_DONE }
+	text = { trigger = { has_country_flag = HLS_uhr_force_mode } localization_key = HLS_UI_MODE_FORCE }
+	text = { trigger = { has_country_flag = HLS_uhr_compromise_mode } localization_key = HLS_UI_MODE_TALKS }
+	text = { localization_key = HLS_UI_MODE_WAIT }
+}
+
+defined_text = {
+	name = GetHLSVillageMode_lkh
+	text = { trigger = { has_country_flag = HLS_lkh_resolved } localization_key = HLS_UI_MODE_DONE }
+	text = { trigger = { has_country_flag = HLS_lkh_force_mode } localization_key = HLS_UI_MODE_FORCE }
+	text = { trigger = { has_country_flag = HLS_lkh_compromise_mode } localization_key = HLS_UI_MODE_TALKS }
+	text = { localization_key = HLS_UI_MODE_WAIT }
+}
+
+defined_text = {
+	name = GetHLSVillageMode_skp
+	text = { trigger = { has_country_flag = HLS_skp_resolved } localization_key = HLS_UI_MODE_DONE }
+	text = { trigger = { has_country_flag = HLS_skp_force_mode } localization_key = HLS_UI_MODE_FORCE }
+	text = { trigger = { has_country_flag = HLS_skp_compromise_mode } localization_key = HLS_UI_MODE_TALKS }
+	text = { localization_key = HLS_UI_MODE_WAIT }
+}
+
+defined_text = {
+	name = GetHLSVillageMode_sra
+	text = { trigger = { has_country_flag = HLS_sra_resolved } localization_key = HLS_UI_MODE_DONE }
+	text = { trigger = { has_country_flag = HLS_sra_force_mode } localization_key = HLS_UI_MODE_FORCE }
+	text = { trigger = { has_country_flag = HLS_sra_compromise_mode } localization_key = HLS_UI_MODE_TALKS }
+	text = { localization_key = HLS_UI_MODE_WAIT }
+}
+
+# --- Loyalist Active Detail (Cells or Projected Status) ---
+defined_text = {
+	name = GetHLSVillageDetail_mld
+	text = { trigger = { has_country_flag = HLS_mld_force_mode } localization_key = HLS_UI_CELLS_MLD }
+	text = { trigger = { check_variable = { HLS_trust_mld > 89 } } localization_key = HLS_UI_TIER_INT_MLD }
+	text = { trigger = { check_variable = { HLS_trust_mld > 69 } } localization_key = HLS_UI_TIER_PUP_MLD }
+	text = { trigger = { check_variable = { HLS_trust_mld > 49 } } localization_key = HLS_UI_TIER_COL_MLD }
+	text = { trigger = { check_variable = { HLS_trust_mld > 29 } } localization_key = HLS_UI_TIER_DOM_MLD }
+	text = { localization_key = HLS_UI_TIER_FREE_MLD }
+}
+
+defined_text = {
+	name = GetHLSVillageDetail_uhr
+	text = { trigger = { has_country_flag = HLS_uhr_force_mode } localization_key = HLS_UI_CELLS_UHR }
+	text = { trigger = { check_variable = { HLS_trust_uhr > 89 } } localization_key = HLS_UI_TIER_INT_UHR }
+	text = { trigger = { check_variable = { HLS_trust_uhr > 69 } } localization_key = HLS_UI_TIER_PUP_UHR }
+	text = { trigger = { check_variable = { HLS_trust_uhr > 49 } } localization_key = HLS_UI_TIER_COL_UHR }
+	text = { trigger = { check_variable = { HLS_trust_uhr > 29 } } localization_key = HLS_UI_TIER_DOM_UHR }
+	text = { localization_key = HLS_UI_TIER_FREE_UHR }
+}
+
+defined_text = {
+	name = GetHLSVillageDetail_lkh
+	text = { trigger = { has_country_flag = HLS_lkh_force_mode } localization_key = HLS_UI_CELLS_LKH }
+	text = { trigger = { check_variable = { HLS_trust_lkh > 89 } } localization_key = HLS_UI_TIER_INT_LKH }
+	text = { trigger = { check_variable = { HLS_trust_lkh > 69 } } localization_key = HLS_UI_TIER_PUP_LKH }
+	text = { trigger = { check_variable = { HLS_trust_lkh > 49 } } localization_key = HLS_UI_TIER_COL_LKH }
+	text = { trigger = { check_variable = { HLS_trust_lkh > 29 } } localization_key = HLS_UI_TIER_DOM_LKH }
+	text = { localization_key = HLS_UI_TIER_FREE_LKH }
+}
+
+defined_text = {
+	name = GetHLSVillageDetail_skp
+	text = { trigger = { has_country_flag = HLS_skp_force_mode } localization_key = HLS_UI_CELLS_SKP }
+	text = { trigger = { check_variable = { HLS_trust_skp > 89 } } localization_key = HLS_UI_TIER_INT_SKP }
+	text = { trigger = { check_variable = { HLS_trust_skp > 69 } } localization_key = HLS_UI_TIER_PUP_SKP }
+	text = { trigger = { check_variable = { HLS_trust_skp > 49 } } localization_key = HLS_UI_TIER_COL_SKP }
+	text = { trigger = { check_variable = { HLS_trust_skp > 29 } } localization_key = HLS_UI_TIER_DOM_SKP }
+	text = { localization_key = HLS_UI_TIER_FREE_SKP }
+}
+
+defined_text = {
+	name = GetHLSVillageDetail_sra
+	text = { trigger = { has_country_flag = HLS_sra_force_mode } localization_key = HLS_UI_CELLS_SRA }
+	text = {
+		trigger = {
+			OR = {
+				STR = { has_country_flag = STR_sra_support_unlocked }
+				STR = { has_country_flag = STR_diplomacy_path }
+			}
+		}
+		localization_key = HLS_UI_SRA_STR_WARN
+	}
+	text = { trigger = { check_variable = { HLS_trust_sra > 89 } } localization_key = HLS_UI_TIER_INT_SRA }
+	text = { trigger = { check_variable = { HLS_trust_sra > 69 } } localization_key = HLS_UI_TIER_PUP_SRA }
+	text = { trigger = { check_variable = { HLS_trust_sra > 49 } } localization_key = HLS_UI_TIER_COL_SRA }
+	text = { trigger = { check_variable = { HLS_trust_sra > 29 } } localization_key = HLS_UI_TIER_DOM_SRA }
+	text = { localization_key = HLS_UI_TIER_FREE_SRA }
+}
+
+# --- Loyalist Resolved Outcome ---
+defined_text = {
+	name = GetHLSVillageResolved_mld
+	text = { trigger = { has_country_flag = HLS_mld_pacified } localization_key = HLS_UI_RES_PACIFIED }
+	text = { trigger = { has_war_with = MLD } localization_key = HLS_UI_RES_WAR }
+	text = { trigger = { MLD = { is_subject_of = HLS } } localization_key = HLS_UI_RES_SUBJECT }
+	text = { trigger = { NOT = { country_exists = MLD } } localization_key = HLS_UI_RES_ANNEXED }
+	text = { localization_key = HLS_UI_RES_INDEP }
+}
+
+defined_text = {
+	name = GetHLSVillageResolved_uhr
+	text = { trigger = { has_country_flag = HLS_uhr_pacified } localization_key = HLS_UI_RES_PACIFIED }
+	text = { trigger = { has_war_with = UHR } localization_key = HLS_UI_RES_WAR }
+	text = { trigger = { UHR = { is_subject_of = HLS } } localization_key = HLS_UI_RES_SUBJECT }
+	text = { trigger = { NOT = { country_exists = UHR } } localization_key = HLS_UI_RES_ANNEXED }
+	text = { localization_key = HLS_UI_RES_INDEP }
+}
+
+defined_text = {
+	name = GetHLSVillageResolved_lkh
+	text = { trigger = { has_country_flag = HLS_lkh_pacified } localization_key = HLS_UI_RES_PACIFIED }
+	text = { trigger = { has_war_with = LKH } localization_key = HLS_UI_RES_WAR }
+	text = { trigger = { LKH = { is_subject_of = HLS } } localization_key = HLS_UI_RES_SUBJECT }
+	text = { trigger = { NOT = { country_exists = LKH } } localization_key = HLS_UI_RES_ANNEXED }
+	text = { localization_key = HLS_UI_RES_INDEP }
+}
+
+defined_text = {
+	name = GetHLSVillageResolved_skp
+	text = { trigger = { has_country_flag = HLS_skp_pacified } localization_key = HLS_UI_RES_PACIFIED }
+	text = { trigger = { has_war_with = SKP } localization_key = HLS_UI_RES_WAR }
+	text = { trigger = { SKP = { is_subject_of = HLS } } localization_key = HLS_UI_RES_SUBJECT }
+	text = { trigger = { NOT = { country_exists = SKP } } localization_key = HLS_UI_RES_ANNEXED }
+	text = { localization_key = HLS_UI_RES_INDEP }
+}
+
+defined_text = {
+	name = GetHLSVillageResolved_sra
+	text = { trigger = { has_country_flag = HLS_sra_pacified } localization_key = HLS_UI_RES_PACIFIED }
+	text = { trigger = { has_war_with = SRA } localization_key = HLS_UI_RES_WAR }
+	text = { trigger = { SRA = { is_subject_of = HLS } } localization_key = HLS_UI_RES_SUBJECT }
+	text = { trigger = { NOT = { country_exists = SRA } } localization_key = HLS_UI_RES_ANNEXED }
+	text = { localization_key = HLS_UI_RES_INDEP }
+}
+
+# --- Separatist Village Panel ---
+defined_text = {
+	name = GetHLSSepOverlordStance
+	text = {
+		trigger = {
+			OR = {
+				AND = { tag = MLD HLS = { has_country_flag = HLS_mld_force_mode } }
+				AND = { tag = UHR HLS = { has_country_flag = HLS_uhr_force_mode } }
+				AND = { tag = LKH HLS = { has_country_flag = HLS_lkh_force_mode } }
+				AND = { tag = SKP HLS = { has_country_flag = HLS_skp_force_mode } }
+				AND = { tag = SRA HLS = { has_country_flag = HLS_sra_force_mode } }
+			}
+		}
+		localization_key = HLS_SEP_STANCE_FORCE
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = { tag = MLD HLS = { has_country_flag = HLS_mld_compromise_mode } }
+				AND = { tag = UHR HLS = { has_country_flag = HLS_uhr_compromise_mode } }
+				AND = { tag = LKH HLS = { has_country_flag = HLS_lkh_compromise_mode } }
+				AND = { tag = SKP HLS = { has_country_flag = HLS_skp_compromise_mode } }
+				AND = { tag = SRA HLS = { has_country_flag = HLS_sra_compromise_mode } }
+			}
+		}
+		localization_key = HLS_SEP_STANCE_TALKS
+	}
+	text = { localization_key = HLS_SEP_STANCE_WAIT }
+}
+
+defined_text = {
+	name = GetHLSSepProjectedStatus
+	text = { trigger = { check_variable = { sep_trust_val > 89 } } localization_key = HLS_SEP_PROJ_INT }
+	text = { trigger = { check_variable = { sep_trust_val > 69 } } localization_key = HLS_SEP_PROJ_PUP }
+	text = { trigger = { check_variable = { sep_trust_val > 49 } } localization_key = HLS_SEP_PROJ_COL }
+	text = { trigger = { check_variable = { sep_trust_val > 29 } } localization_key = HLS_SEP_PROJ_DOM }
+	text = { localization_key = HLS_SEP_PROJ_FREE }
+}

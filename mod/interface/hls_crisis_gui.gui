@@ -1,0 +1,495 @@
+guiTypes = {
+	# ==========================================================================
+	# 1. LOYALIST HOLOSKIV CRISIS OVERVIEW (decision_category)
+	# ==========================================================================
+	containerWindowType = {
+		name = "hls_crisis_loyalist_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 310 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		# Header
+		instantTextboxType = {
+			name = "header_title"
+			position = { x = 14 y = 8 }
+			font = "hoi_18mbs"
+			text = "HLS_UI_HEADER_TITLE"
+			maxWidth = 310
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "header_resolved"
+			position = { x = 330 y = 8 }
+			font = "hoi_18mbs"
+			text = "HLS_UI_RESOLVED_COUNT"
+			maxWidth = 156
+			maxHeight = 22
+			format = right
+		}
+
+		# --- ROW 1: MOLODYLIV (MLD) ---
+		instantTextboxType = {
+			name = "mld_name"
+			position = { x = 14 y = 42 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_NAME_MLD"
+			maxWidth = 136
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_UI_ROW_MLD_TT"
+		}
+		instantTextboxType = {
+			name = "mld_mode"
+			position = { x = 152 y = 42 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageMode_mld]"
+			maxWidth = 68
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "HLS_UI_ROW_MLD_TT"
+		}
+		iconType = {
+			name = "trust_bar_mld"
+			spriteType = "GFX_hls_trust_bar"
+			position = { x = 224 y = 45 }
+			pdx_tooltip = "HLS_UI_ROW_MLD_TT"
+		}
+		iconType = {
+			name = "pacify_bar_mld"
+			spriteType = "GFX_hls_pacify_bar"
+			position = { x = 224 y = 45 }
+			pdx_tooltip = "HLS_UI_ROW_MLD_TT"
+		}
+		instantTextboxType = {
+			name = "detail_mld"
+			position = { x = 388 y = 42 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageDetail_mld]"
+			maxWidth = 98
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_UI_ROW_MLD_TT"
+		}
+		instantTextboxType = {
+			name = "resolved_mld"
+			position = { x = 224 y = 42 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageResolved_mld]"
+			maxWidth = 262
+			maxHeight = 20
+			format = right
+		}
+		buttonType = {
+			name = "btn_force_mld"
+			position = { x = 336 y = 38 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_FORCE"
+			pdx_tooltip = "HLS_UI_BTN_FORCE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "btn_talks_mld"
+			position = { x = 414 y = 38 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_TALKS"
+			pdx_tooltip = "HLS_UI_BTN_TALKS_TT"
+			clicksound = click_default
+		}
+
+		# --- ROW 2: UHORNYKY (UHR) ---
+		instantTextboxType = {
+			name = "uhr_name"
+			position = { x = 14 y = 92 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_NAME_UHR"
+			maxWidth = 136
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_UI_ROW_UHR_TT"
+		}
+		instantTextboxType = {
+			name = "uhr_mode"
+			position = { x = 152 y = 92 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageMode_uhr]"
+			maxWidth = 68
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "HLS_UI_ROW_UHR_TT"
+		}
+		iconType = {
+			name = "trust_bar_uhr"
+			spriteType = "GFX_hls_trust_bar"
+			position = { x = 224 y = 95 }
+			pdx_tooltip = "HLS_UI_ROW_UHR_TT"
+		}
+		iconType = {
+			name = "pacify_bar_uhr"
+			spriteType = "GFX_hls_pacify_bar"
+			position = { x = 224 y = 95 }
+			pdx_tooltip = "HLS_UI_ROW_UHR_TT"
+		}
+		instantTextboxType = {
+			name = "detail_uhr"
+			position = { x = 388 y = 92 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageDetail_uhr]"
+			maxWidth = 98
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_UI_ROW_UHR_TT"
+		}
+		instantTextboxType = {
+			name = "resolved_uhr"
+			position = { x = 224 y = 92 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageResolved_uhr]"
+			maxWidth = 262
+			maxHeight = 20
+			format = right
+		}
+		buttonType = {
+			name = "btn_force_uhr"
+			position = { x = 336 y = 88 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_FORCE"
+			pdx_tooltip = "HLS_UI_BTN_FORCE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "btn_talks_uhr"
+			position = { x = 414 y = 88 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_TALKS"
+			pdx_tooltip = "HLS_UI_BTN_TALKS_TT"
+			clicksound = click_default
+		}
+
+		# --- ROW 3: LISNYI KHLIBYCHYN (LKH) ---
+		instantTextboxType = {
+			name = "lkh_name"
+			position = { x = 14 y = 142 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_NAME_LKH"
+			maxWidth = 136
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_UI_ROW_LKH_TT"
+		}
+		instantTextboxType = {
+			name = "lkh_mode"
+			position = { x = 152 y = 142 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageMode_lkh]"
+			maxWidth = 68
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "HLS_UI_ROW_LKH_TT"
+		}
+		iconType = {
+			name = "trust_bar_lkh"
+			spriteType = "GFX_hls_trust_bar"
+			position = { x = 224 y = 145 }
+			pdx_tooltip = "HLS_UI_ROW_LKH_TT"
+		}
+		iconType = {
+			name = "pacify_bar_lkh"
+			spriteType = "GFX_hls_pacify_bar"
+			position = { x = 224 y = 145 }
+			pdx_tooltip = "HLS_UI_ROW_LKH_TT"
+		}
+		instantTextboxType = {
+			name = "detail_lkh"
+			position = { x = 388 y = 142 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageDetail_lkh]"
+			maxWidth = 98
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_UI_ROW_LKH_TT"
+		}
+		instantTextboxType = {
+			name = "resolved_lkh"
+			position = { x = 224 y = 142 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageResolved_lkh]"
+			maxWidth = 262
+			maxHeight = 20
+			format = right
+		}
+		buttonType = {
+			name = "btn_force_lkh"
+			position = { x = 336 y = 138 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_FORCE"
+			pdx_tooltip = "HLS_UI_BTN_FORCE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "btn_talks_lkh"
+			position = { x = 414 y = 138 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_TALKS"
+			pdx_tooltip = "HLS_UI_BTN_TALKS_TT"
+			clicksound = click_default
+		}
+
+		# --- ROW 4: SKOPIVKA (SKP) ---
+		instantTextboxType = {
+			name = "skp_name"
+			position = { x = 14 y = 192 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_NAME_SKP"
+			maxWidth = 136
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_UI_ROW_SKP_TT"
+		}
+		instantTextboxType = {
+			name = "skp_mode"
+			position = { x = 152 y = 192 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageMode_skp]"
+			maxWidth = 68
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "HLS_UI_ROW_SKP_TT"
+		}
+		iconType = {
+			name = "trust_bar_skp"
+			spriteType = "GFX_hls_trust_bar"
+			position = { x = 224 y = 195 }
+			pdx_tooltip = "HLS_UI_ROW_SKP_TT"
+		}
+		iconType = {
+			name = "pacify_bar_skp"
+			spriteType = "GFX_hls_pacify_bar"
+			position = { x = 224 y = 195 }
+			pdx_tooltip = "HLS_UI_ROW_SKP_TT"
+		}
+		instantTextboxType = {
+			name = "detail_skp"
+			position = { x = 388 y = 192 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageDetail_skp]"
+			maxWidth = 98
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_UI_ROW_SKP_TT"
+		}
+		instantTextboxType = {
+			name = "resolved_skp"
+			position = { x = 224 y = 192 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageResolved_skp]"
+			maxWidth = 262
+			maxHeight = 20
+			format = right
+		}
+		buttonType = {
+			name = "btn_force_skp"
+			position = { x = 336 y = 188 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_FORCE"
+			pdx_tooltip = "HLS_UI_BTN_FORCE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "btn_talks_skp"
+			position = { x = 414 y = 188 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_TALKS"
+			pdx_tooltip = "HLS_UI_BTN_TALKS_TT"
+			clicksound = click_default
+		}
+
+		# --- ROW 5: STRUPKIV ARMY (SRA) ---
+		instantTextboxType = {
+			name = "sra_name"
+			position = { x = 14 y = 242 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_NAME_SRA"
+			maxWidth = 136
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_UI_ROW_SRA_TT"
+		}
+		instantTextboxType = {
+			name = "sra_mode"
+			position = { x = 152 y = 242 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageMode_sra]"
+			maxWidth = 68
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "HLS_UI_ROW_SRA_TT"
+		}
+		iconType = {
+			name = "trust_bar_sra"
+			spriteType = "GFX_hls_trust_bar"
+			position = { x = 224 y = 245 }
+			pdx_tooltip = "HLS_UI_ROW_SRA_TT"
+		}
+		iconType = {
+			name = "pacify_bar_sra"
+			spriteType = "GFX_hls_pacify_bar"
+			position = { x = 224 y = 245 }
+			pdx_tooltip = "HLS_UI_ROW_SRA_TT"
+		}
+		instantTextboxType = {
+			name = "detail_sra"
+			position = { x = 388 y = 242 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageDetail_sra]"
+			maxWidth = 98
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_UI_ROW_SRA_TT"
+		}
+		instantTextboxType = {
+			name = "resolved_sra"
+			position = { x = 224 y = 242 }
+			font = "hoi_16mbs"
+			text = "[GetHLSVillageResolved_sra]"
+			maxWidth = 262
+			maxHeight = 20
+			format = right
+		}
+		buttonType = {
+			name = "btn_force_sra"
+			position = { x = 336 y = 238 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_FORCE"
+			pdx_tooltip = "HLS_UI_BTN_FORCE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "btn_talks_sra"
+			position = { x = 414 y = 238 }
+			quadTextureSprite = "GFX_small_button_71x26"
+			buttonFont = "hoi_16mbs"
+			buttonText = "HLS_UI_BTN_TALKS"
+			pdx_tooltip = "HLS_UI_BTN_TALKS_TT"
+			clicksound = click_default
+		}
+
+		# Footer Hint
+		instantTextboxType = {
+			name = "footer_hint"
+			position = { x = 14 y = 282 }
+			font = "hoi_16mbs"
+			text = "HLS_UI_MAP_HINT"
+			maxWidth = 472
+			maxHeight = 22
+			format = center
+		}
+	}
+
+	# ==========================================================================
+	# 2. SEPARATIST COMMUNE STATUS PANEL (decision_category)
+	# ==========================================================================
+	containerWindowType = {
+		name = "hls_crisis_sep_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 180 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		instantTextboxType = {
+			name = "sep_header"
+			position = { x = 18 y = 10 }
+			font = "hoi_18mbs"
+			text = "HLS_SEP_UI_HEADER"
+			maxWidth = 240
+			maxHeight = 22
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "sep_stance"
+			position = { x = 260 y = 10 }
+			font = "hoi_18mbs"
+			text = "[GetHLSSepOverlordStance]"
+			maxWidth = 220
+			maxHeight = 22
+			format = right
+		}
+
+		instantTextboxType = {
+			name = "sep_trust_label"
+			position = { x = 18 y = 42 }
+			font = "hoi_16mbs"
+			text = "HLS_SEP_UI_TRUST_LABEL"
+			maxWidth = 230
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "HLS_SEP_UI_TRUST_TT"
+		}
+
+		instantTextboxType = {
+			name = "sep_projected_status"
+			position = { x = 250 y = 42 }
+			font = "hoi_16mbs"
+			text = "[GetHLSSepProjectedStatus]"
+			maxWidth = 230
+			maxHeight = 20
+			format = right
+			pdx_tooltip = "HLS_SEP_UI_TRUST_TT"
+		}
+
+		iconType = {
+			name = "sep_trust_bar"
+			spriteType = "GFX_hls_trust_bar_wide"
+			position = { x = 28 y = 66 }
+			pdx_tooltip = "HLS_SEP_UI_TRUST_TT"
+		}
+
+		instantTextboxType = {
+			name = "sep_scale_legend"
+			position = { x = 20 y = 88 }
+			font = "hoi_16mbs"
+			text = "HLS_SEP_UI_SCALE_LEGEND"
+			maxWidth = 460
+			maxHeight = 20
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "sep_cells_info"
+			position = { x = 18 y = 120 }
+			font = "hoi_16mbs"
+			text = "HLS_SEP_UI_CELLS_INFO"
+			maxWidth = 464
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "sep_map_hint"
+			position = { x = 18 y = 148 }
+			font = "hoi_16mbs"
+			text = "HLS_SEP_UI_MAP_HINT"
+			maxWidth = 464
+			maxHeight = 20
+			format = center
+		}
+	}
+}

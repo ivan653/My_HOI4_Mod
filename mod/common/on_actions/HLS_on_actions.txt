@@ -47,6 +47,13 @@ on_actions = {
 	on_weekly = {
 		effect = {
 			if = {
+				limit = {
+					tag = HLS
+					has_country_flag = HLS_chose_loyalist
+				}
+				HLS_update_crisis_ui = yes
+			}
+			if = {
 				limit = { has_completed_focus = HLS_SEP_united_village_front }
 				HLS_SEP_update_united_front = yes
 			}
@@ -72,26 +79,6 @@ on_actions = {
 						transfer_troops = no
 					}
 				}
-			}
-		}
-	}
-
-	on_war_relation_added = {
-		effect = {
-			if = {
-				limit = {
-					OR = { tag = MLD tag = UHR tag = LKH tag = SKP tag = SRA }
-					FROM = { OR = { tag = MLD tag = UHR tag = LKH tag = SKP tag = SRA } }
-					OR = {
-						has_country_flag = hls_commune_subject
-						FROM = { has_country_flag = hls_commune_subject }
-						AND = {
-							is_subject = no
-							FROM = { is_subject = no }
-						}
-					}
-				}
-				white_peace = FROM
 			}
 		}
 	}
