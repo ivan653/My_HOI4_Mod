@@ -27,3 +27,18 @@ HLS_keep_garrison_army = {
 		value = 100
 	}
 }
+
+HLS_loyal_subjects_help_in_war = {
+	enable = {
+		is_subject_of = HLS
+		NOT = { has_country_flag = hls_commune_subject }
+		HLS = { has_war = yes }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = "HLS"
+		value = 200
+	}
+}

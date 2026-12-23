@@ -54,6 +54,26 @@ HLS_launch_force_mld = {
 						division = "name = \"2nd Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
 						owner = MLD
 					}
+					create_unit = {
+						division = "name = \"3rd Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+					create_unit = {
+						division = "name = \"4th Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+					create_unit = {
+						division = "name = \"5th Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+					create_unit = {
+						division = "name = \"6th Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
+					create_unit = {
+						division = "name = \"7th Molodyliv Militia\" division_template = \"Molodyliv Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.80"
+						owner = MLD
+					}
 				}
 			}
 			if = {
@@ -117,6 +137,26 @@ HLS_launch_force_uhr = {
 					}
 					create_unit = {
 						division = "name = \"2nd Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"3rd Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"4th Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"5th Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"6th Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = UHR
+					}
+					create_unit = {
+						division = "name = \"7th Uhornyky Militia\" division_template = \"Uhornyky Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
 						owner = UHR
 					}
 				}
@@ -253,6 +293,26 @@ HLS_launch_force_skp = {
 						division = "name = \"2nd Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
 						owner = SKP
 					}
+					create_unit = {
+						division = "name = \"3rd Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+					create_unit = {
+						division = "name = \"4th Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+					create_unit = {
+						division = "name = \"5th Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+					create_unit = {
+						division = "name = \"6th Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
+					create_unit = {
+						division = "name = \"7th Skopivka Militia\" division_template = \"Skopivka Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.75"
+						owner = SKP
+					}
 				}
 			}
 			if = {
@@ -316,6 +376,55 @@ HLS_launch_force_sra = {
 					create_unit = {
 						division = "name = \"2nd SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
 						owner = SRA
+					}
+					create_unit = {
+						division = "name = \"3rd SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+					create_unit = {
+						division = "name = \"4th SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+					create_unit = {
+						division = "name = \"5th SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+					create_unit = {
+						division = "name = \"6th SRA Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.05 start_equipment_factor = 0.85"
+						owner = SRA
+					}
+					if = {
+						limit = { STR = { has_country_flag = STR_sra_support_unlocked } }
+						create_unit = {
+							division = "name = \"7th SRA Militia (Strupkiv Volunteers)\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = SRA
+						}
+						create_unit = {
+							division = "name = \"8th SRA Militia (Strupkiv Volunteers)\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = SRA
+						}
+						if = {
+							limit = { STR = { check_variable = { var = sra_west_divisions value = 6 compare = greater_than } } }
+							create_unit = {
+								division = "name = \"9th SRA Militia (Strupkiv Arms)\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.20 start_equipment_factor = 1.0"
+								owner = SRA
+							}
+						}
+						if = {
+							limit = { STR = { check_variable = { var = sra_west_divisions value = 8 compare = greater_than } } }
+							create_unit = {
+								division = "name = \"10th SRA Militia (Strupkiv Arms)\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.20 start_equipment_factor = 1.0"
+								owner = SRA
+							}
+						}
+					}
+				}
+				if = {
+					limit = { STR = { has_country_flag = STR_sra_support_unlocked } }
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 300
+						producer = STR
 					}
 				}
 			}

@@ -361,7 +361,13 @@ focus_tree = {
 			has_country_flag = HLS_uhr_resolved
 			has_country_flag = HLS_lkh_resolved
 			has_country_flag = HLS_skp_resolved
-			has_country_flag = HLS_sra_resolved
+			OR = {
+				has_country_flag = HLS_sra_resolved
+				AND = {
+					NOT = { owns_state = 579 }
+					NOT = { SRA = { is_subject_of = HLS } }
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {

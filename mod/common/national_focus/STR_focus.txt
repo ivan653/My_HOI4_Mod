@@ -104,21 +104,30 @@ focus_tree = {
 	}
 	focus = {
 		id = str_focus_tree_focus_7
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_goal_generic_improve_relations
 		x = 1
 		y = 1
 		relative_position_id = str_focus_tree_focus_2
-		cost = 10
+		cost = 7
 		prerequisite = {
 			focus = str_focus_tree_focus_2
 		}
 		mutually_exclusive = {
 			focus = str_focus_tree_focus_6
 		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
-			factor = 1
+			factor = 3
 		}
-		completion_reward = { }
+		completion_reward = {
+			set_country_flag = STR_diplomacy_path
+			add_political_power = 75
+			if = {
+				limit = { country_exists = HLS }
+				add_opinion_modifier = { target = HLS modifier = medium_increase }
+			}
+			custom_effect_tooltip = STR_diplomacy_path_tt
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_8
@@ -176,6 +185,11 @@ focus_tree = {
 					NOT = {
 						422 = {
 							is_owned_by = HLS
+						}
+					}
+					NOT = {
+						SRA = {
+							is_subject_of = HLS
 						}
 					}
 				}
