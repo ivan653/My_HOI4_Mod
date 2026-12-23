@@ -14,6 +14,7 @@ scripted_gui = {
 			pacify_bar_mld_visible = { has_country_flag = HLS_mld_force_mode NOT = { has_country_flag = HLS_mld_resolved } }
 			detail_mld_visible = { has_country_flag = HLS_mld_started NOT = { has_country_flag = HLS_mld_resolved } }
 			resolved_mld_visible = { has_country_flag = HLS_mld_resolved }
+			tier_icon_mld_visible = { OR = { has_country_flag = HLS_mld_compromise_mode MLD = { is_subject_of = HLS } } NOT = { has_war_with = MLD } }
 			btn_force_mld_visible = { NOT = { has_country_flag = HLS_mld_started } NOT = { has_country_flag = HLS_mld_resolved } }
 			btn_talks_mld_visible = { NOT = { has_country_flag = HLS_mld_started } NOT = { has_country_flag = HLS_mld_resolved } }
 
@@ -22,6 +23,7 @@ scripted_gui = {
 			pacify_bar_uhr_visible = { has_country_flag = HLS_uhr_force_mode NOT = { has_country_flag = HLS_uhr_resolved } }
 			detail_uhr_visible = { has_country_flag = HLS_uhr_started NOT = { has_country_flag = HLS_uhr_resolved } }
 			resolved_uhr_visible = { has_country_flag = HLS_uhr_resolved }
+			tier_icon_uhr_visible = { OR = { has_country_flag = HLS_uhr_compromise_mode UHR = { is_subject_of = HLS } } NOT = { has_war_with = UHR } }
 			btn_force_uhr_visible = { NOT = { has_country_flag = HLS_uhr_started } NOT = { has_country_flag = HLS_uhr_resolved } }
 			btn_talks_uhr_visible = { NOT = { has_country_flag = HLS_uhr_started } NOT = { has_country_flag = HLS_uhr_resolved } }
 
@@ -30,6 +32,7 @@ scripted_gui = {
 			pacify_bar_lkh_visible = { has_country_flag = HLS_lkh_force_mode NOT = { has_country_flag = HLS_lkh_resolved } }
 			detail_lkh_visible = { has_country_flag = HLS_lkh_started NOT = { has_country_flag = HLS_lkh_resolved } }
 			resolved_lkh_visible = { has_country_flag = HLS_lkh_resolved }
+			tier_icon_lkh_visible = { OR = { has_country_flag = HLS_lkh_compromise_mode LKH = { is_subject_of = HLS } } NOT = { has_war_with = LKH } }
 			btn_force_lkh_visible = { NOT = { has_country_flag = HLS_lkh_started } NOT = { has_country_flag = HLS_lkh_resolved } }
 			btn_talks_lkh_visible = { NOT = { has_country_flag = HLS_lkh_started } NOT = { has_country_flag = HLS_lkh_resolved } }
 
@@ -38,6 +41,7 @@ scripted_gui = {
 			pacify_bar_skp_visible = { has_country_flag = HLS_skp_force_mode NOT = { has_country_flag = HLS_skp_resolved } }
 			detail_skp_visible = { has_country_flag = HLS_skp_started NOT = { has_country_flag = HLS_skp_resolved } }
 			resolved_skp_visible = { has_country_flag = HLS_skp_resolved }
+			tier_icon_skp_visible = { OR = { has_country_flag = HLS_skp_compromise_mode SKP = { is_subject_of = HLS } } NOT = { has_war_with = SKP } }
 			btn_force_skp_visible = { NOT = { has_country_flag = HLS_skp_started } NOT = { has_country_flag = HLS_skp_resolved } }
 			btn_talks_skp_visible = { NOT = { has_country_flag = HLS_skp_started } NOT = { has_country_flag = HLS_skp_resolved } }
 
@@ -46,8 +50,16 @@ scripted_gui = {
 			pacify_bar_sra_visible = { has_country_flag = HLS_sra_force_mode NOT = { has_country_flag = HLS_sra_resolved } }
 			detail_sra_visible = { has_country_flag = HLS_sra_started NOT = { has_country_flag = HLS_sra_resolved } }
 			resolved_sra_visible = { has_country_flag = HLS_sra_resolved }
+			tier_icon_sra_visible = { OR = { has_country_flag = HLS_sra_compromise_mode SRA = { is_subject_of = HLS } } NOT = { has_war_with = SRA } }
 			btn_force_sra_visible = { NOT = { has_country_flag = HLS_sra_started } NOT = { has_country_flag = HLS_sra_resolved } }
 			btn_talks_sra_visible = { NOT = { has_country_flag = HLS_sra_started } NOT = { has_country_flag = HLS_sra_resolved } }
+			str_warning_icon_visible = {
+				NOT = { has_country_flag = HLS_sra_resolved }
+				OR = {
+					STR = { has_country_flag = STR_sra_support_unlocked }
+					STR = { has_country_flag = STR_diplomacy_path }
+				}
+			}
 		}
 
 		effects = {
@@ -64,16 +76,26 @@ scripted_gui = {
 		}
 
 		properties = {
+			status_icon_mld = { frame = HLS_status_frame_mld }
 			trust_bar_mld = { frame = HLS_trust_frame_mld }
 			pacify_bar_mld = { frame = HLS_pacified_frame_mld }
+			tier_icon_mld = { frame = HLS_tier_frame_mld }
+			status_icon_uhr = { frame = HLS_status_frame_uhr }
 			trust_bar_uhr = { frame = HLS_trust_frame_uhr }
 			pacify_bar_uhr = { frame = HLS_pacified_frame_uhr }
+			tier_icon_uhr = { frame = HLS_tier_frame_uhr }
+			status_icon_lkh = { frame = HLS_status_frame_lkh }
 			trust_bar_lkh = { frame = HLS_trust_frame_lkh }
 			pacify_bar_lkh = { frame = HLS_pacified_frame_lkh }
+			tier_icon_lkh = { frame = HLS_tier_frame_lkh }
+			status_icon_skp = { frame = HLS_status_frame_skp }
 			trust_bar_skp = { frame = HLS_trust_frame_skp }
 			pacify_bar_skp = { frame = HLS_pacified_frame_skp }
+			tier_icon_skp = { frame = HLS_tier_frame_skp }
+			status_icon_sra = { frame = HLS_status_frame_sra }
 			trust_bar_sra = { frame = HLS_trust_frame_sra }
 			pacify_bar_sra = { frame = HLS_pacified_frame_sra }
+			tier_icon_sra = { frame = HLS_tier_frame_sra }
 		}
 	}
 
@@ -88,6 +110,8 @@ scripted_gui = {
 
 		properties = {
 			sep_trust_bar = { frame = sep_trust_frame }
+			sep_status_icon = { frame = sep_status_frame }
+			sep_tier_icon = { frame = sep_tier_frame }
 		}
 	}
 }

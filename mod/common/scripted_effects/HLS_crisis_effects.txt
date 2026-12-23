@@ -799,36 +799,108 @@ HLS_update_crisis_ui = {
 		set_variable = { HLS_trust_frame_sra = tmp_t }
 		clamp_variable = { var = HLS_trust_frame_sra min = 1 max = 51 }
 
+		# --- Compute status icon frames (1=Wait, 2=Force, 3=Talks, 4=Done, 5=War) ---
+		if = { limit = { has_war_with = MLD } set_variable = { HLS_status_frame_mld = 5 } }
+		else_if = { limit = { has_country_flag = HLS_mld_resolved } set_variable = { HLS_status_frame_mld = 4 } }
+		else_if = { limit = { has_country_flag = HLS_mld_force_mode } set_variable = { HLS_status_frame_mld = 2 } }
+		else_if = { limit = { has_country_flag = HLS_mld_compromise_mode } set_variable = { HLS_status_frame_mld = 3 } }
+		else = { set_variable = { HLS_status_frame_mld = 1 } }
+
+		if = { limit = { has_war_with = UHR } set_variable = { HLS_status_frame_uhr = 5 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_resolved } set_variable = { HLS_status_frame_uhr = 4 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_force_mode } set_variable = { HLS_status_frame_uhr = 2 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_compromise_mode } set_variable = { HLS_status_frame_uhr = 3 } }
+		else = { set_variable = { HLS_status_frame_uhr = 1 } }
+
+		if = { limit = { has_war_with = LKH } set_variable = { HLS_status_frame_lkh = 5 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_resolved } set_variable = { HLS_status_frame_lkh = 4 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_force_mode } set_variable = { HLS_status_frame_lkh = 2 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_compromise_mode } set_variable = { HLS_status_frame_lkh = 3 } }
+		else = { set_variable = { HLS_status_frame_lkh = 1 } }
+
+		if = { limit = { has_war_with = SKP } set_variable = { HLS_status_frame_skp = 5 } }
+		else_if = { limit = { has_country_flag = HLS_skp_resolved } set_variable = { HLS_status_frame_skp = 4 } }
+		else_if = { limit = { has_country_flag = HLS_skp_force_mode } set_variable = { HLS_status_frame_skp = 2 } }
+		else_if = { limit = { has_country_flag = HLS_skp_compromise_mode } set_variable = { HLS_status_frame_skp = 3 } }
+		else = { set_variable = { HLS_status_frame_skp = 1 } }
+
+		if = { limit = { has_war_with = SRA } set_variable = { HLS_status_frame_sra = 5 } }
+		else_if = { limit = { has_country_flag = HLS_sra_resolved } set_variable = { HLS_status_frame_sra = 4 } }
+		else_if = { limit = { has_country_flag = HLS_sra_force_mode } set_variable = { HLS_status_frame_sra = 2 } }
+		else_if = { limit = { has_country_flag = HLS_sra_compromise_mode } set_variable = { HLS_status_frame_sra = 3 } }
+		else = { set_variable = { HLS_status_frame_sra = 1 } }
+
+		# --- Compute autonomy/puppet tier icon frames (1=Free, 2=Dom, 3=Col, 4=Pup, 5=Int) ---
+		if = { limit = { check_variable = { HLS_trust_mld > 89 } } set_variable = { HLS_tier_frame_mld = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 69 } } set_variable = { HLS_tier_frame_mld = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 49 } } set_variable = { HLS_tier_frame_mld = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 29 } } set_variable = { HLS_tier_frame_mld = 2 } }
+		else = { set_variable = { HLS_tier_frame_mld = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_uhr > 89 } } set_variable = { HLS_tier_frame_uhr = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 69 } } set_variable = { HLS_tier_frame_uhr = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 49 } } set_variable = { HLS_tier_frame_uhr = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 29 } } set_variable = { HLS_tier_frame_uhr = 2 } }
+		else = { set_variable = { HLS_tier_frame_uhr = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_lkh > 89 } } set_variable = { HLS_tier_frame_lkh = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 69 } } set_variable = { HLS_tier_frame_lkh = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 49 } } set_variable = { HLS_tier_frame_lkh = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 29 } } set_variable = { HLS_tier_frame_lkh = 2 } }
+		else = { set_variable = { HLS_tier_frame_lkh = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_skp > 89 } } set_variable = { HLS_tier_frame_skp = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 69 } } set_variable = { HLS_tier_frame_skp = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 49 } } set_variable = { HLS_tier_frame_skp = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 29 } } set_variable = { HLS_tier_frame_skp = 2 } }
+		else = { set_variable = { HLS_tier_frame_skp = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_sra > 89 } } set_variable = { HLS_tier_frame_sra = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 69 } } set_variable = { HLS_tier_frame_sra = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 49 } } set_variable = { HLS_tier_frame_sra = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 29 } } set_variable = { HLS_tier_frame_sra = 2 } }
+		else = { set_variable = { HLS_tier_frame_sra = 1 } }
+
 		# --- Mirror values onto commune tags for universal separatist UI ---
 		MLD = {
 			set_variable = { sep_trust_val = HLS.HLS_trust_mld }
 			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_mld }
 			set_variable = { sep_cells_sep = HLS.HLS_cells_mld }
 			set_variable = { sep_cells_total = HLS.HLS_cells_total_mld }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_mld }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_mld }
 		}
 		UHR = {
 			set_variable = { sep_trust_val = HLS.HLS_trust_uhr }
 			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_uhr }
 			set_variable = { sep_cells_sep = HLS.HLS_cells_uhr }
 			set_variable = { sep_cells_total = HLS.HLS_cells_total_uhr }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_uhr }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_uhr }
 		}
 		LKH = {
 			set_variable = { sep_trust_val = HLS.HLS_trust_lkh }
 			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_lkh }
 			set_variable = { sep_cells_sep = HLS.HLS_cells_lkh }
 			set_variable = { sep_cells_total = HLS.HLS_cells_total_lkh }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_lkh }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_lkh }
 		}
 		SKP = {
 			set_variable = { sep_trust_val = HLS.HLS_trust_skp }
 			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_skp }
 			set_variable = { sep_cells_sep = HLS.HLS_cells_skp }
 			set_variable = { sep_cells_total = HLS.HLS_cells_total_skp }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_skp }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_skp }
 		}
 		SRA = {
 			set_variable = { sep_trust_val = HLS.HLS_trust_sra }
 			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_sra }
 			set_variable = { sep_cells_sep = HLS.HLS_cells_sra }
 			set_variable = { sep_cells_total = HLS.HLS_cells_total_sra }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_sra }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_sra }
 		}
 	}
 }

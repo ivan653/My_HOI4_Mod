@@ -16,4 +16,26 @@ spriteTypes = {
 		texturefile = "gfx/interface/hls_pacify_bar.tga"
 		noOfFrames = 51
 	}
+
+	spriteType = {
+		name = "GFX_hls_crisis_status_icons"
+		texturefile = "gfx/interface/hls_crisis_status_icons.tga"
+		noOfFrames = 5
+	}
+
+	spriteType = {
+		name = "GFX_hls_str_warning_icon"
+		texturefile = "gfx/interface/hls_str_warning_icon.tga"
+	}
+
+	spriteType = {
+		name = "GFX_hls_cell_icon"
+		texturefile = "gfx/interface/hls_cell_icon.tga"
+	}
+
+	spriteType = {
+		name = "GFX_hls_autonomy_tier_icons"
+		texturefile = "gfx/interface/hls_autonomy_tier_icons.tga"
+		noOfFrames = 5
+	}
 }
