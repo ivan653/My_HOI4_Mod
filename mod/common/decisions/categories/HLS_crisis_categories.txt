@@ -2,6 +2,8 @@ HLS_separatism_crisis_category = {
 	icon = generic_political_actions
 	priority = 90
 
+	scripted_gui = hls_crisis_loyalist_ui
+
 	allowed = {
 		original_tag = HLS
 	}
@@ -14,6 +16,8 @@ HLS_separatism_crisis_category = {
 HLS_sep_village_crisis_category = {
 	icon = generic_crisis
 	priority = 95
+
+	scripted_gui = hls_crisis_sep_ui
 
 	allowed = {
 		OR = {

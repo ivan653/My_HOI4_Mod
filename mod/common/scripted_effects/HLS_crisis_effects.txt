@@ -32,6 +32,7 @@ HLS_launch_force_mld = {
 				owner = MLD
 			}
 		}
+		HLS_update_crisis_ui = yes
 	}
 	MLD = {
 		if = {
@@ -77,6 +78,19 @@ HLS_launch_force_mld = {
 				}
 			}
 			if = {
+				limit = {
+					HLS = {
+						NOT = {
+							any_owned_state = {
+								has_state_flag = HLS_village_mld
+								has_state_flag = HLS_sep_control
+							}
+						}
+					}
+				}
+				add_timed_idea = { idea = HLS_weakened_insurgency days = 90 }
+			}
+			if = {
 				limit = { NOT = { has_war_with = HLS } }
 				declare_war_on = {
 					target = HLS
@@ -117,6 +131,7 @@ HLS_launch_force_uhr = {
 				owner = UHR
 			}
 		}
+		HLS_update_crisis_ui = yes
 	}
 	UHR = {
 		if = {
@@ -162,6 +177,19 @@ HLS_launch_force_uhr = {
 				}
 			}
 			if = {
+				limit = {
+					HLS = {
+						NOT = {
+							any_owned_state = {
+								has_state_flag = HLS_village_uhr
+								has_state_flag = HLS_sep_control
+							}
+						}
+					}
+				}
+				add_timed_idea = { idea = HLS_weakened_insurgency days = 90 }
+			}
+			if = {
 				limit = { NOT = { has_war_with = HLS } }
 				declare_war_on = {
 					target = HLS
@@ -202,6 +230,7 @@ HLS_launch_force_lkh = {
 				owner = LKH
 			}
 		}
+		HLS_update_crisis_ui = yes
 	}
 	LKH = {
 		if = {
@@ -229,6 +258,19 @@ HLS_launch_force_lkh = {
 						owner = LKH
 					}
 				}
+			}
+			if = {
+				limit = {
+					HLS = {
+						NOT = {
+							any_owned_state = {
+								has_state_flag = HLS_village_lkh
+								has_state_flag = HLS_sep_control
+							}
+						}
+					}
+				}
+				add_timed_idea = { idea = HLS_weakened_insurgency days = 90 }
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -271,6 +313,7 @@ HLS_launch_force_skp = {
 				owner = SKP
 			}
 		}
+		HLS_update_crisis_ui = yes
 	}
 	SKP = {
 		if = {
@@ -316,6 +359,19 @@ HLS_launch_force_skp = {
 				}
 			}
 			if = {
+				limit = {
+					HLS = {
+						NOT = {
+							any_owned_state = {
+								has_state_flag = HLS_village_skp
+								has_state_flag = HLS_sep_control
+							}
+						}
+					}
+				}
+				add_timed_idea = { idea = HLS_weakened_insurgency days = 90 }
+			}
+			if = {
 				limit = { NOT = { has_war_with = HLS } }
 				declare_war_on = {
 					target = HLS
@@ -355,6 +411,7 @@ HLS_launch_force_sra = {
 				owner = SRA
 			}
 		}
+		HLS_update_crisis_ui = yes
 	}
 	SRA = {
 		if = {
@@ -427,6 +484,19 @@ HLS_launch_force_sra = {
 						producer = STR
 					}
 				}
+			}
+			if = {
+				limit = {
+					HLS = {
+						NOT = {
+							any_owned_state = {
+								has_state_flag = HLS_village_sra
+								has_state_flag = HLS_sep_control
+							}
+						}
+					}
+				}
+				add_timed_idea = { idea = HLS_weakened_insurgency days = 90 }
 			}
 			if = {
 				limit = { NOT = { has_war_with = HLS } }
@@ -568,5 +638,400 @@ HLS_proclaim_all_communes = {
 				freedom_level = 0.5
 			}
 		}
+		MLD = { set_country_flag = { flag = HLS_sep_early_lock days = 60 value = 1 } }
+		UHR = { set_country_flag = { flag = HLS_sep_early_lock days = 60 value = 1 } }
+		LKH = { set_country_flag = { flag = HLS_sep_early_lock days = 60 value = 1 } }
+		SKP = { set_country_flag = { flag = HLS_sep_early_lock days = 60 value = 1 } }
+		SRA = { set_country_flag = { flag = HLS_sep_early_lock days = 60 value = 1 } }
+		HLS_update_crisis_ui = yes
+	}
+}
+
+# Recalculate all Holoskiv Crisis UI counters & progress bar frames (1..51)
+HLS_update_crisis_ui = {
+	HLS = {
+		set_variable = { HLS_resolved_count = 0 }
+		if = { limit = { has_country_flag = HLS_mld_resolved } add_to_variable = { HLS_resolved_count = 1 } }
+		if = { limit = { has_country_flag = HLS_uhr_resolved } add_to_variable = { HLS_resolved_count = 1 } }
+		if = { limit = { has_country_flag = HLS_lkh_resolved } add_to_variable = { HLS_resolved_count = 1 } }
+		if = { limit = { has_country_flag = HLS_skp_resolved } add_to_variable = { HLS_resolved_count = 1 } }
+		if = { limit = { has_country_flag = HLS_sra_resolved } add_to_variable = { HLS_resolved_count = 1 } }
+
+		# --- Count underground vs total HLS-owned village states ---
+		set_variable = { HLS_cells_mld = 0 }
+		set_variable = { HLS_cells_total_mld = 0 }
+		set_variable = { HLS_cells_uhr = 0 }
+		set_variable = { HLS_cells_total_uhr = 0 }
+		set_variable = { HLS_cells_lkh = 0 }
+		set_variable = { HLS_cells_total_lkh = 0 }
+		set_variable = { HLS_cells_skp = 0 }
+		set_variable = { HLS_cells_total_skp = 0 }
+		set_variable = { HLS_cells_sra = 0 }
+		set_variable = { HLS_cells_total_sra = 0 }
+
+		every_owned_state = {
+			if = {
+				limit = { has_state_flag = HLS_village_mld }
+				HLS = { add_to_variable = { HLS_cells_total_mld = 1 } }
+				if = { limit = { has_state_flag = HLS_sep_control } HLS = { add_to_variable = { HLS_cells_mld = 1 } } }
+			}
+			else_if = {
+				limit = { has_state_flag = HLS_village_uhr }
+				HLS = { add_to_variable = { HLS_cells_total_uhr = 1 } }
+				if = { limit = { has_state_flag = HLS_sep_control } HLS = { add_to_variable = { HLS_cells_uhr = 1 } } }
+			}
+			else_if = {
+				limit = { has_state_flag = HLS_village_lkh }
+				HLS = { add_to_variable = { HLS_cells_total_lkh = 1 } }
+				if = { limit = { has_state_flag = HLS_sep_control } HLS = { add_to_variable = { HLS_cells_lkh = 1 } } }
+			}
+			else_if = {
+				limit = { has_state_flag = HLS_village_skp }
+				HLS = { add_to_variable = { HLS_cells_total_skp = 1 } }
+				if = { limit = { has_state_flag = HLS_sep_control } HLS = { add_to_variable = { HLS_cells_skp = 1 } } }
+			}
+			else_if = {
+				limit = { has_state_flag = HLS_village_sra }
+				HLS = { add_to_variable = { HLS_cells_total_sra = 1 } }
+				if = { limit = { has_state_flag = HLS_sep_control } HLS = { add_to_variable = { HLS_cells_sra = 1 } } }
+			}
+		}
+
+		# --- Compute pacification bar frames (1..51) ---
+		if = {
+			limit = { check_variable = { HLS_cells_total_mld > 0 } }
+			set_temp_variable = { tmp_p = HLS_cells_total_mld }
+			subtract_from_temp_variable = { tmp_p = HLS_cells_mld }
+			divide_temp_variable = { tmp_p = HLS_cells_total_mld }
+			multiply_temp_variable = { tmp_p = 50 }
+			round_temp_variable = tmp_p
+			add_to_temp_variable = { tmp_p = 1 }
+			set_variable = { HLS_pacified_frame_mld = tmp_p }
+		}
+		else = { set_variable = { HLS_pacified_frame_mld = 51 } }
+		clamp_variable = { var = HLS_pacified_frame_mld min = 1 max = 51 }
+
+		if = {
+			limit = { check_variable = { HLS_cells_total_uhr > 0 } }
+			set_temp_variable = { tmp_p = HLS_cells_total_uhr }
+			subtract_from_temp_variable = { tmp_p = HLS_cells_uhr }
+			divide_temp_variable = { tmp_p = HLS_cells_total_uhr }
+			multiply_temp_variable = { tmp_p = 50 }
+			round_temp_variable = tmp_p
+			add_to_temp_variable = { tmp_p = 1 }
+			set_variable = { HLS_pacified_frame_uhr = tmp_p }
+		}
+		else = { set_variable = { HLS_pacified_frame_uhr = 51 } }
+		clamp_variable = { var = HLS_pacified_frame_uhr min = 1 max = 51 }
+
+		if = {
+			limit = { check_variable = { HLS_cells_total_lkh > 0 } }
+			set_temp_variable = { tmp_p = HLS_cells_total_lkh }
+			subtract_from_temp_variable = { tmp_p = HLS_cells_lkh }
+			divide_temp_variable = { tmp_p = HLS_cells_total_lkh }
+			multiply_temp_variable = { tmp_p = 50 }
+			round_temp_variable = tmp_p
+			add_to_temp_variable = { tmp_p = 1 }
+			set_variable = { HLS_pacified_frame_lkh = tmp_p }
+		}
+		else = { set_variable = { HLS_pacified_frame_lkh = 51 } }
+		clamp_variable = { var = HLS_pacified_frame_lkh min = 1 max = 51 }
+
+		if = {
+			limit = { check_variable = { HLS_cells_total_skp > 0 } }
+			set_temp_variable = { tmp_p = HLS_cells_total_skp }
+			subtract_from_temp_variable = { tmp_p = HLS_cells_skp }
+			divide_temp_variable = { tmp_p = HLS_cells_total_skp }
+			multiply_temp_variable = { tmp_p = 50 }
+			round_temp_variable = tmp_p
+			add_to_temp_variable = { tmp_p = 1 }
+			set_variable = { HLS_pacified_frame_skp = tmp_p }
+		}
+		else = { set_variable = { HLS_pacified_frame_skp = 51 } }
+		clamp_variable = { var = HLS_pacified_frame_skp min = 1 max = 51 }
+
+		if = {
+			limit = { check_variable = { HLS_cells_total_sra > 0 } }
+			set_temp_variable = { tmp_p = HLS_cells_total_sra }
+			subtract_from_temp_variable = { tmp_p = HLS_cells_sra }
+			divide_temp_variable = { tmp_p = HLS_cells_total_sra }
+			multiply_temp_variable = { tmp_p = 50 }
+			round_temp_variable = tmp_p
+			add_to_temp_variable = { tmp_p = 1 }
+			set_variable = { HLS_pacified_frame_sra = tmp_p }
+		}
+		else = { set_variable = { HLS_pacified_frame_sra = 51 } }
+		clamp_variable = { var = HLS_pacified_frame_sra min = 1 max = 51 }
+
+		# --- Compute trust bar frames (1..51) ---
+		set_temp_variable = { tmp_t = HLS_trust_mld }
+		divide_temp_variable = { tmp_t = 2 }
+		round_temp_variable = tmp_t
+		add_to_temp_variable = { tmp_t = 1 }
+		set_variable = { HLS_trust_frame_mld = tmp_t }
+		clamp_variable = { var = HLS_trust_frame_mld min = 1 max = 51 }
+
+		set_temp_variable = { tmp_t = HLS_trust_uhr }
+		divide_temp_variable = { tmp_t = 2 }
+		round_temp_variable = tmp_t
+		add_to_temp_variable = { tmp_t = 1 }
+		set_variable = { HLS_trust_frame_uhr = tmp_t }
+		clamp_variable = { var = HLS_trust_frame_uhr min = 1 max = 51 }
+
+		set_temp_variable = { tmp_t = HLS_trust_lkh }
+		divide_temp_variable = { tmp_t = 2 }
+		round_temp_variable = tmp_t
+		add_to_temp_variable = { tmp_t = 1 }
+		set_variable = { HLS_trust_frame_lkh = tmp_t }
+		clamp_variable = { var = HLS_trust_frame_lkh min = 1 max = 51 }
+
+		set_temp_variable = { tmp_t = HLS_trust_skp }
+		divide_temp_variable = { tmp_t = 2 }
+		round_temp_variable = tmp_t
+		add_to_temp_variable = { tmp_t = 1 }
+		set_variable = { HLS_trust_frame_skp = tmp_t }
+		clamp_variable = { var = HLS_trust_frame_skp min = 1 max = 51 }
+
+		set_temp_variable = { tmp_t = HLS_trust_sra }
+		divide_temp_variable = { tmp_t = 2 }
+		round_temp_variable = tmp_t
+		add_to_temp_variable = { tmp_t = 1 }
+		set_variable = { HLS_trust_frame_sra = tmp_t }
+		clamp_variable = { var = HLS_trust_frame_sra min = 1 max = 51 }
+
+		# --- Compute status icon frames (1=Wait, 2=Force, 3=Talks, 4=Done, 5=War) ---
+		if = { limit = { has_war_with = MLD } set_variable = { HLS_status_frame_mld = 5 } }
+		else_if = { limit = { has_country_flag = HLS_mld_resolved } set_variable = { HLS_status_frame_mld = 4 } }
+		else_if = { limit = { has_country_flag = HLS_mld_force_mode } set_variable = { HLS_status_frame_mld = 2 } }
+		else_if = { limit = { has_country_flag = HLS_mld_compromise_mode } set_variable = { HLS_status_frame_mld = 3 } }
+		else = { set_variable = { HLS_status_frame_mld = 1 } }
+
+		if = { limit = { has_war_with = UHR } set_variable = { HLS_status_frame_uhr = 5 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_resolved } set_variable = { HLS_status_frame_uhr = 4 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_force_mode } set_variable = { HLS_status_frame_uhr = 2 } }
+		else_if = { limit = { has_country_flag = HLS_uhr_compromise_mode } set_variable = { HLS_status_frame_uhr = 3 } }
+		else = { set_variable = { HLS_status_frame_uhr = 1 } }
+
+		if = { limit = { has_war_with = LKH } set_variable = { HLS_status_frame_lkh = 5 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_resolved } set_variable = { HLS_status_frame_lkh = 4 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_force_mode } set_variable = { HLS_status_frame_lkh = 2 } }
+		else_if = { limit = { has_country_flag = HLS_lkh_compromise_mode } set_variable = { HLS_status_frame_lkh = 3 } }
+		else = { set_variable = { HLS_status_frame_lkh = 1 } }
+
+		if = { limit = { has_war_with = SKP } set_variable = { HLS_status_frame_skp = 5 } }
+		else_if = { limit = { has_country_flag = HLS_skp_resolved } set_variable = { HLS_status_frame_skp = 4 } }
+		else_if = { limit = { has_country_flag = HLS_skp_force_mode } set_variable = { HLS_status_frame_skp = 2 } }
+		else_if = { limit = { has_country_flag = HLS_skp_compromise_mode } set_variable = { HLS_status_frame_skp = 3 } }
+		else = { set_variable = { HLS_status_frame_skp = 1 } }
+
+		if = { limit = { has_war_with = SRA } set_variable = { HLS_status_frame_sra = 5 } }
+		else_if = { limit = { has_country_flag = HLS_sra_resolved } set_variable = { HLS_status_frame_sra = 4 } }
+		else_if = { limit = { has_country_flag = HLS_sra_force_mode } set_variable = { HLS_status_frame_sra = 2 } }
+		else_if = { limit = { has_country_flag = HLS_sra_compromise_mode } set_variable = { HLS_status_frame_sra = 3 } }
+		else = { set_variable = { HLS_status_frame_sra = 1 } }
+
+		# --- Compute autonomy/puppet tier icon frames (1=Free, 2=Dom, 3=Col, 4=Pup, 5=Int) ---
+		if = { limit = { check_variable = { HLS_trust_mld > 89 } } set_variable = { HLS_tier_frame_mld = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 69 } } set_variable = { HLS_tier_frame_mld = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 49 } } set_variable = { HLS_tier_frame_mld = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_mld > 29 } } set_variable = { HLS_tier_frame_mld = 2 } }
+		else = { set_variable = { HLS_tier_frame_mld = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_uhr > 89 } } set_variable = { HLS_tier_frame_uhr = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 69 } } set_variable = { HLS_tier_frame_uhr = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 49 } } set_variable = { HLS_tier_frame_uhr = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_uhr > 29 } } set_variable = { HLS_tier_frame_uhr = 2 } }
+		else = { set_variable = { HLS_tier_frame_uhr = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_lkh > 89 } } set_variable = { HLS_tier_frame_lkh = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 69 } } set_variable = { HLS_tier_frame_lkh = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 49 } } set_variable = { HLS_tier_frame_lkh = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_lkh > 29 } } set_variable = { HLS_tier_frame_lkh = 2 } }
+		else = { set_variable = { HLS_tier_frame_lkh = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_skp > 89 } } set_variable = { HLS_tier_frame_skp = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 69 } } set_variable = { HLS_tier_frame_skp = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 49 } } set_variable = { HLS_tier_frame_skp = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_skp > 29 } } set_variable = { HLS_tier_frame_skp = 2 } }
+		else = { set_variable = { HLS_tier_frame_skp = 1 } }
+
+		if = { limit = { check_variable = { HLS_trust_sra > 89 } } set_variable = { HLS_tier_frame_sra = 5 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 69 } } set_variable = { HLS_tier_frame_sra = 4 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 49 } } set_variable = { HLS_tier_frame_sra = 3 } }
+		else_if = { limit = { check_variable = { HLS_trust_sra > 29 } } set_variable = { HLS_tier_frame_sra = 2 } }
+		else = { set_variable = { HLS_tier_frame_sra = 1 } }
+
+		# --- Mirror values onto commune tags for universal separatist UI ---
+		MLD = {
+			set_variable = { sep_trust_val = HLS.HLS_trust_mld }
+			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_mld }
+			set_variable = { sep_cells_sep = HLS.HLS_cells_mld }
+			set_variable = { sep_cells_total = HLS.HLS_cells_total_mld }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_mld }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_mld }
+		}
+		UHR = {
+			set_variable = { sep_trust_val = HLS.HLS_trust_uhr }
+			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_uhr }
+			set_variable = { sep_cells_sep = HLS.HLS_cells_uhr }
+			set_variable = { sep_cells_total = HLS.HLS_cells_total_uhr }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_uhr }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_uhr }
+		}
+		LKH = {
+			set_variable = { sep_trust_val = HLS.HLS_trust_lkh }
+			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_lkh }
+			set_variable = { sep_cells_sep = HLS.HLS_cells_lkh }
+			set_variable = { sep_cells_total = HLS.HLS_cells_total_lkh }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_lkh }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_lkh }
+		}
+		SKP = {
+			set_variable = { sep_trust_val = HLS.HLS_trust_skp }
+			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_skp }
+			set_variable = { sep_cells_sep = HLS.HLS_cells_skp }
+			set_variable = { sep_cells_total = HLS.HLS_cells_total_skp }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_skp }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_skp }
+		}
+		SRA = {
+			set_variable = { sep_trust_val = HLS.HLS_trust_sra }
+			set_variable = { sep_trust_frame = HLS.HLS_trust_frame_sra }
+			set_variable = { sep_cells_sep = HLS.HLS_cells_sra }
+			set_variable = { sep_cells_total = HLS.HLS_cells_total_sra }
+			set_variable = { sep_status_frame = HLS.HLS_status_frame_sra }
+			set_variable = { sep_tier_frame = HLS.HLS_tier_frame_sra }
+		}
+	}
+}
+
+# Helper to start Force Mode for a village (used by both GUI buttons and AI decisions)
+HLS_start_force_mld = {
+	HLS = {
+		add_command_power = 5
+		set_country_flag = HLS_mld_started
+		set_country_flag = HLS_mld_force_mode
+		activate_mission = HLS_force_timer_mld
+		if = {
+			limit = { NOT = { has_country_flag = HLS_counter_raid_started } }
+			set_country_flag = HLS_counter_raid_started
+			country_event = { id = hls_crisis.1 days = 45 }
+		}
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_compromise_mld = {
+	HLS = {
+		set_country_flag = HLS_mld_started
+		set_country_flag = HLS_mld_compromise_mode
+		if = { limit = { NOT = { has_variable = HLS_trust_mld } } set_variable = { HLS_trust_mld = 40 } }
+		activate_mission = HLS_neg_timer_mld
+		country_event = { id = hls_crisis.11 days = 40 }
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_force_uhr = {
+	HLS = {
+		add_command_power = 5
+		set_country_flag = HLS_uhr_started
+		set_country_flag = HLS_uhr_force_mode
+		activate_mission = HLS_force_timer_uhr
+		if = {
+			limit = { NOT = { has_country_flag = HLS_counter_raid_started } }
+			set_country_flag = HLS_counter_raid_started
+			country_event = { id = hls_crisis.1 days = 45 }
+		}
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_compromise_uhr = {
+	HLS = {
+		set_country_flag = HLS_uhr_started
+		set_country_flag = HLS_uhr_compromise_mode
+		if = { limit = { NOT = { has_variable = HLS_trust_uhr } } set_variable = { HLS_trust_uhr = 40 } }
+		activate_mission = HLS_neg_timer_uhr
+		country_event = { id = hls_crisis.12 days = 40 }
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_force_lkh = {
+	HLS = {
+		add_command_power = 5
+		set_country_flag = HLS_lkh_started
+		set_country_flag = HLS_lkh_force_mode
+		activate_mission = HLS_force_timer_lkh
+		if = {
+			limit = { NOT = { has_country_flag = HLS_counter_raid_started } }
+			set_country_flag = HLS_counter_raid_started
+			country_event = { id = hls_crisis.1 days = 45 }
+		}
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_compromise_lkh = {
+	HLS = {
+		set_country_flag = HLS_lkh_started
+		set_country_flag = HLS_lkh_compromise_mode
+		if = { limit = { NOT = { has_variable = HLS_trust_lkh } } set_variable = { HLS_trust_lkh = 40 } }
+		activate_mission = HLS_neg_timer_lkh
+		country_event = { id = hls_crisis.13 days = 40 }
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_force_skp = {
+	HLS = {
+		add_command_power = 5
+		set_country_flag = HLS_skp_started
+		set_country_flag = HLS_skp_force_mode
+		activate_mission = HLS_force_timer_skp
+		if = {
+			limit = { NOT = { has_country_flag = HLS_counter_raid_started } }
+			set_country_flag = HLS_counter_raid_started
+			country_event = { id = hls_crisis.1 days = 45 }
+		}
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_compromise_skp = {
+	HLS = {
+		set_country_flag = HLS_skp_started
+		set_country_flag = HLS_skp_compromise_mode
+		if = { limit = { NOT = { has_variable = HLS_trust_skp } } set_variable = { HLS_trust_skp = 40 } }
+		activate_mission = HLS_neg_timer_skp
+		country_event = { id = hls_crisis.14 days = 40 }
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_force_sra = {
+	HLS = {
+		add_command_power = 5
+		set_country_flag = HLS_sra_started
+		set_country_flag = HLS_sra_force_mode
+		activate_mission = HLS_force_timer_sra
+		if = {
+			limit = { NOT = { has_country_flag = HLS_counter_raid_started } }
+			set_country_flag = HLS_counter_raid_started
+			country_event = { id = hls_crisis.1 days = 45 }
+		}
+		HLS_update_crisis_ui = yes
+	}
+}
+
+HLS_start_compromise_sra = {
+	HLS = {
+		set_country_flag = HLS_sra_started
+		set_country_flag = HLS_sra_compromise_mode
+		if = { limit = { NOT = { has_variable = HLS_trust_sra } } set_variable = { HLS_trust_sra = 40 } }
+		activate_mission = HLS_neg_timer_sra
+		country_event = { id = hls_crisis.15 days = 40 }
+		HLS_update_crisis_ui = yes
 	}
 }

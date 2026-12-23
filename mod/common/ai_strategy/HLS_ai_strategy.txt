@@ -42,3 +42,46 @@ HLS_loyal_subjects_help_in_war = {
 		value = 200
 	}
 }
+
+HLS_communes_stay_neutral_in_civil_war = {
+	enable = {
+		has_country_flag = hls_commune_subject
+		is_subject_of = HLS
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = dont_join_wars_with id = HLS target_country = MLD value = 5000 }
+	ai_strategy = { type = dont_join_wars_with id = HLS target_country = UHR value = 5000 }
+	ai_strategy = { type = dont_join_wars_with id = HLS target_country = LKH value = 5000 }
+	ai_strategy = { type = dont_join_wars_with id = HLS target_country = SKP value = 5000 }
+	ai_strategy = { type = dont_join_wars_with id = HLS target_country = SRA value = 5000 }
+}
+
+HLS_crisis_spend_pp_on_decisions = {
+	allowed = {
+		original_tag = HLS
+	}
+	enable = {
+		has_country_flag = HLS_chose_loyalist
+		OR = {
+			NOT = { has_country_flag = HLS_mld_resolved }
+			NOT = { has_country_flag = HLS_uhr_resolved }
+			NOT = { has_country_flag = HLS_lkh_resolved }
+			NOT = { has_country_flag = HLS_skp_resolved }
+			NOT = { has_country_flag = HLS_sra_resolved }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_priority
+		id = decision
+		value = 500
+	}
+
+	ai_strategy = {
+		type = pp_spend_priority
+		id = idea
+		value = -200
+	}
+}

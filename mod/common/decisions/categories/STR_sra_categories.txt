@@ -46,6 +46,7 @@ SRA_reunification_category = {
 	allowed = {
 		OR = {
 			original_tag = SRA
+			original_tag = SRB
 			original_tag = SAO
 		}
 	}
