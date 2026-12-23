@@ -63,45 +63,74 @@ STR_spawn_sra_unit_west = {
 	}
 }
 
+STR_ensure_srb_template = {
+	SRB = {
+		if = {
+			limit = { NOT = { has_country_flag = SRB_template_created } }
+			set_country_flag = SRB_template_created
+			division_template = {
+				name = "Strupkiv Bodnariv Militia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+	}
+}
+
 STR_spawn_sra_unit_east = {
 	if = {
 		limit = { check_variable = { var = STR.sra_east_exp value = 5 compare = greater_than_or_equals } }
 		create_unit = {
-			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-			owner = SRA
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Bodnariv Militia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+			owner = SRB
 		}
 	}
 	else_if = {
 		limit = { check_variable = { var = STR.sra_east_exp value = 4 compare = equals } }
 		create_unit = {
-			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
-			owner = SRA
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Bodnariv Militia\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+			owner = SRB
 		}
 	}
 	else_if = {
 		limit = { check_variable = { var = STR.sra_east_exp value = 3 compare = equals } }
 		create_unit = {
-			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
-			owner = SRA
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Bodnariv Militia\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = SRB
 		}
 	}
 	else_if = {
 		limit = { check_variable = { var = STR.sra_east_exp value = 2 compare = equals } }
 		create_unit = {
-			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = SRA
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Bodnariv Militia\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = SRB
 		}
 	}
 	else = {
 		create_unit = {
-			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Reunification Army Militia\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
-			owner = SRA
+			division = "name = \"SRA East Militia\" division_template = \"Strupkiv Bodnariv Militia\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+			owner = SRB
 		}
 	}
 }
 
 STR_spawn_sra_west_uprising = {
 	hidden_effect = {
+		if = {
+			limit = { SRA = { is_subject_of = HLS } }
+			HLS = {
+				end_puppet = SRA
+				set_country_flag = HLS_sra_resolved
+				set_country_flag = HLS_uprising_sra_done
+			}
+			SRA = {
+				clr_country_flag = hls_commune_subject
+				drop_cosmetic_tag = yes
+			}
+		}
 		if = { limit = { 579 = { is_owned_by = HLS } } 579 = { add_core_of = SRA transfer_state_to = SRA } }
 		if = { limit = { 422 = { is_owned_by = HLS } } 422 = { add_core_of = SRA transfer_state_to = SRA } }
 		STR_ensure_sra_template = yes
@@ -148,9 +177,10 @@ STR_spawn_sra_west_uprising = {
 
 STR_spawn_sra_east_uprising = {
 	hidden_effect = {
-		if = { limit = { 580 = { is_owned_by = BDN } } 580 = { add_core_of = SRA transfer_state_to = SRA } }
-		if = { limit = { 462 = { is_owned_by = BDN } } 462 = { add_core_of = SRA transfer_state_to = SRA } }
-		STR_ensure_sra_template = yes
+		if = { limit = { 580 = { is_owned_by = BDN } } 580 = { add_core_of = SRB transfer_state_to = SRB } }
+		if = { limit = { 462 = { is_owned_by = BDN } } 462 = { add_core_of = SRB transfer_state_to = SRB } }
+		SRB = { roshen_init_economy = yes }
+		STR_ensure_srb_template = yes
 		set_temp_variable = { spawn_count = STR.sra_east_divisions }
 		while_loop_effect = {
 			limit = {
@@ -159,8 +189,8 @@ STR_spawn_sra_east_uprising = {
 			subtract_from_temp_variable = { spawn_count = 1 }
 			if = {
 				limit = {
-					580 = { is_owned_by = SRA }
-					462 = { is_owned_by = SRA }
+					580 = { is_owned_by = SRB }
+					462 = { is_owned_by = SRB }
 				}
 				random_list = {
 					50 = { 580 = { STR_spawn_sra_unit_east = yes } }
@@ -168,15 +198,15 @@ STR_spawn_sra_east_uprising = {
 				}
 			}
 			else_if = {
-				limit = { 580 = { is_owned_by = SRA } }
+				limit = { 580 = { is_owned_by = SRB } }
 				580 = { STR_spawn_sra_unit_east = yes }
 			}
 			else_if = {
-				limit = { 462 = { is_owned_by = SRA } }
+				limit = { 462 = { is_owned_by = SRB } }
 				462 = { STR_spawn_sra_unit_east = yes }
 			}
 		}
-		SRA = {
+		SRB = {
 			if = {
 				limit = {
 					exists = yes
@@ -188,6 +218,73 @@ STR_spawn_sra_east_uprising = {
 					type = annex_everything
 				}
 			}
+		}
+	}
+}
+
+STR_spawn_sra_civil_war = {
+	hidden_effect = {
+		if = {
+			limit = {
+				SRA = {
+					owns_state = 579
+					owns_state = 422
+				}
+			}
+			579 = {
+				add_core_of = SAO
+				transfer_state_to = SAO
+			}
+			SAO = {
+				roshen_init_economy = yes
+				if = {
+					limit = { NOT = { has_country_flag = SAO_template_created } }
+					set_country_flag = SAO_template_created
+					division_template = {
+						name = "Strupkiv Rebel Vanguard"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 1 y = 0 }
+						}
+					}
+				}
+				579 = {
+					create_unit = {
+						division = "name = \"1st Strupkiv Vanguard\" division_template = \"Strupkiv Rebel Vanguard\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = SAO
+					}
+					create_unit = {
+						division = "name = \"2nd Strupkiv Vanguard\" division_template = \"Strupkiv Rebel Vanguard\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = SAO
+					}
+					create_unit = {
+						division = "name = \"3rd Strupkiv Vanguard\" division_template = \"Strupkiv Rebel Vanguard\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = SAO
+					}
+					create_unit = {
+						division = "name = \"4th Strupkiv Vanguard\" division_template = \"Strupkiv Rebel Vanguard\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = SAO
+					}
+				}
+				declare_war_on = {
+					target = SRA
+					type = annex_everything
+				}
+			}
+			HLS = { country_event = { id = str_sra.14 days = 1 } }
+			STR = { country_event = { id = str_sra.15 days = 1 } }
+		}
+		else_if = {
+			limit = { SRA = { exists = yes } }
+			SRA = {
+				start_civil_war = {
+					ideology = fascism
+					size = 0.5
+				}
+			}
+			HLS = { country_event = { id = str_sra.14 days = 1 } }
+			STR = { country_event = { id = str_sra.15 days = 1 } }
 		}
 	}
 }

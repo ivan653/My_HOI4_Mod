@@ -14,23 +14,44 @@ country_event = {
 		ai_chance = {
 			base = 20
 			modifier = {
+				factor = 0
+				SRA = { is_ai = no }
+			}
+			modifier = {
 				factor = 2
 				has_war = yes
 			}
 		}
+		set_country_flag = HLS_sra_resolved
+		set_country_flag = HLS_uprising_sra_done
 		if = {
-			limit = { owns_state = 579 }
+			limit = {
+				OR = {
+					owns_state = 579
+					SRA = { is_subject_of = HLS }
+				}
+			}
 			579 = {
 				add_core_of = STR
 				transfer_state_to = STR
 			}
 		}
 		if = {
-			limit = { owns_state = 422 }
+			limit = {
+				OR = {
+					owns_state = 422
+					SRA = { is_subject_of = HLS owns_state = 422 }
+				}
+			}
 			422 = {
 				add_core_of = STR
 				transfer_state_to = STR
 			}
+		}
+		if = {
+			limit = { SRA = { is_subject_of = HLS } }
+			SRA = { clr_country_flag = hls_commune_subject drop_cosmetic_tag = yes }
+			end_puppet = SRA
 		}
 		STR = {
 			set_country_flag = STR_sra_west_resolved
@@ -264,5 +285,191 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+# 11. Strupkiv Lobbies Peace Settlement in HLS-SRA War
+country_event = {
+	id = str_sra.11
+	title = str_sra.11.t
+	desc = str_sra.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	# Option A: Accept Strupkiv mediation (SRA becomes Dominion of HLS)
+	option = {
+		name = str_sra.11.a
+		ai_chance = {
+			base = 65
+			modifier = {
+				factor = 2
+				has_completed_focus = HLS_curb_the_oligarchs
+			}
+		}
+		set_country_flag = HLS_sra_resolved
+		set_country_flag = HLS_uprising_sra_done
+		if = {
+			limit = { SRA = { has_war_with = HLS } }
+			white_peace = SRA
+		}
+		every_owned_state = {
+			limit = { OR = { has_state_flag = HLS_village_sra is_core_of = SRA } }
+			add_core_of = SRA
+			transfer_state_to = SRA
+		}
+		set_autonomy = { target = SRA autonomy_state = autonomy_dominion }
+		SRA = {
+			set_cosmetic_tag = HLS_subject_color
+			clr_country_flag = hls_commune_subject
+		}
+		STR = { country_event = { id = str_sra.12 } }
+	}
+
+	# Option B: Reject Strupkiv mediation
+	option = {
+		name = str_sra.11.b
+		ai_chance = {
+			base = 35
+		}
+		add_war_support = 0.05
+		STR = {
+			add_opinion_modifier = { target = HLS modifier = small_decrease }
+			country_event = { id = str_sra.13 }
+		}
+	}
+}
+
+country_event = {
+	id = str_sra.12
+	title = str_sra.12.t
+	desc = str_sra.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.12.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = str_sra.13
+	title = str_sra.13.t
+	desc = str_sra.13.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.13.a
+		add_war_support = 0.05
+	}
+}
+
+# 14. Civil War in Holoskiv Strupkiv -> HLS chooses whether to intervene
+country_event = {
+	id = str_sra.14
+	title = str_sra.14.t
+	desc = str_sra.14.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.14.a
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.3
+				has_war = yes
+			}
+		}
+		if = {
+			limit = { SAO = { has_war_with = SRA } }
+			add_to_war = {
+				targeted_alliance = SRA
+				enemy = SAO
+				hostility_reason = asked_to_join
+			}
+		}
+	}
+
+	option = {
+		name = str_sra.14.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = -25
+	}
+}
+
+# 15. Civil War in Holoskiv Strupkiv -> STR chooses whether to intervene
+country_event = {
+	id = str_sra.15
+	title = str_sra.15.t
+	desc = str_sra.15.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.15.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 0.4
+				has_war = yes
+			}
+		}
+		if = {
+			limit = { SAO = { has_war_with = SRA } }
+			SAO = { give_military_access = STR }
+			add_to_war = {
+				targeted_alliance = SAO
+				enemy = SRA
+				hostility_reason = asked_to_join
+			}
+		}
+	}
+
+	option = {
+		name = str_sra.15.b
+		ai_chance = {
+			base = 30
+		}
+		if = {
+			limit = { SAO = { exists = yes } }
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 200
+				target = SAO
+			}
+		}
+	}
+}
+
+# 16. Independent SRA/SAO petitions to join Strupkiv
+country_event = {
+	id = str_sra.16
+	title = str_sra.16.t
+	desc = str_sra.16.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = str_sra.16.a
+		ai_chance = { factor = 95 }
+		FROM = {
+			every_owned_state = {
+				add_core_of = STR
+			}
+		}
+		annex_country = {
+			target = FROM
+			transfer_troops = yes
+		}
+	}
+
+	option = {
+		name = str_sra.16.b
+		ai_chance = { factor = 5 }
+		add_political_power = 25
 	}
 }

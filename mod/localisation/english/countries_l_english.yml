@@ -295,59 +295,121 @@
  SRA_communism:0 "Strupkiv Reunification Army"
  SRA_communism_DEF:0 "the Strupkiv Reunification Army"
  SRA_fascism:0 "Strupkiv Reunification Army"
- SRA_fascism_DEF:0 "the Strupkiv Reunification Army"
- FT1:0 "Krasna Tribe"
- FT1_DEF:0 "the Krasna Tribe"
- FT1_ADJ:0 "Krasna Tribe"
- FT1_democratic:0 "Krasna Tribe"
- FT1_democratic_DEF:0 "the Krasna Tribe"
- FT1_neutrality:0 "Krasna Tribe"
- FT1_neutrality_DEF:0 "the Krasna Tribe"
- FT1_communism:0 "Krasna Tribe"
- FT1_communism_DEF:0 "the Krasna Tribe"
- FT1_fascism:0 "Krasna Tribe"
- FT1_fascism_DEF:0 "the Krasna Tribe"
- FT2:0 "Nadvirna Foresters"
- FT2_DEF:0 "the Nadvirna Foresters"
- FT2_ADJ:0 "Nadvirna Foresters"
- FT2_democratic:0 "Nadvirna Foresters"
- FT2_democratic_DEF:0 "the Nadvirna Foresters"
- FT2_neutrality:0 "Nadvirna Foresters"
- FT2_neutrality_DEF:0 "the Nadvirna Foresters"
- FT2_communism:0 "Nadvirna Foresters"
- FT2_communism_DEF:0 "the Nadvirna Foresters"
- FT2_fascism:0 "Nadvirna Foresters"
- FT2_fascism_DEF:0 "the Nadvirna Foresters"
- FT3:0 "Chornohora Clan"
- FT3_DEF:0 "the Chornohora Clan"
- FT3_ADJ:0 "Chornohora Clan"
- FT3_democratic:0 "Chornohora Clan"
- FT3_democratic_DEF:0 "the Chornohora Clan"
- FT3_neutrality:0 "Chornohora Clan"
- FT3_neutrality_DEF:0 "the Chornohora Clan"
- FT3_communism:0 "Chornohora Clan"
- FT3_communism_DEF:0 "the Chornohora Clan"
- FT3_fascism:0 "Chornohora Clan"
- FT3_fascism_DEF:0 "the Chornohora Clan"
- FT4:0 "Bystrytsia Tribe"
- FT4_DEF:0 "the Bystrytsia Tribe"
- FT4_ADJ:0 "Bystrytsia Tribe"
- FT4_democratic:0 "Bystrytsia Tribe"
- FT4_democratic_DEF:0 "the Bystrytsia Tribe"
- FT4_neutrality:0 "Bystrytsia Tribe"
- FT4_neutrality_DEF:0 "the Bystrytsia Tribe"
- FT4_communism:0 "Bystrytsia Tribe"
- FT4_communism_DEF:0 "the Bystrytsia Tribe"
- FT4_fascism:0 "Bystrytsia Tribe"
- FT4_fascism_DEF:0 "the Bystrytsia Tribe"
- FT5:0 "Hutsul Woodlanders"
- FT5_DEF:0 "the Hutsul Woodlanders"
- FT5_ADJ:0 "Hutsul Woodlanders"
- FT5_democratic:0 "Hutsul Woodlanders"
- FT5_democratic_DEF:0 "the Hutsul Woodlanders"
- FT5_neutrality:0 "Hutsul Woodlanders"
- FT5_neutrality_DEF:0 "the Hutsul Woodlanders"
- FT5_communism:0 "Hutsul Woodlanders"
- FT5_communism_DEF:0 "the Hutsul Woodlanders"
- FT5_fascism:0 "Hutsul Woodlanders"
- FT5_fascism_DEF:0 "the Hutsul Woodlanders"
+ SRA_fascism_DEF:0 "the Strupkiv Reunification Army"
+
+ FT1:0 "Krasna Tribe"
+
+ FT1_DEF:0 "the Krasna Tribe"
+
+ FT1_ADJ:0 "Krasna Tribe"
+
+ FT1_democratic:0 "Krasna Tribe"
+
+ FT1_democratic_DEF:0 "the Krasna Tribe"
+
+ FT1_neutrality:0 "Krasna Tribe"
+
+ FT1_neutrality_DEF:0 "the Krasna Tribe"
+
+ FT1_communism:0 "Krasna Tribe"
+
+ FT1_communism_DEF:0 "the Krasna Tribe"
+
+ FT1_fascism:0 "Krasna Tribe"
+
+ FT1_fascism_DEF:0 "the Krasna Tribe"
+
+ FT2:0 "Nadvirna Foresters"
+
+ FT2_DEF:0 "the Nadvirna Foresters"
+
+ FT2_ADJ:0 "Nadvirna Foresters"
+
+ FT2_democratic:0 "Nadvirna Foresters"
+
+ FT2_democratic_DEF:0 "the Nadvirna Foresters"
+
+ FT2_neutrality:0 "Nadvirna Foresters"
+
+ FT2_neutrality_DEF:0 "the Nadvirna Foresters"
+
+ FT2_communism:0 "Nadvirna Foresters"
+
+ FT2_communism_DEF:0 "the Nadvirna Foresters"
+
+ FT2_fascism:0 "Nadvirna Foresters"
+
+ FT2_fascism_DEF:0 "the Nadvirna Foresters"
+
+ FT3:0 "Chornohora Clan"
+
+ FT3_DEF:0 "the Chornohora Clan"
+
+ FT3_ADJ:0 "Chornohora Clan"
+
+ FT3_democratic:0 "Chornohora Clan"
+
+ FT3_democratic_DEF:0 "the Chornohora Clan"
+
+ FT3_neutrality:0 "Chornohora Clan"
+
+ FT3_neutrality_DEF:0 "the Chornohora Clan"
+
+ FT3_communism:0 "Chornohora Clan"
+
+ FT3_communism_DEF:0 "the Chornohora Clan"
+
+ FT3_fascism:0 "Chornohora Clan"
+
+ FT3_fascism_DEF:0 "the Chornohora Clan"
+
+ FT4:0 "Bystrytsia Tribe"
+
+ FT4_DEF:0 "the Bystrytsia Tribe"
+
+ FT4_ADJ:0 "Bystrytsia Tribe"
+
+ FT4_democratic:0 "Bystrytsia Tribe"
+
+ FT4_democratic_DEF:0 "the Bystrytsia Tribe"
+
+ FT4_neutrality:0 "Bystrytsia Tribe"
+
+ FT4_neutrality_DEF:0 "the Bystrytsia Tribe"
+
+ FT4_communism:0 "Bystrytsia Tribe"
+
+ FT4_communism_DEF:0 "the Bystrytsia Tribe"
+
+ FT4_fascism:0 "Bystrytsia Tribe"
+
+ FT4_fascism_DEF:0 "the Bystrytsia Tribe"
+
+ FT5:0 "Hutsul Woodlanders"
+
+ FT5_DEF:0 "the Hutsul Woodlanders"
+
+ FT5_ADJ:0 "Hutsul Woodlanders"
+
+ FT5_democratic:0 "Hutsul Woodlanders"
+
+ FT5_democratic_DEF:0 "the Hutsul Woodlanders"
+
+ FT5_neutrality:0 "Hutsul Woodlanders"
+
+ FT5_neutrality_DEF:0 "the Hutsul Woodlanders"
+
+ FT5_communism:0 "Hutsul Woodlanders"
+
+ FT5_communism_DEF:0 "the Hutsul Woodlanders"
+
+ FT5_fascism:0 "Hutsul Woodlanders"
+
+ FT5_fascism_DEF:0 "the Hutsul Woodlanders"
+
+ SRB:0 "Strupkiv Bodnariv Army"
+ SRB_DEF:0 "the Strupkiv Bodnariv Army"
+ SRB_ADJ:0 "Strupkiv-Bodnariv"
+ SAO:0 "Strupkiv Autonomous Oblast"
+ SAO_DEF:0 "the Strupkiv Autonomous Oblast"
+ SAO_ADJ:0 "Strupkiv Autonomous"

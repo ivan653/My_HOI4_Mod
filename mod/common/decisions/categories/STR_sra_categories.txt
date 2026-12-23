@@ -25,3 +25,34 @@ STR_sra_east_category = {
 		NOT = { has_country_flag = STR_sra_east_resolved }
 	}
 }
+
+STR_diplomacy_sra_category = {
+	icon = generic_political_actions
+	priority = 90
+
+	allowed = {
+		original_tag = STR
+	}
+
+	visible = {
+		has_country_flag = STR_diplomacy_path
+	}
+}
+
+SRA_reunification_category = {
+	icon = generic_form_nation
+	priority = 95
+
+	allowed = {
+		OR = {
+			original_tag = SRA
+			original_tag = SAO
+		}
+	}
+
+	visible = {
+		is_subject = no
+		has_war = no
+		country_exists = STR
+	}
+}
