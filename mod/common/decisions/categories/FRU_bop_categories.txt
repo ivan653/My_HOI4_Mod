@@ -36,3 +36,38 @@ FRU_resources_category = {
 		has_completed_focus = FRU_forest_resource_prospecting
 	}
 }
+
+FRU_communist_transition_category = {
+	icon = GFX_decision_category_generic_communism
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_communist_woodcutters_commune
+		NOT = { has_government = communism }
+	}
+}
+
+FRU_vassal_integration_category = {
+	icon = GFX_decision_category_eng_imperial_federation
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_federal_tax_and_law
+		any_other_country = {
+			is_subject_of = ROOT
+			OR = {
+				tag = FT1
+				tag = FT2
+				tag = FT3
+				tag = FT4
+				tag = FT5
+			}
+		}
+	}
+}

@@ -14,6 +14,7 @@ add_ideas = {
 	FRU_forest_warlords
 	FRU_fractured_union
 	FRU_children_of_the_forest
+	FRU_vast_forest_territory
 	service_by_requirement
 }
 
@@ -26,6 +27,8 @@ recruit_character = FRU_danylo_kruk
 recruit_character = FRU_mykola_hutsul
 recruit_character = FRU_oksana_chornolis
 recruit_character = FRU_dr_disrespect
+recruit_character = FRU_korshiv_commissar
+recruit_character = FRU_korshiv_organizer
 
 set_politics = {
 	ruling_party = neutrality

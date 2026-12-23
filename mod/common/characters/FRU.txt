@@ -145,4 +145,44 @@ characters = {
 			logistics_skill = 3
 		}
 	}
+
+	FRU_korshiv_commissar = {
+		name = FRU_korshiv_commissar
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_communist_revolutionary
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FRU_korshiv_commissar
+			allowed = { original_tag = FRU }
+			available = {
+				has_completed_focus = FRU_communist_woodcutters_commune
+			}
+			traits = { communist_revolutionary }
+			cost = 75
+			ai_will_do = { factor = 5 }
+		}
+	}
+
+	FRU_korshiv_organizer = {
+		name = FRU_korshiv_organizer
+		portraits = {
+			civilian = {
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FRU_korshiv_organizer
+			allowed = { original_tag = FRU }
+			available = {
+				has_completed_focus = FRU_communist_woodcutters_commune
+			}
+			traits = { communist_revolutionary captain_of_industry }
+			cost = 100
+			ai_will_do = { factor = 5 }
+		}
+	}
 }

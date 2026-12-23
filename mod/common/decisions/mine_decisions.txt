@@ -7,6 +7,7 @@ mine_574_category = {
 			num_of_civilian_factories_available > 0
 			574 = {
 				NOT = { has_state_flag = mine_574_collapsed }
+				NOT = { has_state_flag = mine_574_concession_active }
 			}
 		}
 		visible = {

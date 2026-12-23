@@ -26,9 +26,9 @@ FRU_tribal_bop = {
 		min = -0.95
 		max = -0.70
 		modifier = {
-			power_balance_weekly = -0.04
+			power_balance_weekly = -0.02
 			stability_factor = -0.15
-			political_power_factor = -0.25
+			political_power_factor = -0.20
 			army_org_factor = -0.10
 			industrial_capacity_factory = -0.10
 			consumer_goods_factor = 0.05
@@ -48,9 +48,9 @@ FRU_tribal_bop = {
 		min = -0.70
 		max = -0.40
 		modifier = {
-			power_balance_weekly = -0.03
+			power_balance_weekly = -0.015
 			stability_factor = -0.10
-			political_power_factor = -0.15
+			political_power_factor = -0.10
 			army_org_factor = -0.05
 			consumer_goods_factor = 0.03
 		}
@@ -62,9 +62,9 @@ FRU_tribal_bop = {
 		min = -0.40
 		max = -0.15
 		modifier = {
-			power_balance_weekly = -0.025
+			power_balance_weekly = -0.01
 			stability_factor = -0.05
-			political_power_factor = -0.08
+			political_power_factor = -0.05
 		}
 	}
 
@@ -74,7 +74,7 @@ FRU_tribal_bop = {
 		min = -0.15
 		max = 0.15
 		modifier = {
-			power_balance_weekly = -0.02
+			power_balance_weekly = -0.01
 		}
 	}
 
@@ -84,7 +84,7 @@ FRU_tribal_bop = {
 		min = 0.15
 		max = 0.40
 		modifier = {
-			power_balance_weekly = -0.02
+			power_balance_weekly = -0.01
 			stability_factor = 0.03
 			political_power_gain = 0.05
 		}
@@ -96,7 +96,7 @@ FRU_tribal_bop = {
 		min = 0.40
 		max = 0.70
 		modifier = {
-			power_balance_weekly = -0.025
+			power_balance_weekly = -0.01
 			stability_factor = 0.05
 			political_power_gain = 0.10
 			army_org_factor = 0.05
@@ -109,7 +109,7 @@ FRU_tribal_bop = {
 		min = 0.70
 		max = 0.95
 		modifier = {
-			power_balance_weekly = -0.03
+			power_balance_weekly = -0.01
 			stability_factor = 0.08
 			political_power_gain = 0.12
 			army_org_factor = 0.08
@@ -123,7 +123,7 @@ FRU_tribal_bop = {
 		min = 0.95
 		max = 1.0
 		modifier = {
-			power_balance_weekly = -0.02
+			power_balance_weekly = -0.005
 			stability_factor = 0.10
 			political_power_gain = 0.15
 			army_org_factor = 0.10

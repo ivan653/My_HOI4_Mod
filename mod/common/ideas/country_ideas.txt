@@ -346,6 +346,119 @@ ideas = {
 			}
 		}
 
+		FRU_vast_forest_territory = {
+			picture = generic_agrarian_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.03
+				political_power_factor = 0.02
+				research_speed_factor = -0.02
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		FRU_wise_resources_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.10
+				min_export = 0.10
+			}
+		}
+
+		FRU_factory_drive_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				consumer_goods_factor = -0.10
+			}
+		}
+
+		FRU_timber_coop_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		FRU_freight_yards_idea = {
+			picture = generic_build_infrastructure
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		FRU_prykarpattian_industry_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
+		}
+
 		FRU_general_foresters_gathering_idea = {
 			picture = generic_pp_unity_bonus
 
@@ -417,12 +530,12 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
-				stability_factor = 0.05
-				production_speed_buildings_factor = 0.10
-				industrial_capacity_factory = 0.10
-				army_org_factor = 0.05
-				conscription_factor = 0.10
+				political_power_factor = 0.20
+				stability_factor = 0.10
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.15
+				army_org_factor = 0.10
+				conscription_factor = 0.15
 			}
 		}
 
@@ -459,10 +572,12 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.10
+				political_power_factor = 0.15
 				stability_factor = 0.10
 				army_core_defence_factor = 0.10
 				attrition = -0.10
+				industrial_capacity_factory = 0.05
+				research_speed_factor = 0.05
 			}
 		}
 
@@ -483,8 +598,9 @@ ideas = {
 				army_defence_factor = 0.10
 				army_attack_factor = 0.05
 				training_time_factor = -0.10
-				stability_factor = -0.05
-				consumer_goods_factor = 0.03
+				stability_factor = -0.10
+				consumer_goods_factor = 0.05
+				research_speed_factor = -0.05
 			}
 		}
 
@@ -510,6 +626,62 @@ ideas = {
 			}
 		}
 
+		FRU_civil_state_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.10
+			}
+		}
+
+		FRU_modern_industry_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.10
+			}
+		}
+
+		FRU_state_academies_idea = {
+			picture = generic_research_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.10
+			}
+		}
+
 		FRU_legacy_of_peaceful_union = {
 			picture = generic_democratic_drift_bonus
 
@@ -524,9 +696,11 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				stability_factor = 0.10
-				consumer_goods_factor = -0.05
-				production_speed_buildings_factor = 0.10
+				stability_factor = 0.15
+				consumer_goods_factor = -0.08
+				production_speed_buildings_factor = 0.15
+				research_speed_factor = 0.10
+				army_org_factor = 0.10
 			}
 		}
 
@@ -544,9 +718,9 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				war_support_factor = 0.10
-				army_attack_factor = 0.10
-				breakthrough_factor = 0.10
+				war_support_factor = 0.05
+				breakthrough_factor = 0.03
+				stability_factor = -0.05
 			}
 		}
 
@@ -620,6 +794,47 @@ ideas = {
 			}
 		}
 
+		FRU_five_year_plan_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				consumer_goods_factor = 0.08
+			}
+		}
+
+		FRU_own_socialist_path_idea = {
+			picture = generic_communism_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.15
+				army_core_defence_factor = 0.10
+				industrial_capacity_factory = 0.08
+				stability_factor = 0.05
+			}
+		}
+
 		FRU_party_wolves_idea = {
 			picture = generic_fascism_drift_bonus
 
@@ -641,6 +856,316 @@ ideas = {
 				stability_factor = -0.15
 				consumer_goods_factor = 0.05
 				research_speed_factor = -0.10
+			}
+		}
+
+		FRU_anarchist_chaos_idea = {
+			picture = SPR_anarchist_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = -0.02
+				surrender_limit = 0.25
+				army_morale_factor = 0.15
+				no_supply_grace = 48
+				justify_war_goal_time = -0.35
+				compliance_growth_on_our_occupied_states = -0.25
+			}
+		}
+
+		FRU_anarchist_offensive_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+		}
+
+		FRU_bop_stabilized_councils_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				power_balance_weekly = 0.008
+				political_power_gain = 0.10
+			}
+		}
+
+		FRU_tribal_suzerain_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+				subjects_autonomy_gain = -0.20
+			}
+		}
+
+		FRU_tribal_economic_union_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.10
+				subjects_autonomy_gain = -0.25
+				cic_to_overlord_factor = 0.15
+				mic_to_overlord_factor = 0.10
+				consumer_goods_factor = -0.04
+			}
+		}
+
+		FT_kubaivka_trained_militia = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_org_factor = 0.05
+			}
+		}
+
+		FRU_reunited_federation_idea = {
+			picture = generic_victors_of_ww1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.10
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+				political_power_factor = 0.15
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		FRU_eternal_confederation_idea = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.15
+				subjects_autonomy_gain = -0.40
+				cic_to_overlord_factor = 0.25
+				mic_to_overlord_factor = 0.25
+				army_core_defence_factor = 0.15
+				conscription_factor = 0.10
+			}
+		}
+
+		FRU_federal_courts_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		FRU_federal_army_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.10
+				army_core_defence_factor = 0.05
+				supply_consumption_factor = 0.05
+			}
+		}
+
+		FRU_confederate_pact_idea = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				subjects_autonomy_gain = -0.25
+				army_core_defence_factor = 0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRU_high_council_elders_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.10
+				cic_to_overlord_factor = 0.15
+				mic_to_overlord_factor = 0.15
+				stability_factor = 0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		FRU_funding_vassals_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		FRU_shared_arsenals_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				mic_to_overlord_factor = 0.10
+				stability_factor = -0.03
+			}
+		}
+
+		FRU_legacy_of_vassal_mastery = {
+			picture = generic_victors_of_ww1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.18
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = 0.18
+				research_speed_factor = 0.12
+				army_org_factor = 0.12
+				political_power_factor = 0.15
+				army_core_defence_factor = 0.10
 			}
 		}
 

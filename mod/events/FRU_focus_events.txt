@@ -99,3 +99,99 @@ country_event = {
 		}
 	}
 }
+
+# Event 6: The Great Forest Census (Vassal Federation Branch)
+country_event = {
+	id = fru_focus.6
+	title = fru_focus.6.t
+	desc = fru_focus.6.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.6.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.08
+		add_political_power = 50
+		add_war_support = -0.05
+	}
+
+	option = {
+		name = fru_focus.6.b
+		ai_chance = { factor = 45 }
+		add_manpower = 2500
+		add_war_support = 0.05
+		add_stability = -0.05
+	}
+}
+
+# Event 7: Oath of the Five Banners (Vassal Confederation Branch)
+country_event = {
+	id = fru_focus.7
+	title = fru_focus.7.t
+	desc = fru_focus.7.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.7.a
+		ai_chance = { factor = 60 }
+		add_political_power = -30
+		add_manpower = 1500
+		every_other_country = {
+			limit = {
+				is_subject_of = ROOT
+				OR = {
+					tag = FT1
+					tag = FT2
+					tag = FT3
+					tag = FT4
+					tag = FT5
+				}
+			}
+			add_manpower = 500
+		}
+	}
+
+	option = {
+		name = fru_focus.7.b
+		ai_chance = { factor = 40 }
+		add_political_power = 75
+		138 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		every_other_country = {
+			limit = {
+				is_subject_of = ROOT
+				OR = {
+					tag = FT1
+					tag = FT2
+					tag = FT3
+					tag = FT4
+					tag = FT5
+				}
+			}
+			add_stability = -0.05
+		}
+	}
+}
+
+# Event 8: Triumph of the Five Tribes
+country_event = {
+	id = fru_focus.8
+	title = fru_focus.8.t
+	desc = fru_focus.8.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.8.a
+		ai_chance = { factor = 100 }
+		add_political_power = 100
+	}
+}
