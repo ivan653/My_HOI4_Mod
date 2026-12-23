@@ -1005,6 +1005,150 @@ ideas = {
 			}
 		}
 
+		FRU_federal_courts_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		FRU_federal_army_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.10
+				army_core_defence_factor = 0.05
+				supply_consumption_factor = 0.05
+			}
+		}
+
+		FRU_confederate_pact_idea = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				subjects_autonomy_gain = -0.25
+				army_core_defence_factor = 0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRU_high_council_elders_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.10
+				cic_to_overlord_factor = 0.15
+				mic_to_overlord_factor = 0.15
+				stability_factor = 0.05
+				war_support_factor = -0.05
+			}
+		}
+
+		FRU_funding_vassals_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		FRU_shared_arsenals_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				mic_to_overlord_factor = 0.10
+				stability_factor = -0.03
+			}
+		}
+
+		FRU_legacy_of_vassal_mastery = {
+			picture = generic_victors_of_ww1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.18
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = 0.18
+				research_speed_factor = 0.12
+				army_org_factor = 0.12
+				political_power_factor = 0.15
+				army_core_defence_factor = 0.10
+			}
+		}
+
 		OKC_narcotics_syndicate_idea = {
 			picture = generic_spy_intel
 

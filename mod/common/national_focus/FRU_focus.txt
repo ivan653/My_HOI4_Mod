@@ -1148,9 +1148,11 @@ focus_tree = {
 		cost = 7
 		prerequisite = {
 			focus = FRU_state_academies
+			focus = FRU_triumph_of_five_tribes
 		}
 		prerequisite = {
 			focus = FRU_central_administration
+			focus = FRU_triumph_of_five_tribes
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
@@ -1163,6 +1165,27 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = FRU_one_union_forged_tt
 			if = {
+				limit = {
+					has_completed_focus = FRU_triumph_of_five_tribes
+				}
+				add_ideas = FRU_legacy_of_vassal_mastery
+				add_stability = 0.08
+				add_war_support = 0.05
+				138 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
 				limit = {
 					has_completed_focus = FRU_council_of_equals
 				}
@@ -2247,6 +2270,227 @@ focus_tree = {
 			}
 			add_war_support = 0.10
 			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = FRU_unified_federal_courts
+		icon = GFX_goal_generic_neutrality_focus
+		x = 0
+		y = 1
+		relative_position_id = FRU_one_forest_federation
+		cost = 5
+		prerequisite = {
+			focus = FRU_one_forest_federation
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = FRU_federal_courts_idea
+			country_event = { id = fru_focus.6 }
+		}
+	}
+
+	focus = {
+		id = FRU_standardize_kubaivka_garison
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 1
+		relative_position_id = FRU_unified_federal_courts
+		cost = 7
+		prerequisite = {
+			focus = FRU_unified_federal_courts
+		}
+		mutually_exclusive = {
+			focus = FRU_confederate_council_of_elders
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_ideas = FRU_federal_army_idea
+			army_experience = 20
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_confederate_defense_pact
+		icon = GFX_goal_generic_defence
+		x = 0
+		y = 1
+		relative_position_id = FRU_eternal_forest_confederation
+		cost = 5
+		prerequisite = {
+			focus = FRU_eternal_forest_confederation
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_ideas = FRU_confederate_pact_idea
+			country_event = { id = fru_focus.7 }
+		}
+	}
+
+	focus = {
+		id = FRU_confederate_council_of_elders
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = FRU_confederate_defense_pact
+		cost = 7
+		prerequisite = {
+			focus = FRU_confederate_defense_pact
+		}
+		mutually_exclusive = {
+			focus = FRU_standardize_kubaivka_garison
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_ideas = FRU_high_council_elders_idea
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = FRU_vassal_industrial_fund
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 0
+		relative_position_id = FRU_confederate_defense_pact
+		cost = 7
+		prerequisite = {
+			focus = FRU_confederate_defense_pact
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = FRU_funding_vassals_idea
+				days = 180
+			}
+			add_political_power = 50
+			every_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					OR = {
+						tag = FT1
+						tag = FT2
+						tag = FT3
+						tag = FT4
+						tag = FT5
+					}
+				}
+				capital_scope = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_confederate_arsenal_sharing
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_vassal_industrial_fund
+		cost = 7
+		prerequisite = {
+			focus = FRU_vassal_industrial_fund
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_ideas = FRU_shared_arsenals_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			every_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					OR = {
+						tag = FT1
+						tag = FT2
+						tag = FT3
+						tag = FT4
+						tag = FT5
+					}
+				}
+				add_manpower = 1000
+				capital_scope = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_triumph_of_five_tribes
+		icon = GFX_goal_FRU_civilization
+		x = 1
+		y = 1
+		relative_position_id = FRU_standardize_kubaivka_garison
+		cost = 7
+		prerequisite = {
+			focus = FRU_standardize_kubaivka_garison
+			focus = FRU_confederate_council_of_elders
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			country_event = { id = fru_focus.8 }
 		}
 	}
 }
