@@ -453,7 +453,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_gain = 0.10
+				political_power_gain = 0.07
 			}
 		}
 
@@ -510,7 +510,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.20
+				political_power_factor = 0.13
 				stability_factor = 0.10
 				production_speed_buildings_factor = 0.15
 				industrial_capacity_factory = 0.15
@@ -552,7 +552,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				stability_factor = 0.10
 				army_core_defence_factor = 0.10
 				attrition = -0.10
@@ -602,7 +602,7 @@ ideas = {
 				research_speed_factor = 0.10
 				industrial_capacity_factory = 0.10
 				production_speed_buildings_factor = 0.10
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 			}
 		}
 
@@ -620,7 +620,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				stability_factor = 0.10
 			}
 		}
@@ -718,7 +718,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				research_speed_factor = 0.10
 				production_speed_buildings_factor = 0.10
 				consumer_goods_factor = -0.05
@@ -808,7 +808,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				army_core_defence_factor = 0.10
 				industrial_capacity_factory = 0.08
 				stability_factor = 0.05
@@ -896,7 +896,7 @@ ideas = {
 
 			modifier = {
 				power_balance_weekly = 0.008
-				political_power_gain = 0.10
+				political_power_gain = 0.07
 			}
 		}
 
@@ -914,7 +914,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_gain = 0.10
+				political_power_gain = 0.07
 				subjects_autonomy_gain = -0.20
 			}
 		}
@@ -933,7 +933,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_gain = 0.10
+				political_power_gain = 0.07
 				subjects_autonomy_gain = -0.25
 				cic_to_overlord_factor = 0.15
 				mic_to_overlord_factor = 0.10
@@ -977,7 +977,7 @@ ideas = {
 				stability_factor = 0.10
 				industrial_capacity_factory = 0.10
 				production_speed_buildings_factor = 0.10
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				army_core_defence_factor = 0.10
 			}
 		}
@@ -996,7 +996,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				subjects_autonomy_gain = -0.40
 				cic_to_overlord_factor = 0.25
 				mic_to_overlord_factor = 0.25
@@ -1019,7 +1019,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.10
+				political_power_factor = 0.07
 				stability_factor = 0.05
 				consumer_goods_factor = 0.03
 			}
@@ -1079,7 +1079,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				political_power_factor = 0.10
+				political_power_factor = 0.07
 				cic_to_overlord_factor = 0.15
 				mic_to_overlord_factor = 0.15
 				stability_factor = 0.05
@@ -1144,7 +1144,7 @@ ideas = {
 				production_speed_buildings_factor = 0.18
 				research_speed_factor = 0.12
 				army_org_factor = 0.12
-				political_power_factor = 0.15
+				political_power_factor = 0.10
 				army_core_defence_factor = 0.10
 			}
 		}
