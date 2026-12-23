@@ -369,3 +369,48 @@ FRU_communist_transition_category = {
 		}
 	}
 }
+
+FRU_vassal_integration_category = {
+	FRU_integrate_tribal_vassal = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { original_tag = FRU }
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				OR = {
+					tag = FT1
+					tag = FT2
+					tag = FT3
+					tag = FT4
+					tag = FT5
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = FRU_federal_tax_and_law
+		}
+		available = {
+			has_war = no
+			FROM = {
+				is_subject_of = ROOT
+			}
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 15
+		}
+		remove_effect = {
+			FROM = {
+				every_owned_state = {
+					add_core_of = ROOT
+				}
+			}
+			annex_country = {
+				target = FROM
+				transfer_troops = yes
+			}
+		}
+	}
+}

@@ -42,4 +42,30 @@ on_actions = {
 			}
 		}
 	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = FT1
+						original_tag = FT2
+						original_tag = FT3
+						original_tag = FT4
+						original_tag = FT5
+					}
+					FRU = {
+						exists = yes
+						has_war_with = ROOT
+					}
+				}
+				FRU = {
+					annex_country = {
+						target = ROOT
+						transfer_troops = no
+					}
+				}
+			}
+		}
+	}
 }

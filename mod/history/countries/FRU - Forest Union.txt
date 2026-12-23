@@ -14,6 +14,7 @@ add_ideas = {
 	FRU_forest_warlords
 	FRU_fractured_union
 	FRU_children_of_the_forest
+	FRU_vast_forest_territory
 	service_by_requirement
 }
 
