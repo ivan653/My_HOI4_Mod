@@ -119,7 +119,7 @@ country_event = {
 	option = {
 		name = fru_focus.6.b
 		ai_chance = { factor = 45 }
-		add_manpower = 2500
+		add_manpower = 400
 		add_war_support = 0.05
 		add_stability = -0.05
 	}
@@ -137,7 +137,7 @@ country_event = {
 		name = fru_focus.7.a
 		ai_chance = { factor = 60 }
 		add_political_power = -30
-		add_manpower = 1500
+		add_manpower = 250
 		every_other_country = {
 			limit = {
 				is_subject_of = ROOT
@@ -149,7 +149,7 @@ country_event = {
 					tag = FT5
 				}
 			}
-			add_manpower = 500
+			add_manpower = 100
 		}
 	}
 
@@ -193,5 +193,120 @@ country_event = {
 		name = fru_focus.8.a
 		ai_chance = { factor = 100 }
 		add_political_power = 100
+	}
+}
+
+# Event 9: Korshiv receives Forest Union's alliance proposal
+country_event = {
+	id = fru_focus.9
+	title = fru_focus.9.t
+	desc = fru_focus.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.9.a
+		ai_chance = { factor = 80 }
+		if = {
+			limit = {
+				is_in_faction = no
+			}
+			create_faction = FRU_proletarian_forest_pact
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				FRU = { is_in_faction = no }
+			}
+			add_to_faction = FRU
+		}
+		diplomatic_relation = {
+			country = FRU
+			relation = guarantee
+			active = yes
+		}
+		FRU = {
+			country_event = {
+				id = fru_focus.10
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = fru_focus.9.b
+		ai_chance = { factor = 20 }
+		add_opinion_modifier = {
+			target = FRU
+			modifier = small_decrease
+		}
+		FRU = {
+			country_event = {
+				id = fru_focus.11
+				days = 1
+			}
+		}
+	}
+}
+
+# Event 10: Korshiv accepted the alliance
+country_event = {
+	id = fru_focus.10
+	title = fru_focus.10.t
+	desc = fru_focus.10.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.10.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# Event 11: Korshiv refused the alliance
+country_event = {
+	id = fru_focus.11
+	title = fru_focus.11.t
+	desc = fru_focus.11.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.11.a
+		ai_chance = { factor = 100 }
+		add_political_power = -25
+		add_stability = 0.05
+	}
+}
+
+# Event 12: Bonfire of the Roshen Wrappers (Abolish Currency)
+country_event = {
+	id = fru_focus.12
+	title = fru_focus.12.t
+	desc = fru_focus.12.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.12.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.10
+		add_manpower = 200
+	}
+
+	option = {
+		name = fru_focus.12.b
+		ai_chance = { factor = 40 }
+		add_political_power = -30
+		138 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 }

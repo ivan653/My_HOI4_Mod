@@ -84,3 +84,20 @@ When the user asks to design or review a country's focus tree:
 2. **Propose Architecture:** Present a clear visual/textual map of branches (Political/Ideological, Economy/Roshen, Foreign Policy/Expansion, Special/Flavor), with suggested costs, mutually exclusive choices, and trade-offs.
 3. **Suggest Additions:** Offer 2–3 concrete narrative/mechanical hooks tied to neighboring tags, events, or custom decisions.
 4. **Iterate Before Coding:** Confirm the structure and choices with the user before writing final Clausewitz script and localisation, unless the user explicitly asks for immediate implementation.
+
+---
+
+## 5. Vanilla HOI4 Industrial Branch Layout Blueprint (Soviet-Style)
+
+When building or refactoring industrial branches for countries in this mod, model the layout after the **vanilla HOI4 Soviet industrial tree** (ref: `FRU_focus.txt` `x = -12..-4, y = 0..9`):
+
+1. **Two parallel opening focuses** on Row 0 (e.g., Infrastructure + Tooling/Industry), spaced **2 `x`-units** apart.
+2. **One central hub** on Row 1 requiring **both** openers (`AND`).
+3. **Wide multi-wing fan-out** on Row 2 (2 distinct wings, spaced generously with **at least 2 `x`-units** between every pair of focuses on the same row so titles never overlap):
+   - **Left wing (outer rail + choice diamond):** A narrow-gauge/infrastructure rail running alongside a **mutually exclusive Civilian vs. Military** pair, enclosing a **nested resource center** (e.g., steel/coal → side-by-side **Oil Production** and **Synthetic Rubber**), converging back at the bottom into an economic capstone and optional timed bunker/fortification drive.
+   - **Right wing (paired chains):** Two parallel specialty tracks (e.g., Resource Management vs. Factory Efficiency) converging into repair/supply depots → munitions arsenal → mutually exclusive production doctrine (**Dispersed vs. Concentrated**) → late-game mutually exclusive choice (**Welfare vs. Total Labor Mobilization**).
+4. **Visual cleanliness rules:**
+   - Maintain **`>= 2` `x`-units** between any two focuses on the same `y` row (verified by Python script).
+   - Keep **3+ `x`-units** of breathing room between the industrial branch and the neighboring political branch.
+   - Route dashed (`OR`) lines across empty row gaps rather than directly through neighboring focus columns.
+   - Balance every strong industrial bonus with meaningful trade-offs (consumer goods, stability, war support, timed buffs, or 150-day expansion quota missions).

@@ -4,6 +4,10 @@ technologies = {
 			always = no
 		}
 
+		enable_subunits = {
+			rangers_support
+		}
+
 		category_army = {
 			forest = {
 				attack = 0.15

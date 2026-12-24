@@ -1,0 +1,7 @@
+FRU_dense_forest_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_construction
+
+	state_production_speed_buildings_factor = -0.15
+	local_building_slots_factor = -0.15
+}
