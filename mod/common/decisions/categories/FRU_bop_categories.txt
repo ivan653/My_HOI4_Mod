@@ -21,6 +21,8 @@ FRU_tasks_category = {
 		OR = {
 			has_completed_focus = FRU_timber_and_workshops
 			has_completed_focus = FRU_iron_hand_of_kubaivka
+			has_completed_focus = FRU_civilian_construction_boom
+			has_completed_focus = FRU_wartime_arms_conversion
 		}
 	}
 }
@@ -69,5 +71,29 @@ FRU_vassal_integration_category = {
 				tag = FT5
 			}
 		}
+	}
+}
+
+FRU_five_year_plan_category = {
+	icon = GFX_decision_category_generic_industry
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_commune_five_year_plan
+	}
+}
+
+FRU_mobilization_category = {
+	icon = GFX_decision_category_military_operation
+
+	allowed = {
+		original_tag = FRU
+	}
+
+	visible = {
+		has_completed_focus = FRU_forest_conscription_registry
 	}
 }

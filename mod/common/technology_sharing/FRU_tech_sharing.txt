@@ -1,0 +1,15 @@
+technology_sharing_group = {
+	id = FRU_korshiv_tech_sharing
+	name = FRU_korshiv_tech_sharing_name
+	desc = FRU_korshiv_tech_sharing_desc
+	picture = GFX_technology_sharing_default
+
+	research_sharing_per_country_bonus = 0.25
+
+	available = {
+		OR = {
+			is_in_faction_with = KSR
+			is_in_faction_with = FRU
+		}
+	}
+}

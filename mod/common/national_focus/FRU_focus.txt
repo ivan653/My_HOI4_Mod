@@ -22,30 +22,9 @@ focus_tree = {
 	focus = {
 		id = FRU_improve_roads
 		icon = GFX_goal_generic_construct_infrastructure
-		x = -4
+		x = -11
 		y = 0
 		cost = 7
-
-		available = {
-			OR = {
-				any_owned_state = {
-					OR = {
-						state = 66 state = 115 state = 127
-						state = 128 state = 129 state = 130
-						state = 131 state = 133 state = 138
-					}
-				}
-				any_subject_country = {
-					any_owned_state = {
-						OR = {
-							state = 66 state = 115 state = 127
-							state = 128 state = 129 state = 130
-							state = 131 state = 133 state = 138
-						}
-					}
-				}
-			}
-		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -55,21 +34,27 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = FRU_improve_roads_tt
-			every_state = {
-				limit = {
-					OR = {
-						state = 66 state = 115 state = 127
-						state = 128 state = 129 state = 130
-						state = 131 state = 133 state = 138
-					}
-					OR = {
-						is_owned_by = ROOT
-						owner = { is_subject_of = ROOT }
-					}
-				}
-				set_building_level = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+				add_building_construction = {
 					type = infrastructure
-					level = 5
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -77,14 +62,61 @@ focus_tree = {
 	}
 
 	focus = {
-		id = FRU_wise_resource_management
-		icon = GFX_goal_generic_positive_trade_relations
+		id = FRU_new_tools
+		icon = GFX_goal_generic_production2
+		x = -9
+		y = 0
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = FRU_new_tools
+				bonus = 1.00
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_kubaivka_stanislavivka_rail
+		icon = GFX_goal_generic_construct_infrastructure
 		x = -1
 		y = 1
 		relative_position_id = FRU_improve_roads
-		cost = 7
+		cost = 5
 
 		prerequisite = { focus = FRU_improve_roads }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			build_railway = {
+				level = 1
+				path = { 203 204 3790 1153 1226 1161 1181 1148 3228 3173 1561 1571 1573 1563 1570 1576 1569 1374 1376 1364 3763 3756 3637 187 3648 184 178 }
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_wise_resource_management
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 4
+		y = 1
+		relative_position_id = FRU_prykarpattian_industry
+		cost = 7
+		prerequisite = { focus = FRU_prykarpattian_industry }
+
 		mutually_exclusive = { focus = FRU_industrial_efficiency_drive }
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -101,12 +133,12 @@ focus_tree = {
 	focus = {
 		id = FRU_industrial_efficiency_drive
 		icon = GFX_goal_generic_production
-		x = 1
+		x = 6
 		y = 1
-		relative_position_id = FRU_improve_roads
+		relative_position_id = FRU_prykarpattian_industry
 		cost = 7
+		prerequisite = { focus = FRU_prykarpattian_industry }
 
-		prerequisite = { focus = FRU_improve_roads }
 		mutually_exclusive = { focus = FRU_wise_resource_management }
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -127,8 +159,8 @@ focus_tree = {
 		y = 1
 		relative_position_id = FRU_wise_resource_management
 		cost = 7
-
 		prerequisite = { focus = FRU_wise_resource_management }
+
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -154,8 +186,8 @@ focus_tree = {
 		y = 1
 		relative_position_id = FRU_timber_cooperatives
 		cost = 7
-
 		prerequisite = { focus = FRU_timber_cooperatives }
+
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
@@ -164,10 +196,10 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = FRU_freight_yards_idea
 			138 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -187,8 +219,8 @@ focus_tree = {
 		y = 1
 		relative_position_id = FRU_industrial_efficiency_drive
 		cost = 7
-
 		prerequisite = { focus = FRU_industrial_efficiency_drive }
+
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -213,8 +245,8 @@ focus_tree = {
 		y = 1
 		relative_position_id = FRU_hidden_forest_workshops
 		cost = 7
-
 		prerequisite = { focus = FRU_hidden_forest_workshops }
+
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
@@ -246,14 +278,12 @@ focus_tree = {
 	focus = {
 		id = FRU_prykarpattian_industry
 		icon = GFX_goal_generic_production2
-		x = -4
-		y = 4
+		x = -10
+		y = 1
 		cost = 10
+		prerequisite = { focus = FRU_improve_roads }
+		prerequisite = { focus = FRU_new_tools }
 
-		prerequisite = {
-			focus = FRU_kubaivka_freight_yards
-			focus = FRU_smelters_and_foundries
-		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -268,6 +298,580 @@ focus_tree = {
 					level = 1
 					instant_build = yes
 				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_oil_production
+		icon = GFX_goal_generic_oil_refinery
+		x = -1
+		y = 1
+		relative_position_id = FRU_deep_forest_charcoal_kilns
+		cost = 7
+		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+			add_tech_bonus = {
+				name = FRU_oil_production
+				bonus = 1.00
+				uses = 1
+				category = synth_resources
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_synthetic_rubber
+		icon = GFX_focus_generic_rubber
+		x = 1
+		y = 1
+		relative_position_id = FRU_deep_forest_charcoal_kilns
+		cost = 7
+		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = FRU_synthetic_rubber
+				bonus = 3.00
+				uses = 1
+				category = synth_resources
+			}
+			add_resource = {
+				type = rubber
+				amount = 8
+				state = 138
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_carpathian_hydro_dams
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_prykarpattian_industry
+		cost = 7
+		prerequisite = { focus = FRU_prykarpattian_industry }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_hydro_power_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_modern_sawmills_and_pulp
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 0
+		y = 1
+		relative_position_id = FRU_carpathian_hydro_dams
+		cost = 7
+		prerequisite = { focus = FRU_carpathian_hydro_dams }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_timber_exports_idea
+			add_political_power = 50
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_narrow_gauge_forest_rail
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -2
+		y = 1
+		relative_position_id = FRU_prykarpattian_industry
+		cost = 7
+		prerequisite = { focus = FRU_prykarpattian_industry }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_narrow_gauge_rail_idea
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_kubaivka_repair_depots
+		icon = GFX_goal_generic_army_motorized
+		x = 1
+		y = 1
+		relative_position_id = FRU_kubaivka_freight_yards
+		cost = 7
+		prerequisite = {
+			focus = FRU_kubaivka_freight_yards
+			focus = FRU_smelters_and_foundries
+		}
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_repair_depots_idea
+			add_tech_bonus = {
+				name = FRU_kubaivka_repair_depots
+				bonus = 0.50
+				uses = 1
+				category = motorized_equipment
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_deep_forest_charcoal_kilns
+		icon = GFX_goal_generic_construction2
+		x = 2
+		y = 1
+		relative_position_id = FRU_civilian_construction_boom
+		cost = 7
+		prerequisite = {
+			focus = FRU_civilian_construction_boom
+			focus = FRU_wartime_arms_conversion
+		}
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 6
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = coal
+					amount = 4
+				}
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_kubaivka_ammunition_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_kubaivka_repair_depots
+		cost = 7
+		prerequisite = { focus = FRU_kubaivka_repair_depots }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_munitions_arsenal_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_dispersed_forest_workshops
+		icon = GFX_goal_generic_defence
+		x = -1
+		y = 1
+		relative_position_id = FRU_kubaivka_ammunition_arsenal
+		cost = 7
+		prerequisite = { focus = FRU_kubaivka_ammunition_arsenal }
+
+		mutually_exclusive = {
+			focus = FRU_concentrated_kubaivka_combine
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_dispersed_workshops_idea
+		}
+	}
+
+	focus = {
+		id = FRU_concentrated_kubaivka_combine
+		icon = GFX_goal_generic_production
+		x = 1
+		y = 1
+		relative_position_id = FRU_kubaivka_ammunition_arsenal
+		cost = 7
+		prerequisite = { focus = FRU_kubaivka_ammunition_arsenal }
+
+		mutually_exclusive = {
+			focus = FRU_dispersed_forest_workshops
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_kubaivka_combine_idea
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_self_reliant_forest_economy
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 1
+		relative_position_id = FRU_regional_trade_hub
+		cost = 10
+		prerequisite = {
+			focus = FRU_regional_trade_hub
+			focus = FRU_forest_armor_foundries
+		}
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_tech_bonus = {
+				name = FRU_self_reliant_forest_economy
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_civilian_construction_boom
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		relative_position_id = FRU_narrow_gauge_forest_rail
+		cost = 7
+		prerequisite = {
+			focus = FRU_narrow_gauge_forest_rail
+			focus = FRU_modern_sawmills_and_pulp
+		}
+
+		mutually_exclusive = {
+			focus = FRU_wartime_arms_conversion
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_civ_boom_idea
+			add_timed_idea = {
+				idea = FRU_civ_rush_timed_idea
+				days = 180
+			}
+			activate_mission = FRU_civ_expansion_mission
+		}
+	}
+
+	focus = {
+		id = FRU_wartime_arms_conversion
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 1
+		relative_position_id = FRU_modern_sawmills_and_pulp
+		cost = 7
+		prerequisite = { focus = FRU_modern_sawmills_and_pulp }
+
+		mutually_exclusive = {
+			focus = FRU_civilian_construction_boom
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_arms_conversion_idea
+			add_timed_idea = {
+				idea = FRU_arms_rush_timed_idea
+				days = 180
+			}
+			activate_mission = FRU_arms_expansion_mission
+		}
+	}
+
+	focus = {
+		id = FRU_regional_trade_hub
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 0
+		y = 3
+		relative_position_id = FRU_civilian_construction_boom
+		cost = 7
+		prerequisite = { focus = FRU_civilian_construction_boom }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_trade_exchange_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_carpathian_bunker_belt
+		icon = GFX_goal_generic_fortify_city
+		x = 0
+		y = 1
+		relative_position_id = FRU_self_reliant_forest_economy
+		cost = 7
+		prerequisite = { focus = FRU_self_reliant_forest_economy }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = FRU_bunker_drive_timed_idea
+				days = 240
+			}
+			138 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_forest_armor_foundries
+		icon = GFX_goal_generic_production2
+		x = 0
+		y = 3
+		relative_position_id = FRU_wartime_arms_conversion
+		cost = 7
+		prerequisite = { focus = FRU_wartime_arms_conversion }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_heavy_foundries_idea
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 138
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_civic_welfare_investment
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 2
+		relative_position_id = FRU_dispersed_forest_workshops
+		cost = 7
+		prerequisite = {
+			focus = FRU_dispersed_forest_workshops
+			focus = FRU_concentrated_kubaivka_combine
+		}
+
+		mutually_exclusive = {
+			focus = FRU_total_timber_mobilization
+		}
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_civic_welfare_idea
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = FRU_total_timber_mobilization
+		icon = GFX_goal_generic_soviet_construction
+		x = 0
+		y = 2
+		relative_position_id = FRU_concentrated_kubaivka_combine
+		cost = 7
+		prerequisite = {
+			focus = FRU_dispersed_forest_workshops
+			focus = FRU_concentrated_kubaivka_combine
+		}
+
+		mutually_exclusive = {
+			focus = FRU_civic_welfare_investment
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			add_ideas = FRU_total_labor_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
@@ -712,7 +1316,7 @@ focus_tree = {
 		id = FRU_council_of_equals
 		icon = GFX_goal_support_democracy
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = FRU_forest_academy
 		cost = 7
 		prerequisite = {
@@ -1222,7 +1826,7 @@ focus_tree = {
 		id = FRU_anarchist_forest_commune
 		icon = GFX_goal_FRU_party_otaman
 		x = -3
-		y = 1
+		y = 2
 		relative_position_id = FRU_one_union_forged
 		cost = 10
 		prerequisite = {
@@ -1338,7 +1942,7 @@ focus_tree = {
 		id = FRU_fascist_iron_wolves
 		icon = GFX_goal_FRU_party_wolves
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = FRU_one_union_forged
 		cost = 10
 		prerequisite = {
@@ -1440,7 +2044,7 @@ focus_tree = {
 		id = FRU_communist_woodcutters_commune
 		icon = GFX_goal_FRU_party_commune
 		x = 3
-		y = 1
+		y = 2
 		relative_position_id = FRU_one_union_forged
 		cost = 7
 		prerequisite = {
@@ -1604,31 +2208,17 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			if = {
-				limit = {
-					KSR = { is_faction_leader = yes }
-					is_in_faction = no
+			custom_effect_tooltip = FRU_commune_korshiv_alliance_tt
+			KSR = {
+				country_event = {
+					id = fru_focus.9
+					days = 1
 				}
-				KSR = { add_to_faction = ROOT }
-			}
-			else_if = {
-				limit = {
-					is_in_faction = no
-					KSR = { is_in_faction = no }
-				}
-				create_faction = FRU_proletarian_forest_pact
-				add_to_faction = KSR
-			}
-			diplomatic_relation = {
-				country = KSR
-				relation = guarantee
-				active = yes
 			}
 			add_opinion_modifier = {
 				target = KSR
 				modifier = large_increase
 			}
-			add_war_support = 0.05
 		}
 	}
 	focus = {
@@ -1651,6 +2241,88 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = FRU_own_socialist_path_idea
 			add_political_power = 50
+			set_rule = { can_create_factions = yes }
+		}
+	}
+	focus = {
+		id = FRU_commune_korshiv_research
+		icon = GFX_goal_generic_scientific_exchange
+		x = -2
+		y = 1
+		relative_position_id = FRU_commune_korshiv_alliance
+		cost = 7
+		prerequisite = {
+			focus = FRU_commune_korshiv_alliance
+		}
+		available = {
+			country_exists = KSR
+			is_in_faction_with = KSR
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			add_to_tech_sharing_group = FRU_korshiv_tech_sharing
+			KSR = {
+				add_to_tech_sharing_group = FRU_korshiv_tech_sharing
+			}
+			add_tech_bonus = {
+				name = FRU_commune_korshiv_research
+				bonus = 0.50
+				uses = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = FRU_commune_korshiv_research
+				bonus = 0.25
+				uses = 2
+				category = infantry_weapons
+			}
+		}
+	}
+	focus = {
+		id = FRU_commune_joint_tractors
+		icon = GFX_goal_generic_army_tanks
+		x = 0
+		y = 1
+		relative_position_id = FRU_commune_korshiv_research
+		cost = 7
+		prerequisite = {
+			focus = FRU_commune_korshiv_research
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_country_flag = FRU_tractor_battalion_unlocked
+			custom_effect_tooltip = FRU_commune_joint_tractors_tt
+			army_experience = 15
+			add_tech_bonus = {
+				name = FRU_commune_joint_tractors
+				bonus = 0.50
+				uses = 1
+				category = armor
+			}
+		}
+	}
+	focus = {
+		id = FRU_commune_independent_research
+		icon = GFX_focus_research
+		x = 2
+		y = 1
+		relative_position_id = FRU_commune_own_path
+		cost = 10
+		prerequisite = {
+			focus = FRU_commune_own_path
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_research_slot = 1
 		}
 	}
 	focus = {
@@ -1726,26 +2398,22 @@ focus_tree = {
 			focus = FRU_commune_peoples_guard
 		}
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
-		bypass = {
-			NOT = { country_exists = OKC }
-			NOT = { country_exists = HLS }
-		}
 		ai_will_do = {
 			factor = 10
 		}
 		completion_reward = {
-			if = {
-				limit = { country_exists = OKC }
-				create_wargoal = {
-					type = annex_everything
-					target = OKC
+			add_ideas = FRU_liberate_workers_idea
+			every_neighbor_country = {
+				limit = {
+					NOT = { has_government = communism }
+					NOT = { is_subject_of = ROOT }
+					NOT = { is_in_faction_with = ROOT }
 				}
-			}
-			if = {
-				limit = { country_exists = HLS }
-				create_wargoal = {
-					type = annex_everything
-					target = HLS
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = PREV
+					}
 				}
 			}
 		}
@@ -1753,9 +2421,13 @@ focus_tree = {
 	focus = {
 		id = FRU_seize_mine_574
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 11
-		y = 0
+		x = 2
+		y = 1
+		relative_position_id = FRU_one_union_forged
 		cost = 7
+		prerequisite = {
+			focus = FRU_one_union_forged
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		available = {
 			owns_state = 574
@@ -2491,6 +3163,418 @@ focus_tree = {
 				}
 			}
 			country_event = { id = fru_focus.8 }
+		}
+	}
+
+	# ==========================================================================
+	# FOREST OFFICER CORPS, ARMAMENTS & LOGISTICS BRANCH (x = 16..24, y = 5..9)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_kubaivka_officer_school
+		icon = GFX_focus_generic_military_academy
+		x = 20
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 20
+			add_command_power = 25
+			add_ideas = FRU_officer_school_idea
+		}
+	}
+
+	focus = {
+		id = FRU_field_commander_drills
+		icon = GFX_goal_generic_army_doctrines
+		x = -4
+		y = 1
+		relative_position_id = FRU_kubaivka_officer_school
+		cost = 7
+		prerequisite = {
+			focus = FRU_kubaivka_officer_school
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 15
+			add_ideas = FRU_commander_drills_idea
+		}
+	}
+
+	focus = {
+		id = FRU_staff_planning_doctrine
+		icon = GFX_goal_generic_position_armies
+		x = 0
+		y = 1
+		relative_position_id = FRU_field_commander_drills
+		cost = 7
+		prerequisite = {
+			focus = FRU_field_commander_drills
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = FRU_general_staff_idea
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = FRU_forest_small_arms_bureau
+		icon = GFX_goal_generic_small_arms
+		x = 0
+		y = 1
+		relative_position_id = FRU_kubaivka_officer_school
+		cost = 7
+		prerequisite = {
+			focus = FRU_kubaivka_officer_school
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = {
+				name = FRU_forest_small_arms_bureau
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = FRU_forest_small_arms_bureau
+				bonus = 0.50
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_cheap_forest_artillery
+		icon = GFX_goal_generic_army_artillery2
+		x = -1
+		y = 1
+		relative_position_id = FRU_forest_small_arms_bureau
+		cost = 7
+		prerequisite = {
+			focus = FRU_forest_small_arms_bureau
+		}
+		mutually_exclusive = {
+			focus = FRU_precision_mountain_guns
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = FRU_cheap_artillery_idea
+			add_tech_bonus = {
+				name = FRU_cheap_forest_artillery
+				bonus = 0.50
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_precision_mountain_guns
+		icon = GFX_goal_generic_army_artillery
+		x = 1
+		y = 1
+		relative_position_id = FRU_forest_small_arms_bureau
+		cost = 7
+		prerequisite = {
+			focus = FRU_forest_small_arms_bureau
+		}
+		mutually_exclusive = {
+			focus = FRU_cheap_forest_artillery
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = FRU_precision_artillery_idea
+			add_tech_bonus = {
+				name = FRU_precision_mountain_guns
+				bonus = 0.50
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_modern_forest_arsenals
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 2
+		relative_position_id = FRU_forest_small_arms_bureau
+		cost = 7
+		prerequisite = {
+			focus = FRU_cheap_forest_artillery
+			focus = FRU_precision_mountain_guns
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = FRU_modern_forest_arsenals
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = FRU_modern_forest_arsenals
+				bonus = 0.50
+				uses = 1
+				category = cat_anti_tank
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_forest_quartermaster_corps
+		icon = GFX_goal_generic_army_motorized
+		x = 4
+		y = 1
+		relative_position_id = FRU_kubaivka_officer_school
+		cost = 7
+		prerequisite = {
+			focus = FRU_kubaivka_officer_school
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = FRU_quartermaster_corps_idea
+		}
+	}
+
+	focus = {
+		id = FRU_city_supply_hubs
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		relative_position_id = FRU_forest_quartermaster_corps
+		cost = 10
+		prerequisite = {
+			focus = FRU_forest_quartermaster_corps
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { controls_province = 203 }
+				138 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						instant_build = yes
+						province = 203
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { controls_province = 178 }
+				129 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						instant_build = yes
+						province = 178
+					}
+				}
+			}
+			if = {
+				limit = { controls_province = 190 }
+				66 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						instant_build = yes
+						province = 190
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_winter_forest_logistics
+		icon = GFX_goal_generic_construction
+		x = 0
+		y = 1
+		relative_position_id = FRU_city_supply_hubs
+		cost = 7
+		prerequisite = {
+			focus = FRU_city_supply_hubs
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = FRU_all_weather_logistics_idea
+			add_tech_bonus = {
+				name = FRU_winter_forest_logistics
+				bonus = 0.50
+				uses = 1
+				category = logistics_tech
+			}
+		}
+	}
+
+	focus = {
+		id = FRU_masters_of_forest_warfare
+		icon = GFX_goal_generic_special_forces
+		x = 0
+		y = 4
+		relative_position_id = FRU_kubaivka_officer_school
+		cost = 10
+		prerequisite = {
+			focus = FRU_staff_planning_doctrine
+			focus = FRU_modern_forest_arsenals
+			focus = FRU_winter_forest_logistics
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 25
+			add_doctrine_cost_reduction = {
+				name = FRU_masters_of_forest_warfare
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			add_ideas = FRU_masters_of_forest_idea
+		}
+	}
+
+	# ==========================================================================
+	# FOREST MOBILIZATION BRANCH (x = 18..22, y = 11..14)
+	# ==========================================================================
+
+	focus = {
+		id = FRU_forest_conscription_registry
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 20
+		y = 11
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 500
+			add_ideas = FRU_forest_mobilization_idea
+			custom_effect_tooltip = FRU_forest_conscription_registry_tt
+		}
+	}
+
+	focus = {
+		id = FRU_village_militia_levies
+		icon = GFX_goal_generic_defence
+		x = -2
+		y = 1
+		relative_position_id = FRU_forest_conscription_registry
+		cost = 7
+		prerequisite = {
+			focus = FRU_forest_conscription_registry
+		}
+		mutually_exclusive = {
+			focus = FRU_strict_forest_draft
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 800
+			add_ideas = FRU_village_levies_idea
+		}
+	}
+
+	focus = {
+		id = FRU_strict_forest_draft
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 2
+		y = 1
+		relative_position_id = FRU_forest_conscription_registry
+		cost = 7
+		prerequisite = {
+			focus = FRU_forest_conscription_registry
+		}
+		mutually_exclusive = {
+			focus = FRU_village_militia_levies
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 1200
+			add_ideas = FRU_strict_draft_idea
+		}
+	}
+
+	focus = {
+		id = FRU_youth_ranger_camps
+		icon = GFX_goal_generic_army_doctrines
+		x = -2
+		y = 2
+		relative_position_id = FRU_forest_conscription_registry
+		cost = 7
+		prerequisite = {
+			focus = FRU_village_militia_levies
+			focus = FRU_strict_forest_draft
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 600
+			add_ideas = FRU_youth_camps_idea
+		}
+	}
+
+	focus = {
+		id = FRU_women_in_forest_workshops
+		icon = GFX_goal_generic_production
+		x = 2
+		y = 2
+		relative_position_id = FRU_forest_conscription_registry
+		cost = 7
+		prerequisite = {
+			focus = FRU_village_militia_levies
+			focus = FRU_strict_forest_draft
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_manpower = 500
+			add_ideas = FRU_homefront_workshops_idea
+		}
+	}
+
+	focus = {
+		id = FRU_endless_forest_reserves
+		icon = GFX_goal_generic_military_sphere
+		x = 0
+		y = 3
+		relative_position_id = FRU_forest_conscription_registry
+		cost = 10
+		prerequisite = {
+			focus = FRU_youth_ranger_camps
+			focus = FRU_women_in_forest_workshops
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 1000
+			add_ideas = FRU_continuous_reserves_idea
 		}
 	}
 }

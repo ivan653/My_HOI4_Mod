@@ -381,8 +381,10 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				local_resources_factor = 0.10
+				local_resources_factor = 0.20
 				min_export = 0.10
+				stability_factor = 0.05
+				trade_opinion_factor = 0.20
 			}
 		}
 
@@ -419,7 +421,8 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				consumer_goods_factor = -0.03
+				consumer_goods_factor = -0.06
+				production_speed_industrial_complex_factor = 0.10
 			}
 		}
 
@@ -437,7 +440,9 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				production_speed_buildings_factor = 0.10
+				production_speed_buildings_factor = 0.15
+				supply_node_range = 0.10
+				local_resources_factor = 0.05
 			}
 		}
 
@@ -456,6 +461,661 @@ ideas = {
 
 			modifier = {
 				industrial_capacity_factory = 0.10
+			}
+		}
+
+		FRU_hydro_power_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+
+		FRU_timber_exports_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.03
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		FRU_narrow_gauge_rail_idea = {
+			picture = generic_build_infrastructure
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				supply_node_range = 0.10
+				production_speed_rail_way_factor = 0.15
+				production_speed_supply_node_factor = 0.10
+			}
+		}
+
+		FRU_repair_depots_idea = {
+			picture = generic_motorized_equipment_manufacturer_2
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				equipment_capture_factor = 0.05
+				attrition = -0.05
+			}
+		}
+
+		FRU_munitions_arsenal_idea = {
+			picture = generic_artillery_regiments
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		FRU_dispersed_workshops_idea = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industry_air_damage_factor = -0.15
+				line_change_production_efficiency_factor = 0.10
+				production_factory_start_efficiency_factor = 0.05
+				production_speed_buildings_factor = -0.03
+			}
+		}
+
+		FRU_kubaivka_combine_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_factory_max_efficiency_factor = 0.05
+				stability_factor = -0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		FRU_civ_boom_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.12
+				consumer_goods_factor = -0.04
+				production_speed_arms_factory_factor = -0.08
+				war_support_factor = -0.05
+			}
+		}
+
+		FRU_civ_rush_timed_idea = {
+			picture = generic_build_infrastructure
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		FRU_arms_conversion_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.12
+				conversion_cost_civ_to_mil_factor = -0.25
+				production_speed_industrial_complex_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+
+		FRU_arms_rush_timed_idea = {
+			picture = generic_war_preparation
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.12
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		FRU_trade_exchange_idea = {
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_laws_cost_factor = -0.25
+				consumer_goods_factor = -0.03
+				min_export = 0.05
+				research_speed_factor = 0.04
+			}
+		}
+
+		FRU_bunker_drive_timed_idea = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_bunker_factor = 0.25
+				production_speed_anti_air_building_factor = 0.15
+				production_speed_industrial_complex_factor = -0.05
+			}
+		}
+
+		FRU_heavy_foundries_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.06
+				local_resources_factor = 0.06
+				stability_factor = -0.04
+			}
+		}
+
+		FRU_civic_welfare_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.08
+				monthly_population = 0.08
+				research_speed_factor = 0.05
+				consumer_goods_factor = 0.04
+			}
+		}
+
+		FRU_total_labor_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.06
+				stability_factor = -0.08
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRU_officer_school_idea = {
+			picture = generic_army_war_college
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_leader_cost_factor = -0.25
+				army_leader_start_level = 1
+				max_command_power = 25
+			}
+		}
+
+		FRU_commander_drills_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_leader_start_attack_level = 1
+				army_leader_start_defense_level = 1
+				experience_gain_army_factor = 0.10
+				command_power_gain_mult = 0.15
+			}
+		}
+
+		FRU_general_staff_idea = {
+			picture = general_staff
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_leader_start_planning_level = 1
+				army_leader_start_logistics_level = 1
+				max_planning = 0.10
+				planning_speed = 0.10
+			}
+		}
+
+		FRU_cheap_artillery_idea = {
+			picture = generic_artillery_regiments
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					reliability = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		FRU_precision_artillery_idea = {
+			picture = generic_artillery_regiments
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				artillery_equipment = {
+					soft_attack = 0.08
+					reliability = 0.05
+					build_cost_ic = 0.10
+					instant = yes
+				}
+			}
+		}
+
+		FRU_quartermaster_corps_idea = {
+			picture = generic_supply_depot
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				supply_consumption_factor = -0.08
+				out_of_supply_factor = -0.10
+				supply_node_range = 0.10
+			}
+		}
+
+		FRU_all_weather_logistics_idea = {
+			picture = generic_build_infrastructure
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				winter_attrition_factor = -0.15
+				supply_factor = 0.10
+				truck_attrition_factor = -0.15
+			}
+		}
+
+		FRU_masters_of_forest_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.05
+				recon_factor = 0.10
+				coordination_bonus = 0.05
+			}
+		}
+
+		FRU_forest_mobilization_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.015
+				mobilization_speed = 0.10
+				stability_factor = -0.03
+				industrial_capacity_factory = -0.03
+			}
+		}
+
+		FRU_forest_mobilization_2_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.025
+				mobilization_speed = 0.15
+				stability_factor = -0.05
+				industrial_capacity_factory = -0.05
+			}
+		}
+
+		FRU_village_levies_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.08
+				training_time_factor = -0.08
+				army_core_defence_factor = 0.05
+				army_org_factor = -0.05
+				consumer_goods_factor = 0.02
+			}
+		}
+
+		FRU_strict_draft_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.025
+				mobilization_speed = 0.15
+				stability_factor = -0.06
+				production_speed_buildings_factor = -0.05
+				war_support_factor = -0.03
+			}
+		}
+
+		FRU_youth_camps_idea = {
+			picture = generic_army_war_college
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				training_time_factor = -0.10
+				minimum_training_level = -0.05
+				experience_loss_factor = -0.05
+				research_speed_factor = -0.03
+			}
+		}
+
+		FRU_homefront_workshops_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = 0.05
+				industrial_capacity_factory = 0.04
+				stability_factor = -0.03
+			}
+		}
+
+		FRU_continuous_reserves_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				weekly_manpower = 20
+				conscription_factor = 0.05
+				consumer_goods_factor = 0.03
+				stability_factor = -0.04
+			}
+		}
+
+		FRU_recruitment_drive_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				weekly_manpower = 5
+				political_power_factor = -0.05
 			}
 		}
 
@@ -814,6 +1474,88 @@ ideas = {
 			}
 		}
 
+		FRU_fyp_civ_push_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.03
+				production_speed_buildings_factor = -0.04
+				stability_factor = -0.03
+			}
+		}
+
+		FRU_fyp_mil_push_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.08
+				production_speed_buildings_factor = -0.05
+				stability_factor = -0.04
+			}
+		}
+
+		FRU_fyp_stakhanovite_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.12
+				local_resources_factor = 0.10
+				production_speed_buildings_factor = -0.06
+				stability_factor = -0.05
+			}
+		}
+
+		FRU_fyp_eased_idea = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.06
+				production_speed_buildings_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+
 		FRU_own_socialist_path_idea = {
 			picture = generic_communism_drift_bonus
 
@@ -832,6 +1574,24 @@ ideas = {
 				army_core_defence_factor = 0.10
 				industrial_capacity_factory = 0.08
 				stability_factor = 0.05
+			}
+		}
+
+		FRU_liberate_workers_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_against_major_factor = 0.10
 			}
 		}
 

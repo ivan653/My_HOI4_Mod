@@ -195,3 +195,88 @@ country_event = {
 		add_political_power = 100
 	}
 }
+
+# Event 9: Korshiv receives Forest Union's alliance proposal
+country_event = {
+	id = fru_focus.9
+	title = fru_focus.9.t
+	desc = fru_focus.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.9.a
+		ai_chance = { factor = 80 }
+		if = {
+			limit = {
+				is_in_faction = no
+			}
+			create_faction = FRU_proletarian_forest_pact
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				FRU = { is_in_faction = no }
+			}
+			add_to_faction = FRU
+		}
+		diplomatic_relation = {
+			country = FRU
+			relation = guarantee
+			active = yes
+		}
+		FRU = {
+			country_event = {
+				id = fru_focus.10
+				days = 1
+			}
+		}
+	}
+
+	option = {
+		name = fru_focus.9.b
+		ai_chance = { factor = 20 }
+		add_opinion_modifier = {
+			target = FRU
+			modifier = small_decrease
+		}
+		FRU = {
+			country_event = {
+				id = fru_focus.11
+				days = 1
+			}
+		}
+	}
+}
+
+# Event 10: Korshiv accepted the alliance
+country_event = {
+	id = fru_focus.10
+	title = fru_focus.10.t
+	desc = fru_focus.10.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.10.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# Event 11: Korshiv refused the alliance
+country_event = {
+	id = fru_focus.11
+	title = fru_focus.11.t
+	desc = fru_focus.11.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.11.a
+		ai_chance = { factor = 100 }
+		add_political_power = -25
+		add_stability = 0.05
+	}
+}

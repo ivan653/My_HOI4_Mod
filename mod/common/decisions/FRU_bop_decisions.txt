@@ -235,6 +235,60 @@ FRU_tasks_category = {
 			add_political_power = -25
 		}
 	}
+
+	FRU_civ_expansion_mission = {
+		icon = GFX_decision_generic_construction
+		allowed = { always = no }
+		available = {
+			num_of_civilian_factories > 11
+		}
+		days_mission_timeout = 150
+		is_good = no
+		fire_only_once = yes
+		complete_effect = {
+			add_political_power = 50
+			add_stability = 0.05
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		timeout_effect = {
+			add_political_power = -35
+			add_stability = -0.03
+		}
+	}
+
+	FRU_arms_expansion_mission = {
+		icon = GFX_decision_generic_military
+		allowed = { always = no }
+		available = {
+			num_of_military_factories > 9
+		}
+		days_mission_timeout = 150
+		is_good = no
+		fire_only_once = yes
+		complete_effect = {
+			army_experience = 25
+			add_war_support = 0.05
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		timeout_effect = {
+			add_political_power = -35
+			add_war_support = -0.05
+		}
+	}
 }
 
 FRU_resources_category = {
@@ -411,6 +465,202 @@ FRU_vassal_integration_category = {
 				target = FROM
 				transfer_troops = yes
 			}
+		}
+	}
+}
+
+FRU_five_year_plan_category = {
+	FRU_fyp_push_civ_quotas = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_commune_five_year_plan
+			controls_state = 138
+		}
+		visible = {
+			has_completed_focus = FRU_commune_five_year_plan
+		}
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_stability = -0.04
+			add_ideas = FRU_fyp_civ_push_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	FRU_fyp_push_mil_quotas = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_commune_five_year_plan
+			controls_state = 138
+		}
+		visible = {
+			has_completed_focus = FRU_commune_five_year_plan
+		}
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_stability = -0.05
+			add_ideas = FRU_fyp_mil_push_idea
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	FRU_fyp_stakhanovite_drive = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_commune_five_year_plan
+			OR = {
+				has_idea = FRU_fyp_civ_push_idea
+				has_idea = FRU_fyp_mil_push_idea
+			}
+		}
+		visible = {
+			has_completed_focus = FRU_commune_five_year_plan
+		}
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 8 }
+		remove_effect = {
+			add_stability = -0.05
+			add_ideas = FRU_fyp_stakhanovite_idea
+		}
+	}
+
+	FRU_fyp_ease_quotas = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_commune_five_year_plan
+			OR = {
+				has_idea = FRU_fyp_civ_push_idea
+				has_idea = FRU_fyp_mil_push_idea
+				has_idea = FRU_fyp_stakhanovite_idea
+			}
+		}
+		visible = {
+			has_completed_focus = FRU_commune_five_year_plan
+			OR = {
+				has_idea = FRU_fyp_civ_push_idea
+				has_idea = FRU_fyp_mil_push_idea
+				has_idea = FRU_fyp_stakhanovite_idea
+			}
+		}
+		cost = 40
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		remove_effect = {
+			add_stability = 0.05
+			add_ideas = FRU_fyp_eased_idea
+		}
+	}
+}
+
+FRU_mobilization_category = {
+	FRU_mob_expand_draft_offices = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = FRU }
+		available = {
+			has_idea = FRU_forest_mobilization_idea
+		}
+		visible = {
+			has_completed_focus = FRU_forest_conscription_registry
+			has_idea = FRU_forest_mobilization_idea
+		}
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			swap_ideas = {
+				remove_idea = FRU_forest_mobilization_idea
+				add_idea = FRU_forest_mobilization_2_idea
+			}
+			add_manpower = 600
+		}
+	}
+
+	FRU_mob_emergency_callup = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_forest_conscription_registry
+		}
+		visible = {
+			has_completed_focus = FRU_forest_conscription_registry
+		}
+		cost = 40
+		days_remove = 30
+		days_re_enable = 180
+		modifier = {
+			industrial_capacity_factory = -0.05
+		}
+		ai_will_do = { factor = 8 }
+		remove_effect = {
+			add_manpower = 800
+			add_stability = -0.04
+		}
+	}
+
+	FRU_mob_propaganda_drive = {
+		icon = GFX_decision_generic_propaganda
+		allowed = { original_tag = FRU }
+		available = {
+			has_completed_focus = FRU_forest_conscription_registry
+		}
+		visible = {
+			has_completed_focus = FRU_forest_conscription_registry
+		}
+		cost = 30
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		remove_effect = {
+			add_war_support = 0.05
+			add_manpower = 400
+			add_ideas = FRU_recruitment_drive_idea
+		}
+	}
+
+	FRU_mob_demobilization_relief = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = FRU }
+		available = {
+			has_manpower > 250
+		}
+		visible = {
+			has_completed_focus = FRU_forest_conscription_registry
+		}
+		cost = 25
+		days_remove = 45
+		days_re_enable = 180
+		ai_will_do = { factor = 4 }
+		remove_effect = {
+			add_manpower = -250
+			add_stability = 0.04
 		}
 	}
 }
