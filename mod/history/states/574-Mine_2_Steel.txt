@@ -3,9 +3,6 @@ state = {
 	name = "STATE_574"
 	state_category = mine_site
 	manpower = 10
-	resources = {
-		steel = 30
-	}
 	history = {
 		owner = FRU
 		add_core_of = FRU

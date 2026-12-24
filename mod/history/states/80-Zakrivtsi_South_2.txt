@@ -2,7 +2,7 @@ state = {
 	id = 80
 	name = "STATE_80"
 	state_category = city
-	manpower = 222
+	manpower = 265
 	history = {
 		owner = OTN
 		add_core_of = OTN
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		661
+		661 3842
 	}
 	local_supplies = 0.0
 }

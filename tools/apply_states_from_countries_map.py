@@ -475,8 +475,9 @@ def update_oob_locations(prov_owner: dict[int, str], pgrid1x: np.ndarray) -> Non
             uf.write_text(new_txt, encoding="utf-8")
 
 
-def main() -> None:
-    map_path = ROOT / "Історія і геймплей" / "countries_map.png"
+def main(map_path: Path | None = None) -> None:
+    if map_path is None:
+        map_path = ROOT / "Історія і геймплей" / "countries_map.png"
     cmap = np.array(Image.open(map_path).convert("RGB"))
     h2, w2, _ = cmap.shape
 
@@ -738,7 +739,10 @@ def main() -> None:
             supplies = base["supplies"]
         else:
             ov = Counter(prov_to_old[p] for p in plist if p in prov_to_old)
-            parent_sid = ov.most_common(1)[0][0]
+            if ov:
+                parent_sid = ov.most_common(1)[0][0]
+            else:
+                parent_sid = next(iter(old_states))
             base = old_states[parent_sid]
             stem_base = f"{base['stem_name']}_Split"
             cat = "rural"

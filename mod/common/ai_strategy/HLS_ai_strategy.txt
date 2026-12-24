@@ -80,8 +80,8 @@ HLS_crisis_spend_pp_on_decisions = {
 	}
 
 	ai_strategy = {
-		type = pp_spend_priority
-		id = idea
-		value = -200
+		type = pp_spend_amount
+		id = decision
+		value = 150
 	}
 }

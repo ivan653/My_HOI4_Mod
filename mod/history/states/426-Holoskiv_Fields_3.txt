@@ -2,7 +2,7 @@ state = {
 	id = 426
 	name = "STATE_426"
 	state_category = rural
-	manpower = 591
+	manpower = 753
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -11,9 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
+		victory_points = { 2540 2 } # Holoskiv Station
 	}
 	provinces = {
-		2257 2740 3077 3078 3093 3096
+		2257 2540 2740 3077 3078 3093 3096 3861 3864
 	}
 	local_supplies = 0.0
 }

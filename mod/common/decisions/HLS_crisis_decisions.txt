@@ -35,17 +35,18 @@ HLS_separatism_crisis_category = {
 			}
 		}
 		custom_cost_trigger = {
-			command_power > 9
+			command_power > 4
 			has_political_power > 9
 		}
-		custom_cost_text = HLS_10_cp_10_pp_cost_tt
+		custom_cost_text = HLS_5_cp_10_pp_cost_tt
+		ai_hint_pp_cost = 10
 		days_remove = 35
 		ai_will_do = {
-			factor = 150
+			factor = 1000
 		}
 		complete_effect = {
 			hidden_effect = {
-				add_command_power = -10
+				add_command_power = -5
 				add_political_power = -10
 				if = { limit = { FROM = { has_state_flag = HLS_village_mld } } set_country_flag = HLS_suppressing_mld }
 				if = { limit = { FROM = { has_state_flag = HLS_village_uhr } } set_country_flag = HLS_suppressing_uhr }
@@ -151,7 +152,7 @@ HLS_separatism_crisis_category = {
 		cost = 5
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 120
+			factor = 1000
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_mld value = 90 compare = greater_than_or_equals }
@@ -175,7 +176,7 @@ HLS_separatism_crisis_category = {
 		cost = 20
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 100
+			factor = 800
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_mld value = 90 compare = greater_than_or_equals }
@@ -268,7 +269,7 @@ HLS_separatism_crisis_category = {
 		cost = 5
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 120
+			factor = 1000
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_uhr value = 90 compare = greater_than_or_equals }
@@ -292,7 +293,7 @@ HLS_separatism_crisis_category = {
 		cost = 20
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 100
+			factor = 800
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_uhr value = 90 compare = greater_than_or_equals }
@@ -385,7 +386,7 @@ HLS_separatism_crisis_category = {
 		cost = 5
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 120
+			factor = 1000
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_lkh value = 90 compare = greater_than_or_equals }
@@ -409,7 +410,7 @@ HLS_separatism_crisis_category = {
 		cost = 20
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 100
+			factor = 800
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_lkh value = 90 compare = greater_than_or_equals }
@@ -502,7 +503,7 @@ HLS_separatism_crisis_category = {
 		cost = 5
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 120
+			factor = 1000
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_skp value = 90 compare = greater_than_or_equals }
@@ -526,7 +527,7 @@ HLS_separatism_crisis_category = {
 		cost = 20
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 100
+			factor = 800
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_skp value = 90 compare = greater_than_or_equals }
@@ -619,7 +620,7 @@ HLS_separatism_crisis_category = {
 		cost = 5
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 120
+			factor = 1000
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_sra value = 90 compare = greater_than_or_equals }
@@ -643,7 +644,7 @@ HLS_separatism_crisis_category = {
 		cost = 20
 		days_re_enable = 35
 		ai_will_do = {
-			factor = 100
+			factor = 800
 			modifier = {
 				factor = 0
 				check_variable = { var = HLS_trust_sra value = 90 compare = greater_than_or_equals }
