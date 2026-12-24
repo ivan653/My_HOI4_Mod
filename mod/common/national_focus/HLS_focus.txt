@@ -46,6 +46,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = HLS_chose_loyalist
+			add_political_power = 100
 			add_war_support = 0.05
 			add_command_power = 40
 			HLS_proclaim_all_communes = yes

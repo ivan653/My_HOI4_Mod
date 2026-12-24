@@ -65,8 +65,16 @@ Before proposing or editing a focus tree for `<TAG>`, inspect:
    - Include meaningful `ai_will_do` factors/modifiers (not just `factor = 1` everywhere). For mutually exclusive AI decisions with equal weights, use a startup/focus `random_list` flag so the engine does not deterministically pick the top decision in the file.
    - Add `search_filters = { ... }` (`FOCUS_FILTER_POLITICAL`, `FOCUS_FILTER_INDUSTRY`, `FOCUS_FILTER_WAR_SUPPORT`, `FOCUS_FILTER_STABILITY`, `FOCUS_FILTER_ANNEXATION`, `FOCUS_FILTER_RESEARCH`, `FOCUS_FILTER_MANPOWER`).
    - Replace placeholder `GFX_goal_generic_construct_civ_factory` with thematic icons.
-   - Whenever a decision uses `custom_cost_text = <key>`, always define `<key>_blocked` in `.yml` localisation.
-6. **Localisation:** Write `<TAG>_focus_l_english.yml` in **UTF-8 with BOM (`utf-8-sig`)** starting with `l_english:`.
+   - Whenever a decision uses `custom_cost_text = <key>`, always define `<key>_blocked` in `.yml` localisation, and add `ai_hint_pp_cost = <N>` when it consumes PP via `custom_cost_trigger` so the AI budgets PP for it.
+   - **AI PP & CP Spending on Decisions:** Even with high `ai_will_do`, HOI4 AI hoards PP for 150-PP laws/advisors (e.g., `limited_conscription` when starting manpower is low) and ignores `cost > 0` decisions unless an active `ai_strategy` sets **both** `pp_spend_priority` (`id = decision`, `value = 500`, `id = idea`, `value = -200`) **and** `pp_spend_amount` (`id = decision`, `value = 150`, `id = idea`, `value = -200`). For Command Power-gated decisions, seed `add_command_power` in the unlock effect/decision so AI isn't starved waiting for daily CP tick.
+   - **Custom Autonomy & Civil-War Neutrality (HOI4 `1.20.*`):** Put dynamic flag checks in `can_take_level` (never `allowed`, which is cached at startup), use `always = no` in `ai_overlord_wants_garrison`, and combine `is_puppet = no` with `ai_strategy` `dont_join_wars_with` to keep non-hostile subjects out of internal civil wars cleanly.
+   - **Custom Scripted GUI / Crisis Icons:** Match vanilla HOI4 1940s aesthetics (beveled shields/stamps/seals, muted brass/steel/olive/crimson/parchment, 1px dark `#0E100F` outline + subtle drop shadow, 4x supersampled LANCZOS downscale to exact `.tga` frame size) instead of flat bright vector circles. Save multi-frame `.tga` bars and status/tier icons (`noOfFrames = N`) as uncompressed 32-bit RGBA with exact `(frame_width * N) × frame_height` dimensions.
+   - **Map-Targeted Decisions (`on_map_mode`):** For `state_target = yes` decisions, set `on_map_mode = map_only` to keep the decision list uncluttered, and keep `custom_cost_text` / `*_blocked` compact (e.g. `10 CP, 10 PP`) because HOI4 renders it directly under each map pin.
+   - **GUI Hot-Reload Caveat:** Console `reload loc` only refreshes dynamic `[Get...]` / `[?...]` scripted localisation; static `text = "KEY"` labels in `.gui` files are cached at startup and require `reload <file>.gui` or a full game restart.
+6. **Localisation:**
+   - Write `<TAG>_focus_l_english.yml` and crisis `.yml` files in **UTF-8 with BOM (`utf-8-sig`)** starting with `l_english:`.
+   - **BOM Preservation:** File-editing tools (`edit_file`) and plain UTF-8 editors strip the BOM on save, causing `Missing UTF8 BOM` errors and raw keys in-game. Always re-apply and verify the `\xef\xbb\xbf` BOM (e.g. via Python `write_text(..., encoding='utf-8-sig')`) after editing any `.yml` file.
+   - **Syntax & Brackets:** Keep `\n` escaped on a single line (never a literal newline inside a `.yml` value), and never use literal `[` `]` brackets in localisation text unless calling `[scripted_loc]` or `[?var]` (otherwise HOI4 parses `[TEXT]` as an invalid command and prints blank).
 
 ---
 

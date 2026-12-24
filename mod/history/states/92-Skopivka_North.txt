@@ -2,7 +2,7 @@ state = {
 	id = 92
 	name = "STATE_92"
 	state_category = city
-	manpower = 459
+	manpower = 1578
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -11,9 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
+		victory_points = { 728 2 } # Skopivka
 	}
 	provinces = {
-		727 3399
+		154 728 730 3094 3399 3883
 	}
 	local_supplies = 0.0
 }

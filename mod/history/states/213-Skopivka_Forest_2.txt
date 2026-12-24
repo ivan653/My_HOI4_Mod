@@ -2,7 +2,7 @@ state = {
 	id = 213
 	name = "STATE_213"
 	state_category = pastoral
-	manpower = 63
+	manpower = 53
 	history = {
 		owner = STN
 		add_core_of = STN
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		1093 1096 1099 1103 1113 1115 1116 1120
+		1093 1099 1103 1113 1115 1116 1120 3853
 	}
 	local_supplies = 0.0
 }

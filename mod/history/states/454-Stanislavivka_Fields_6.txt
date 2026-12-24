@@ -2,12 +2,12 @@ state = {
 	id = 454
 	name = "STATE_454"
 	state_category = rural
-	manpower = 80
+	manpower = 12
 	history = {
 		owner = FRU
 		add_core_of = FRU
 		buildings = {
-			infrastructure = 1
+			infrastructure = 2
 			arms_factory = 0
 			industrial_complex = 0
 		}

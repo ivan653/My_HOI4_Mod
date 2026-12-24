@@ -2,7 +2,7 @@ state = {
 	id = 117
 	name = "STATE_117"
 	state_category = city
-	manpower = 37
+	manpower = 70
 	history = {
 		owner = SDL
 		add_core_of = SDL
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 758 1 } # Khorosna
 	}
 	provinces = {
-		758
+		758 759
 	}
 	local_supplies = 0.0
 }

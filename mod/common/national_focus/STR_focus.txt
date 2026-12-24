@@ -123,8 +123,13 @@ focus_tree = {
 			set_country_flag = STR_diplomacy_path
 			add_political_power = 75
 			if = {
-				limit = { country_exists = HLS }
-				add_opinion_modifier = { target = HLS modifier = medium_increase }
+				limit = {
+					country_exists = HLS
+				}
+				add_opinion_modifier = {
+					target = HLS
+					modifier = medium_increase
+				}
 			}
 			custom_effect_tooltip = STR_diplomacy_path_tt
 		}

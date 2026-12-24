@@ -2,7 +2,7 @@ state = {
 	id = 22
 	name = "STATE_22"
 	state_category = city
-	manpower = 5602
+	manpower = 5124
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -15,7 +15,7 @@ state = {
 		victory_points = { 295 5 } # Lisnyi Khlibychyn
 	}
 	provinces = {
-		285 287 288 289 290 293 294 295 297 298 299
+		287 288 289 293 295 297 3838
 	}
 	local_supplies = 0.0
 }

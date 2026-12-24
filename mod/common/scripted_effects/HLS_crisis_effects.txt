@@ -908,7 +908,7 @@ HLS_update_crisis_ui = {
 # Helper to start Force Mode for a village (used by both GUI buttons and AI decisions)
 HLS_start_force_mld = {
 	HLS = {
-		add_command_power = 5
+		add_command_power = 10
 		set_country_flag = HLS_mld_started
 		set_country_flag = HLS_mld_force_mode
 		activate_mission = HLS_force_timer_mld
@@ -934,7 +934,7 @@ HLS_start_compromise_mld = {
 
 HLS_start_force_uhr = {
 	HLS = {
-		add_command_power = 5
+		add_command_power = 10
 		set_country_flag = HLS_uhr_started
 		set_country_flag = HLS_uhr_force_mode
 		activate_mission = HLS_force_timer_uhr
@@ -960,7 +960,7 @@ HLS_start_compromise_uhr = {
 
 HLS_start_force_lkh = {
 	HLS = {
-		add_command_power = 5
+		add_command_power = 10
 		set_country_flag = HLS_lkh_started
 		set_country_flag = HLS_lkh_force_mode
 		activate_mission = HLS_force_timer_lkh
@@ -986,7 +986,7 @@ HLS_start_compromise_lkh = {
 
 HLS_start_force_skp = {
 	HLS = {
-		add_command_power = 5
+		add_command_power = 10
 		set_country_flag = HLS_skp_started
 		set_country_flag = HLS_skp_force_mode
 		activate_mission = HLS_force_timer_skp
@@ -1012,7 +1012,7 @@ HLS_start_compromise_skp = {
 
 HLS_start_force_sra = {
 	HLS = {
-		add_command_power = 5
+		add_command_power = 10
 		set_country_flag = HLS_sra_started
 		set_country_flag = HLS_sra_force_mode
 		activate_mission = HLS_force_timer_sra
