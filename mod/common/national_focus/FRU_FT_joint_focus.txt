@@ -1,0 +1,505 @@
+# ==============================================================================
+# JOINT FOCUS BRANCH: FOREST UNION (FRU) + FIVE TRIBAL PUPPETS (FT1..FT5)
+# Styled after Vanilla HOI4 Belgium-Congo & Saadabad Pact Joint Focuses
+# ==============================================================================
+
+joint_focus = {
+	id = FRU_FT_joint_forest_compact
+	icon = GFX_goal_generic_national_unity
+	text_icon = FRU_joint_ALL_style
+	x = 0
+	y = 0
+
+	offset = {
+		x = 30
+		y = 5
+		trigger = {
+			original_tag = FRU
+		}
+	}
+
+	offset = {
+		x = 16
+		y = 0
+		trigger = {
+			OR = {
+				original_tag = FT1
+				original_tag = FT2
+				original_tag = FT3
+				original_tag = FT4
+				original_tag = FT5
+			}
+		}
+	}
+
+	cost = 5
+
+	allow_branch = {
+		OR = {
+			AND = {
+				original_tag = FRU
+				has_completed_focus = FRU_limited_tribal_governance
+			}
+			AND = {
+				OR = {
+					original_tag = FT1
+					original_tag = FT2
+					original_tag = FT3
+					original_tag = FT4
+					original_tag = FT5
+				}
+				OR = {
+					is_subject_of = FRU
+					is_in_faction_with = FRU
+				}
+			}
+		}
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		add_stability = 0.05
+		add_ideas = FRU_FT_compact_idea
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 25
+		add_ideas = FRU_FT_compact_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_krasna_steel
+	icon = GFX_goal_generic_construction2
+	text_icon = FRU_joint_FT1_style
+	x = -4
+	y = 1
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_forest_compact }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FT1
+		OR = {
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		add_ideas = FRU_FT_steel_pool_idea
+		capital_scope = {
+			add_resource = { type = steel amount = 6 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_steel_pool_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_nadvirna_oil
+	icon = GFX_goal_generic_oil_refinery
+	text_icon = FRU_joint_FT2_style
+	x = -2
+	y = 1
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_forest_compact }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FT2
+		OR = {
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		add_ideas = FRU_FT_oil_pool_idea
+		capital_scope = {
+			add_resource = { type = oil amount = 6 }
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_oil_pool_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_kubaivka_fund
+	icon = GFX_goal_generic_construct_civ_factory
+	text_icon = FRU_joint_FRU_style
+	x = 0
+	y = 1
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_forest_compact }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FRU
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = -50
+		add_ideas = FRU_FT_construction_fund_idea
+		138 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_construction_fund_idea
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+		}
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_bystrytsia_rubber
+	icon = GFX_focus_generic_rubber
+	text_icon = FRU_joint_FT4_style
+	x = 2
+	y = 1
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_forest_compact }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FT4
+		OR = {
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		add_ideas = FRU_FT_rubber_pool_idea
+		capital_scope = {
+			add_resource = { type = rubber amount = 6 }
+			add_extra_state_shared_building_slots = 1
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_rubber_pool_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_mountain_timber
+	icon = GFX_goal_generic_construct_infrastructure
+	text_icon = FRU_joint_FT3_style
+	x = 4
+	y = 1
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_forest_compact }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FT3
+		OR = {
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		add_ideas = FRU_FT_population_boom_idea
+		capital_scope = {
+			add_resource = { type = coal amount = 4 }
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_population_boom_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_hutsul_granaries
+	icon = GFX_goal_generic_consumer_goods
+	text_icon = FRU_joint_FT5_style
+	x = -2
+	y = 2
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = {
+		focus = FRU_FT_joint_kubaivka_fund
+		focus = FRU_FT_joint_nadvirna_oil
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FT5
+		OR = {
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_ideas = FRU_FT_granaries_idea
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_granaries_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_customs_council
+	icon = GFX_goal_generic_positive_trade_relations
+	text_icon = FRU_joint_ALL_style
+	x = 0
+	y = 2
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = { focus = FRU_FT_joint_kubaivka_fund }
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 12 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 75
+		add_ideas = FRU_FT_customs_council_idea
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 35
+		add_ideas = FRU_FT_customs_council_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_industrial_standards
+	icon = GFX_goal_generic_construct_mil_factory
+	text_icon = FRU_joint_FRU_style
+	x = 2
+	y = 2
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 7
+	prerequisite = {
+		focus = FRU_FT_joint_kubaivka_fund
+		focus = FRU_FT_joint_bystrytsia_rubber
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		original_tag = FRU
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	ai_will_do = { factor = 12 }
+
+	completion_reward_joint_originator = {
+		add_ideas = FRU_FT_standards_idea
+		138 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_tech_bonus = {
+			name = FRU_FT_joint_industrial_standards
+			bonus = 0.50
+			uses = 1
+			category = industry
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_ideas = FRU_FT_standards_idea
+	}
+}
+
+joint_focus = {
+	id = FRU_FT_joint_prosperous_woods
+	icon = GFX_goal_FRU_union_forged
+	text_icon = FRU_joint_ALL_style
+	x = 0
+	y = 3
+	relative_position_id = FRU_FT_joint_forest_compact
+	cost = 10
+	prerequisite = { focus = FRU_FT_joint_customs_council }
+	prerequisite = {
+		focus = FRU_FT_joint_hutsul_granaries
+		focus = FRU_FT_joint_industrial_standards
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	available = {
+		OR = {
+			original_tag = FRU
+			is_subject_of = FRU
+			is_in_faction_with = FRU
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	ai_will_do = { factor = 20 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 100
+		add_stability = 0.05
+		add_ideas = FRU_FT_prosperous_woods_idea
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 50
+		add_stability = 0.05
+		add_ideas = FRU_FT_prosperous_woods_idea
+	}
+}

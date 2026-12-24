@@ -1,0 +1,317 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FRU"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FRU_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FRU"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FRU_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FRU"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FRU_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FRU"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FRU_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FT1"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FT1_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FT1"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT1_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FT1"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT1_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FT1"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FT1_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FT2"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FT2_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FT2"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT2_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FT2"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT2_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FT2"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FT2_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FT3"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FT3_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FT3"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT3_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FT3"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT3_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FT3"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FT3_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FT4"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FT4_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FT4"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT4_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FT4"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT4_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FT4"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FT4_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_FT5"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_FT5_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_FT5"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT5_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_FT5"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_FT5_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_FT5"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_FT5_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_ALL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_ALL_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_ALL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_ALL_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_ALL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_ALL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask4.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = 90.0
+			animationlooping = yes
+			animationtime = 15.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating_ccw"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_ALL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_ALL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+}

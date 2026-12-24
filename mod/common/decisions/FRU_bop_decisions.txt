@@ -740,39 +740,376 @@ FRU_anarchist_coring_category = {
 }
 
 FRU_anarchist_agitation_category = {
-	FRU_anarchist_agitate_neighbor = {
+	FRU_anarchist_prepare_civil_war = {
 		icon = GFX_decision_generic_ignite_civil_war
 		allowed = { original_tag = FRU }
 		target_trigger = {
 			FROM = {
 				is_neighbor_of = ROOT
 				NOT = { is_subject_of = ROOT }
-				NOT = { has_idea = FRU_anarchist_sabotage_target }
+				NOT = { has_civil_war = yes }
+				NOT = { has_country_flag = FRU_anarchist_cw_attempted }
 			}
 		}
 		visible = {
 			has_completed_focus = FRU_anarchist_spark_neighbors
 		}
 		available = {
+			has_equipment = { infantry_equipment > 999 }
+			num_of_available_civilian_factories > 2
 			FROM = {
 				exists = yes
-				NOT = { has_idea = FRU_anarchist_sabotage_target }
+				has_civil_war = no
+				NOT = { has_country_flag = FRU_anarchist_cw_brewing }
+				NOT = { has_country_flag = FRU_anarchist_cw_attempted }
 			}
 		}
-		cost = 40
-		days_remove = 30
-		days_re_enable = 180
+		cost = 100
+		days_remove = 120
+		modifier = {
+			civilian_factory_use = 3
+		}
 		ai_will_do = {
-			factor = 10
+			factor = 8
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			FROM = {
+				set_country_flag = FRU_anarchist_cw_attempted
+				set_country_flag = FRU_anarchist_cw_brewing
+				set_variable = { var = FRU_cw_unrest value = 40 }
+				activate_mission = FRU_victim_anarchist_cw_mission
+				country_event = { id = fru_focus.13 days = 1 }
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = FRU_anarchist_prepare_civil_war_tt
+		}
+	}
+
+	FRU_anarchist_smuggle_more_rifles = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = FRU }
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT
+				has_country_flag = FRU_anarchist_cw_brewing
+			}
+		}
+		visible = {
+			has_completed_focus = FRU_anarchist_spark_neighbors
+		}
+		available = {
+			has_equipment = { infantry_equipment > 499 }
+			FROM = {
+				has_country_flag = FRU_anarchist_cw_brewing
+				has_civil_war = no
+			}
+		}
+		cost = 50
+		days_remove = 20
+		days_re_enable = 25
+		ai_will_do = {
+			factor = 15
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
 		}
 		remove_effect = {
 			FROM = {
-				add_timed_idea = {
-					idea = FRU_anarchist_sabotage_target
-					days = 120
-				}
-				add_stability = -0.05
+				add_to_variable = { var = FRU_cw_unrest value = 25 }
+				clamp_variable = { var = FRU_cw_unrest min = 0 max = 100 }
+				add_stability = -0.03
 			}
+			custom_effect_tooltip = FRU_anarchist_smuggle_more_rifles_tt
+		}
+	}
+}
+
+FRU_victim_cw_defense_category = {
+	FRU_victim_anarchist_cw_mission = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { always = no }
+		available = {
+			NOT = { has_country_flag = FRU_anarchist_cw_brewing }
+		}
+		days_mission_timeout = 120
+		is_good = no
+		fire_only_once = no
+		timeout_effect = {
+			clr_country_flag = FRU_anarchist_cw_brewing
+			if = {
+				limit = {
+					has_civil_war = no
+					check_variable = { FRU_cw_unrest > 69 }
+				}
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.40
+				}
+				FRU = { country_event = { id = fru_focus.14 days = 1 } }
+			}
+			else_if = {
+				limit = {
+					has_civil_war = no
+					check_variable = { FRU_cw_unrest > 39 }
+				}
+				start_civil_war = {
+					ideology = neutrality
+					size = 0.20
+				}
+				FRU = { country_event = { id = fru_focus.14 days = 1 } }
+			}
+			else = {
+				set_country_flag = { flag = FRU_anarchist_cw_suppressed days = 180 value = 1 }
+				FRU = { country_event = { id = fru_focus.15 days = 1 } }
+			}
+			clear_variable = FRU_cw_unrest
+		}
+	}
+
+	FRU_victim_crackdown_anarchists = {
+		icon = GFX_decision_generic_arrest
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = FRU_anarchist_cw_brewing
+		}
+		available = {
+			has_country_flag = FRU_anarchist_cw_brewing
+			has_equipment = { infantry_equipment > 199 }
+		}
+		cost = 55
+		days_remove = 25
+		days_re_enable = 25
+		ai_will_do = {
+			base = 90
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -200
+			}
+			add_stability = -0.04
+		}
+		remove_effect = {
+			add_to_variable = { var = FRU_cw_unrest value = -25 }
+			clamp_variable = { var = FRU_cw_unrest min = 0 max = 100 }
+			custom_effect_tooltip = FRU_victim_crackdown_tt
+			if = {
+				limit = { check_variable = { FRU_cw_unrest < 1 } }
+				clr_country_flag = FRU_anarchist_cw_brewing
+				set_country_flag = { flag = FRU_anarchist_cw_suppressed days = 180 value = 1 }
+				remove_mission = FRU_victim_anarchist_cw_mission
+				clear_variable = FRU_cw_unrest
+				FRU = { country_event = { id = fru_focus.15 days = 1 } }
+			}
+		}
+	}
+
+	FRU_victim_martial_law_sweep = {
+		icon = GFX_decision_generic_military
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = FRU_anarchist_cw_brewing
+		}
+		available = {
+			has_country_flag = FRU_anarchist_cw_brewing
+			num_of_available_civilian_factories > 0
+		}
+		cost = 35
+		days_remove = 20
+		days_re_enable = 30
+		modifier = {
+			civilian_factory_use = 1
+		}
+		ai_will_do = {
+			base = 60
+		}
+		complete_effect = {
+			add_stability = -0.08
+			add_war_support = -0.05
+		}
+		remove_effect = {
+			add_to_variable = { var = FRU_cw_unrest value = -20 }
+			clamp_variable = { var = FRU_cw_unrest min = 0 max = 100 }
+			custom_effect_tooltip = FRU_victim_martial_law_tt
+			if = {
+				limit = { check_variable = { FRU_cw_unrest < 1 } }
+				clr_country_flag = FRU_anarchist_cw_brewing
+				set_country_flag = { flag = FRU_anarchist_cw_suppressed days = 180 value = 1 }
+				remove_mission = FRU_victim_anarchist_cw_mission
+				clear_variable = FRU_cw_unrest
+				FRU = { country_event = { id = fru_focus.15 days = 1 } }
+			}
+		}
+	}
+}
+
+FRU_dictator_decrees_category = {
+	FRU_dictator_paranoia_mission = {
+		icon = GFX_decision_SOV_paranoia
+		allowed = { always = no }
+		available = {
+			NOT = { has_government = fascism }
+		}
+		days_mission_timeout = 30
+		is_good = no
+		fire_only_once = no
+		timeout_effect = {
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { var = FRU_wolf_paranoia value = -3 }
+			}
+			else_if = {
+				limit = { has_country_flag = FRU_wolf_secret_police_active }
+				add_to_variable = { var = FRU_wolf_paranoia value = 2 }
+			}
+			else = {
+				add_to_variable = { var = FRU_wolf_paranoia value = 4 }
+			}
+			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { FRU_wolf_paranoia > 79 } }
+				country_event = { id = fru_focus.16 }
+			}
+			if = {
+				limit = { has_government = fascism }
+				activate_mission = FRU_dictator_paranoia_mission
+			}
+		}
+	}
+
+	FRU_decree_purge_dissidents = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = FRU }
+		visible = {
+			has_completed_focus = FRU_fascist_iron_wolves
+			has_government = fascism
+		}
+		available = {
+			check_variable = { FRU_wolf_paranoia > 19 }
+		}
+		cost = 35
+		days_remove = 20
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 10
+				check_variable = { FRU_wolf_paranoia > 65 }
+			}
+		}
+		complete_effect = {
+			add_stability = -0.05
+			add_manpower = -150
+			army_experience = -5
+		}
+		remove_effect = {
+			add_to_variable = { var = FRU_wolf_paranoia value = -25 }
+			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+			add_war_support = 0.05
+			custom_effect_tooltip = FRU_decree_purge_dissidents_tt
+		}
+	}
+
+	FRU_decree_forced_requisition = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = FRU }
+		visible = {
+			has_completed_focus = FRU_fascist_iron_wolves
+			has_government = fascism
+		}
+		available = {
+			NOT = { has_idea = FRU_requisition_surge_idea }
+		}
+		cost = 40
+		days_remove = 45
+		days_re_enable = 150
+		ai_will_do = { factor = 8 }
+		complete_effect = {
+			add_stability = -0.06
+			add_to_variable = { var = FRU_wolf_paranoia value = 15 }
+			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+			custom_effect_tooltip = FRU_decree_paranoia_up_15_tt
+		}
+		remove_effect = {
+			add_timed_idea = {
+				idea = FRU_requisition_surge_idea
+				days = 90
+			}
+		}
+	}
+
+	FRU_decree_wolf_legion_rally = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = FRU }
+		visible = {
+			has_completed_focus = FRU_fascist_iron_wolves
+			has_government = fascism
+		}
+		available = {
+			NOT = { has_idea = FRU_wolf_frenzy_idea }
+		}
+		cost = 50
+		days_remove = 30
+		days_re_enable = 180
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 4
+				has_war = yes
+			}
+		}
+		complete_effect = {
+			add_to_variable = { var = FRU_wolf_paranoia value = 15 }
+			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+			custom_effect_tooltip = FRU_decree_paranoia_up_15_tt
+		}
+		remove_effect = {
+			add_manpower = 350
+			add_timed_idea = {
+				idea = FRU_wolf_frenzy_idea
+				days = 90
+			}
+		}
+	}
+
+	FRU_decree_stage_triumph = {
+		icon = GFX_decision_generic_propaganda
+		allowed = { original_tag = FRU }
+		visible = {
+			has_completed_focus = FRU_fascist_iron_wolves
+			has_government = fascism
+		}
+		available = {
+			OR = {
+				has_war = yes
+				threat > 0.10
+			}
+			check_variable = { FRU_wolf_paranoia > 19 }
+		}
+		cost = 60
+		days_remove = 25
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 5
+				check_variable = { FRU_wolf_paranoia > 55 }
+			}
+		}
+		remove_effect = {
+			add_to_variable = { var = FRU_wolf_paranoia value = -30 }
+			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = FRU_decree_stage_triumph_tt
 		}
 	}
 }

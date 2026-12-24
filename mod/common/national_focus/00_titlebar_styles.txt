@@ -1,0 +1,72 @@
+style = {
+	name = default_style
+	default = yes
+
+	unavailable = GFX_focus_unavailable
+	completed = GFX_focus_completed
+	available = GFX_focus_can_start
+	current = GFX_focus_current
+}
+
+style = {
+	name = FRU_joint_FRU_style
+
+	unavailable = GFX_focus_unavailable_joint_FRU
+	completed = GFX_focus_completed_joint_FRU
+	available = GFX_focus_can_start_joint_FRU
+	current = GFX_focus_current_joint_FRU
+}
+
+style = {
+	name = FRU_joint_FT1_style
+
+	unavailable = GFX_focus_unavailable_joint_FT1
+	completed = GFX_focus_completed_joint_FT1
+	available = GFX_focus_can_start_joint_FT1
+	current = GFX_focus_current_joint_FT1
+}
+
+style = {
+	name = FRU_joint_FT2_style
+
+	unavailable = GFX_focus_unavailable_joint_FT2
+	completed = GFX_focus_completed_joint_FT2
+	available = GFX_focus_can_start_joint_FT2
+	current = GFX_focus_current_joint_FT2
+}
+
+style = {
+	name = FRU_joint_FT3_style
+
+	unavailable = GFX_focus_unavailable_joint_FT3
+	completed = GFX_focus_completed_joint_FT3
+	available = GFX_focus_can_start_joint_FT3
+	current = GFX_focus_current_joint_FT3
+}
+
+style = {
+	name = FRU_joint_FT4_style
+
+	unavailable = GFX_focus_unavailable_joint_FT4
+	completed = GFX_focus_completed_joint_FT4
+	available = GFX_focus_can_start_joint_FT4
+	current = GFX_focus_current_joint_FT4
+}
+
+style = {
+	name = FRU_joint_FT5_style
+
+	unavailable = GFX_focus_unavailable_joint_FT5
+	completed = GFX_focus_completed_joint_FT5
+	available = GFX_focus_can_start_joint_FT5
+	current = GFX_focus_current_joint_FT5
+}
+
+style = {
+	name = FRU_joint_ALL_style
+
+	unavailable = GFX_focus_unavailable_joint_ALL
+	completed = GFX_focus_completed_joint_ALL
+	available = GFX_focus_can_start_joint_ALL
+	current = GFX_focus_current_joint_ALL
+}

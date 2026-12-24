@@ -310,3 +310,91 @@ country_event = {
 		}
 	}
 }
+
+# Event 13: Warning to victim country that Forest Union is preparing a civil war
+country_event = {
+	id = fru_focus.13
+	title = fru_focus.13.t
+	desc = fru_focus.13.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.13.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.03
+	}
+}
+
+# Event 14: Notification to FRU that the civil war erupted
+country_event = {
+	id = fru_focus.14
+	title = fru_focus.14.t
+	desc = fru_focus.14.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.14.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.05
+	}
+}
+
+# Event 15: Notification to FRU that the victim crushed the plot
+country_event = {
+	id = fru_focus.15
+	title = fru_focus.15.t
+	desc = fru_focus.15.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.15.a
+		ai_chance = { factor = 100 }
+		add_political_power = -15
+	}
+}
+
+# Event 16: Wolf Dictator Paranoia Crisis (triggered when Paranoia >= 80%)
+country_event = {
+	id = fru_focus.16
+	title = fru_focus.16.t
+	desc = fru_focus.16.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.16.a
+		ai_chance = { factor = 60 }
+		army_experience = -20
+		add_manpower = -200
+		add_to_variable = { var = FRU_wolf_paranoia value = -25 }
+		clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+	}
+
+	option = {
+		name = fru_focus.16.b
+		ai_chance = { factor = 40 }
+		add_stability = -0.10
+		add_political_power = -50
+		add_to_variable = { var = FRU_wolf_paranoia value = -15 }
+		clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
+	}
+}
+
+# Event 17: Iron Empire of Prykarpattia Proclaimed
+country_event = {
+	id = fru_focus.17
+	title = fru_focus.17.t
+	desc = fru_focus.17.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.17.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.05
+		add_political_power = 75
+	}
+}
