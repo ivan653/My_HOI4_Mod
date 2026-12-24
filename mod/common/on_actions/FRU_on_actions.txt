@@ -13,6 +13,20 @@ on_actions = {
 					}
 					574 = { set_state_flag = mine_574_concession_active }
 				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							state = 155 state = 156 state = 159 state = 161 state = 162
+							state = 163 state = 165 state = 166 state = 167 state = 170
+							state = 171 state = 172 state = 173 state = 174 state = 175
+							state = 176 state = 177 state = 178 state = 180 state = 181
+							state = 182 state = 211 state = 221 state = 222 state = 224
+							state = 228 state = 231 state = 234 state = 238 state = 239
+							state = 241
+						}
+					}
+					add_dynamic_modifier = { modifier = FRU_dense_forest_modifier }
+				}
 			}
 		}
 	}

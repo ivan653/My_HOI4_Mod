@@ -147,7 +147,7 @@ FRU_tribal_bop_category = {
 			hidden_effect = {
 				add_command_power = -15
 			}
-			add_manpower = -200
+			add_manpower = -100
 			add_stability = -0.02
 		}
 		remove_effect = {
@@ -204,7 +204,7 @@ FRU_tribal_bop_category = {
 				value = -0.18
 			}
 			add_political_power = 50
-			add_manpower = 500
+			add_manpower = 150
 		}
 	}
 }
@@ -599,7 +599,7 @@ FRU_mobilization_category = {
 				remove_idea = FRU_forest_mobilization_idea
 				add_idea = FRU_forest_mobilization_2_idea
 			}
-			add_manpower = 600
+			add_manpower = 200
 		}
 	}
 
@@ -620,7 +620,7 @@ FRU_mobilization_category = {
 		}
 		ai_will_do = { factor = 8 }
 		remove_effect = {
-			add_manpower = 800
+			add_manpower = 200
 			add_stability = -0.04
 		}
 	}
@@ -640,7 +640,7 @@ FRU_mobilization_category = {
 		ai_will_do = { factor = 10 }
 		remove_effect = {
 			add_war_support = 0.05
-			add_manpower = 400
+			add_manpower = 150
 			add_ideas = FRU_recruitment_drive_idea
 		}
 	}
@@ -649,7 +649,7 @@ FRU_mobilization_category = {
 		icon = GFX_decision_generic_civil_support
 		allowed = { original_tag = FRU }
 		available = {
-			has_manpower > 250
+			has_manpower > 100
 		}
 		visible = {
 			has_completed_focus = FRU_forest_conscription_registry
@@ -659,8 +659,120 @@ FRU_mobilization_category = {
 		days_re_enable = 180
 		ai_will_do = { factor = 4 }
 		remove_effect = {
-			add_manpower = -250
+			add_manpower = -100
 			add_stability = 0.04
+		}
+	}
+}
+
+FRU_clear_forest_category = {
+	FRU_clear_dense_forest_state = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = FRU }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+				has_dynamic_modifier = { modifier = FRU_dense_forest_modifier }
+			}
+		}
+		on_map_mode = map_only
+		visible = {
+			has_completed_focus = FRU_clear_forest_tracts
+		}
+		available = {
+			FROM = {
+				is_controlled_by = ROOT
+				has_dynamic_modifier = { modifier = FRU_dense_forest_modifier }
+			}
+			num_of_civilian_factories_available > 0
+		}
+		cost = 0
+		days_remove = 20
+		modifier = {
+			civilian_factory_use = 1
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = { modifier = FRU_dense_forest_modifier }
+			}
+		}
+	}
+}
+
+FRU_anarchist_coring_category = {
+	FRU_anarchist_core_state = {
+		icon = GFX_decision_spr_political_assassination
+		allowed = { original_tag = FRU }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+				NOT = { is_core_of = ROOT }
+			}
+		}
+		on_map_mode = map_only
+		visible = {
+			has_completed_focus = FRU_anarchist_global_defense_council
+		}
+		available = {
+			FROM = {
+				is_controlled_by = ROOT
+				compliance > 49
+			}
+		}
+		cost = 60
+		days_remove = 30
+		ai_will_do = {
+			factor = 15
+		}
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT
+			}
+		}
+	}
+}
+
+FRU_anarchist_agitation_category = {
+	FRU_anarchist_agitate_neighbor = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = FRU }
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT
+				NOT = { is_subject_of = ROOT }
+				NOT = { has_idea = FRU_anarchist_sabotage_target }
+			}
+		}
+		visible = {
+			has_completed_focus = FRU_anarchist_spark_neighbors
+		}
+		available = {
+			FROM = {
+				exists = yes
+				NOT = { has_idea = FRU_anarchist_sabotage_target }
+			}
+		}
+		cost = 40
+		days_remove = 30
+		days_re_enable = 180
+		ai_will_do = {
+			factor = 10
+		}
+		remove_effect = {
+			FROM = {
+				add_timed_idea = {
+					idea = FRU_anarchist_sabotage_target
+					days = 120
+				}
+				add_stability = -0.05
+			}
 		}
 	}
 }

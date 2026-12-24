@@ -522,6 +522,24 @@ ideas = {
 			}
 		}
 
+		FRU_highway_corps_idea = {
+			picture = generic_build_infrastructure
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor = 0.30
+			}
+		}
+
 		FRU_repair_depots_idea = {
 			picture = generic_motorized_equipment_manufacturer_2
 
@@ -1093,7 +1111,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				weekly_manpower = 20
+				weekly_manpower = 12
 				conscription_factor = 0.05
 				consumer_goods_factor = 0.03
 				stability_factor = -0.04
@@ -1114,7 +1132,7 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				weekly_manpower = 5
+				weekly_manpower = 3
 				political_power_factor = -0.05
 			}
 		}
@@ -1658,6 +1676,161 @@ ideas = {
 			modifier = {
 				army_attack_factor = 0.10
 				breakthrough_factor = 0.10
+			}
+		}
+
+		FRU_scavenger_communes_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				equipment_capture_factor = 0.25
+				attrition = -0.15
+				pocket_penalty = -0.20
+			}
+
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.12
+					reliability = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		FRU_agrarian_communes_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				local_resources_factor = 0.15
+				monthly_population = 0.15
+				weekly_manpower = 8
+				political_power_factor = -0.10
+			}
+		}
+
+		FRU_syndicalist_workshops_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+				line_change_production_efficiency_factor = 0.15
+				political_power_factor = -0.15
+				research_speed_factor = -0.05
+			}
+		}
+
+		FRU_black_tachankas_idea = {
+			picture = generic_motorized_equipment_manufacturer_2
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_speed_factor = 0.10
+				org_loss_when_moving = -0.15
+				breakthrough_factor = 0.08
+				max_planning = -0.15
+			}
+		}
+
+		FRU_gift_economy_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.10
+				supply_consumption_factor = -0.10
+				trade_opinion_factor = -0.50
+				min_export = -0.10
+			}
+		}
+
+		FRU_global_communes_idea = {
+			picture = SPR_anarchist_society
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				compliance_growth = 0.15
+				non_core_manpower = 0.10
+				political_power_factor = -0.10
+			}
+		}
+
+		FRU_anarchist_sabotage_target = {
+			picture = generic_spy_intel
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.10
+				industrial_capacity_factory = -0.10
+				resistance_growth = 0.10
 			}
 		}
 

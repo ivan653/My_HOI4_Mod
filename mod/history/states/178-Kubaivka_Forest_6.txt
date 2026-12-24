@@ -2,7 +2,7 @@ state = {
 	id = 178
 	name = "STATE_178"
 	state_category = pastoral
-	manpower = 18
+	manpower = 45
 	resources = {
 		oil = 4
 		steel = 3
@@ -11,7 +11,7 @@ state = {
 		owner = FRU
 		add_core_of = FRU
 		buildings = {
-			infrastructure = 2
+			infrastructure = 1
 			arms_factory = 0
 			industrial_complex = 0
 		}
