@@ -697,29 +697,6 @@ focus_tree = {
 		}
 	}
 
-
-	focus = {
-		id = FRU_clear_forest_tracts
-		icon = GFX_goal_generic_construction2
-		x = 2
-		y = 1
-		relative_position_id = FRU_prykarpattian_industry
-		cost = 5
-
-		prerequisite = {
-			focus = FRU_prykarpattian_industry
-		}
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_clear_forest_tracts_tt
-			add_political_power = 25
-		}
-	}
-
 	focus = {
 		id = FRU_self_reliant_forest_economy
 		icon = GFX_goal_generic_national_unity
@@ -1626,12 +1603,10 @@ focus_tree = {
 			custom_trigger_tooltip = {
 				tooltip = FRU_reintegrate_compliance_tt
 				all_owned_state = {
-					limit = {
-						NOT = {
-							is_core_of = ROOT
-						}
+					OR = {
+						is_core_of = ROOT
+						compliance > 29.9
 					}
-					compliance > 29.9
 				}
 			}
 		}
@@ -1771,28 +1746,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-		}
-	}
-
-	focus = {
-		id = FRU_clear_forest_tracts
-		icon = GFX_goal_generic_construction2
-		x = 2
-		y = 1
-		relative_position_id = FRU_prykarpattian_industry
-		cost = 5
-
-		prerequisite = {
-			focus = FRU_prykarpattian_industry
-		}
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_clear_forest_tracts_tt
-			add_political_power = 25
 		}
 	}
 	focus = {
@@ -2476,28 +2429,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = FRU_clear_forest_tracts
-		icon = GFX_goal_generic_construction2
-		x = 2
-		y = 1
-		relative_position_id = FRU_prykarpattian_industry
-		cost = 5
-
-		prerequisite = {
-			focus = FRU_prykarpattian_industry
-		}
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_clear_forest_tracts_tt
-			add_political_power = 25
-		}
-	}
 	focus = {
 		id = FRU_commune_korshiv_alliance
 		icon = GFX_goal_generic_alliance
@@ -3158,29 +3089,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-		}
-	}
-
-
-	focus = {
-		id = FRU_clear_forest_tracts
-		icon = GFX_goal_generic_construction2
-		x = 2
-		y = 1
-		relative_position_id = FRU_prykarpattian_industry
-		cost = 5
-
-		prerequisite = {
-			focus = FRU_prykarpattian_industry
-		}
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_clear_forest_tracts_tt
-			add_political_power = 25
 		}
 	}
 

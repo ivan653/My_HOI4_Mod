@@ -162,7 +162,7 @@ FRU_tribal_bop_category = {
 		icon = GFX_decision_generic_construction
 		available = {
 			has_power_balance = { id = FRU_tribal_bop }
-			num_of_civilian_factories_available > 0
+			num_of_available_civilian_factories > 0
 		}
 		visible = {
 			has_power_balance = { id = FRU_tribal_bop }
@@ -297,7 +297,7 @@ FRU_resources_category = {
 		allowed = { original_tag = FRU }
 		available = {
 			controls_state = 138
-			num_of_civilian_factories_available > 1
+			num_of_available_civilian_factories > 1
 		}
 		visible = {
 			has_completed_focus = FRU_forest_resource_prospecting
@@ -323,7 +323,7 @@ FRU_resources_category = {
 		allowed = { original_tag = FRU }
 		available = {
 			controls_state = 166
-			num_of_civilian_factories_available > 1
+			num_of_available_civilian_factories > 1
 		}
 		visible = {
 			has_completed_focus = FRU_forest_resource_prospecting
@@ -349,7 +349,7 @@ FRU_resources_category = {
 		allowed = { original_tag = FRU }
 		available = {
 			controls_state = 156
-			num_of_civilian_factories_available > 1
+			num_of_available_civilian_factories > 1
 		}
 		visible = {
 			has_completed_focus = FRU_forest_resource_prospecting
@@ -375,7 +375,7 @@ FRU_resources_category = {
 		allowed = { original_tag = FRU }
 		available = {
 			controls_state = 173
-			num_of_civilian_factories_available > 1
+			num_of_available_civilian_factories > 1
 		}
 		visible = {
 			has_completed_focus = FRU_forest_resource_prospecting
@@ -686,7 +686,7 @@ FRU_clear_forest_category = {
 				is_controlled_by = ROOT
 				has_dynamic_modifier = { modifier = FRU_dense_forest_modifier }
 			}
-			num_of_civilian_factories_available > 0
+			num_of_available_civilian_factories > 0
 		}
 		cost = 0
 		days_remove = 20
