@@ -305,6 +305,10 @@ technologies = {
 				PROJECT = sp_air_jet_engine	
 			}
 		}			
+		path = {
+			leads_to_tech = fighter3
+			research_cost_coeff = 1
+		}
 				
 
 		research_cost = 2
@@ -424,15 +428,23 @@ technologies = {
 	
 	fighter3 = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			fighter_equipment_3
 			
 		}
 		
+		path = {
+			leads_to_tech = jet_fighter1
+			research_cost_coeff = 1
+		}
+		
 		research_cost = 2
 		start_year = 2036
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 8 }
+		}
 		
 		categories = {
 			light_air
@@ -522,7 +534,11 @@ technologies = {
 	
 	jet_fighter1 = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_jet_engine
+			} 
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -532,10 +548,25 @@ technologies = {
 		enable_equipments = {
 			jet_fighter_equipment_1
 		}
+			
+		path = {
+			leads_to_tech = jet_fighter2
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = sp_centrifugal_jet_tech
+			research_cost_coeff = 1
+		}
 
 		is_special_project_tech = yes
 		research_cost = 2
 		start_year = 2037
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 12 }
+		}
 		
 		categories = {
 			light_air
@@ -560,7 +591,11 @@ technologies = {
 	
 	jet_fighter2 = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		enable_equipments = {
 			jet_fighter_equipment_2
@@ -568,6 +603,11 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2042
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 14 }
+		}
 		
 		categories = {
 			light_air
@@ -833,6 +873,11 @@ technologies = {
 
 		enable_equipments = {
 			CAS_equipment_3
+		}
+		
+		path = {
+			leads_to_tech = jet_fighter1
+			research_cost_coeff = 1
 		}
 		
 		research_cost = 2
@@ -1149,6 +1194,11 @@ technologies = {
 			nav_bomber_equipment_3
 		}
 		
+		path = {
+			leads_to_tech = jet_fighter1
+			research_cost_coeff = 1
+		}
+		
 		research_cost = 2
 		start_year = 2036
 		folder = {
@@ -1317,6 +1367,11 @@ technologies = {
 		enable_equipments = {
 			heavy_fighter_equipment_2
 		}
+	
+		path = {
+			leads_to_tech = heavy_fighter3
+			research_cost_coeff = 1
+		}
 		
 		research_cost = 2
 		start_year = 2032
@@ -1340,8 +1395,6 @@ technologies = {
 	
 	heavy_fighter3 = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			heavy_fighter_equipment_3
 		}
@@ -1353,6 +1406,10 @@ technologies = {
 
 		research_cost = 2
 		start_year = 2036
+		folder = {
+			name = air_techs_folder
+			position = { x = -2 y = 8 }
+		}
 		
 		categories = {
 			medium_air
@@ -1518,6 +1575,10 @@ technologies = {
 			tac_bomber_equipment_2	
 		}
 	
+		path = {
+			leads_to_tech = tactical_bomber3
+			research_cost_coeff = 1
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -1582,14 +1643,21 @@ technologies = {
 	
 	tactical_bomber3 = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			tac_bomber_equipment_3
+		}
+		
+		path = {
+			leads_to_tech = jet_tactical_bomber1
+			research_cost_coeff = 1
 		}
 
 		research_cost = 2
 		start_year = 2036
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = 8 }
+		}
 		
 		categories = {
 			medium_air
@@ -1624,7 +1692,11 @@ technologies = {
 	
 	jet_tactical_bomber1 = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_jet_engine
+			} 
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -1635,8 +1707,18 @@ technologies = {
 			jet_tac_bomber_equipment_1
 		}
 		
+		path = {
+			leads_to_tech = jet_tactical_bomber2
+			research_cost_coeff = 1
+		}
+		
 		research_cost = 2
 		start_year = 2037
+		
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = 12 }
+		}
 		
 		categories = {
 			medium_air
@@ -1657,7 +1739,11 @@ technologies = {
 	
 	jet_tactical_bomber2 = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		enable_equipments = {
 			jet_tac_bomber_equipment_2
@@ -1665,6 +1751,10 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2042
+		folder = {
+			name = air_techs_folder
+			position = { x = 2 y = 14 }
+		}
 		
 		categories = {
 			medium_air
@@ -1794,6 +1884,11 @@ technologies = {
 			strat_bomber_equipment_3
 			
 		}
+		
+		path = {
+			leads_to_tech = jet_strategic_bomber1
+			research_cost_coeff = 1
+		}
 
 		research_cost = 2
 		start_year = 2036
@@ -1827,7 +1922,11 @@ technologies = {
 	
 	jet_strategic_bomber1 = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		enable_equipments = {
 			jet_strat_bomber_equipment_1
@@ -1835,6 +1934,11 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2042
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 0 y = 14 }
+		}
 		
 		categories = {
 			heavy_air
