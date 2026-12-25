@@ -247,6 +247,10 @@ technologies = {
 			cv_small_plane_suicide_airframe_2
 		}
 	
+		path = {
+			leads_to_tech = advanced_small_airframe
+			research_cost_coeff = 1
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -314,8 +318,6 @@ technologies = {
 	
 	advanced_small_airframe = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			small_plane_airframe_3
 			small_plane_cas_airframe_3
@@ -327,6 +329,10 @@ technologies = {
 			cv_small_plane_suicide_airframe_3
 		}
 		
+		path = {
+			leads_to_tech = modern_small_airframe
+			research_cost_coeff = 1
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -335,6 +341,11 @@ technologies = {
 		}		
 		research_cost = 2
 		start_year = 2036
+
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 8 }
+		}
 		
 		categories = {
 			light_air
@@ -382,7 +393,11 @@ technologies = {
 	
 	modern_small_airframe = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		is_special_project_tech = yes
 
@@ -399,6 +414,11 @@ technologies = {
 
 		research_cost = 2
 		start_year = 2037
+
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 12 }
+		}
 		
 		categories = {
 			light_air
@@ -555,6 +575,10 @@ technologies = {
 			medium_plane_scout_plane_airframe_2
 		}
 	
+		path = {
+			leads_to_tech = advanced_medium_airframe
+			research_cost_coeff = 1
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -613,14 +637,16 @@ technologies = {
 
 	advanced_medium_airframe = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			medium_plane_airframe_3
 			medium_plane_fighter_airframe_3
 			medium_plane_scout_plane_airframe_3
 		}
 		
+		path = {
+			leads_to_tech = modern_medium_airframe
+			research_cost_coeff = 1
+		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -629,6 +655,10 @@ technologies = {
 		}
 		research_cost = 2
 		start_year = 2036
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = 8 }
+		}
 		
 		categories = {
 			medium_air
@@ -664,7 +694,11 @@ technologies = {
 	
 	modern_medium_airframe = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		is_special_project_tech = yes
 
@@ -676,6 +710,11 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2037
+		
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 2 y = 12 }
+		}
 		
 		categories = {
 			medium_air
@@ -806,6 +845,11 @@ technologies = {
 			large_plane_airframe_2
 			large_plane_maritime_patrol_plane_airframe_2
 		}
+	
+		path = {
+			leads_to_tech = advanced_large_airframe
+			research_cost_coeff = 1
+		}
 
 		path = {
 			leads_to_tech = reinforced_wings_mothership
@@ -852,15 +896,22 @@ technologies = {
 	
 	advanced_large_airframe = {
 
-		allow = { always = no }
-
 		enable_equipments = {
 			large_plane_airframe_3
 			large_plane_maritime_patrol_plane_airframe_3
 		}
+		
+		path = {
+			leads_to_tech = modern_large_airframe
+			research_cost_coeff = 1
+		}
 
 		research_cost = 2
 		start_year = 2036
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 8 }
+		}
 		
 		categories = {
 			heavy_air
@@ -888,7 +939,11 @@ technologies = {
 	
 	modern_large_airframe = {
 
-		allow = { always = no }
+		allow = { 	 		
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			} 
+		}
 
 		is_special_project_tech = yes
 
@@ -899,6 +954,11 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2037
+
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 12 }
+		}
 		
 		categories = {
 			heavy_air
