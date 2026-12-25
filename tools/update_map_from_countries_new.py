@@ -483,7 +483,22 @@ def generate_vanilla_provinces(
                 pid = alloc_land_pid(tname)
                 sub_out[cm] = pid
 
-        # Fill 1px river pixels and tiny (< MIN_BANK_SLIVER_PX) river-clipped corners inside this state
+        # Fill 1px river pixels by assigning each river pixel to the majority of its 4-adjacent
+        # NON-RIVER bank pixels (centers province borders directly down diagonal R|r staircases!)
+        non_riv_base = sub_out.copy()
+        ry_loc, rx_loc = np.where(sub_state & sub_riv & (sub_out == 0))
+        for ry_i, rx_i in zip(ry_loc.tolist(), rx_loc.tolist()):
+            nbs = []
+            for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                ny, nx = ry_i + dy, rx_i + dx
+                if 0 <= ny < sh and 0 <= nx < sw and not sub_riv[ny, nx]:
+                    v = int(non_riv_base[ny, nx])
+                    if v > 0:
+                        nbs.append(v)
+            if nbs:
+                sub_out[ry_i, rx_i] = Counter(nbs).most_common(1)[0][0]
+
+        # Fill any remaining river-junction corners or tiny (< MIN_BANK_SLIVER_PX) slivers inside this state
         for _ in range(max(sh, sw) + 10):
             uy, ux = np.where(sub_state & (sub_out == 0))
             if len(uy) == 0:
