@@ -2,7 +2,7 @@ state = {
 	id = 152
 	name = "STATE_152"
 	state_category = pastoral
-	manpower = 156
+	manpower = 155
 	history = {
 		owner = BRT
 		add_core_of = BRT
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		851 852 853 854 855 856 857 858 859 860 2892 3893
+		3625 3626 3627 3628 3629 3630 3631 3632 3633 3634 3635 3636 3637
 	}
 	local_supplies = 0.0
 }

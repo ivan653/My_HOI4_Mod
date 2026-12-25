@@ -10,126 +10,126 @@ division_template = {
 units = {
 	division = {
 		name = "1st Vynohrad Infantry Division"
-		location = 42
+		location = 3545
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Vynohrad Infantry Division"
-		location = 59
+		location = 3263
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Vynohrad Infantry Division"
-		location = 52
+		location = 3132
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Vynohrad Infantry Division"
-		location = 42
+		location = 3545
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Vynohrad Infantry Division"
-		location = 89
+		location = 3133
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Vynohrad Infantry Division"
-		location = 44
+		location = 3134
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Vynohrad Infantry Division"
-		location = 45
+		location = 3367
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Vynohrad Infantry Division"
-		location = 47
+		location = 3369
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Vynohrad Infantry Division"
-		location = 877
+		location = 3290
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Vynohrad Infantry Division"
-		location = 48
+		location = 3548
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Vynohrad Infantry Division"
-		location = 876
+		location = 2808
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Vynohrad Infantry Division"
-		location = 921
+		location = 3546
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Vynohrad Infantry Division"
-		location = 923
+		location = 3370
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Vynohrad Infantry Division"
-		location = 924
+		location = 3270
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Vynohrad Infantry Division"
-		location = 49
+		location = 3264
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "16th Vynohrad Infantry Division"
-		location = 992
+		location = 3133
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "17th Vynohrad Infantry Division"
-		location = 1852
+		location = 3150
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "18th Vynohrad Infantry Division"
-		location = 50
+		location = 3544
 		division_template = "Vynohrad Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

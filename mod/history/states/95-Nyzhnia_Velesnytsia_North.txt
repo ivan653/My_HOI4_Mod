@@ -2,7 +2,7 @@ state = {
 	id = 95
 	name = "STATE_95"
 	state_category = city
-	manpower = 10
+	manpower = 727
 	history = {
 		owner = VYN
 		add_core_of = VYN
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 52 1 } # Nyzhnia Velesnytsia
+		victory_points = { 3132 1 } # Nyzhnia Velesnytsia
 	}
 	provinces = {
-		44 52 58 89 992 2901 3900 3961 4042 4043 4256 4320 4346 4356 4357
+		3131 3132 3133 3134 3135
 	}
 	local_supplies = 0.0
 }

@@ -10,84 +10,84 @@ division_template = {
 units = {
 	division = {
 		name = "1st Serednii Maidan Infantry Division"
-		location = 625
+		location = 917
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Serednii Maidan Infantry Division"
-		location = 632
+		location = 719
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Serednii Maidan Infantry Division"
-		location = 647
+		location = 536
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Serednii Maidan Infantry Division"
-		location = 1044
+		location = 1314
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Serednii Maidan Infantry Division"
-		location = 1522
+		location = 462
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Serednii Maidan Infantry Division"
-		location = 1408
+		location = 982
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Serednii Maidan Infantry Division"
-		location = 1416
+		location = 839
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Serednii Maidan Infantry Division"
-		location = 3607
+		location = 740
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Serednii Maidan Infantry Division"
-		location = 3603
+		location = 701
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Serednii Maidan Infantry Division"
-		location = 3610
+		location = 472
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Serednii Maidan Infantry Division"
-		location = 3629
+		location = 1317
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Serednii Maidan Infantry Division"
-		location = 3632
+		location = 906
 		division_template = "Serednii Maidan Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

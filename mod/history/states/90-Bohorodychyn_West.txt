@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 702 2 } # Bohorodychyn
+		victory_points = { 2797 2 } # Bohorodychyn
 	}
 	provinces = {
-		688 689 691 692 694 695 697 701 702 705 706 709 713 714 716 718 721 724 726
+		2788 2789 2790 2791 2792 2793 2794 2795 2796 2797 2798 2799 2800 2801 2802 2803 2804 2805
 	}
 	local_supplies = 0.0
 }

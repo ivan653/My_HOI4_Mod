@@ -2,7 +2,7 @@ state = {
 	id = 121
 	name = "STATE_121"
 	state_category = city
-	manpower = 74
+	manpower = 73
 	history = {
 		owner = SDL
 		add_core_of = SDL
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		760 761
+		930 931
 	}
 	local_supplies = 0.0
 }

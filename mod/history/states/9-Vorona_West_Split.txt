@@ -2,7 +2,7 @@ state = {
 	id = 9
 	name = "STATE_9"
 	state_category = rural
-	manpower = 2731
+	manpower = 2730
 	history = {
 		owner = OKC
 		add_core_of = OKC
@@ -11,12 +11,12 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 400 1 } # Vorona Auto Shop
-		victory_points = { 407 3 } # Vorona
-		victory_points = { 413 1 } # Assumption Church
+		victory_points = { 3723 1 } # Assumption Church
+		victory_points = { 3725 1 } # Vorona Auto Shop
+		victory_points = { 3728 3 } # Vorona
 	}
 	provinces = {
-		41 400 404 407 413 418 426 429 435 3989 3993 3995
+		3722 3723 3724 3725 3726 3727 3728 3729
 	}
 	local_supplies = 0.0
 }

@@ -2,7 +2,7 @@ state = {
 	id = 13
 	name = "STATE_13"
 	state_category = city
-	manpower = 7024
+	manpower = 7021
 	history = {
 		owner = HVR
 		add_core_of = HVR
@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 126 1 } # Havrylivka Bakery
-		victory_points = { 141 5 } # Havrylivka
+		victory_points = { 2300 5 } # Havrylivka
+		victory_points = { 2301 1 } # Havrylivka Bakery
 	}
 	provinces = {
-		97 99 102 105 108 109 110 115 117 125 126 136 138 140 141 3963 3965 3967 3971 4426
+		2300 2301 2302 2303 2304 2305 2306 2307 2308 2309 2310 2311 2312 2313 2314
 	}
 	local_supplies = 0.0
 }

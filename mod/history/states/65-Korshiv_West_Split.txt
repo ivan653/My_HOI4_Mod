@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 327 1 } # Korshiv Care Home
+		victory_points = { 1942 1 } # Korshiv Care Home
 	}
 	provinces = {
-		312 313 314 317 320 324 327 338 340 345 351 357 364 372 373 380 3977 3981
+		1938 1939 1940 1941 1942 1943 1944 1945 1946 1947 1948 1949 1950 1951 1952 1953
 	}
 	local_supplies = 0.0
 }

@@ -2,7 +2,7 @@ state = {
 	id = 203
 	name = "STATE_203"
 	state_category = pastoral
-	manpower = 24
+	manpower = 21
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1024 1 } # Platform 166 km
+		victory_points = { 2557 1 } # Platform 166 km
 	}
 	provinces = {
-		1022 1023 1024 4380 4383 4386
+		2555 2556 2557 2558
 	}
 	local_supplies = 0.0
 }

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 3765 1 } # Klen Cafe
+		victory_points = { 173 1 } # Klen Cafe
 	}
 	provinces = {
-		3754 3760 3765
+		172 173 174 175
 	}
 	local_supplies = 0.0
 }

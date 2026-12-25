@@ -2,7 +2,7 @@ state = {
 	id = 32
 	name = "STATE_32"
 	state_category = city
-	manpower = 4047
+	manpower = 4038
 	history = {
 		owner = OKC
 		add_core_of = OKC
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 416 2 } # Vorona Lyceum
+		victory_points = { 4025 2 } # Vorona Lyceum
 	}
 	provinces = {
-		402 405 408 410 416 417 421 423 430 433 434 3987 3991 3992 3997
+		4018 4019 4020 4021 4022 4023 4024 4025 4026 4027 4028 4029
 	}
 	local_supplies = 0.0
 }

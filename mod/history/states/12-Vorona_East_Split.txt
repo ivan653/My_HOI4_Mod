@@ -2,7 +2,7 @@ state = {
 	id = 12
 	name = "STATE_12"
 	state_category = rural
-	manpower = 1852
+	manpower = 1872
 	history = {
 		owner = OKC
 		add_core_of = OKC
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		401 412 414 424 425 428 3985 3988 3990
+		3753 3754 3755 3756 3757 3758 3759
 	}
 	local_supplies = 0.0
 }

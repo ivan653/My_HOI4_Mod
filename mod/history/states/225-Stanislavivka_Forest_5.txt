@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1304 1 } # Krai Neba
-		victory_points = { 1332 1 } # Ekvius Equestrian Club
+		victory_points = { 1123 1 } # Ekvius Equestrian Club
+		victory_points = { 1130 1 } # Krai Neba
 	}
 	provinces = {
-		1241 1248 1250 1264 1267 1282 1285 1304 1305 1307 1318 1323 1332 1345 4538 4539 4541
+		1120 1121 1122 1123 1124 1125 1126 1127 1128 1129 1130 1131 1132 1133 1134 1135
 	}
 	local_supplies = 0.0
 }

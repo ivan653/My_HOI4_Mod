@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2935 2 } # Transfiguration Monastery
+		victory_points = { 2374 2 } # Transfiguration Monastery
 	}
 	provinces = {
-		2935 2996 3828 3831
+		2373 2374 2375
 	}
 	local_supplies = 0.0
 }

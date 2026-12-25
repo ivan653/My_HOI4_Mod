@@ -2,7 +2,7 @@ state = {
 	id = 18
 	name = "STATE_18"
 	state_category = city
-	manpower = 1733
+	manpower = 5021
 	history = {
 		owner = OTN
 		add_core_of = OTN
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 267 1 } # St. Paraskeva Church
+		victory_points = { 2967 1 } # St. Paraskeva Church
 	}
 	provinces = {
-		267 268 269 2909 2914 2917 3866 4334
+		2965 2966 2967 2968 2969
 	}
 	local_supplies = 0.0
 }

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 3234 1 } # St. Joseph Chapel
+		victory_points = { 761 1 } # St. Joseph Chapel
 	}
 	provinces = {
-		3170 3180 3220 3234 3246 3267 3337 3359 3362
+		756 757 758 759 760 761 762 763 764
 	}
 	local_supplies = 0.0
 }

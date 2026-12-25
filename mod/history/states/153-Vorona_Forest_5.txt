@@ -2,7 +2,7 @@ state = {
 	id = 153
 	name = "STATE_153"
 	state_category = pastoral
-	manpower = 13
+	manpower = 14
 	history = {
 		owner = OKC
 		add_core_of = OKC
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		861 873 889 4016 4017 4021
+		3610 3611 3612 3613 3614 3615 3616 3617 3618
 	}
 	local_supplies = 0.0
 }

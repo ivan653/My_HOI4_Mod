@@ -10,105 +10,105 @@ division_template = {
 units = {
 	division = {
 		name = "1st Bohorodychyn Peasant Division"
-		location = 702
+		location = 2797
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Bohorodychyn Peasant Division"
-		location = 686
+		location = 2874
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Bohorodychyn Peasant Division"
-		location = 995
+		location = 2778
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Bohorodychyn Peasant Division"
-		location = 996
+		location = 2552
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Bohorodychyn Peasant Division"
-		location = 1018
+		location = 2657
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Bohorodychyn Peasant Division"
-		location = 2400
+		location = 2562
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Bohorodychyn Peasant Division"
-		location = 2395
+		location = 2463
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Bohorodychyn Peasant Division"
-		location = 2506
+		location = 3024
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Bohorodychyn Peasant Division"
-		location = 2658
+		location = 2762
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Bohorodychyn Peasant Division"
-		location = 2669
+		location = 3139
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Bohorodychyn Peasant Division"
-		location = 2340
+		location = 2592
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Bohorodychyn Peasant Division"
-		location = 2327
+		location = 2942
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Bohorodychyn Peasant Division"
-		location = 2409
+		location = 3425
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Bohorodychyn Peasant Division"
-		location = 2436
+		location = 3163
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Bohorodychyn Peasant Division"
-		location = 2294
+		location = 3180
 		division_template = "Bohorodychyn Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
