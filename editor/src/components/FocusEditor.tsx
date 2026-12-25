@@ -15,6 +15,7 @@ import {
   Undo2,
   Redo2,
   Crosshair,
+  Unlink,
 } from 'lucide-react';
 import type { AstNode, FocusFile, FocusNodeData, FocusTreeData, ModIndex } from '../types';
 import { api } from '../api';
@@ -119,8 +120,63 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     pushedUndo?: boolean;
   } | null>(null);
 
-  // Drag-to-connect prerequisite state
-  const [connecting, setConnecting] = useState<{ fromId: string; x: number; y: number } | null>(null);
+  // Drag-to-connect state (supports all 4 sides)
+  const [connecting, setConnecting] = useState<{
+    fromId: string;
+    side: 'top' | 'bottom' | 'left' | 'right';
+    x: number;
+    y: number;
+  } | null>(null);
+
+  // Editor option: auto-detach relative_position_id coordinates when removing a parent link
+  const [autoDetachRelative, setAutoDetachRelative] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('hoi4_focus_auto_detach_rel');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleAutoDetach = () => {
+    setAutoDetachRelative((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('hoi4_focus_auto_detach_rel', next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  // Interactive Edge Popover (switch AND / OR / Mutually Exclusive / Delete)
+  const [activeEdge, setActiveEdge] = useState<
+    | {
+        kind: 'prereq';
+        parentId: string;
+        childId: string;
+        groupIdx: number;
+        isOr: boolean;
+        x: number;
+        y: number;
+      }
+    | {
+        kind: 'mutually_exclusive';
+        aId: string;
+        bId: string;
+        x: number;
+        y: number;
+      }
+    | null
+  >(null);
+
+  // Right-click Context Menu on canvas or focus node
+  const [contextMenu, setContextMenu] = useState<
+    | { kind: 'canvas'; x: number; y: number; gridX: number; gridY: number }
+    | { kind: 'node'; x: number; y: number; focusId: string }
+    | null
+  >(null);
 
   const loadFiles = () => {
     api.getFocuses().then((data) => {
@@ -288,22 +344,24 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     }));
   };
 
-  const addNewFocus = () => {
-    if (!currentTree) return;
-    const existingIds = new Set(currentTree.focuses.map((f) => f.id));
-    let n = currentTree.focuses.length + 1;
-    while (existingIds.has(`${currentTree.id}_focus_${n}`)) {
+  const buildEmptyFocus = (
+    tree: FocusTreeData,
+    overrides: Partial<FocusNodeData> = {}
+  ): FocusNodeData => {
+    const existingIds = new Set(tree.focuses.map((f) => f.id));
+    let n = tree.focuses.length + 1;
+    while (existingIds.has(`${tree.id}_focus_${n}`)) {
       n++;
     }
-    const newId = `${currentTree.id}_focus_${n}`;
-    const newFocus: FocusNodeData = {
+    const newId = `${tree.id}_focus_${n}`;
+    return {
       id: newId,
       icon: 'GFX_goal_generic_construct_civ_factory',
-      x: selectedFocus ? 0 : 2,
-      y: selectedFocus ? 1 : 1,
-      relative_position_id: selectedFocus ? selectedFocus.id : '',
+      x: 2,
+      y: 1,
+      relative_position_id: '',
       cost: 10,
-      prerequisites: selectedFocus ? [[selectedFocus.id]] : [],
+      prerequisites: [],
       mutually_exclusive: [],
       available_if_capitulated: false,
       cancel_if_invalid: true,
@@ -315,7 +373,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         type: 'block',
         key: 'completion_reward',
         op: '=',
-        children: [{ type: 'prop', key: 'add_political_power', op: '=', value: '50' }],
+        children: [],
       },
       ai_will_do: {
         type: 'block',
@@ -325,9 +383,176 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
       },
       locName: `Новий фокус ${n}`,
       locDesc: '',
+      ...overrides,
     };
+  };
+
+  const addNewFocus = () => {
+    if (!currentTree) return;
+    const newFocus = buildEmptyFocus(currentTree, {
+      x: selectedFocus ? 0 : 2,
+      y: selectedFocus ? 1 : 1,
+      relative_position_id: selectedFocus ? selectedFocus.id : '',
+      prerequisites: selectedFocus ? [[selectedFocus.id]] : [],
+    });
     updateCurrentTree((tree) => ({ ...tree, focuses: [...tree.focuses, newFocus] }));
-    setSelectedId(newId);
+    setSelectedId(newFocus.id);
+  };
+
+  const detachRelativeCoords = (foc: FocusNodeData): FocusNodeData => {
+    if (!foc.relative_position_id) return foc;
+    const p = positions.get(foc.id);
+    return {
+      ...foc,
+      x: p ? p.absX : foc.x,
+      y: p ? p.absY : foc.y,
+      relative_position_id: '',
+    };
+  };
+
+  const removePrereqLink = (childId: string, parentId: string, groupIdx?: number) => {
+    updateCurrentTree((t) => ({
+      ...t,
+      focuses: t.focuses.map((f) => {
+        if (f.id !== childId) return f;
+        const nextPrereqs = (f.prerequisites || [])
+          .map((g, gi) =>
+            groupIdx === undefined || gi === groupIdx ? g.filter((pid) => pid !== parentId) : g
+          )
+          .filter((g) => g.length > 0);
+        let updated: FocusNodeData = { ...f, prerequisites: nextPrereqs };
+        const stillLinked = nextPrereqs.some((g) => g.includes(parentId));
+        if (autoDetachRelative && !stillLinked && f.relative_position_id === parentId) {
+          updated = detachRelativeCoords(updated);
+        }
+        return updated;
+      }),
+    }));
+  };
+
+  const removeMutuallyExclusiveLink = (aId: string, bId: string) => {
+    updateCurrentTree((t) => ({
+      ...t,
+      focuses: t.focuses.map((f) => {
+        if (f.id === aId) {
+          let u: FocusNodeData = {
+            ...f,
+            mutually_exclusive: f.mutually_exclusive.filter((x) => x !== bId),
+          };
+          if (autoDetachRelative && f.relative_position_id === bId) u = detachRelativeCoords(u);
+          return u;
+        }
+        if (f.id === bId) {
+          let u: FocusNodeData = {
+            ...f,
+            mutually_exclusive: f.mutually_exclusive.filter((x) => x !== aId),
+          };
+          if (autoDetachRelative && f.relative_position_id === aId) u = detachRelativeCoords(u);
+          return u;
+        }
+        return f;
+      }),
+    }));
+  };
+
+  const setLinkMode = (
+    parentId: string,
+    childId: string,
+    mode: 'and' | 'or' | 'mutually_exclusive'
+  ) => {
+    if (mode === 'mutually_exclusive') {
+      updateCurrentTree((t) => ({
+        ...t,
+        focuses: t.focuses.map((f) => {
+          if (f.id === childId) {
+            const nextPrereqs = (f.prerequisites || [])
+              .map((g) => g.filter((pid) => pid !== parentId))
+              .filter((g) => g.length > 0);
+            let u: FocusNodeData = {
+              ...f,
+              prerequisites: nextPrereqs,
+              mutually_exclusive: f.mutually_exclusive.includes(parentId)
+                ? f.mutually_exclusive
+                : [...f.mutually_exclusive, parentId],
+            };
+            if (autoDetachRelative && f.relative_position_id === parentId) u = detachRelativeCoords(u);
+            return u;
+          }
+          if (f.id === parentId) {
+            return {
+              ...f,
+              mutually_exclusive: f.mutually_exclusive.includes(childId)
+                ? f.mutually_exclusive
+                : [...f.mutually_exclusive, childId],
+            };
+          }
+          return f;
+        }),
+      }));
+      notify(`Взаємовиключність: ${parentId} ↔ ${childId}`, 'success');
+      return;
+    }
+
+    updateCurrentTree((t) => ({
+      ...t,
+      focuses: t.focuses.map((f) => {
+        if (f.id === parentId) {
+          return {
+            ...f,
+            mutually_exclusive: f.mutually_exclusive.filter((x) => x !== childId),
+          };
+        }
+        if (f.id !== childId) return f;
+        const cleanedMe = f.mutually_exclusive.filter((x) => x !== parentId);
+        // Strip existing occurrence of parentId from groups first
+        const baseGroups = (f.prerequisites || [])
+          .map((g) => g.filter((pid) => pid !== parentId))
+          .filter((g) => g.length > 0);
+
+        let nextGroups: string[][];
+        if (mode === 'and') {
+          nextGroups = [...baseGroups, [parentId]];
+        } else {
+          // OR mode: merge into first existing group (or create one if none)
+          if (baseGroups.length > 0) {
+            nextGroups = baseGroups.map((g, i) => (i === 0 ? [...g, parentId] : g));
+          } else {
+            nextGroups = [[parentId]];
+          }
+        }
+        return { ...f, mutually_exclusive: cleanedMe, prerequisites: nextGroups };
+      }),
+    }));
+    notify(
+      mode === 'and'
+        ? `Обов’язковий зв’язок (AND): ${parentId} → ${childId}`
+        : `Опціональний зв’язок (OR): ${parentId} → ${childId}`,
+      'success'
+    );
+  };
+
+  const deleteFocusById = (idToRemove: string) => {
+    updateCurrentTree((t) => ({
+      ...t,
+      focuses: t.focuses
+        .filter((f) => f.id !== idToRemove)
+        .map((f) => {
+          let next: FocusNodeData = {
+            ...f,
+            prerequisites: (f.prerequisites || [])
+              .map((g) => g.filter((pid) => pid !== idToRemove))
+              .filter((g) => g.length > 0),
+            mutually_exclusive: (f.mutually_exclusive || []).filter((mid) => mid !== idToRemove),
+          };
+          if (f.relative_position_id === idToRemove) {
+            next = autoDetachRelative
+              ? detachRelativeCoords(next)
+              : { ...next, relative_position_id: '' };
+          }
+          return next;
+        }),
+    }));
+    if (selectedId === idToRemove) setSelectedId(null);
   };
 
   const cloneSelectedFocus = () => {
@@ -425,7 +650,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
           available: { type: 'block', key: 'available', op: '=', children: [] },
           bypass: { type: 'block', key: 'bypass', op: '=', children: [] },
           select_effect: { type: 'block', key: 'select_effect', op: '=', children: [] },
-          completion_reward: { type: 'block', key: 'completion_reward', op: '=', children: [{ type: 'prop', key: 'add_political_power', op: '=', value: '50' }] },
+          completion_reward: { type: 'block', key: 'completion_reward', op: '=', children: [] },
           ai_will_do: { type: 'block', key: 'ai_will_do', op: '=', children: [{ type: 'prop', key: 'factor', op: '=', value: '1' }] },
           locName: `Спільна гілка: ${clean}`,
           locDesc: '',
@@ -484,9 +709,15 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     }
   };
 
-  // Keyboard shortcuts: Ctrl+S (Save), Ctrl+Z / Ctrl+Shift+Z (Undo/Redo)
+  // Keyboard shortcuts: Ctrl+S (Save), Ctrl+Z / Ctrl+Shift+Z (Undo/Redo), Escape (close menus)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setContextMenu(null);
+        setActiveEdge(null);
+        setConnecting(null);
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
         handleSave();
@@ -507,13 +738,47 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
   });
 
   const handleCanvasMouseDown = (e: React.MouseEvent) => {
+    setContextMenu(null);
+    setActiveEdge(null);
+    if (e.button === 1) {
+      // Middle mouse button (wheel click) pans from anywhere on the canvas
+      e.preventDefault();
+      draggingCanvas.current = {
+        startX: e.clientX,
+        startY: e.clientY,
+        origX: pan.x,
+        origY: pan.y,
+      };
+      return;
+    }
+    if (e.button !== 0) return;
     if ((e.target as HTMLElement).closest('[data-focus-node]')) return;
+    if ((e.target as HTMLElement).closest('[data-edge-hit]')) return;
+    e.preventDefault();
     draggingCanvas.current = {
       startX: e.clientX,
       startY: e.clientY,
       origX: pan.x,
       origY: pan.y,
     };
+  };
+
+  const handleCanvasContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!currentTree || !canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    const worldX = (e.clientX - rect.left - pan.x) / zoom;
+    const worldY = (e.clientY - rect.top - pan.y) / zoom;
+    const gridX = Math.round((worldX - NODE_W / 2) / CELL_W);
+    const gridY = Math.round((worldY - NODE_H / 2) / CELL_H);
+    setActiveEdge(null);
+    setContextMenu({
+      kind: 'canvas',
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      gridX,
+      gridY,
+    });
   };
 
   const handleCanvasMouseMove = (e: React.MouseEvent) => {
@@ -729,6 +994,20 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             </select>
           )}
 
+          <button
+            type="button"
+            onClick={toggleAutoDetach}
+            title="При видаленні зв’язку з батьківським фокусом (relative_position_id) автоматично переводити координати в абсолютні, щоб фокус не змістився"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
+              autoDetachRelative
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Unlink className="h-3.5 w-3.5" />
+            Автовід’єднання X/Y
+          </button>
+
           <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950">
             <button
               type="button"
@@ -803,12 +1082,13 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         {/* Interactive Canvas */}
         <div
           ref={canvasRef}
-          className="canvas-grid relative flex-1 cursor-grab overflow-hidden bg-slate-950 active:cursor-grabbing"
+          className="canvas-grid relative flex-1 cursor-grab select-none overflow-hidden bg-slate-950 active:cursor-grabbing"
           onMouseDown={handleCanvasMouseDown}
           onMouseMove={handleCanvasMouseMove}
           onMouseUp={handleCanvasMouseUp}
           onMouseLeave={handleCanvasMouseUp}
           onWheel={handleCanvasWheel}
+          onContextMenu={handleCanvasContextMenu}
         >
           <div
             style={{
@@ -817,8 +1097,19 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             }}
             className="relative h-full w-full"
           >
-            {/* SVG Edges */}
+            {/* SVG Edges — HOI4 Orthogonal Stepped Trajectories (Clickable to configure AND/OR/ME/Delete) */}
             <svg className="pointer-events-none absolute -left-[2000px] -top-[2000px] h-[6000px] w-[6000px] overflow-visible">
+              <defs>
+                <marker id="arrow-and" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#f59e0b" />
+                </marker>
+                <marker id="arrow-or" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrow-me" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#f43f5e" />
+                </marker>
+              </defs>
               <g transform="translate(2000, 2000)">
                 {currentTree?.focuses.map((foc) => {
                   const p = positions.get(foc.id);
@@ -834,17 +1125,49 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                           if (!pp) return null;
                           const px = pp.absX * CELL_W + NODE_W / 2;
                           const py = pp.absY * CELL_H + NODE_H;
-                          const midY = (py + cy) / 2;
+                          // HOI4 authentic orthogonal trajectory: drop vertically, horizontal bus above child row, enter top-center
+                          const busY = cy > py + 12 ? cy - 18 : (py + cy) / 2;
+                          const d =
+                            Math.abs(px - cx) < 1
+                              ? `M ${px} ${py} V ${cy}`
+                              : `M ${px} ${py} V ${busY} H ${cx} V ${cy}`;
+                          const isOr = group.length > 1;
                           return (
-                            <path
-                              key={`${foc.id}-pre-${gi}-${pid}`}
-                              d={`M ${px} ${py} C ${px} ${midY}, ${cx} ${midY}, ${cx} ${cy}`}
-                              fill="none"
-                              stroke={group.length > 1 ? '#38bdf8' : '#f59e0b'}
-                              strokeWidth={2}
-                              strokeDasharray={group.length > 1 ? '5,4' : undefined}
-                              opacity={0.75}
-                            />
+                            <g key={`${foc.id}-pre-${gi}-${pid}`}>
+                              <path
+                                d={d}
+                                fill="none"
+                                stroke={isOr ? '#38bdf8' : '#f59e0b'}
+                                strokeWidth={2.2}
+                                strokeLinejoin="miter"
+                                strokeDasharray={isOr ? '6,4' : undefined}
+                                markerEnd={isOr ? 'url(#arrow-or)' : 'url(#arrow-and)'}
+                                opacity={0.85}
+                              />
+                              <path
+                                data-edge-hit
+                                d={d}
+                                fill="none"
+                                stroke="transparent"
+                                strokeWidth={14}
+                                style={{ pointerEvents: 'stroke', cursor: 'pointer' }}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const rect = canvasRef.current?.getBoundingClientRect();
+                                  if (!rect) return;
+                                  setContextMenu(null);
+                                  setActiveEdge({
+                                    kind: 'prereq',
+                                    parentId: pid,
+                                    childId: foc.id,
+                                    groupIdx: gi,
+                                    isOr,
+                                    x: e.clientX - rect.left,
+                                    y: e.clientY - rect.top,
+                                  });
+                                }}
+                              />
+                            </g>
                           );
                         })
                       )}
@@ -852,38 +1175,88 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                         if (foc.id > mid) return null;
                         const mp = positions.get(mid);
                         if (!mp) return null;
-                        const mx = mp.absX * CELL_W + NODE_W / 2;
-                        const my = mp.absY * CELL_H + NODE_H / 2;
+                        // Connect facing left/right sides like HOI4 mutually_exclusive (◀━━↔━━▶)
+                        const aLeft = p.absX * CELL_W;
+                        const aCenterY = p.absY * CELL_H + NODE_H / 2;
+                        const bLeft = mp.absX * CELL_W;
+                        const bCenterY = mp.absY * CELL_H + NODE_H / 2;
+                        const aIsLeft = aLeft <= bLeft;
+                        const x1 = aIsLeft ? aLeft + NODE_W : aLeft;
+                        const y1 = aCenterY;
+                        const x2 = aIsLeft ? bLeft : bLeft + NODE_W;
+                        const y2 = bCenterY;
+                        const midX = (x1 + x2) / 2;
+                        const midY = (y1 + y2) / 2;
+                        const d =
+                          Math.abs(y1 - y2) < 2
+                            ? `M ${x1} ${y1} H ${x2}`
+                            : `M ${x1} ${y1} H ${midX} V ${y2} H ${x2}`;
                         return (
-                          <line
-                            key={`${foc.id}-me-${mid}`}
-                            x1={cx}
-                            y1={cy + NODE_H / 2}
-                            x2={mx}
-                            y2={my}
-                            stroke="#f43f5e"
-                            strokeWidth={2}
-                            strokeDasharray="4,4"
-                            opacity={0.85}
-                          />
+                          <g key={`${foc.id}-me-${mid}`}>
+                            <path
+                              d={d}
+                              fill="none"
+                              stroke="#f43f5e"
+                              strokeWidth={2.2}
+                              strokeDasharray="5,4"
+                              markerStart="url(#arrow-me)"
+                              markerEnd="url(#arrow-me)"
+                              opacity={0.9}
+                            />
+                            <path
+                              data-edge-hit
+                              d={d}
+                              fill="none"
+                              stroke="transparent"
+                              strokeWidth={14}
+                              style={{ pointerEvents: 'stroke', cursor: 'pointer' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const rect = canvasRef.current?.getBoundingClientRect();
+                                if (!rect) return;
+                                setContextMenu(null);
+                                setActiveEdge({
+                                  kind: 'mutually_exclusive',
+                                  aId: foc.id,
+                                  bId: mid,
+                                  x: e.clientX - rect.left,
+                                  y: e.clientY - rect.top,
+                                });
+                              }}
+                            />
+                          </g>
                         );
                       })}
                     </React.Fragment>
                   );
                 })}
-                {/* Live Drag-to-Connect Preview Line */}
+                {/* Live Drag-to-Connect Orthogonal Preview Line */}
                 {connecting && (() => {
                   const sp = positions.get(connecting.fromId);
                   if (!sp) return null;
-                  const sx = sp.absX * CELL_W + NODE_W / 2;
-                  const sy = sp.absY * CELL_H + NODE_H;
+                  const bx = sp.absX * CELL_W;
+                  const by = sp.absY * CELL_H;
+                  const sx =
+                    connecting.side === 'left'
+                      ? bx
+                      : connecting.side === 'right'
+                      ? bx + NODE_W
+                      : bx + NODE_W / 2;
+                  const sy =
+                    connecting.side === 'top'
+                      ? by
+                      : connecting.side === 'bottom'
+                      ? by + NODE_H
+                      : by + NODE_H / 2;
+                  const isSide = connecting.side === 'left' || connecting.side === 'right';
+                  const previewPath = isSide
+                    ? `M ${sx} ${sy} H ${(sx + connecting.x) / 2} V ${connecting.y} H ${connecting.x}`
+                    : `M ${sx} ${sy} V ${(sy + connecting.y) / 2} H ${connecting.x} V ${connecting.y}`;
                   return (
-                    <line
-                      x1={sx}
-                      y1={sy}
-                      x2={connecting.x}
-                      y2={connecting.y}
-                      stroke="#fbbf24"
+                    <path
+                      d={previewPath}
+                      fill="none"
+                      stroke={isSide ? '#f43f5e' : '#fbbf24'}
                       strokeWidth={2.5}
                       strokeDasharray="6,4"
                     />
@@ -954,8 +1327,26 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                 <div
                   key={foc.id}
                   data-focus-node
-                  onMouseDown={(e) => {
+                  onContextMenu={(e) => {
+                    e.preventDefault();
                     e.stopPropagation();
+                    const rect = canvasRef.current?.getBoundingClientRect();
+                    if (!rect) return;
+                    setSelectedId(foc.id);
+                    setActiveEdge(null);
+                    setContextMenu({
+                      kind: 'node',
+                      x: e.clientX - rect.left,
+                      y: e.clientY - rect.top,
+                      focusId: foc.id,
+                    });
+                  }}
+                  onMouseDown={(e) => {
+                    if (e.button !== 0) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setContextMenu(null);
+                    setActiveEdge(null);
                     let activeSet = new Set(multiSelectedIds);
                     if (e.shiftKey) {
                       if (activeSet.has(foc.id)) activeSet.delete(foc.id);
@@ -983,17 +1374,16 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                   onMouseUp={(e) => {
                     if (connecting && connecting.fromId !== foc.id) {
                       e.stopPropagation();
-                      const parentId = connecting.fromId;
-                      updateCurrentTree((t) => ({
-                        ...t,
-                        focuses: t.focuses.map((f) => {
-                          if (f.id !== foc.id) return f;
-                          const already = (f.prerequisites || []).some((g) => g.includes(parentId));
-                          if (already) return f;
-                          return { ...f, prerequisites: [...(f.prerequisites || []), [parentId]] };
-                        }),
-                      }));
-                      notify(`Зв’язано: ${parentId} → ${foc.id}`, 'success');
+                      const { fromId, side } = connecting;
+                      if (side === 'left' || side === 'right') {
+                        setLinkMode(fromId, foc.id, 'mutually_exclusive');
+                      } else if (side === 'top') {
+                        // Dragging from TOP of child to parent -> target is parent, source is child
+                        setLinkMode(foc.id, fromId, e.shiftKey ? 'or' : 'and');
+                      } else {
+                        // Dragging from BOTTOM of parent to child
+                        setLinkMode(fromId, foc.id, e.shiftKey ? 'or' : 'and');
+                      }
                       setConnecting(null);
                     }
                   }}
@@ -1044,27 +1434,325 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                     )}
                   </div>
 
-                  {/* Drag-to-connect handle (bottom center) */}
-                  <button
-                    type="button"
-                    aria-label={`Провести prerequisite від ${foc.id}`}
-                    title="Потягніть до іншого фокусу, щоб додати prerequisite"
-                    onMouseDown={(e) => {
-                      e.stopPropagation();
-                      if (!canvasRef.current) return;
-                      const rect = canvasRef.current.getBoundingClientRect();
-                      setConnecting({
-                        fromId: foc.id,
-                        x: (e.clientX - rect.left - pan.x) / zoom,
-                        y: (e.clientY - rect.top - pan.y) / zoom,
-                      });
-                    }}
-                    className="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-crosshair rounded-full border-2 border-amber-400 bg-slate-950 opacity-0 transition-opacity group-hover:opacity-100 hover:scale-125"
-                  />
+                  {/* 4 Full-Side Drag-to-Connect Strips (Top / Bottom = Prerequisite, Left / Right = Mutually Exclusive) */}
+                  {(
+                    [
+                      {
+                        side: 'top' as const,
+                        pos: 'left-2 right-2 -top-4 h-6 items-center justify-center',
+                        bar: 'h-1 w-full rounded-full bg-amber-400/45 group-hover/conn:h-1.5 group-hover/conn:bg-amber-300',
+                        title: 'Потягніть до батьківського фокусу (Prerequisite; Shift = OR)',
+                      },
+                      {
+                        side: 'bottom' as const,
+                        pos: 'left-2 right-2 -bottom-4 h-6 items-center justify-center',
+                        bar: 'h-1 w-full rounded-full bg-amber-400/45 group-hover/conn:h-1.5 group-hover/conn:bg-amber-300',
+                        title: 'Потягніть до дочірнього фокусу (Prerequisite; Shift = OR)',
+                      },
+                      {
+                        side: 'left' as const,
+                        pos: 'top-2 bottom-2 -left-4 w-6 items-center justify-center',
+                        bar: 'w-1 h-full rounded-full bg-rose-400/45 group-hover/conn:w-1.5 group-hover/conn:bg-rose-300',
+                        title: 'Потягніть для взаємовиключності (Mutually Exclusive)',
+                      },
+                      {
+                        side: 'right' as const,
+                        pos: 'top-2 bottom-2 -right-4 w-6 items-center justify-center',
+                        bar: 'w-1 h-full rounded-full bg-rose-400/45 group-hover/conn:w-1.5 group-hover/conn:bg-rose-300',
+                        title: 'Потягніть для взаємовиключності (Mutually Exclusive)',
+                      },
+                    ] as const
+                  ).map((h) => (
+                    <button
+                      key={h.side}
+                      type="button"
+                      aria-label={`Конектор ${h.side} для ${foc.id}`}
+                      title={h.title}
+                      onMouseDown={(e) => {
+                        if (e.button !== 0) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!canvasRef.current) return;
+                        const rect = canvasRef.current.getBoundingClientRect();
+                        setConnecting({
+                          fromId: foc.id,
+                          side: h.side,
+                          x: (e.clientX - rect.left - pan.x) / zoom,
+                          y: (e.clientY - rect.top - pan.y) / zoom,
+                        });
+                      }}
+                      className={`group/conn absolute z-10 flex cursor-crosshair opacity-0 transition-opacity focus:outline-none group-hover:opacity-100 hover:opacity-100 ${h.pos}`}
+                    >
+                      <span className={`transition-all ${h.bar}`} />
+                    </button>
+                  ))}
                 </div>
               );
             })}
+
+            {/* Mutually Exclusive ↔ Badges rendered ABOVE node connectors so they are never covered or blocked */}
+            {currentTree?.focuses.map((foc) => {
+              const p = positions.get(foc.id);
+              if (!p) return null;
+              return (foc.mutually_exclusive || []).map((mid) => {
+                if (foc.id > mid) return null;
+                const mp = positions.get(mid);
+                if (!mp) return null;
+                const aLeft = p.absX * CELL_W;
+                const aCenterY = p.absY * CELL_H + NODE_H / 2;
+                const bLeft = mp.absX * CELL_W;
+                const bCenterY = mp.absY * CELL_H + NODE_H / 2;
+                const aIsLeft = aLeft <= bLeft;
+                const x1 = aIsLeft ? aLeft + NODE_W : aLeft;
+                const x2 = aIsLeft ? bLeft : bLeft + NODE_W;
+                const midX = (x1 + x2) / 2;
+                const midY = (aCenterY + bCenterY) / 2;
+                return (
+                  <button
+                    key={`me-badge-${foc.id}-${mid}`}
+                    type="button"
+                    data-edge-hit
+                    title="Налаштувати або видалити взаємовиключність"
+                    style={{ left: midX, top: midY }}
+                    onMouseDown={(e) => {
+                      if (e.button !== 1) e.stopPropagation();
+                    }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const rect = canvasRef.current?.getBoundingClientRect();
+                      if (!rect) return;
+                      setContextMenu(null);
+                      setActiveEdge({
+                        kind: 'mutually_exclusive',
+                        aId: foc.id,
+                        bId: mid,
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top,
+                      });
+                    }}
+                    className="absolute z-20 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-rose-500 bg-slate-950 text-[10px] font-bold text-rose-300 shadow-md transition hover:scale-125 hover:bg-rose-950 focus:outline-none"
+                  >
+                    ↔
+                  </button>
+                );
+              });
+            })}
           </div>
+
+          {/* Clickable Edge Configuration Popover (AND / OR / Mutually Exclusive / Delete) */}
+          {activeEdge && (
+            <div
+              onMouseDown={(e) => e.stopPropagation()}
+              style={{ left: Math.max(12, activeEdge.x - 105), top: Math.max(12, activeEdge.y + 10) }}
+              className="absolute z-40 w-56 rounded-xl border border-slate-700 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-md"
+            >
+              <div className="mb-1.5 px-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Тип зв’язку
+              </div>
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeEdge.kind === 'prereq') {
+                      setLinkMode(activeEdge.parentId, activeEdge.childId, 'and');
+                    } else {
+                      setLinkMode(activeEdge.aId, activeEdge.bId, 'and');
+                    }
+                    setActiveEdge(null);
+                  }}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    activeEdge.kind === 'prereq' && !activeEdge.isOr
+                      ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-500/40'
+                      : 'text-slate-200 hover:bg-slate-800'
+                  }`}
+                >
+                  <span className="h-0.5 w-3.5 bg-amber-400" />
+                  Обов’язковий (AND)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeEdge.kind === 'prereq') {
+                      setLinkMode(activeEdge.parentId, activeEdge.childId, 'or');
+                    } else {
+                      setLinkMode(activeEdge.aId, activeEdge.bId, 'or');
+                    }
+                    setActiveEdge(null);
+                  }}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    activeEdge.kind === 'prereq' && activeEdge.isOr
+                      ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-500/40'
+                      : 'text-slate-200 hover:bg-slate-800'
+                  }`}
+                >
+                  <span className="h-0.5 w-3.5 border-t-2 border-dashed border-sky-400" />
+                  Опціональний (OR)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeEdge.kind === 'prereq') {
+                      setLinkMode(activeEdge.parentId, activeEdge.childId, 'mutually_exclusive');
+                    }
+                    setActiveEdge(null);
+                  }}
+                  className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                    activeEdge.kind === 'mutually_exclusive'
+                      ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-500/40'
+                      : 'text-slate-200 hover:bg-slate-800'
+                  }`}
+                >
+                  <span className="h-0.5 w-3.5 border-t-2 border-dashed border-rose-500" />
+                  Взаємозаміна (A ↔ B)
+                </button>
+                <div className="my-1 border-t border-slate-800" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeEdge.kind === 'prereq') {
+                      removePrereqLink(activeEdge.childId, activeEdge.parentId, activeEdge.groupIdx);
+                    } else {
+                      removeMutuallyExclusiveLink(activeEdge.aId, activeEdge.bId);
+                    }
+                    setActiveEdge(null);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-rose-400 hover:bg-rose-500/15"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Видалити зв’язок
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Right-Click Context Menu */}
+          {contextMenu && currentTree && (
+            <div
+              onMouseDown={(e) => e.stopPropagation()}
+              style={{ left: Math.max(8, contextMenu.x), top: Math.max(8, contextMenu.y) }}
+              className="absolute z-50 w-60 rounded-xl border border-slate-700 bg-slate-900/95 p-1.5 shadow-2xl backdrop-blur-md"
+            >
+              {contextMenu.kind === 'canvas' ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nf = buildEmptyFocus(currentTree, {
+                        x: contextMenu.gridX,
+                        y: contextMenu.gridY,
+                        relative_position_id: '',
+                        prerequisites: [],
+                      });
+                      updateCurrentTree((t) => ({ ...t, focuses: [...t.focuses, nf] }));
+                      setSelectedId(nf.id);
+                      setContextMenu(null);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-amber-300 hover:bg-amber-500/15"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Створити фокус тут (X:{contextMenu.gridX}, Y:{contextMenu.gridY})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPan({ x: 80, y: 60 });
+                      setZoom(1);
+                      setContextMenu(null);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-slate-300 hover:bg-slate-800"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    Скинути камеру (100%)
+                  </button>
+                </>
+              ) : (() => {
+                const node = currentTree.focuses.find((f) => f.id === contextMenu.focusId);
+                if (!node) return null;
+                return (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nf = buildEmptyFocus(currentTree, {
+                          x: 0,
+                          y: 1,
+                          relative_position_id: node.id,
+                          prerequisites: [[node.id]],
+                        });
+                        updateCurrentTree((t) => ({ ...t, focuses: [...t.focuses, nf] }));
+                        setSelectedId(nf.id);
+                        setContextMenu(null);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-amber-300 hover:bg-amber-500/15"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Дочірній фокус знизу
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nf = buildEmptyFocus(currentTree, {
+                          x: 2,
+                          y: 0,
+                          relative_position_id: node.id,
+                          prerequisites: [],
+                          mutually_exclusive: [node.id],
+                        });
+                        updateCurrentTree((t) => ({
+                          ...t,
+                          focuses: [
+                            ...t.focuses.map((f) =>
+                              f.id === node.id
+                                ? { ...f, mutually_exclusive: [...f.mutually_exclusive, nf.id] }
+                                : f
+                            ),
+                            nf,
+                          ],
+                        }));
+                        setSelectedId(nf.id);
+                        setContextMenu(null);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-rose-300 hover:bg-rose-500/15"
+                    >
+                      <Link2 className="h-3.5 w-3.5" />
+                      Взаємовиключний фокус поруч
+                    </button>
+                    {node.relative_position_id && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateCurrentTree((t) => ({
+                            ...t,
+                            focuses: t.focuses.map((f) =>
+                              f.id === node.id ? detachRelativeCoords(f) : f
+                            ),
+                          }));
+                          setContextMenu(null);
+                          notify('Координати переведено в абсолютні', 'info');
+                        }}
+                        className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-emerald-300 hover:bg-emerald-500/15"
+                      >
+                        <Unlink className="h-3.5 w-3.5" />
+                        Від’єднати координати від батька
+                      </button>
+                    )}
+                    <div className="my-1 border-t border-slate-800" />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteFocusById(node.id);
+                        setContextMenu(null);
+                      }}
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-rose-400 hover:bg-rose-500/15"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Видалити фокус
+                    </button>
+                  </>
+                );
+              })()}
+            </div>
+          )}
 
           {/* Interactive Minimap */}
           {currentTree && currentTree.focuses.length > 0 && (() => {
@@ -1130,7 +1818,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             <span className="flex items-center gap-1.5">
               <span className="h-0.5 w-4 border-t-2 border-dashed border-rose-500" /> Взаємовиключно
             </span>
-            <span className="text-slate-500">· Потягніть ● знизу вузла для зв’язку</span>
+            <span className="text-slate-500">· Клік по лінії = AND/OR/↔ · ПКМ = створити фокус</span>
           </div>
         </div>
 
@@ -1157,26 +1845,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                     <Copy className="h-3.5 w-3.5" /> Копія
                   </button>
                   <button
-                    onClick={() => {
-                      const idToRemove = selectedFocus.id;
-                      updateCurrentTree((t) => ({
-                        ...t,
-                        focuses: t.focuses
-                          .filter((f) => f.id !== idToRemove)
-                          .map((f) => ({
-                            ...f,
-                            relative_position_id:
-                              f.relative_position_id === idToRemove ? '' : f.relative_position_id,
-                            prerequisites: (f.prerequisites || [])
-                              .map((g) => g.filter((pid) => pid !== idToRemove))
-                              .filter((g) => g.length > 0),
-                            mutually_exclusive: (f.mutually_exclusive || []).filter(
-                              (mid) => mid !== idToRemove
-                            ),
-                          })),
-                      }));
-                      setSelectedId(null);
-                    }}
+                    onClick={() => deleteFocusById(selectedFocus.id)}
                     className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-rose-400 hover:bg-rose-500/10"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Видалити
@@ -1336,12 +2005,21 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                     <div className="mb-1.5 flex items-center justify-between text-[10px] text-slate-400">
                       <span>Група #{gi + 1} (АБО всередині)</span>
                       <button
-                        onClick={() =>
-                          updateSelectedFocus((f) => ({
-                            ...f,
-                            prerequisites: f.prerequisites.filter((_, i) => i !== gi),
-                          }))
-                        }
+                        onClick={() => {
+                          const removedIds = group;
+                          updateSelectedFocus((f) => {
+                            const nextPrereqs = f.prerequisites.filter((_, i) => i !== gi);
+                            let next: FocusNodeData = { ...f, prerequisites: nextPrereqs };
+                            if (
+                              autoDetachRelative &&
+                              removedIds.includes(f.relative_position_id) &&
+                              !nextPrereqs.some((g) => g.includes(f.relative_position_id))
+                            ) {
+                              next = detachRelativeCoords(next);
+                            }
+                            return next;
+                          });
+                        }}
                         className="text-rose-400 hover:underline"
                       >
                         Видалити групу
@@ -1355,14 +2033,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                         >
                           {pid}
                           <button
-                            onClick={() =>
-                              updateSelectedFocus((f) => ({
-                                ...f,
-                                prerequisites: f.prerequisites.map((g, i) =>
-                                  i === gi ? g.filter((x) => x !== pid) : g
-                                ),
-                              }))
-                            }
+                            onClick={() => removePrereqLink(selectedFocus.id, pid, gi)}
                           >
                             ×
                           </button>
@@ -1407,27 +2078,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                       >
                         {mid}
                         <button
-                          onClick={() => {
-                            const curId = selectedFocus.id;
-                            updateCurrentTree((t) => ({
-                              ...t,
-                              focuses: t.focuses.map((f) => {
-                                if (f.id === curId) {
-                                  return {
-                                    ...f,
-                                    mutually_exclusive: f.mutually_exclusive.filter((x) => x !== mid),
-                                  };
-                                }
-                                if (f.id === mid) {
-                                  return {
-                                    ...f,
-                                    mutually_exclusive: f.mutually_exclusive.filter((x) => x !== curId),
-                                  };
-                                }
-                                return f;
-                              }),
-                            }));
-                          }}
+                          onClick={() => removeMutuallyExclusiveLink(selectedFocus.id, mid)}
                         >
                           ×
                         </button>

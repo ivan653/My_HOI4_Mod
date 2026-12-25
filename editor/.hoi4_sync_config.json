@@ -1,8 +1,8 @@
 {
   "enabled": true,
   "mode": "link",
-  "targetModDir": "C:\\Users\\vital\\Documents\\Paradox Interactive\\Hearts of Iron IV\\mod",
+  "targetModDir": "/home/ivan/.local/share/Paradox Interactive/Hearts of Iron IV/mod",
   "descriptorName": "my_hoi4_mod.mod",
-  "lastSyncAt": "2026-12-24T19:58:01.198Z",
+  "lastSyncAt": "2026-12-25T09:54:18.082Z",
   "lastError": null
 }
