@@ -689,7 +689,7 @@ focus_tree = {
 	focus = {
 		id = str_focus_tree_focus_34
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 63
+		x = 65
 		y = 1
 		cost = 10
 		ai_will_do = {
@@ -790,12 +790,215 @@ focus_tree = {
 	focus = {
 		id = str_focus_tree_focus_41
 		icon = GFX_goal_generic_construct_civ_factory
-		x = -3
+		x = 3
 		y = 1
 		relative_position_id = str_focus_tree_focus_34
 		cost = 10
 		prerequisite = {
 			focus = str_focus_tree_focus_34
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_42
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -5
+		y = 1
+		relative_position_id = str_focus_tree_focus_34
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_34
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_43
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -3
+		y = 1
+		relative_position_id = str_focus_tree_focus_34
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_34
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_44
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = str_focus_tree_focus_42
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_42
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_45
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = str_focus_tree_focus_43
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_43
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_46
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = str_focus_tree_focus_19
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_19
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_47
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 1
+		relative_position_id = str_focus_tree_focus_19
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_19
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_48
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 5
+		y = 1
+		relative_position_id = str_focus_tree_focus_19
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_19
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_49
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 1
+		relative_position_id = str_focus_tree_focus_46
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_46
+		}
+		prerequisite = {
+			focus = str_focus_tree_focus_47
+		}
+		prerequisite = {
+			focus = str_focus_tree_focus_48
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_50
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 47
+		y = 10
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_18
+		}
+		prerequisite = {
+			focus = str_focus_tree_focus_19
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_51
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -1
+		y = 1
+		relative_position_id = str_focus_tree_focus_18
+		cost = 5
+		prerequisite = {
+			focus = str_focus_tree_focus_18
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_52
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -1
+		y = 1
+		relative_position_id = str_focus_tree_focus_50
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_50
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_53
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = str_focus_tree_focus_50
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_50
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_54
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		relative_position_id = str_focus_tree_focus_50
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_50
 		}
 		ai_will_do = {
 			factor = 1
