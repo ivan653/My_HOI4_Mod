@@ -1,0 +1,13 @@
+HLN_manpower_drain_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_disjointed_gov
+
+	industrial_capacity_factory = HLN_drain_ic
+	production_speed_buildings_factor = HLN_drain_bld
+	consumer_goods_factor = HLN_drain_cg
+	stability_factor = HLN_drain_stab
+	research_speed_factor = HLN_drain_res
+	army_org_factor = HLN_drain_org
+	weekly_manpower = HLN_drain_wk_mp
+	conscription = HLN_drain_consc
+}

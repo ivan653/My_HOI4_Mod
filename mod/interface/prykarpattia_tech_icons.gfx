@@ -1,0 +1,190 @@
+spriteTypes = {
+	# New Prykarpattia Roshen & Shadow Economy Tech Branch
+	SpriteType = {
+		name = "GFX_prykarpattia_roshen_glaze_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_roshen_glaze.dds"
+	}
+	SpriteType = {
+		name = "GFX_prykarpattia_caramel_combines_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_roshen_glaze.dds"
+	}
+	SpriteType = {
+		name = "GFX_prykarpattia_contraband_freight_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_roshen_glaze.dds"
+	}
+
+	# Reworked Prykarpattia 2028 Icons (Override Vanilla Sprites)
+	SpriteType = {
+		name = "GFX_synth_oil_experiments_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_biofuel_still.dds"
+	}
+	SpriteType = {
+		name = "GFX_gwtank_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_armored_tractor.dds"
+	}
+	SpriteType = {
+		name = "GFX_gwtank_chassis_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_armored_tractor.dds"
+	}
+	SpriteType = {
+		name = "GFX_radio_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds"
+	}
+	SpriteType = {
+		name = "GFX_radio_detection_medium"
+		texturefile = "gfx/interface/technologies/prykarpattia_drone_radio.dds"
+	}
+
+	# Modern Ukrainian Tank Chassis Icons (NSB 173x77)
+	# Light column
+	SpriteType = {
+		name = "GFX_basic_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_light_t55.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_btr4.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_ifv_mod.dds"
+	}
+
+	# Medium / MBT column
+	SpriteType = {
+		name = "GFX_basic_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t55.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t64bv.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t80ud.dds"
+	}
+	SpriteType = {
+		name = "GFX_main_battle_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_bm_oplot.dds"
+	}
+
+	# Heavy / Ukrainian Breakthrough column
+	SpriteType = {
+		name = "GFX_basic_heavy_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t55agm.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_heavy_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t64bm_bulat.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_heavy_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_t84_yatagan.dds"
+	}
+	SpriteType = {
+		name = "GFX_super_heavy_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/ua_bastion.dds"
+	}
+
+	# Ukrainian Mechanized APC Icons (115x49)
+	SpriteType = {
+		name = "GFX_mechanised_infantry_medium"
+		texturefile = "gfx/interface/technologies/ua_btr50.dds"
+	}
+	SpriteType = {
+		name = "GFX_mechanised_infantry2_medium"
+		texturefile = "gfx/interface/technologies/ua_btr60.dds"
+	}
+	SpriteType = {
+		name = "GFX_mechanised_infantry3_medium"
+		texturefile = "gfx/interface/technologies/ua_btr4_apc.dds"
+	}
+
+	# Ukrainian Armored Cars (103x56): BRDM-2 -> Dozor-B -> Kozak-2
+	SpriteType = {
+		name = "GFX_armored_car1_medium"
+		texturefile = "gfx/interface/technologies/ua_brdm2.dds"
+	}
+	SpriteType = {
+		name = "GFX_armored_car2_medium"
+		texturefile = "gfx/interface/technologies/ua_dozor_b.dds"
+	}
+	SpriteType = {
+		name = "GFX_armored_car3_medium"
+		texturefile = "gfx/interface/technologies/ua_kozak2.dds"
+	}
+
+	# Modern Ukrainian Infantry Weapons, Support & AT
+	SpriteType = {
+		name = "GFX_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/ua_akm.dds"
+	}
+	SpriteType = {
+		name = "GFX_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/ua_ak74.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/ua_uar15.dds"
+	}
+	SpriteType = {
+		name = "GFX_advanced_infantry_weapons_medium"
+		texturefile = "gfx/interface/technologies/ua_malyuk_at.dds"
+	}
+	SpriteType = {
+		name = "GFX_support_weapons_medium"
+		texturefile = "gfx/interface/technologies/ua_sup_mg1.dds"
+	}
+	SpriteType = {
+		name = "GFX_support_weapons2_medium"
+		texturefile = "gfx/interface/technologies/ua_sup_mg2.dds"
+	}
+	SpriteType = {
+		name = "GFX_support_weapons3_medium"
+		texturefile = "gfx/interface/technologies/ua_sup_mg3.dds"
+	}
+	SpriteType = {
+		name = "GFX_support_weapons4_medium"
+		texturefile = "gfx/interface/technologies/ua_sup_mg4.dds"
+	}
+	SpriteType = {
+		name = "GFX_infantry_at_medium"
+		texturefile = "gfx/interface/technologies/ua_rpg7.dds"
+	}
+	SpriteType = {
+		name = "GFX_infantry_at2_medium"
+		texturefile = "gfx/interface/technologies/ua_rpg_mod.dds"
+	}
+
+	# Ukrainian Military Truck (115x49): KrAZ-6322
+	SpriteType = {
+		name = "GFX_motorised_infantry_medium"
+		texturefile = "gfx/interface/technologies/ua_kraz6322.dds"
+	}
+
+	# Barrel Plane ("Бочколіт") Tech Icons (146x54): Basic -> Improved -> Super
+	SpriteType = {
+		name = "GFX_iw_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_basic_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_improved_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_early_fighter_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_fighter1_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_fighter2_medium"
+		texturefile = "gfx/interface/technologies/barrel_plane_3.dds"
+	}
+}

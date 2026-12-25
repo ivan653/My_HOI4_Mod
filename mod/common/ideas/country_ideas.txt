@@ -2638,5 +2638,291 @@ ideas = {
 				conscription_factor = -0.10
 			}
 		}
+
+		# === HLYNKY (HLN) FORTRESS REPUBLIC SPIRITS ===
+		HLN_fortress_republic_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				production_speed_bunker_factor = 0.25
+				max_dig_in = 5
+				army_attack_factor = -0.05
+			}
+		}
+
+		HLN_concrete_citadel_idea = {
+			picture = generic_wall_line
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_bunker_factor = 0.25
+				dig_in_speed_factor = 0.20
+				max_dig_in = 5
+			}
+		}
+
+		HLN_underground_depots_idea = {
+			picture = generic_supply_line
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				no_supply_grace = 72
+				attrition = -0.15
+				supply_consumption_factor = -0.10
+			}
+		}
+
+		HLN_aa_umbrella_idea = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_anti_air_building_factor = 0.25
+				industry_air_damage_factor = -0.15
+			}
+		}
+
+		HLN_casemate_guns_idea = {
+			picture = generic_artillery_regiments
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_artillery_defence_factor = 0.10
+			}
+		}
+
+		HLN_impregnable_citadel_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				surrender_limit = 0.20
+				army_morale_factor = 0.15
+			}
+		}
+
+		HLN_fortress_industry_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
+		}
+
+		HLN_home_guard_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				mobilization_speed = 0.10
+			}
+		}
+
+		# === PRYKARPATTIA MINOR GENERIC FOCUS TREE SPIRITS ===
+		PRK_gen_roshen_trade_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.15
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		PRK_gen_defense_workshops_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				production_speed_arms_factory_factor = 0.05
+				stability_factor = -0.03
+			}
+		}
+
+		PRK_gen_democratic_drift_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		PRK_gen_free_republic_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				research_speed_factor = 0.08
+				army_core_defence_factor = 0.10
+				consumer_goods_factor = -0.05
+				justify_war_goal_time = 0.20
+			}
+		}
+
+		PRK_gen_neutrality_drift_idea = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				neutrality_drift = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		PRK_gen_sovereign_bastion_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				production_speed_bunker_factor = 0.20
+				attrition = -0.10
+				stability_factor = 0.10
+				army_attack_factor = -0.10
+			}
+		}
+
+		PRK_gen_communist_drift_idea = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				communism_drift = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		PRK_gen_peoples_commune_idea = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.12
+				production_speed_buildings_factor = 0.10
+				conscription_factor = 0.15
+				stability_factor = -0.08
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		PRK_gen_fascist_drift_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				fascism_drift = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
+		PRK_gen_iron_junta_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				conscription = 0.025
+				justify_war_goal_time = -0.30
+				stability_factor = -0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		# === HLN POLITICAL SPIRITS ===
+		HLN_communist_drift_idea = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { communism_drift = 0.10 }
+		}
+		HLN_independent_socialism_idea = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				stability_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+		HLN_beacon_of_liberty_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				research_speed_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+		HLN_fascist_drift_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { fascism_drift = 0.10 }
+		}
+		HLN_fru_partner_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				trade_opinion_factor = 0.25
+			}
+		}
+		HLN_arms_exports_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.15
+			}
+		}
+		HLN_export_subsidies_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				local_resources_factor = 0.10
+			}
+		}
 	}
 }

@@ -1,0 +1,18 @@
+PRK_formable_nations_category = {
+	icon = GFX_decision_category_generic_formable_nations
+
+	allowed = {
+		OR = {
+			original_tag = SMN
+			original_tag = HLN
+			original_tag = VSH
+		}
+	}
+
+	visible = {
+		OR = {
+			NOT = { has_global_flag = great_maidan_formed }
+			has_cosmetic_tag = GREAT_MAIDAN
+		}
+	}
+}
