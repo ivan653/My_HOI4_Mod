@@ -161,30 +161,4 @@ spriteTypes = {
 		name = "GFX_motorised_infantry_medium"
 		texturefile = "gfx/interface/technologies/ua_kraz6322.dds"
 	}
-
-	# Barrel Plane ("Бочколіт") Tech Icons (146x54): Basic -> Improved -> Super
-	SpriteType = {
-		name = "GFX_iw_small_airframe_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_1.dds"
-	}
-	SpriteType = {
-		name = "GFX_basic_small_airframe_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_2.dds"
-	}
-	SpriteType = {
-		name = "GFX_improved_small_airframe_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_3.dds"
-	}
-	SpriteType = {
-		name = "GFX_early_fighter_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_1.dds"
-	}
-	SpriteType = {
-		name = "GFX_fighter1_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_2.dds"
-	}
-	SpriteType = {
-		name = "GFX_fighter2_medium"
-		texturefile = "gfx/interface/technologies/barrel_plane_3.dds"
-	}
 }
