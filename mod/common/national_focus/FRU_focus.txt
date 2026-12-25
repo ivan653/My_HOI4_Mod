@@ -1891,7 +1891,7 @@ focus_tree = {
 	}
 	focus = {
 		id = FRU_anarchist_forest_commune
-		icon = GFX_goal_FRU_party_otaman
+		icon = GFX_focus_spr_anarchism_knows_no_borders
 		x = -3
 		y = 2
 		relative_position_id = FRU_one_union_forged
@@ -2189,7 +2189,7 @@ focus_tree = {
 	}
 	focus = {
 		id = FRU_fascist_iron_wolves
-		icon = GFX_goal_FRU_party_wolves
+		icon = GFX_focus_LIT_new_kind_of_iron_wolf
 		x = 0
 		y = 2
 		relative_position_id = FRU_one_union_forged
@@ -2481,7 +2481,7 @@ focus_tree = {
 	}
 	focus = {
 		id = FRU_communist_woodcutters_commune
-		icon = GFX_goal_FRU_party_commune
+		icon = GFX_goal_support_communism
 		x = 7
 		y = 2
 		relative_position_id = FRU_one_union_forged
