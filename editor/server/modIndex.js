@@ -12,6 +12,30 @@ import {
 
 export const MOD_ROOT = path.resolve(process.cwd(), '..', 'mod');
 
+export function resolveModPath(relFile) {
+  const norm = String(relFile || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!norm || norm.includes('\0')) {
+    throw new Error('Invalid mod file path');
+  }
+  const full = path.resolve(MOD_ROOT, norm);
+  if (full !== MOD_ROOT && !full.startsWith(MOD_ROOT + path.sep)) {
+    throw new Error(`Path traversal rejected: ${relFile}`);
+  }
+  return full;
+}
+
+const astFileCache = new Map();
+function parseFileCached(filePath) {
+  const stat = fs.statSync(filePath);
+  const cached = astFileCache.get(filePath);
+  if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+    return cached.ast;
+  }
+  const ast = parseClausewitz(fs.readFileSync(filePath, 'utf8'));
+  astFileCache.set(filePath, { mtimeMs: stat.mtimeMs, size: stat.size, ast });
+  return ast;
+}
+
 function ensureDir(dirPath) {
   if (!fs.existsSync(dirPath)) {
     fs.mkdirSync(dirPath, { recursive: true });
@@ -54,7 +78,7 @@ export function parseLocalisationFile(filePath) {
       language = trimmed.slice(0, -1);
       continue;
     }
-    const match = trimmed.match(/^([A-Za-z0-9_.\-]+):(\d*)\s+"(.*)"$/);
+    const match = trimmed.match(/^([A-Za-z0-9_.\-]+):(\d*)\s+"((?:[^"\\]|\\.)*)"(?:\s*#.*)?$/);
     if (match) {
       const [, key, version, text] = match;
       entries[key] = {
@@ -87,7 +111,7 @@ export function loadAllLocalisation(lang = 'english') {
   const byFile = {};
 
   for (const f of files) {
-    const rel = path.relative(MOD_ROOT, f);
+    const rel = path.relative(MOD_ROOT, f).replace(/\\/g, '/');
     const parsed = parseLocalisationFile(f);
     byFile[rel] = parsed;
     for (const [k, v] of Object.entries(parsed.entries)) {
@@ -220,6 +244,7 @@ export function getModIndex() {
               ideas.push({
                 id: idea.key,
                 category: cat.key,
+                picture: getProp(idea, 'picture') || '',
                 name: loc.merged[idea.key]?.value || idea.key,
                 file: path.relative(MOD_ROOT, f),
               });
@@ -494,7 +519,7 @@ export function loadFocusTrees() {
 }
 
 export function saveFocusTreeFile(relFile, trees) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
 
   const rootChildren = [];
@@ -599,6 +624,16 @@ export function loadEventFiles() {
           };
         });
 
+        const KNOWN_EVENT_KEYS = new Set([
+          'id', 'title', 'desc', 'picture', 'is_triggered_only', 'hidden',
+          'fire_only_once', 'major', 'mean_time_to_happen', 'trigger', 'immediate', 'option',
+        ]);
+        const extraChildren = (ev.children || []).filter(
+          (c) =>
+            c.type !== 'comment' &&
+            ((c.key && !KNOWN_EVENT_KEYS.has(c.key)) || (c.key === 'desc' && c.type === 'block'))
+        );
+
         return {
           type: ev.key,
           id,
@@ -615,6 +650,7 @@ export function loadEventFiles() {
           trigger: getBlock(ev, 'trigger') || { type: 'block', key: 'trigger', op: '=', children: [] },
           immediate: getBlock(ev, 'immediate') || { type: 'block', key: 'immediate', op: '=', children: [] },
           options,
+          extraChildren,
         };
       });
 
@@ -623,7 +659,7 @@ export function loadEventFiles() {
 }
 
 export function saveEventFile(relFile, namespaces, events) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
 
   const children = [];
@@ -655,6 +691,9 @@ export function saveEventFile(relFile, namespaces, events) {
     if (ev.immediate?.children?.length > 0) {
       evChildren.push({ ...ev.immediate, key: 'immediate', op: '=' });
     }
+    if ((ev.extraChildren || []).length > 0) {
+      evChildren.push(...ev.extraChildren);
+    }
     for (const opt of ev.options || []) {
       const optChildren = [{ type: 'prop', key: 'name', op: '=', value: opt.name }];
       if (opt.ai_chance?.children?.length > 0) {
@@ -679,10 +718,11 @@ export function loadDecisionFiles() {
   const catDir = path.join(decDir, 'categories');
   const loc = loadAllLocalisation('english').merged;
 
+  const KNOWN_CAT_KEYS = new Set(['icon', 'priority', 'allowed', 'visible']);
   const categories = [];
   for (const f of listTxtFiles(catDir)) {
     const rel = path.relative(MOD_ROOT, f);
-    const ast = parseClausewitz(fs.readFileSync(f, 'utf8'));
+    const ast = parseFileCached(f);
     const items = ast.children
       .filter((n) => n.type === 'block' && n.key)
       .map((c) => ({
@@ -691,6 +731,9 @@ export function loadDecisionFiles() {
         priority: Number(getProp(c, 'priority') ?? 10),
         allowed: getBlock(c, 'allowed') || { type: 'block', key: 'allowed', op: '=', children: [] },
         visible: getBlock(c, 'visible') || { type: 'block', key: 'visible', op: '=', children: [] },
+        extraChildren: (c.children || []).filter(
+          (ch) => ch.type !== 'comment' && ch.key && !KNOWN_CAT_KEYS.has(ch.key)
+        ),
         locName: loc[c.key]?.value || '',
         locDesc: loc[`${c.key}_desc`]?.value || '',
       }));
@@ -768,7 +811,7 @@ export function loadDecisionFiles() {
 }
 
 export function saveDecisionCategoryFile(relFile, categories) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -779,6 +822,7 @@ export function saveDecisionCategoryFile(relFile, categories) {
       }
       if (cat.allowed?.children?.length > 0) ch.push({ ...cat.allowed, key: 'allowed', op: '=' });
       if (cat.visible?.children?.length > 0) ch.push({ ...cat.visible, key: 'visible', op: '=' });
+      if ((cat.extraChildren || []).length > 0) ch.push(...cat.extraChildren);
       return { type: 'block', key: cat.id, op: '=', children: ch };
     }),
   };
@@ -786,7 +830,7 @@ export function saveDecisionCategoryFile(relFile, categories) {
 }
 
 export function saveDecisionFile(relFile, groups) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -882,7 +926,8 @@ export function loadIdeaFiles() {
                 locDesc: loc[`${i.key}_desc`]?.value || '',
               };
             });
-          categories.push({ category: cat.key, ideas: items });
+          const categoryProps = (cat.children || []).filter((c) => c.type === 'prop');
+          categories.push({ category: cat.key, categoryProps, ideas: items });
         }
       }
     }
@@ -891,7 +936,7 @@ export function loadIdeaFiles() {
 }
 
 export function saveIdeaFile(relFile, categories) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -904,7 +949,9 @@ export function saveIdeaFile(relFile, categories) {
           type: 'block',
           key: cat.category || 'country',
           op: '=',
-          children: cat.ideas.map((idea) => {
+          children: [
+            ...(cat.categoryProps || []),
+            ...cat.ideas.map((idea) => {
             const ch = [
               { type: 'prop', key: 'picture', op: '=', value: idea.picture || 'generic_goods_red_bonus' },
               idea.allowed || {
@@ -935,6 +982,7 @@ export function saveIdeaFile(relFile, categories) {
             ];
             return { type: 'block', key: idea.id, op: '=', children: ch };
           }),
+          ],
         })),
       },
     ],
@@ -963,7 +1011,7 @@ export function loadOnActions() {
 }
 
 export function saveOnActionsFile(relFile, actions) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -1003,7 +1051,7 @@ export function loadScriptedFiles(kind) {
 }
 
 export function saveScriptedFile(relFile, items) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -1046,11 +1094,28 @@ export function loadCharacterFiles() {
           return (tb?.children || []).filter((c) => c.type === 'value').map((c) => String(c.value));
         };
 
+        const KNOWN_CHAR_KEYS = new Set([
+          'name', 'portraits', 'country_leader', 'corps_commander', 'field_marshal',
+        ]);
+        let seenFirstAdvisor = false;
+        const extraChildren = (ch.children || []).filter((c) => {
+          if (c.type === 'comment') return false;
+          if (c.key === 'advisor') {
+            if (!seenFirstAdvisor) {
+              seenFirstAdvisor = true;
+              return false;
+            }
+            return true;
+          }
+          return Boolean(c.key && !KNOWN_CHAR_KEYS.has(c.key));
+        });
+
         return {
           id,
           nameKey,
           locName: loc[nameKey]?.value || loc[id]?.value || '',
           locDesc: loc[`${id}_desc`]?.value || '',
+          extraChildren,
           portraits: {
             civilianLarge: getProp(civ, 'large') || '',
             civilianSmall: getProp(civ, 'small') || '',
@@ -1116,7 +1181,7 @@ export function loadCharacterFiles() {
 }
 
 export function saveCharacterFile(relFile, characters) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
 
   const root = {
@@ -1219,6 +1284,10 @@ export function saveCharacterFile(relFile, characters) {
             });
           }
 
+          if ((c.extraChildren || []).length > 0) {
+            ch.push(...c.extraChildren);
+          }
+
           return { type: 'block', key: c.id, op: '=', children: ch };
         }),
       },
@@ -1237,6 +1306,8 @@ const ALLOWED_DELETE_PREFIXES = [
   'common/on_actions/',
   'common/scripted_triggers/',
   'common/scripted_effects/',
+  'common/dynamic_modifiers/',
+  'history/units/',
 ];
 
 export function deleteModFile(relFile) {
@@ -1244,7 +1315,7 @@ export function deleteModFile(relFile) {
   if (!ALLOWED_DELETE_PREFIXES.some((p) => norm.startsWith(p)) || norm.includes('..')) {
     throw new Error('Deleting this file path is not allowed');
   }
-  const fullPath = path.join(MOD_ROOT, norm);
+  const fullPath = resolveModPath(norm);
   if (fs.existsSync(fullPath)) {
     fs.unlinkSync(fullPath);
   }
@@ -1286,7 +1357,8 @@ export function syncCountryHistory(tag, { recruitedIds = [], removeIds = [], rul
 
   // Remove unchecked recruits if requested
   for (const rid of removeIds) {
-    const re = new RegExp(`^\\s*recruit_character\\s*=\\s*${rid}\\s*\\r?\\n?`, 'gm');
+    const escaped = String(rid).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`^\\s*recruit_character\\s*=\\s*${escaped}\\s*\\r?\\n?`, 'gm');
     text = text.replace(re, '');
   }
 
@@ -1570,16 +1642,20 @@ export function saveStateDetails(stateId, payload) {
 
   fs.writeFileSync(filePath, serializeClausewitz(ast), 'utf8');
 
-  // Update localisation name if changed
+  // Update or create localisation name if changed
   if (typeof payload.locName === 'string' && payload.locName.trim()) {
     const nameKey = getProp(st, 'name') || `STATE_${stateId}`;
     const loc = loadAllLocalisation('english');
     const existing = loc.merged[nameKey];
-    if (existing && existing.value !== payload.locName.trim()) {
-      const locFile = path.join(MOD_ROOT, existing.file);
-      const parsed = parseLocalisationFile(locFile);
+    const nextVal = payload.locName.trim();
+    if (!existing || existing.value !== nextVal) {
+      const targetRel = existing?.file || 'localisation/english/state_names_l_english.yml';
+      const locFile = resolveModPath(targetRel);
+      const parsed = fs.existsSync(locFile)
+        ? parseLocalisationFile(locFile)
+        : { language: 'l_english', entries: {} };
       parsed.entries[nameKey] = {
-        value: payload.locName.trim(),
+        value: nextVal,
         version: parsed.entries[nameKey]?.version || '0',
       };
       writeLocalisationFile(locFile, parsed.language, parsed.entries);
@@ -1671,17 +1747,22 @@ export function saveCountryHistoryFull(tag, data) {
   setProp(pol, 'election_frequency', Number(data.election_frequency) || 48);
   setProp(pol, 'elections_allowed', data.elections_allowed ? 'yes' : 'no');
 
-  // set_popularities
+  // set_popularities (preserve any custom ideologies in addition to the 4 core ones)
   let pops = getBlock(ast, 'set_popularities');
   if (!pops) {
     pops = { type: 'block', key: 'set_popularities', op: '=', children: [] };
     ast.children.push(pops);
   }
+  const coreIdeologies = new Set(['democratic', 'neutrality', 'communism', 'fascism']);
+  const customPops = (pops.children || []).filter(
+    (c) => c.type === 'prop' && c.key && !coreIdeologies.has(c.key)
+  );
   pops.children = [
     { type: 'prop', key: 'democratic', op: '=', value: String(Number(data.popularities?.democratic ?? 25)) },
     { type: 'prop', key: 'neutrality', op: '=', value: String(Number(data.popularities?.neutrality ?? 25)) },
     { type: 'prop', key: 'communism', op: '=', value: String(Number(data.popularities?.communism ?? 25)) },
     { type: 'prop', key: 'fascism', op: '=', value: String(Number(data.popularities?.fascism ?? 25)) },
+    ...customPops,
   ];
 
   fs.writeFileSync(filePath, serializeClausewitz(ast), 'utf8');
@@ -1723,7 +1804,7 @@ export function loadDynamicModifiers() {
 }
 
 export function saveDynamicModifiersFile(relFile, items) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
   const root = {
     type: 'root',
@@ -1794,7 +1875,7 @@ export function loadOobFiles() {
 }
 
 export function saveOobFile(relFile, { templates = [], divisions = [], extraBlocks = [] }) {
-  const fullPath = path.join(MOD_ROOT, relFile);
+  const fullPath = resolveModPath(relFile);
   ensureDir(path.dirname(fullPath));
 
   const children = [];

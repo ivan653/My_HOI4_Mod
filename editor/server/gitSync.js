@@ -15,6 +15,12 @@ let state = {
   lastError: null,
 };
 
+function sanitizeRemoteUrl(url) {
+  if (!url) return '';
+  // Never leak embedded PAT / credentials to frontend API
+  return String(url).replace(/(https?:\/\/[^:@/\s]+:)[^@/\s]+(@)/i, '$1***$2');
+}
+
 function loadConfig() {
   try {
     if (fs.existsSync(CONFIG_PATH)) {
@@ -85,7 +91,7 @@ export function getGitStatus() {
 
   let remoteUrl = '';
   try {
-    remoteUrl = runGitSync(['remote', 'get-url', 'origin']);
+    remoteUrl = sanitizeRemoteUrl(runGitSync(['remote', 'get-url', 'origin']));
   } catch {
     remoteUrl = '';
   }
@@ -119,7 +125,7 @@ export function getGitStatus() {
   let ahead = 0;
   let behind = 0;
   try {
-    const counts = runGitSync(['rev-list', '--left-right', '--count', `HEAD...@{u}`]);
+    const counts = runGitSync(['rev-list', '--left-right', '--count', 'HEAD...@{u}']);
     const parts = counts.split(/\s+/).map(Number);
     if (parts.length === 2) {
       ahead = parts[0] || 0;
@@ -163,7 +169,17 @@ export async function setupGit({ remoteUrl, userName, userEmail, token }) {
   }
 
   if (remoteUrl !== undefined || token?.trim()) {
-    let url = (remoteUrl !== undefined ? remoteUrl : status.remoteUrl || '').trim();
+    let rawExisting = '';
+    try {
+      rawExisting = runGitSync(['remote', 'get-url', 'origin']);
+    } catch {
+      rawExisting = '';
+    }
+    let url = (remoteUrl !== undefined ? remoteUrl : rawExisting || '').trim();
+    // Do not overwrite real remote with masked placeholder
+    if (url.includes(':***@') && rawExisting) {
+      url = rawExisting;
+    }
     if (token?.trim() && url.startsWith('https://')) {
       const cleanUrl = url.replace(/^https:\/\/[^@]+@/, 'https://');
       url = cleanUrl.replace('https://', `https://x-access-token:${token.trim()}@`);
@@ -188,6 +204,7 @@ export async function setupGit({ remoteUrl, userName, userEmail, token }) {
 }
 
 export async function loginGitInteractive() {
+  if (state.syncing) return getGitStatus();
   const st = getGitStatus();
   if (!st.isRepo || !st.remoteUrl) {
     throw new Error('Спочатку підключіть репозиторій');
@@ -195,7 +212,6 @@ export async function loginGitInteractive() {
   state.syncing = true;
   state.lastError = null;
   try {
-    // Run push WITHOUT GCM_INTERACTIVE=never so Windows opens GitHub OAuth browser window
     await execFileAsync('git', ['push', '-u', 'origin', st.branch], {
       cwd: REPO_ROOT,
       encoding: 'utf8',
@@ -204,7 +220,7 @@ export async function loginGitInteractive() {
     state.lastSyncAt = new Date().toISOString();
     state.lastMessage = 'Успішний вхід у GitHub!';
   } catch (err) {
-    state.lastError = err.stderr || err.message || String(err);
+    state.lastError = sanitizeRemoteUrl(err.stderr || err.message || String(err));
   } finally {
     state.syncing = false;
   }
@@ -212,6 +228,7 @@ export async function loginGitInteractive() {
 }
 
 export async function resolveGitConflict(mode = 'reset_to_remote') {
+  if (state.syncing) return getGitStatus();
   state.syncing = true;
   state.lastError = null;
   try {
@@ -225,10 +242,17 @@ export async function resolveGitConflict(mode = 'reset_to_remote') {
     } catch {
       // not in merge
     }
+
+    let branch = 'main';
     try {
-      await runGitAsync(['checkout', 'main']);
+      const cur = await runGitAsync(['rev-parse', '--abbrev-ref', 'HEAD']);
+      if (cur && cur !== 'HEAD') {
+        branch = cur;
+      } else {
+        await runGitAsync(['checkout', 'main']);
+      }
     } catch {
-      // already on main or other branch
+      // keep default main
     }
 
     if (mode === 'keep_mine') {
@@ -239,21 +263,21 @@ export async function resolveGitConflict(mode = 'reset_to_remote') {
       }
       await runGitAsync(['fetch', 'origin']);
       try {
-        await runGitAsync(['merge', '-X', 'ours', '--no-edit', 'origin/main']);
+        await runGitAsync(['merge', '-X', 'ours', '--no-edit', `origin/${branch}`]);
       } catch {
         // ignore if already up to date
       }
-      await runGitAsync(['push', '-u', 'origin', 'main']);
+      await runGitAsync(['push', '-u', 'origin', branch]);
       state.lastMessage = 'Конфлікт вирішено (залишено ваші зміни)!';
     } else {
       await runGitAsync(['fetch', 'origin']);
-      await runGitAsync(['reset', '--hard', 'origin/main']);
+      await runGitAsync(['reset', '--hard', `origin/${branch}`]);
       await runGitAsync(['clean', '-fd', 'mod/']);
       state.lastMessage = 'Оновлено до останньої версії з GitHub!';
     }
     state.lastSyncAt = new Date().toISOString();
   } catch (err) {
-    state.lastError = err.stderr || err.message || String(err);
+    state.lastError = sanitizeRemoteUrl(err.stderr || err.message || String(err));
   } finally {
     state.syncing = false;
   }
@@ -261,6 +285,7 @@ export async function resolveGitConflict(mode = 'reset_to_remote') {
 }
 
 export async function pullFromRemote() {
+  if (state.syncing) return getGitStatus();
   const st = getGitStatus();
   if (!st.isRepo || !st.remoteUrl) return st;
   state.syncing = true;
@@ -270,7 +295,7 @@ export async function pullFromRemote() {
     state.lastSyncAt = new Date().toISOString();
     state.lastMessage = 'Оновлено з Git (pull)';
   } catch (err) {
-    state.lastError = err.stderr || err.message || String(err);
+    state.lastError = sanitizeRemoteUrl(err.stderr || err.message || String(err));
   } finally {
     state.syncing = false;
   }
@@ -278,13 +303,13 @@ export async function pullFromRemote() {
 }
 
 export async function syncToRemote(message = 'Mod Studio: автоматичне збереження змін') {
+  if (state.syncing) return getGitStatus();
   const st = getGitStatus();
   if (!st.isRepo) return st;
 
   state.syncing = true;
   state.lastError = null;
   try {
-    // Stage mod changes and .gitignore
     await runGitAsync(['add', 'mod/', '.gitignore']);
     const porcelain = await runGitAsync(['status', '--porcelain', 'mod/', '.gitignore']);
     if (porcelain) {
@@ -293,8 +318,12 @@ export async function syncToRemote(message = 'Mod Studio: автоматичне
     if (st.remoteUrl) {
       try {
         await runGitAsync(['pull', '--rebase', '--autostash', 'origin', st.branch]);
-      } catch {
-        // remote might be empty on very first push
+      } catch (pullErr) {
+        const msg = String(pullErr?.stderr || pullErr?.message || pullErr);
+        // Only ignore if remote branch does not exist yet (first push)
+        if (!/couldn't find remote ref|does not appear to be a git repository/i.test(msg)) {
+          throw pullErr;
+        }
       }
       await runGitAsync(['push', '-u', 'origin', st.branch]);
     }
@@ -307,7 +336,7 @@ export async function syncToRemote(message = 'Mod Studio: автоматичне
       // ignore
     }
   } catch (err) {
-    state.lastError = err.stderr || err.message || String(err);
+    state.lastError = sanitizeRemoteUrl(err.stderr || err.message || String(err));
   } finally {
     state.syncing = false;
   }

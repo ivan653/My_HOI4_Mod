@@ -287,4 +287,63 @@ export const api = {
       lastSyncAt: string | null;
       lastError: string | null;
     }>('/api/hoi4-sync/run', { method: 'POST' }),
+
+  // Dev Tools Hub
+  getHoi4Logs: (file = 'error.log', maxLines = 400) =>
+    request<{
+      found: boolean;
+      path: string;
+      fileName: string;
+      updatedAt: string | null;
+      totalLines: number;
+      counts: { error: number; warning: number; map: number; script: number; loc: number; gfx: number };
+      entries: {
+        lineNumber: number;
+        severity: 'error' | 'warning';
+        category: string;
+        text: string;
+        file: string | null;
+        fileLine: number | null;
+      }[];
+    }>(`/api/devtools/logs?file=${encodeURIComponent(file)}&maxLines=${maxLines}`),
+
+  findUsages: (q: string) =>
+    request<{
+      query: string;
+      total: number;
+      matches: { file: string; line: number; preview: string }[];
+    }>(`/api/devtools/usages?q=${encodeURIComponent(q)}`),
+
+  safeRenameId: (oldId: string, newId: string, dryRun = true) =>
+    request<{
+      oldId: string;
+      newId: string;
+      dryRun: boolean;
+      totalReplacements: number;
+      affectedFiles: { file: string; count: number }[];
+    }>('/api/devtools/rename', {
+      method: 'POST',
+      body: JSON.stringify({ oldId, newId, dryRun }),
+    }),
+
+  listDevScripts: () =>
+    request<{
+      tools: {
+        id: string;
+        name: string;
+        description: string;
+        script: string;
+        category: string;
+        available: boolean;
+      }[];
+    }>('/api/devtools/scripts'),
+
+  runDevScript: (id: string) =>
+    request<{
+      ok: boolean;
+      toolId: string;
+      durationMs: number;
+      stdout: string;
+      stderr: string;
+    }>(`/api/devtools/scripts/${encodeURIComponent(id)}/run`, { method: 'POST' }),
 };

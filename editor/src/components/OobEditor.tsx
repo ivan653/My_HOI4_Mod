@@ -14,6 +14,7 @@ import type { AstNode, ModIndex } from '../types';
 import { api } from '../api';
 import { CountryFlag } from './UiHelpers';
 import { StateMapExplorer } from './StateMapExplorer';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface Props {
   modIndex: ModIndex | null;
@@ -86,6 +87,7 @@ const SUPPORT_TYPES: [string, string][] = [
 ];
 
 export const OobEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, promptDialog, setTabDirty } = useStudio();
   const [files, setFiles] = useState<OobFile[]>([]);
   const [fileIdx, setFileIdx] = useState(0);
   const [subTab, setSubTab] = useState<'templates' | 'units'>('templates');
@@ -115,11 +117,18 @@ export const OobEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
   }, [modIndex]);
 
   const updateCurFile = (updater: (f: OobFile) => OobFile) => {
+    setTabDirty('oob', true);
     setFiles((prev) => prev.map((f, i) => (i === fileIdx ? updater(f) : f)));
   };
 
-  const createNewOobFile = () => {
-    const tag = prompt('Введіть тег країни для нового OOB файлу (напр. OTN):', 'OTN');
+  const createNewOobFile = async () => {
+    const tag = await promptDialog({
+      title: 'Новий OOB файл (1936)',
+      message: 'Введіть тег країни (напр. OTN):',
+      defaultValue: 'OTN',
+      pattern: /^[A-Za-z0-9]{2,5}$/,
+      patternError: 'Дозволені лише латиниця та цифри',
+    });
     if (!tag) return;
     const clean = tag.trim().toUpperCase();
     const newFile: OobFile = {
@@ -157,13 +166,18 @@ export const OobEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
         extraBlocks: curFile.extraBlocks,
       });
       setStatus(`Збережено у ${curFile.file}!`);
+      setTabDirty('oob', false);
+      notify(`OOB ${curFile.file} збережено!`, 'success');
       onRefreshIndex();
     } catch (e) {
       setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSave, Boolean(curFile));
 
   const toggleGridCell = (kind: 'regiments' | 'support', x: number, y: number) => {
     if (!curTpl) return;

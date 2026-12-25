@@ -58,20 +58,43 @@ function scanGfxDir(dirPath, sourceRoot, map) {
   if (!fs.existsSync(dirPath)) return;
   for (const name of fs.readdirSync(dirPath)) {
     if (!name.endsWith('.gfx')) continue;
-    // Skip huge unrelated files for speed, keep core icon/portrait/event files
     const full = path.join(dirPath, name);
     try {
       const text = fs.readFileSync(full, 'utf8');
-      // Fast regex scan for spriteType name + texturefile
-      const re = /spriteType\s*=\s*\{[^}]*?name\s*=\s*"([^"]+)"[^}]*?texturefile\s*=\s*"([^"]+)"/gis;
+      // Brace-aware scanner for spriteType blocks (handles texturefile before name and nested blocks)
+      const startRe = /spriteType\s*=\s*\{/gi;
       let m;
-      while ((m = re.exec(text)) !== null) {
-        const spriteName = m[1];
-        const texRel = m[2].replace(/\\/g, '/');
-        const fullTex = path.join(sourceRoot, texRel);
-        if (fs.existsSync(fullTex)) {
-          map.set(spriteName, { name: spriteName, texturefile: texRel, absPath: fullTex, source: sourceRoot === MOD_ROOT ? 'mod' : 'vanilla' });
+      while ((m = startRe.exec(text)) !== null) {
+        let depth = 1;
+        let idx = m.index + m[0].length;
+        while (idx < text.length && depth > 0) {
+          const ch = text[idx];
+          if (ch === '#') {
+            while (idx < text.length && text[idx] !== '\n') idx++;
+          } else if (ch === '{') {
+            depth++;
+          } else if (ch === '}') {
+            depth--;
+          }
+          idx++;
         }
+        const body = text.slice(m.index + m[0].length, idx - 1);
+        const nameMatch = body.match(/\bname\s*=\s*"([^"]+)"/i);
+        const texMatch = body.match(/\btexturefile\s*=\s*"([^"]+)"/i);
+        if (nameMatch && texMatch) {
+          const spriteName = nameMatch[1];
+          const texRel = texMatch[1].replace(/\\/g, '/');
+          const fullTex = path.join(sourceRoot, texRel);
+          if (fs.existsSync(fullTex)) {
+            map.set(spriteName, {
+              name: spriteName,
+              texturefile: texRel,
+              absPath: fullTex,
+              source: sourceRoot === MOD_ROOT ? 'mod' : 'vanilla',
+            });
+          }
+        }
+        startRe.lastIndex = idx;
       }
     } catch {
       // ignore malformed gfx
@@ -156,14 +179,24 @@ export function resolveSpritePng(spriteName) {
  * Supports standard 8-bit RGBA/RGB PNGs produced by browser <canvas>.toDataURL('image/png').
  */
 function decodePng(buf) {
+  if (
+    buf.length < 33 ||
+    buf[0] !== 137 ||
+    buf[1] !== 80 ||
+    buf[2] !== 78 ||
+    buf[3] !== 71
+  ) {
+    throw new Error('Invalid PNG signature');
+  }
   let offset = 8; // skip PNG signature
   let width = 0;
   let height = 0;
   let colorType = 6;
   const idatChunks = [];
 
-  while (offset < buf.length) {
+  while (offset + 12 <= buf.length) {
     const len = buf.readUInt32BE(offset);
+    if (offset + 12 + len > buf.length) break;
     const type = buf.toString('ascii', offset + 4, offset + 8);
     const data = buf.subarray(offset + 8, offset + 8 + len);
     if (type === 'IHDR') {
@@ -178,7 +211,10 @@ function decodePng(buf) {
     offset += 12 + len;
   }
 
-  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : 4;
+  if (!width || !height || (colorType !== 6 && colorType !== 2)) {
+    throw new Error(`Unsupported PNG format (colorType=${colorType}, ${width}x${height})`);
+  }
+  const bpp = colorType === 6 ? 4 : 3;
   const raw = zlib.inflateSync(Buffer.concat(idatChunks));
   const stride = width * bpp;
   const rgba = Buffer.alloc(width * height * 4);
@@ -224,16 +260,58 @@ function decodePng(buf) {
 function resizeRgbaNearestOrBilinear(src, sw, sh, dw, dh) {
   if (sw === dw && sh === dh) return src;
   const dst = Buffer.alloc(dw * dh * 4);
+  const scaleX = sw / dw;
+  const scaleY = sh / dh;
+
+  // Area-averaging box filter for crisp downscaling, bilinear for upscaling
+  if (scaleX >= 1 && scaleY >= 1) {
+    for (let y = 0; y < dh; y++) {
+      const y0 = Math.floor(y * scaleY);
+      const y1 = Math.min(sh, Math.max(y0 + 1, Math.ceil((y + 1) * scaleY)));
+      for (let x = 0; x < dw; x++) {
+        const x0 = Math.floor(x * scaleX);
+        const x1 = Math.min(sw, Math.max(x0 + 1, Math.ceil((x + 1) * scaleX)));
+        let r = 0, g = 0, b = 0, a = 0, count = 0;
+        for (let sy = y0; sy < y1; sy++) {
+          for (let sx = x0; sx < x1; sx++) {
+            const si = (sy * sw + sx) * 4;
+            r += src[si];
+            g += src[si + 1];
+            b += src[si + 2];
+            a += src[si + 3];
+            count++;
+          }
+        }
+        const di = (y * dw + x) * 4;
+        dst[di] = Math.round(r / count);
+        dst[di + 1] = Math.round(g / count);
+        dst[di + 2] = Math.round(b / count);
+        dst[di + 3] = Math.round(a / count);
+      }
+    }
+    return dst;
+  }
+
   for (let y = 0; y < dh; y++) {
-    const sy = Math.min(sh - 1, Math.floor((y * sh) / dh));
+    const gy = (y + 0.5) * scaleY - 0.5;
+    const y0 = Math.max(0, Math.min(sh - 1, Math.floor(gy)));
+    const y1 = Math.max(0, Math.min(sh - 1, y0 + 1));
+    const fy = Math.max(0, Math.min(1, gy - y0));
     for (let x = 0; x < dw; x++) {
-      const sx = Math.min(sw - 1, Math.floor((x * sw) / dw));
-      const si = (sy * sw + sx) * 4;
+      const gx = (x + 0.5) * scaleX - 0.5;
+      const x0 = Math.max(0, Math.min(sw - 1, Math.floor(gx)));
+      const x1 = Math.max(0, Math.min(sw - 1, x0 + 1));
+      const fx = Math.max(0, Math.min(1, gx - x0));
+      const i00 = (y0 * sw + x0) * 4;
+      const i10 = (y0 * sw + x1) * 4;
+      const i01 = (y1 * sw + x0) * 4;
+      const i11 = (y1 * sw + x1) * 4;
       const di = (y * dw + x) * 4;
-      dst[di] = src[si];
-      dst[di + 1] = src[si + 1];
-      dst[di + 2] = src[si + 2];
-      dst[di + 3] = src[si + 3];
+      for (let c = 0; c < 4; c++) {
+        const top = src[i00 + c] * (1 - fx) + src[i10 + c] * fx;
+        const bot = src[i01 + c] * (1 - fx) + src[i11 + c] * fx;
+        dst[di + c] = Math.round(top * (1 - fy) + bot * fy);
+      }
     }
   }
   return dst;
@@ -459,4 +537,29 @@ export function getAllVanillaModifiers() {
   }
   cachedModifiers = Array.from(map.values());
   return cachedModifiers;
+}
+
+let cachedVanillaLocKeys = null;
+export function getVanillaLocalisationKeys() {
+  if (cachedVanillaLocKeys) return cachedVanillaLocKeys;
+  const keys = new Set();
+  const dir = path.join(VANILLA_ROOT, 'localisation', 'english');
+  if (fs.existsSync(dir)) {
+    const targetFiles = ['ideas_l_english.yml', 'modifiers_l_english.yml', 'decisions_l_english.yml', 'focus_l_english.yml'];
+    for (const f of targetFiles) {
+      const full = path.join(dir, f);
+      if (!fs.existsSync(full)) continue;
+      try {
+        const raw = fs.readFileSync(full, 'utf8');
+        for (const line of raw.split(/\r?\n/)) {
+          const m = line.trim().match(/^([A-Za-z0-9_.\-]+):\d*\s+"/);
+          if (m) keys.add(m[1]);
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+  cachedVanillaLocKeys = keys;
+  return keys;
 }

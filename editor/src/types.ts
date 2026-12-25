@@ -4,9 +4,11 @@ export interface AstNode {
   type: 'root' | 'block' | 'prop' | 'value' | 'comment';
   key?: string | null;
   op?: ClausewitzOp | null;
+  colorType?: 'rgb' | 'hsv';
   value?: string | number | boolean;
   quoted?: boolean;
   children?: AstNode[];
+  diagnostics?: { line: number; col: number; message: string }[];
 }
 
 export interface StateInfo {
@@ -57,7 +59,7 @@ export interface ModIndex {
   countries: { tag: string; file: string; name: string }[];
   states: StateInfo[];
   characters: { id: string; name: string; file: string }[];
-  ideas: { id: string; category: string; name: string; file: string }[];
+  ideas: { id: string; category: string; picture?: string; name: string; file: string }[];
   sprites: { name: string; texturefile?: string; file: string }[];
   focuses: { id: string; name: string; treeId?: string }[];
   events: { id: string; type: string; name: string }[];
@@ -258,6 +260,7 @@ export interface ValidationIssue {
   module: string;
   file: string;
   itemId?: string;
+  quickFix?: { type: 'create_loc'; key: string; defaultValue: string };
   message: string;
 }
 

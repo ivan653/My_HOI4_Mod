@@ -4,6 +4,7 @@ import type { EventData, EventFile, ModIndex } from '../types';
 import { api } from '../api';
 import { ScriptBuilder } from './ScriptBuilder';
 import { CountryFlag, GfxIcon, IconPickerModal, guessTagFromString } from './UiHelpers';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface EventsEditorProps {
   modIndex: ModIndex | null;
@@ -11,6 +12,7 @@ interface EventsEditorProps {
 }
 
 export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, confirmDialog, promptDialog, setTabDirty } = useStudio();
   const [files, setFiles] = useState<EventFile[]>([]);
   const [fileIdx, setFileIdx] = useState(0);
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -29,6 +31,7 @@ export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshI
   const currentFileTag = guessTagFromString(currentFile?.file || '', modIndex?.countries);
 
   const updateCurrentFile = (updater: (ef: EventFile) => EventFile) => {
+    setTabDirty('events', true);
     setFiles((prev) => prev.map((f, i) => (i === fileIdx ? updater(f) : f)));
   };
 
@@ -81,8 +84,14 @@ export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshI
     setSelectedIdx(currentFile.events.length);
   };
 
-  const createNewFile = () => {
-    const ns = prompt('Введіть простір імен (namespace), напр. hls_story:', 'hls_story');
+  const createNewFile = async () => {
+    const ns = await promptDialog({
+      title: 'Новий файл подій',
+      message: 'Введіть простір імен (namespace), напр. hls_story:',
+      defaultValue: 'hls_story',
+      pattern: /^[a-zA-Z0-9_]+$/,
+      patternError: 'Дозволені лише латиниця, цифри та _',
+    });
     if (!ns) return;
     const clean = ns.trim().replace(/[^a-zA-Z0-9_]/g, '');
     const newFile: EventFile = {
@@ -116,13 +125,18 @@ export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshI
         await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
       setStatus('Події та локалізацію збережено!');
+      setTabDirty('events', false);
+      notify('Події та локалізацію збережено!', 'success');
       onRefreshIndex();
     } catch (e) {
       setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSave, Boolean(currentFile));
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -160,11 +174,18 @@ export const EventsEditor: React.FC<EventsEditorProps> = ({ modIndex, onRefreshI
           {currentFile && (
             <button
               onClick={async () => {
-                if (!confirm(`Видалити файл подій "${currentFile.file}"?`)) return;
+                const ok = await confirmDialog({
+                  title: 'Видалити файл подій?',
+                  message: `Файл "${currentFile.file}" буде видалено з mod/.`,
+                  confirmLabel: 'Видалити',
+                  danger: true,
+                });
+                if (!ok) return;
                 await api.deleteFile(currentFile.file);
                 setFiles((prev) => prev.filter((_, i) => i !== fileIdx));
                 setFileIdx(0);
                 setSelectedIdx(0);
+                notify(`Видалено ${currentFile.file}`, 'info');
                 onRefreshIndex();
               }}
               className="inline-flex items-center rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1.5 text-xs text-rose-300 hover:bg-rose-500/20"

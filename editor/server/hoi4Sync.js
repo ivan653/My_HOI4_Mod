@@ -5,24 +5,40 @@ import { MOD_ROOT } from './modIndex.js';
 
 const CONFIG_PATH = path.resolve(process.cwd(), '.hoi4_sync_config.json');
 
-function detectParadoxModDir() {
+function isValidPathForPlatform(dirPath) {
+  if (!dirPath || typeof dirPath !== 'string') return false;
+  const trimmed = dirPath.trim();
+  if (!trimmed) return false;
+  const looksLikeWindows = /^[A-Za-z]:[\\/]/.test(trimmed) || trimmed.startsWith('\\\\');
+  if (process.platform === 'win32') {
+    return looksLikeWindows;
+  }
+  // On Linux/macOS reject Windows drive-letter paths (prevents creating literal "C:\..." folders)
+  return !looksLikeWindows && path.isAbsolute(trimmed);
+}
+
+export function detectParadoxUserDir() {
   const candidates = [];
   if (process.platform === 'win32') {
     const home = os.homedir();
     candidates.push(
-      path.join(home, 'Documents', 'Paradox Interactive', 'Hearts of Iron IV', 'mod'),
-      path.join(home, 'OneDrive', 'Documents', 'Paradox Interactive', 'Hearts of Iron IV', 'mod'),
-      path.join(home, 'OneDrive', 'Документи', 'Paradox Interactive', 'Hearts of Iron IV', 'mod')
+      path.join(home, 'Documents', 'Paradox Interactive', 'Hearts of Iron IV'),
+      path.join(home, 'OneDrive', 'Documents', 'Paradox Interactive', 'Hearts of Iron IV'),
+      path.join(home, 'OneDrive', 'Документи', 'Paradox Interactive', 'Hearts of Iron IV')
     );
   } else {
     candidates.push(
-      path.join(os.homedir(), '.local', 'share', 'Paradox Interactive', 'Hearts of Iron IV', 'mod')
+      path.join(os.homedir(), '.local', 'share', 'Paradox Interactive', 'Hearts of Iron IV')
     );
   }
   for (const c of candidates) {
-    if (fs.existsSync(c) || fs.existsSync(path.dirname(c))) return c;
+    if (fs.existsSync(c)) return c;
   }
   return candidates[0];
+}
+
+function detectParadoxModDir() {
+  return path.join(detectParadoxUserDir(), 'mod');
 }
 
 let config = {
@@ -38,6 +54,11 @@ function loadConfig() {
   try {
     if (fs.existsSync(CONFIG_PATH)) {
       const saved = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+      if (saved.targetModDir && !isValidPathForPlatform(saved.targetModDir)) {
+        // Foreign OS path saved in config — reset to current OS default
+        saved.targetModDir = detectParadoxModDir();
+        saved.lastError = null;
+      }
       config = { ...config, ...saved };
     }
   } catch {
@@ -67,21 +88,45 @@ export function updateHoi4SyncConfig(patch) {
   if (typeof patch.enabled === 'boolean') config.enabled = patch.enabled;
   if (patch.mode === 'link' || patch.mode === 'copy') config.mode = patch.mode;
   if (typeof patch.targetModDir === 'string' && patch.targetModDir.trim()) {
-    config.targetModDir = patch.targetModDir.trim();
+    const candidate = patch.targetModDir.trim();
+    if (!isValidPathForPlatform(candidate)) {
+      throw new Error(`Некоректний шлях для поточної ОС (${process.platform}): ${candidate}`);
+    }
+    config.targetModDir = candidate;
   }
   saveConfig();
   return getHoi4SyncStatus();
 }
 
-function copyDirRecursive(src, dst) {
+function mirrorDirRecursive(src, dst) {
   if (!fs.existsSync(dst)) fs.mkdirSync(dst, { recursive: true });
-  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+  const srcEntries = fs.readdirSync(src, { withFileTypes: true });
+  const srcNames = new Set(srcEntries.map((e) => e.name));
+
+  // Remove stale entries in dst that no longer exist in src
+  for (const dstEntry of fs.readdirSync(dst, { withFileTypes: true })) {
+    if (!srcNames.has(dstEntry.name)) {
+      fs.rmSync(path.join(dst, dstEntry.name), { recursive: true, force: true });
+    }
+  }
+
+  for (const entry of srcEntries) {
     const s = path.join(src, entry.name);
     const d = path.join(dst, entry.name);
     if (entry.isDirectory()) {
-      copyDirRecursive(s, d);
+      mirrorDirRecursive(s, d);
     } else if (entry.isFile()) {
-      fs.copyFileSync(s, d);
+      const sStat = fs.statSync(s);
+      let needCopy = true;
+      if (fs.existsSync(d)) {
+        const dStat = fs.statSync(d);
+        if (dStat.size === sStat.size && Math.abs(dStat.mtimeMs - sStat.mtimeMs) < 1000) {
+          needCopy = false;
+        }
+      }
+      if (needCopy) {
+        fs.copyFileSync(s, d);
+      }
     }
   }
 }
@@ -91,6 +136,9 @@ export function syncToHoi4Folder(force = false) {
   config.lastError = null;
 
   try {
+    if (!isValidPathForPlatform(config.targetModDir)) {
+      config.targetModDir = detectParadoxModDir();
+    }
     if (!fs.existsSync(config.targetModDir)) {
       fs.mkdirSync(config.targetModDir, { recursive: true });
     }
@@ -107,7 +155,7 @@ export function syncToHoi4Folder(force = false) {
     if (config.mode === 'copy') {
       const folderName = config.descriptorName.replace(/\.mod$/i, '');
       const copyTarget = path.join(config.targetModDir, folderName);
-      copyDirRecursive(MOD_ROOT, copyTarget);
+      mirrorDirRecursive(MOD_ROOT, copyTarget);
       modPathValue = `mod/${folderName}`;
     } else {
       // HOI4 requires forward slashes even on Windows

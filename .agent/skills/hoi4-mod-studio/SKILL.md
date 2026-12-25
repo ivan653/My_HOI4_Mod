@@ -14,15 +14,20 @@ description: Architecture, launch workflow, and maintenance guide for the local 
 - **Important `.bat` rule:** Always keep `.bat` files with **CRLF (`\r\n`)** line endings and avoid multi-byte UTF-8 Cyrillic inside `if (...)` blocks (use `goto` labels and ASCII messages).
 
 ## Backend (`editor/server/`)
-- `index.js` — Express API server on port `3001` serving both `/api/*` and built `editor/dist/`.
-- `clausewitz.js` — Clausewitz AST tokenizer, parser, and serializer.
-- `modIndex.js` — Indexes countries, states, characters, ideas, focuses, events, decisions, on_actions, scripted triggers/effects, and `.yml` localisation (always written as **UTF-8 with BOM**).
-- `assets.js` & `imageCodec.js` — Pure Node.js `.tga` (uncompressed/RLE) and `.dds` (DXT1/DXT3/DXT5/BGRA) to `.png` converter for browser previews, plus pure Node.js PNG → 32-bit uncompressed `.tga` writer for flags (`82x52`, `41x26`, `10x7`) and portraits (`156x210`, `65x67`). Auto-detects vanilla HOI4 Steam paths on Windows and Linux (or `HOI4_PATH` env) to index 21,380+ GFX sprites and 651+ vanilla modifiers (`GET /api/modifiers`).
+- `index.js` — Express API server on `127.0.0.1:3001` (override via `HOST=0.0.0.0` for LAN) with localhost CORS restriction, serving both `/api/*` and built `editor/dist/`.
+- `clausewitz.js` — Clausewitz AST tokenizer, parser, and serializer with line/column diagnostics, `rgb {}`/`hsv {}` color blocks, `\n`/`\t` string escape preservation, and comment-safe key/value parsing.
+- `modIndex.js` — Indexes and safely saves (via `resolveModPath` traversal guard + `mtime` cache + `extraChildren`/`categoryProps` preservation) countries, states, characters, ideas, focuses, events, decisions, on_actions, scripted triggers/effects, OOBs, and `.yml` localisation (always written as **UTF-8 with BOM**).
+- `assets.js` & `imageCodec.js` — Pure Node.js `.tga` (uncompressed/RLE) and `.dds` (DXT1/DXT3/DXT5/BGRA) to `.png` converter for browser previews, plus pure Node.js PNG → 32-bit uncompressed `.tga` writer with area-average/bilinear resampling for flags (`82x52`, `41x26`, `10x7`) and portraits (`156x210`, `65x67`). Brace-aware `.gfx` scanner + vanilla localisation key cache.
 - `assetHelper.py` — Python/Pillow helper used for generating `state_map.png`, `state_id_grid.png`, and `state_centroids.json` from `mod/map/provinces.bmp` and `mod/history/states/*.txt`.
-- `gitSync.js` — Git status, setup (with optional GitHub PAT), pull, sync (`git add mod/ .gitignore`, commit, pull --rebase, push), interactive browser login, and debounced auto-sync on save. Uses `timeout: 25000`, `GIT_TERMINAL_PROMPT: '0'`, and `GCM_INTERACTIVE: 'never'` for background syncs so Windows never hangs.
-- `validator.js` — Checks duplicate IDs, broken focus prerequisites, missing `default = yes` focus tree (prevents HOI4 1.20 `SIGSEGV`), missing event namespaces, and missing localisation.
+- `gitSync.js` — Git status (with PAT masking), concurrency mutex, setup, pull, sync (`git add mod/ .gitignore`, commit, pull --rebase, push), interactive browser login, and debounced auto-sync on save.
+- `hoi4Sync.js` — Cross-platform Paradox `mod/` descriptor sync (`link` or mirroring `copy` mode with stale-file cleanup) and OS-path validation.
+- `validator.js` — Checks duplicate IDs, broken focus prerequisites (shared-focus aware), missing `default = yes` focus tree, missing event namespaces, `mobilization_laws` invariants, `custom_cost_text_blocked`, UTF-8 BOM on `.yml`, `buildings.txt` trailing blank lines, `descriptor.mod` `replace_path` sync, and missing localisation (with vanilla filtering + Quick Fix metadata).
+- `devTools.js` — HOI4 Live Logs (`error.log`/`game.log`/`exceptions.log`), Cross-Reference `findUsages`, `safeRenameId` (with dry-run), and whitelisted Python `tools/` runner (`simulate_hls_crisis.py`, etc.).
 
-## Frontend (`editor/src/`)
+## Frontend (`editor/src/`) & QA
+- `components/StudioContext.tsx` & `components/CommandPalette.tsx` & `components/ErrorBoundary.tsx` — Global Toast notifications, accessible Confirm/Prompt dialogs, `Ctrl+K` Command Palette, and per-tab ErrorBoundaries with `React.lazy` code-splitting and persistent tab mounting.
+- `components/DevToolsHub.tsx` — HOI4 Live Logs viewer, Find Usages & Safe Rename ID, and Python simulation runner.
+- Quality Gate: run `cd editor && npm run check` (`tsc --noEmit && node --test tests/*.test.mjs && vite build`).
 - `components/ScriptBuilder.tsx` — Visual block/rule builder for triggers, effects, logic (`AND`/`OR`/`NOT`/`if`), scopes (`ROOT`/`FROM`/`every_owned_state`), and variables, with bidirectional **Code ↔ Visual** toggle.
 - `components/FocusEditor.tsx` — Interactive pan/zoom Focus Tree canvas with real GFX icons, reward summary badges, drag-to-move grid, and `prerequisite` / `mutually_exclusive` SVG links.
 - `components/EventsEditor.tsx` & `components/DecisionsEditor.tsx` — Visual editors for events, options, decisions, categories, and missions.

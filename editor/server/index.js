@@ -4,6 +4,7 @@ import path from 'path';
 import fs from 'fs';
 import {
   MOD_ROOT,
+  resolveModPath,
   getModIndex,
   loadFocusTrees,
   saveFocusTreeFile,
@@ -63,11 +64,28 @@ import {
 } from './hoi4Sync.js';
 import { parseClausewitz, serializeClausewitz } from './clausewitz.js';
 import { validateMod } from './validator.js';
+import {
+  readHoi4Logs,
+  findUsages,
+  safeRenameId,
+  listDevTools,
+  runDevTool,
+} from './devTools.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const HOST = process.env.HOST || '127.0.0.1';
 
-app.use(cors());
+app.use(
+  cors({
+    origin(origin, cb) {
+      if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+        return cb(null, true);
+      }
+      return cb(new Error('CORS origin not allowed'));
+    },
+  })
+);
 app.use(express.json({ limit: '10mb' }));
 
 // Health & Mod Index
@@ -151,6 +169,7 @@ app.post('/api/decisions/categories/save', (req, res) => {
   try {
     const { file, categories } = req.body;
     saveDecisionCategoryFile(file, categories);
+    scheduleAutoSync(`Категорії рішень: оновлено ${file}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: String(err) });
@@ -201,6 +220,7 @@ app.post('/api/on_actions/save', (req, res) => {
   try {
     const { file, actions } = req.body;
     saveOnActionsFile(file, actions);
+    scheduleAutoSync(`On Actions: оновлено ${file}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: String(err) });
@@ -228,6 +248,7 @@ app.post('/api/scripted/:kind/save', (req, res) => {
     }
     const { file, items } = req.body;
     saveScriptedFile(file, items);
+    scheduleAutoSync(`${kind}: оновлено ${file}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: String(err) });
@@ -247,8 +268,9 @@ app.get('/api/localisation', (req, res) => {
 app.post('/api/localisation/upsert', (req, res) => {
   try {
     const { lang = 'english', file = `localisation/${lang}/editor_generated_l_${lang}.yml`, entries } = req.body;
-    const fullPath = path.join(MOD_ROOT, file);
-    const existing = loadAllLocalisation(lang).byFile[file]?.entries || {};
+    const normalizedFile = String(file).replace(/\\/g, '/');
+    const fullPath = resolveModPath(normalizedFile);
+    const existing = loadAllLocalisation(lang).byFile[normalizedFile]?.entries || {};
     const merged = { ...existing };
     for (const [k, v] of Object.entries(entries || {})) {
       if (v === null) {
@@ -258,7 +280,8 @@ app.post('/api/localisation/upsert', (req, res) => {
       }
     }
     writeLocalisationFile(fullPath, `l_${lang}`, merged);
-    res.json({ ok: true, file });
+    scheduleAutoSync(`Локалізація: оновлено ${normalizedFile}`);
+    res.json({ ok: true, file: normalizedFile });
   } catch (err) {
     res.status(500).json({ error: String(err) });
   }
@@ -336,6 +359,7 @@ app.post('/api/flags/upload', (req, res) => {
 app.delete('/api/flags/:tag', (req, res) => {
   try {
     deleteFlagFiles(req.params.tag);
+    scheduleAutoSync(`Прапор: видалено ${req.params.tag}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: String(err) });
@@ -346,6 +370,7 @@ app.delete('/api/flags/:tag', (req, res) => {
 app.post('/api/portraits/upload', (req, res) => {
   try {
     const result = saveUploadedPortrait(req.body);
+    scheduleAutoSync(`Портрет: оновлено ${result.spriteName}`);
     res.json({ ok: true, ...result });
   } catch (err) {
     res.status(500).json({ error: String(err) });
@@ -356,6 +381,7 @@ app.post('/api/portraits/upload', (req, res) => {
 app.delete('/api/files', (req, res) => {
   try {
     deleteModFile(req.body?.file);
+    scheduleAutoSync(`Видалено файл ${req.body?.file}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(400).json({ error: String(err) });
@@ -606,6 +632,56 @@ app.post('/api/git/auto-sync', (req, res) => {
   }
 });
 
+// Dev Tools: HOI4 Live Logs, Cross-Reference Usages, Safe Rename ID, Python Tool Runner
+app.get('/api/devtools/logs', (req, res) => {
+  try {
+    const file = String(req.query.file || 'error.log');
+    const maxLines = Math.min(2000, Math.max(50, Number(req.query.maxLines || 400)));
+    res.json(readHoi4Logs(file, maxLines));
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.get('/api/devtools/usages', (req, res) => {
+  try {
+    const q = String(req.query.q || '');
+    res.json(findUsages(q));
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/devtools/rename', (req, res) => {
+  try {
+    const { oldId, newId, dryRun = true } = req.body || {};
+    const result = safeRenameId(oldId, newId, Boolean(dryRun));
+    if (!dryRun && result.totalReplacements > 0) {
+      scheduleAutoSync(`Перейменування ID: ${oldId} -> ${newId}`);
+    }
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: String(err) });
+  }
+});
+
+app.get('/api/devtools/scripts', (_req, res) => {
+  try {
+    res.json({ tools: listDevTools() });
+  } catch (err) {
+    res.status(500).json({ error: String(err) });
+  }
+});
+
+app.post('/api/devtools/scripts/:id/run', async (req, res) => {
+  try {
+    const result = await runDevTool(req.params.id);
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: String(err) });
+  }
+});
+
 // Serve built frontend if present
 const distDir = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(distDir)) {
@@ -615,8 +691,8 @@ if (fs.existsSync(distDir)) {
   });
 }
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[HOI4 Mod Studio API] Listening on http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`[HOI4 Mod Studio API] Listening on http://${HOST}:${PORT}`);
   console.log(`[HOI4 Mod Studio API] Mod root: ${MOD_ROOT}`);
   syncToHoi4Folder(false);
 });

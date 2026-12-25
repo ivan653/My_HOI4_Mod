@@ -2,6 +2,8 @@
 editor/node_modules/
 editor/.cache/
 editor/dist/
+editor/.git_sync_config.json
+editor/.hoi4_sync_config.json
 
 # Python & map caches
 tools/__pycache__/
