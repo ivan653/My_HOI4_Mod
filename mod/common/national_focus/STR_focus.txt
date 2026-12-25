@@ -610,4 +610,105 @@ focus_tree = {
 		}
 		completion_reward = { }
 	}
+	focus = {
+		id = str_focus_tree_focus_34
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 7
+		y = 1
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_35
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -1
+		y = 1
+		relative_position_id = str_focus_tree_focus_34
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_34
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_36
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = str_focus_tree_focus_34
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_34
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_37
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = str_focus_tree_focus_35
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_35
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_38
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = str_focus_tree_focus_36
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_36
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_39
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 1
+		relative_position_id = str_focus_tree_focus_36
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_36
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_40
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 4
+		y = 1
+		relative_position_id = str_focus_tree_focus_36
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_36
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
 }
