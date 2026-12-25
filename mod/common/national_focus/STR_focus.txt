@@ -18,14 +18,24 @@ focus_tree = {
 	focus = {
 		id = str_focus_tree_focus_1
 		icon = GFX_goal_generic_construct_civ_factory
-		x = -7
+		x = 47
 		y = 1
 		cost = 5
+		mutually_exclusive = {
+			focus = str_focus_tree_focus_22
+		}
 		ai_will_do = {
 			factor = 1
 		}
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_path_democracy
+			}
+		}
 		completion_reward = {
+			set_country_flag = STR_path_dictatorship
 			add_political_power = 100
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 	focus = {
@@ -96,9 +106,15 @@ focus_tree = {
 		ai_will_do = {
 			factor = 5
 		}
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_diplomacy_path
+			}
+		}
 		completion_reward = {
 			set_country_flag = STR_sra_support_unlocked
 			STR_init_sra_variables = yes
+			mark_focus_tree_layout_dirty = yes
 			custom_effect_tooltip = STR_support_sra_tt
 		}
 	}
@@ -119,6 +135,11 @@ focus_tree = {
 		ai_will_do = {
 			factor = 3
 		}
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_sra_support_unlocked
+			}
+		}
 		completion_reward = {
 			set_country_flag = STR_diplomacy_path
 			add_political_power = 75
@@ -131,6 +152,7 @@ focus_tree = {
 					modifier = medium_increase
 				}
 			}
+			mark_focus_tree_layout_dirty = yes
 			custom_effect_tooltip = STR_diplomacy_path_tt
 		}
 	}
@@ -365,7 +387,22 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_path_singularity
+			}
+		}
+		offset = {
+			x = 1
+			y = 0
+			trigger = {
+				has_country_flag = STR_path_leader_above_all
+			}
+		}
+		completion_reward = {
+			set_country_flag = STR_path_leader_above_all
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_19
@@ -383,7 +420,22 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_path_leader_above_all
+			}
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				has_country_flag = STR_path_singularity
+			}
+		}
+		completion_reward = {
+			set_country_flag = STR_path_singularity
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_20
@@ -421,14 +473,24 @@ focus_tree = {
 	focus = {
 		id = str_focus_tree_focus_22
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
+		x = 58
 		y = 1
 		cost = 10
+		mutually_exclusive = {
+			focus = str_focus_tree_focus_1
+		}
 		ai_will_do = {
 			factor = 1
 		}
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_path_dictatorship
+			}
+		}
 		completion_reward = {
+			set_country_flag = STR_path_democracy
 			add_political_power = 50
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 	focus = {
@@ -444,9 +506,7 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = {
-			add_political_power = 50
-		}
+		completion_reward = { }
 	}
 	focus = {
 		id = str_focus_tree_focus_24
@@ -464,7 +524,15 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_babianka_autonomy
+			}
+		}
+		completion_reward = {
+			set_country_flag = STR_babianka_republic
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_25
@@ -482,7 +550,15 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { }
+		allow_branch = {
+			NOT = {
+				has_country_flag = STR_babianka_republic
+			}
+		}
+		completion_reward = {
+			set_country_flag = STR_babianka_autonomy
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 	focus = {
 		id = str_focus_tree_focus_26
@@ -613,7 +689,7 @@ focus_tree = {
 	focus = {
 		id = str_focus_tree_focus_34
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 7
+		x = 63
 		y = 1
 		cost = 10
 		ai_will_do = {
@@ -672,7 +748,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = str_focus_tree_focus_36
-		cost = 10
+		cost = 5
 		prerequisite = {
 			focus = str_focus_tree_focus_36
 		}
@@ -687,7 +763,7 @@ focus_tree = {
 		x = 2
 		y = 1
 		relative_position_id = str_focus_tree_focus_36
-		cost = 10
+		cost = 5
 		prerequisite = {
 			focus = str_focus_tree_focus_36
 		}
@@ -702,9 +778,24 @@ focus_tree = {
 		x = 4
 		y = 1
 		relative_position_id = str_focus_tree_focus_36
-		cost = 10
+		cost = 5
 		prerequisite = {
 			focus = str_focus_tree_focus_36
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { }
+	}
+	focus = {
+		id = str_focus_tree_focus_41
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -3
+		y = 1
+		relative_position_id = str_focus_tree_focus_34
+		cost = 10
+		prerequisite = {
+			focus = str_focus_tree_focus_34
 		}
 		ai_will_do = {
 			factor = 1
