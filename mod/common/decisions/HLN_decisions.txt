@@ -1,0 +1,55 @@
+HLN_desperate_draft_category = {
+	HLN_emergency_factory_draft = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = HLN }
+		visible = { has_completed_focus = HLN_desperate_draft_law }
+		available = { has_completed_focus = HLN_desperate_draft_law }
+		cost = 35
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 8 has_manpower < 150 }
+		}
+		remove_effect = {
+			add_manpower = 150
+			custom_effect_tooltip = HLN_emergency_factory_draft_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
+					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
+				}
+				add_to_variable = { HLN_drain_ic = -0.05 }
+				add_to_variable = { HLN_drain_bld = -0.04 }
+				add_to_variable = { HLN_drain_stab = -0.03 }
+			}
+		}
+	}
+
+	HLN_border_refugee_levy = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = HLN }
+		visible = { has_completed_focus = HLN_desperate_draft_law }
+		available = { has_completed_focus = HLN_desperate_draft_law }
+		cost = 45
+		days_remove = 30
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 6 has_manpower < 150 }
+		}
+		remove_effect = {
+			add_manpower = 180
+			custom_effect_tooltip = HLN_border_refugee_levy_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = HLN_manpower_drain_dm } } }
+					add_dynamic_modifier = { modifier = HLN_manpower_drain_dm }
+				}
+				add_to_variable = { HLN_drain_cg = 0.04 }
+				add_to_variable = { HLN_drain_stab = -0.04 }
+				add_to_variable = { HLN_drain_res = -0.03 }
+			}
+		}
+	}
+}

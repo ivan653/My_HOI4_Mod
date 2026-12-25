@@ -1,0 +1,288 @@
+PRK_formable_nations_category = {
+	form_great_maidan = {
+		icon = GFX_decision_generic_form_nation
+
+		allowed = {
+			OR = {
+				original_tag = SMN
+				original_tag = HLN
+				original_tag = VSH
+			}
+		}
+
+		visible = {
+			NOT = { has_global_flag = great_maidan_formed }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				# Serednii Maidan (SMN)
+				state = 74 state = 75 state = 76 state = 158 state = 164
+				state = 246 state = 254 state = 277 state = 300 state = 302
+				state = 305 state = 510 state = 538
+				# Hlynky (HLN)
+				state = 96 state = 113 state = 114 state = 134 state = 149
+				state = 185 state = 564 state = 572
+				# Vyshnivtsi (VSH)
+				state = 108 state = 109 state = 154 state = 253 state = 258
+				state = 268 state = 284 state = 323 state = 331
+			}
+		}
+
+		available = {
+			has_war = no
+			# SMN
+			controls_state = 74 controls_state = 75 controls_state = 76
+			controls_state = 158 controls_state = 164 controls_state = 246
+			controls_state = 254 controls_state = 277 controls_state = 300
+			controls_state = 302 controls_state = 305 controls_state = 510
+			controls_state = 538
+			# HLN
+			controls_state = 96 controls_state = 113 controls_state = 114
+			controls_state = 134 controls_state = 149 controls_state = 185
+			controls_state = 564 controls_state = 572
+			# VSH
+			controls_state = 108 controls_state = 109 controls_state = 154
+			controls_state = 253 controls_state = 258 controls_state = 268
+			controls_state = 284 controls_state = 323 controls_state = 331
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			set_global_flag = great_maidan_formed
+			set_cosmetic_tag = GREAT_MAIDAN
+			add_stability = 0.10
+			add_war_support = 0.10
+			custom_effect_tooltip = form_great_maidan_tt
+			hidden_effect = {
+				74 = { add_core_of = ROOT }
+				75 = { add_core_of = ROOT }
+				76 = { add_core_of = ROOT }
+				158 = { add_core_of = ROOT }
+				164 = { add_core_of = ROOT }
+				246 = { add_core_of = ROOT }
+				254 = { add_core_of = ROOT }
+				277 = { add_core_of = ROOT }
+				300 = { add_core_of = ROOT }
+				302 = { add_core_of = ROOT }
+				305 = { add_core_of = ROOT }
+				510 = { add_core_of = ROOT }
+				538 = { add_core_of = ROOT }
+				96 = { add_core_of = ROOT }
+				113 = { add_core_of = ROOT }
+				114 = { add_core_of = ROOT }
+				134 = { add_core_of = ROOT }
+				149 = { add_core_of = ROOT }
+				185 = { add_core_of = ROOT }
+				564 = { add_core_of = ROOT }
+				572 = { add_core_of = ROOT }
+				108 = { add_core_of = ROOT }
+				109 = { add_core_of = ROOT }
+				154 = { add_core_of = ROOT }
+				253 = { add_core_of = ROOT }
+				258 = { add_core_of = ROOT }
+				268 = { add_core_of = ROOT }
+				284 = { add_core_of = ROOT }
+				323 = { add_core_of = ROOT }
+				331 = { add_core_of = ROOT }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# POST-FORMATION EXPANSION DECISIONS (Great Maidan)
+	# ==========================================================================
+
+	# RED ZONE: Paryshche & Border Strip (PRS + HVR border)
+	great_maidan_integrate_paryshche = {
+		icon = GFX_decision_generic_form_nation
+
+		allowed = {
+			OR = {
+				original_tag = SMN
+				original_tag = HLN
+				original_tag = VSH
+			}
+		}
+
+		visible = {
+			has_cosmetic_tag = GREAT_MAIDAN
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				# PRS
+				state = 35 state = 209 state = 248 state = 255 state = 261
+				state = 276 state = 279 state = 293 state = 306 state = 308 state = 312
+				# HVR Paryshche/Hlynky border
+				state = 34 state = 97 state = 187 state = 264 state = 295
+				state = 303 state = 318 state = 320 state = 321
+			}
+		}
+
+		available = {
+			has_cosmetic_tag = GREAT_MAIDAN
+			controls_state = 35 controls_state = 209 controls_state = 248
+			controls_state = 255 controls_state = 261 controls_state = 276
+			controls_state = 279 controls_state = 293 controls_state = 306
+			controls_state = 308 controls_state = 312
+			controls_state = 34 controls_state = 97 controls_state = 187
+			controls_state = 264 controls_state = 295 controls_state = 303
+			controls_state = 318 controls_state = 320 controls_state = 321
+		}
+
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = { factor = 150 }
+
+		remove_effect = {
+			add_stability = 0.02
+			add_war_support = 0.05
+			custom_effect_tooltip = great_maidan_integrate_paryshche_tt
+			hidden_effect = {
+				35 = { add_core_of = ROOT }
+				209 = { add_core_of = ROOT }
+				248 = { add_core_of = ROOT }
+				255 = { add_core_of = ROOT }
+				261 = { add_core_of = ROOT }
+				276 = { add_core_of = ROOT }
+				279 = { add_core_of = ROOT }
+				293 = { add_core_of = ROOT }
+				306 = { add_core_of = ROOT }
+				308 = { add_core_of = ROOT }
+				312 = { add_core_of = ROOT }
+				34 = { add_core_of = ROOT }
+				97 = { add_core_of = ROOT }
+				187 = { add_core_of = ROOT }
+				264 = { add_core_of = ROOT }
+				295 = { add_core_of = ROOT }
+				303 = { add_core_of = ROOT }
+				318 = { add_core_of = ROOT }
+				320 = { add_core_of = ROOT }
+				321 = { add_core_of = ROOT }
+			}
+		}
+	}
+
+	# YELLOW ZONE: Yavir Agro (YVA)
+	great_maidan_integrate_yavir = {
+		icon = GFX_decision_generic_form_nation
+
+		allowed = {
+			OR = {
+				original_tag = SMN
+				original_tag = HLN
+				original_tag = VSH
+			}
+		}
+
+		visible = {
+			has_cosmetic_tag = GREAT_MAIDAN
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 107 state = 247 state = 249 state = 250
+				state = 251 state = 252 state = 551
+			}
+		}
+
+		available = {
+			has_cosmetic_tag = GREAT_MAIDAN
+			controls_state = 107 controls_state = 247 controls_state = 249
+			controls_state = 250 controls_state = 251 controls_state = 252
+			controls_state = 551
+		}
+
+		cost = 40
+		days_remove = 25
+		fire_only_once = yes
+
+		ai_will_do = { factor = 150 }
+
+		remove_effect = {
+			add_stability = 0.02
+			add_war_support = 0.03
+			custom_effect_tooltip = great_maidan_integrate_yavir_tt
+			hidden_effect = {
+				107 = { add_core_of = ROOT }
+				247 = { add_core_of = ROOT }
+				249 = { add_core_of = ROOT }
+				250 = { add_core_of = ROOT }
+				251 = { add_core_of = ROOT }
+				252 = { add_core_of = ROOT }
+				551 = { add_core_of = ROOT }
+			}
+		}
+	}
+
+	# BLUE ZONE: Kubaivka Basin (FRU Kubaivka states)
+	great_maidan_integrate_kubaivka = {
+		icon = GFX_decision_generic_form_nation
+
+		allowed = {
+			OR = {
+				original_tag = SMN
+				original_tag = HLN
+				original_tag = VSH
+			}
+		}
+
+		visible = {
+			has_cosmetic_tag = GREAT_MAIDAN
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 138 state = 156 state = 162 state = 166 state = 173
+				state = 174 state = 178 state = 180 state = 221 state = 334
+				state = 382 state = 440 state = 480 state = 550
+			}
+		}
+
+		available = {
+			has_cosmetic_tag = GREAT_MAIDAN
+			controls_state = 138 controls_state = 156 controls_state = 162
+			controls_state = 166 controls_state = 173 controls_state = 174
+			controls_state = 178 controls_state = 180 controls_state = 221
+			controls_state = 334 controls_state = 382 controls_state = 440
+			controls_state = 480 controls_state = 550
+		}
+
+		cost = 60
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = { factor = 150 }
+
+		remove_effect = {
+			add_stability = 0.03
+			add_war_support = 0.05
+			custom_effect_tooltip = great_maidan_integrate_kubaivka_tt
+			hidden_effect = {
+				138 = { add_core_of = ROOT }
+				156 = { add_core_of = ROOT }
+				162 = { add_core_of = ROOT }
+				166 = { add_core_of = ROOT }
+				173 = { add_core_of = ROOT }
+				174 = { add_core_of = ROOT }
+				178 = { add_core_of = ROOT }
+				180 = { add_core_of = ROOT }
+				221 = { add_core_of = ROOT }
+				334 = { add_core_of = ROOT }
+				382 = { add_core_of = ROOT }
+				440 = { add_core_of = ROOT }
+				480 = { add_core_of = ROOT }
+				550 = { add_core_of = ROOT }
+			}
+		}
+	}
+}

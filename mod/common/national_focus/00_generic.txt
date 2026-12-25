@@ -1,66 +1,657 @@
 focus_tree = {
 	id = generic_focus
+
 	country = {
 		factor = 1
 	}
+
 	default = yes
 	reset_on_civilwar = no
+
 	shared_focus = SHARED_ARMY_reform
+
 	continuous_focus_position = {
 		x = 50
-		y = 600
+		y = 900
 	}
+
+	# ==========================================================================
+	# A. REGIONAL ECONOMY & ROSHEN COMMERCE (x = -8..-2, y = 0..4)
+	# ==========================================================================
+
 	focus = {
-		id = generic_test_focus
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
-		y = 1
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_political_power = 50
-		}
-	}
-	focus = {
-		id = generic_focus_focus_2
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 0
-		y = 2
-		relative_position_id = generic_test_focus
-		cost = 5
-		prerequisite = {
-			focus = generic_test_focus
-		}
-		mutually_exclusive = {
-			focus = generic_focus_focus_3
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_war_support = 10
-		}
-	}
-	focus = {
-		id = generic_focus_focus_3
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 3
+		id = PRK_gen_regional_economy
+		icon = GFX_goal_generic_production
+		x = -5
 		y = 0
-		relative_position_id = generic_focus_focus_2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRK_gen_regional_economy
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			capital_scope = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_village_markets
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -7
+		y = 1
+		cost = 7
+		prerequisite = { focus = PRK_gen_regional_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_garage_armories
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -3
+		y = 1
+		cost = 7
+		prerequisite = { focus = PRK_gen_regional_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 15
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_roshen_franchises
+		icon = GFX_goal_generic_consumer_goods
+		x = -8
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_village_markets }
+		mutually_exclusive = { focus = PRK_gen_collective_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = PRK_gen_roshen_trade_idea
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_collective_workshops
+		icon = GFX_goal_generic_production2
+		x = -6
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_village_markets }
+		mutually_exclusive = { focus = PRK_gen_roshen_franchises }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = PRK_gen_defense_workshops_idea
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_local_prospecting
+		icon = GFX_goal_generic_construction2
+		x = -4
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_garage_armories }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRK_gen_local_prospecting
+				bonus = 1.0
+				uses = 1
+				category = excavation_tech
+			}
+			capital_scope = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = coal amount = 4 }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_arsenal_expansion
+		icon = GFX_goal_generic_small_arms
+		x = -2
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_garage_armories }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRK_gen_arsenal_expansion
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_civilian_boom
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -7
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = PRK_gen_roshen_franchises
+			focus = PRK_gen_collective_workshops
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRK_gen_civilian_boom
+				bonus = 1.0
+				uses = 1
+				category = construction_tech
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_fortified_crossroads
+		icon = GFX_goal_generic_fortify_city
+		x = -3
+		y = 3
+		cost = 7
+		prerequisite = {
+			focus = PRK_gen_local_prospecting
+			focus = PRK_gen_arsenal_expansion
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			capital_scope = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes }
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_prykarpattia_academy
+		icon = GFX_focus_research
+		x = -5
+		y = 4
 		cost = 10
 		prerequisite = {
-			focus = generic_test_focus
+			focus = PRK_gen_civilian_boom
+			focus = PRK_gen_fortified_crossroads
 		}
-		available = {
-			has_government = democratic
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_research_slot = 1
+			add_stability = 0.05
 		}
+	}
+
+	# ==========================================================================
+	# B. POLITICAL CROSSROADS — 4 IDEOLOGY PATHS (x = 1..8, y = 0..4)
+	# ==========================================================================
+
+	focus = {
+		id = PRK_gen_political_crossroads
+		icon = GFX_goal_generic_demand_territory
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	# --- 1. DEMOCRACY (x = 1) ---
+	focus = {
+		id = PRK_gen_democratic_veche
+		icon = GFX_goal_support_democracy
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = PRK_gen_political_crossroads }
+		mutually_exclusive = {
+			focus = PRK_gen_neutrality_elders
+			focus = PRK_gen_communist_councils
+			focus = PRK_gen_fascist_vanguard
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
-			factor = 1
+			factor = 5
+			modifier = { factor = 4 has_government = democratic }
 		}
 		completion_reward = {
-			set_country_flag = MLD
+			add_popularity = { ideology = democratic popularity = 0.15 }
+			add_ideas = PRK_gen_democratic_drift_idea
+		}
+	}
+
+	focus = {
+		id = PRK_gen_free_elections
+		icon = GFX_goal_generic_national_unity
+		x = 1
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_democratic_veche }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.25 }
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_civic_guarantees
+		icon = GFX_goal_generic_improve_relations
+		x = 1
+		y = 3
+		cost = 7
+		prerequisite = { focus = PRK_gen_free_elections }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			swap_ideas = {
+				remove_idea = PRK_gen_democratic_drift_idea
+				add_idea = PRK_gen_free_republic_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_regional_confederacy
+		icon = GFX_goal_generic_alliance
+		x = 1
+		y = 4
+		cost = 7
+		prerequisite = { focus = PRK_gen_civic_guarantees }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 250
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# --- 2. NEUTRALITY (x = 3) ---
+	focus = {
+		id = PRK_gen_neutrality_elders
+		icon = GFX_goal_generic_neutrality_focus
+		x = 3
+		y = 1
+		cost = 5
+		prerequisite = { focus = PRK_gen_political_crossroads }
+		mutually_exclusive = {
+			focus = PRK_gen_democratic_veche
+			focus = PRK_gen_communist_councils
+			focus = PRK_gen_fascist_vanguard
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 3 has_government = neutrality }
+		}
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+			add_ideas = PRK_gen_neutrality_drift_idea
+		}
+	}
+
+	focus = {
+		id = PRK_gen_armed_neutrality
+		icon = GFX_goal_generic_defence
+		x = 3
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_neutrality_elders }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.25 }
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_manpower = 200
+			capital_scope = {
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = { all_provinces = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_fortress_doctrine
+		icon = GFX_goal_generic_fortify_city
+		x = 3
+		y = 3
+		cost = 7
+		prerequisite = { focus = PRK_gen_armed_neutrality }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRK_gen_neutrality_drift_idea
+				add_idea = PRK_gen_sovereign_bastion_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_local_deterrence
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 3
+		y = 4
+		cost = 7
+		prerequisite = { focus = PRK_gen_fortress_doctrine }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			add_war_support = 0.10
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# --- 3. COMMUNISM (x = 6) ---
+	focus = {
+		id = PRK_gen_communist_councils
+		icon = GFX_goal_support_communism
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = PRK_gen_political_crossroads }
+		mutually_exclusive = {
+			focus = PRK_gen_democratic_veche
+			focus = PRK_gen_neutrality_elders
+			focus = PRK_gen_fascist_vanguard
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 4 has_government = communism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.15 }
+			add_ideas = PRK_gen_communist_drift_idea
+		}
+	}
+
+	focus = {
+		id = PRK_gen_collectivize_estates
+		icon = GFX_goal_generic_soviet_construction
+		x = 6
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_communist_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.25 }
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			add_stability = -0.05
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_red_tractor_brigades
+		icon = GFX_goal_generic_war_with_comintern
+		x = 6
+		y = 3
+		cost = 7
+		prerequisite = { focus = PRK_gen_collectivize_estates }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 300
+			swap_ideas = {
+				remove_idea = PRK_gen_communist_drift_idea
+				add_idea = PRK_gen_peoples_commune_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_socialist_vanguard
+		icon = GFX_goal_generic_major_war
+		x = 6
+		y = 4
+		cost = 7
+		prerequisite = { focus = PRK_gen_red_tractor_brigades }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			add_war_support = 0.10
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# --- 4. FASCISM (x = 8) ---
+	focus = {
+		id = PRK_gen_fascist_vanguard
+		icon = GFX_goal_support_fascism
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = PRK_gen_political_crossroads }
+		mutually_exclusive = {
+			focus = PRK_gen_democratic_veche
+			focus = PRK_gen_neutrality_elders
+			focus = PRK_gen_communist_councils
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 4 has_government = fascism }
+		}
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			add_ideas = PRK_gen_fascist_drift_idea
+		}
+	}
+
+	focus = {
+		id = PRK_gen_seize_district_hall
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 8
+		y = 2
+		cost = 7
+		prerequisite = { focus = PRK_gen_fascist_vanguard }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.25 }
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_stability = -0.05
+			add_manpower = 300
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_militarist_youth
+		icon = GFX_goal_generic_military_sphere
+		x = 8
+		y = 3
+		cost = 7
+		prerequisite = { focus = PRK_gen_seize_district_hall }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRK_gen_fascist_drift_idea
+				add_idea = PRK_gen_iron_junta_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_gen_march_of_conquest
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = PRK_gen_militarist_youth }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			add_war_support = 0.10
+			army_experience = 25
+			add_manpower = 250
 		}
 	}
 }
