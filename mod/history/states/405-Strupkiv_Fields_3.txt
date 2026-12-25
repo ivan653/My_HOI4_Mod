@@ -12,6 +12,8 @@ state = {
 			industrial_complex = 0
 		}
 	}
-	provinces = { 2022 2056 2093 2103 }
+	provinces = {
+		2413 2414 2415 2416
+	}
 	local_supplies = 0.0
 }

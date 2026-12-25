@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 14 3 } # Kaminne
+		victory_points = { 4187 3 } # Kaminne
 	}
 	provinces = {
-		12 14 16 20 21 23 31 33 34 35 36 37 38 39 40
+		4186 4187 4188 4189 4190 4191 4192 4193 4194 4195 4196 4197 4198 4199 4200
 	}
 	local_supplies = 0.0
 }

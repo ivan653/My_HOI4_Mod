@@ -2,7 +2,7 @@ state = {
 	id = 345
 	name = "STATE_345"
 	state_category = rural
-	manpower = 192
+	manpower = 193
 	history = {
 		owner = SDL
 		add_core_of = SDL
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 3233 1 } # Bredtheim Cemetery
+		victory_points = { 1226 1 } # Bredtheim Cemetery
 	}
 	provinces = {
-		3178 3184 3233 3248 3250 3258 3263 3341 3345 3348 3356 3567
+		1220 1221 1222 1223 1224 1225 1226 1227 1228 1229 1230 1231
 	}
 	local_supplies = 0.0
 }

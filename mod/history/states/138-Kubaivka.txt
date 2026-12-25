@@ -2,11 +2,7 @@ state = {
 	id = 138
 	name = "STATE_138"
 	state_category = city
-	manpower = 1250
-	resources = {
-		coal = 4
-		rubber = 2
-	}
+	manpower = 128
 	history = {
 		owner = FRU
 		add_core_of = FRU
@@ -15,10 +11,10 @@ state = {
 			arms_factory = 1
 			industrial_complex = 1
 		}
-		victory_points = { 203 1 } # Kubaivka
+		victory_points = { 23 1 } # Kubaivka
 	}
 	provinces = {
-		203 204
+		22 23 24
 	}
 	local_supplies = 0.0
 }

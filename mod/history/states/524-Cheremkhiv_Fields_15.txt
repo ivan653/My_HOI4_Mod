@@ -2,7 +2,7 @@ state = {
 	id = 524
 	name = "STATE_524"
 	state_category = rural
-	manpower = 696
+	manpower = 695
 	history = {
 		owner = KSR
 		add_core_of = KSR
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		2304 2393 2505 2549 2702 2847 2874
+		1646 1647 1648 1649 1650 1651 1652
 	}
 	local_supplies = 0.0
 }

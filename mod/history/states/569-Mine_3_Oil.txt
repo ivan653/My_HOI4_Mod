@@ -2,7 +2,7 @@ state = {
 	id = 569
 	name = "STATE_569"
 	state_category = mine_site
-	manpower = 10
+	manpower = 128
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		3816
+		2320 2321
 	}
 	local_supplies = 0.0
 }

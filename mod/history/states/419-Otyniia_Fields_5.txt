@@ -2,7 +2,7 @@ state = {
 	id = 419
 	name = "STATE_419"
 	state_category = rural
-	manpower = 1864
+	manpower = 1863
 	history = {
 		owner = OTN
 		add_core_of = OTN
@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2074 1 } # WOG Highway
+		victory_points = { 4218 1 } # WOG Highway
 	}
 	provinces = {
-		2024 2057 2061 2074 2100 2113 2131 2135 2138 2139 2154 2202
+		3802 4211 4212 4213 4214 4215 4216 4217 4218
 	}
 	local_supplies = 0.0
 }

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1287 1 } # GTA Fuel Station
+		victory_points = { 1529 1 } # GTA Fuel Station
 	}
 	provinces = {
-		1236 1262 1287 1316 1324 1334 3552
+		1529 1530 1531 1532 1533
 	}
 	local_supplies = 0.0
 }

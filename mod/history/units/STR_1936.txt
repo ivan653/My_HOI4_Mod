@@ -10,105 +10,105 @@ division_template = {
 units = {
 	division = {
 		name = "1st Strupkiv Infantry Division"
-		location = 559
+		location = 2676
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Strupkiv Infantry Division"
-		location = 554
+		location = 2422
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Strupkiv Infantry Division"
-		location = 556
+		location = 2678
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Strupkiv Infantry Division"
-		location = 680
+		location = 2854
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Strupkiv Infantry Division"
-		location = 682
+		location = 2825
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Strupkiv Infantry Division"
-		location = 684
+		location = 2752
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Strupkiv Infantry Division"
-		location = 882
+		location = 2758
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Strupkiv Infantry Division"
-		location = 3073
+		location = 2281
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Strupkiv Infantry Division"
-		location = 2988
+		location = 2745
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Strupkiv Infantry Division"
-		location = 2091
+		location = 2691
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Strupkiv Infantry Division"
-		location = 2103
+		location = 2414
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Strupkiv Infantry Division"
-		location = 3115
+		location = 2329
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Strupkiv Infantry Division"
-		location = 2935
+		location = 2374
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Strupkiv Infantry Division"
-		location = 2931
+		location = 2809
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Strupkiv Infantry Division"
-		location = 2025
+		location = 2843
 		division_template = "Strupkiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

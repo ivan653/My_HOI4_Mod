@@ -10,42 +10,42 @@ division_template = {
 units = {
 	division = {
 		name = "1st Hlynky Guard Division"
-		location = 754
+		location = 1233
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Hlynky Guard Division"
-		location = 171
+		location = 1049
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Hlynky Guard Division"
-		location = 3502
+		location = 991
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Hlynky Guard Division"
-		location = 3566
+		location = 1185
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Hlynky Guard Division"
-		location = 169
+		location = 1232
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Hlynky Guard Division"
-		location = 752
+		location = 1234
 		division_template = "Hlynky Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

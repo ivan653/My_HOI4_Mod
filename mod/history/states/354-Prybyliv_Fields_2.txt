@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2808 3 } # Prybyliv
+		victory_points = { 3959 3 } # Prybyliv
 	}
 	provinces = {
-		2238 2370 2467 2499 2640 2657 2755 2808 2872 2880
+		3954 3955 3956 3957 3958 3959 3960 3961 3962
 	}
 	local_supplies = 0.0
 }

@@ -20,24 +20,33 @@ Use this skill when generating, updating, or debugging custom Hearts of Iron IV 
    - **Water / Lakes (`terrain=14`):** Rasterize `natural=water` + `water=lake/pond/reservoir/basin`; promote large interior lakes (`>= 250 px`) to dedicated `lake` provinces.
    - **Plains (`terrain=0`) & Marsh (`terrain=9`):** Remaining land and wetlands.
 
-3. **Rivers (`rivers.bmp`) Before Provinces**
-   - Mark only outer sea and real large lakes (`>= 250 px`) as `254` (water) in `rivers.bmp` so tiny ponds do not chop streams.
-   - Stitch `waterway=river/stream/canal/drain` polylines, preserve OSM upstream → downstream orientation (reverse only if needed), self-shortcut tiny loops, and run multi-pass tributary stitching into strictly **4-connected 1px paths** with **zero 2×2 blocks**.
-   - Every river must start with index `0` (green source) and end adjacent to `254` (water) or merge into an existing river with index `1` (red).
+3. **Rivers (`rivers.bmp`) — Real Hydrography & Vanilla Junction Rules (`tools/generate_real_rivers.py`)**
+   - Mark outer sea and all real lake provinces (from `provinces.bmp` / `definition.csv`, `ptype in ("sea", "lake")`) as `254` (water) in `rivers.bmp`.
+   - Use **exact Liang-Barsky segment-rectangle clipping** against `[RX0, RX1-1] x [RY0, RY1-1]` (never drop out-of-bounds vertices, which creates straight chords and loses border-entering rivers), preserve OSM meanders (`min_step = 1.5 px`), split rivers cleanly when crossing lakes (`254`), and bridge short culvert/pond gaps using **DEM-guided downhill Dijkstra** (`tools/dem_cache.npy`) — never straight 90° connectors.
+   - **CRITICAL Vanilla HOI4 Junction Rule:** Every connected river system (main trunk + all tributaries) must have **EXACTLY ONE** green source (`0`, at the main trunk headwater). **NEVER** place a green `0` on a tributary that merges via a red flow-in pixel (`1`) — tributaries must start with a normal blue pixel (`3`) and end with `1` orthogonally adjacent to the main river (`deg == 2`, zero adjacent `0/1/2/254`, zero 2×2 blocks). Putting `0` on a tributary causes HOI4 to trace it from `0` and cut it off with a visible gap before the main river!
+   - Assign width indices (`3..6`) by real basin hierarchy (e.g. Vorona `4→5→6`, major tributaries `3→4→5`, small streams `3`).
 
-4. **Biome-Pure, River-Bounded Provinces**
-   - Partition each biome (`urban`, `forest`, `plains`) separately using `rivers_arr <= 11` as a strict barrier so no province crosses a river or mixes biomes.
-   - Maintain target density ratio **`1.0` (urban) : `0.75` (plains) : `0.50` (forest)** (e.g., `A_URBAN = 200 px`, `A_PLAINS = 266.7 px`, `A_FOREST = 400 px`).
-   - Use farthest-point seeding + multi-source BFS (or vectorized nearest-seed for large components), then resolve all X-crossings and absorb any disconnected fragments so every province is a single 4-connected component.
+4. **Vanilla-HOI4-Style Province Placement (`tools/update_map_from_countries_new.py`)**
+   - Follow this strict priority hierarchy when placing provinces inside `countries_map_new.png` states:
+     1. **Adequate vanilla shape & size:** Compact hexagonal-like polygons (`median neighbor degree ~6`, `p10 ~145 px`, `median ~260 px`, `max ~450 px`), `width <= 40 px`, `height <= 40 px`, `ratio <= 3:1`, zero tiny `< 20 px` slivers, zero protruding thin fingers, zero 45° diagonal ribbons.
+     2. **Strict river separation:** Partition each state along `rivers.bmp <= 11` (`MIN_BANK_SLIVER_PX = 20`) so rivers run cleanly along province borders without provinces straddling both banks.
+     3. **Soft biome correspondence:** Inside each `(state, river-bounded bank)`, run **biome-weighted Lloyd-relaxed Centroidal Voronoi Tessellation (CVT)** (`8` iterations, corner-first 2D-jittered seeding to prevent symmetric vertical/horizontal stripes, `0.76×` distance / `0.58×` `dist²` affinity in the final 3 passes so borders naturally snap onto smooth forest/urban edges without creating fingers or C-shapes), followed by 2 passes of 3×3 majority smoothing and **2D PCA principal-axis bisection** (`L1 > 38` or `L1/L2 > 2.6`) to cleanly cut 45° diagonal ribbons perpendicular to their long axis. Assign terrain by majority biome (`urban` if `>= 35%`, `forest` if `>= 45%`, else `plains`).
+   - **Geographic Remapping on Full Province Regeneration:** Whenever land province IDs are regenerated from scratch, snapshot `old_pgrid` and `old_state_grid` **before** overwriting `provinces.bmp` to geographically remap:
+     - `provinces = { ... }` in existing `history/states/*.txt` (keeps exact state IDs, names, capitals, and populations when `apply_states_from_countries_map.py` runs)
+     - `victory_points` in `history/states/*.txt` AND `VICTORY_POINTS_<pid>` keys in `localisation/**/*.yml`
+     - `map/supply_nodes.txt`, `map/railways.txt` (+ `update_railways_connectivity`), and `history/units/*_1936.txt` (`location`).
 
-5. **HOI4 1.20 Crash-Prevention Invariants**
+5. **HOI4 1.20 Crash & Map-Load-Failure Prevention Invariants**
+   - **Zero Black `(0, 0, 0)` Pixels in `provinces.bmp`:** Even a single unfilled `(0, 0, 0)` pixel (e.g., an unfilled 1px river pixel) causes HOI4 to auto-create `N+1;0;0;0;land;false;unknown;0` in `definition.csv.fixed.csv`, log `prov N+1 has no continent`, and abort with `Failed to load the map`. Always fill all `pgrid == 0` pixels and `assert not np.any(pgrid == 0)`.
+   - **No Trailing Newline in `definition.csv` or `buildings.txt`:** Match vanilla HOI4's exact EOF format, keep `definition.csv` IDs strictly contiguous `0..max_pid` with zero 0-pixel land provinces, and run `center_x` nudging + 4-way X-crossing cleanup **before** pruning & compacting PIDs (in post-apply X-crossing cleanup, only overwrite corners of provinces with `> 5 px`).
    - **Unique `center_x`:** Adjacent provinces must never share identical bounding-box `center_x` (prevents `SIGFPE` divide-by-zero in `ThreadedPostPostRead`).
    - **Indexed BMP Headers:** Zero out `biClrUsed` and `biClrImportant` (bytes `46..54`) in `rivers.bmp`, `terrain.bmp`, `cities.bmp`, and `trees.bmp`.
    - **Coastal Ports (`buildings.txt`):** Every `coastal = true` land province must have a `naval_base_spawn` entry pointing to an adjacent sea province. Every state must have `industrial_complex`, `arms_factory`, `air_base`, and `rocket_site_spawn` at guaranteed interior pixels, with **no trailing newline**.
-   - **States & Subdivisions:** Subdivide large towns/cities into directional/functional states (e.g., `Otyniia Center`, `Railway`, `North`, `South`, `West`, `East`), partition `Fields`/`Forest` via farthest-point seeding + multi-source BFS (`~7–8` provs/state), and split any disconnected islands so **0 enclave states** exist.
+   - **States & Subdivisions:** Subdivide large towns/cities into directional/functional states (e.g., `Otyniia Center`, `Railway`, `North`, `South`, `West`, `East`), partition `Fields`/`Forest` cleanly, and split any disconnected islands so **0 enclave states** exist.
    - **Dynamic Tags (`D01`–`D75`):** When using `replace_path="common/country_tags"` and `replace_path="common/countries"`, always include `zz_dynamic_countries.txt` (`dynamic_tags = yes`) and `D01.txt`–`D75.txt` — otherwise peace conferences crash (`not enough dynamic tags` → `SIGSEGV`).
    - **Railways & Supply:** Trace `railways.txt` through the land province adjacency graph along `railway=rail`, and place `supply_nodes.txt` at key stations.
    - **Localisation & Descriptors:** Put `STATE_*`, `VICTORY_POINTS_*`, `STRATEGICREGION_*`, `SUPPLYAREA_*` in `localisation/english/replace/` (UTF-8 with BOM). Keep `replace_path` (including `common/ai_faction_theaters`) synced in both `mod/descriptor.mod` and `<Paradox User Data>/mod/*.mod`, and provide `tutorial/tutorial.txt` (`tutorial = {}`) + `default = yes` generic focus tree.
+   - **Loading Speed Note:** Editing `provinces.bmp` invalidates `definition.csv.cache` and `naval_dist.cache` (first launch after edits is slower); keeping total provinces compact (~3,800–4,200 with smooth borders) avoids slow `Creating Borders` / precalculation times.
 
 6. **Verification**
    - Always test with `run_hoi4 -gdpr-compliant -debug` and confirm `0` `MAP_ERROR` entries in `logs/error.log`.
