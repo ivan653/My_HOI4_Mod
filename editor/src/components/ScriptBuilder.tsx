@@ -48,6 +48,8 @@ function SmartValueInput({
   onChange: (val: string) => void;
   modIndex: ModIndex | null;
 }) {
+  const [mapOpen, setMapOpen] = useState(false);
+
   if (kind === 'boolean') {
     return (
       <select
@@ -92,8 +94,6 @@ function SmartValueInput({
       </select>
     );
   }
-
-  const [mapOpen, setMapOpen] = useState(false);
 
   if (kind === 'country' && modIndex?.countries.length) {
     return (
@@ -159,9 +159,11 @@ function SmartValueInput({
   }
 
   if (kind === 'idea' && modIndex?.ideas.length) {
+    const matchedIdea = modIndex.ideas.find((i) => i.id === value);
+    const iconName = matchedIdea?.picture || value;
     return (
       <div className="flex items-center gap-1.5">
-        {value && <GfxIcon name={value} className="h-6 w-6" />}
+        {iconName && <GfxIcon name={iconName} className="h-6 w-6" />}
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -284,6 +286,11 @@ export const ScriptBuilder: React.FC<ScriptBuilderProps> = ({
     } else {
       try {
         const res = await api.parseClausewitz(rawCode);
+        if (res.ast.diagnostics && res.ast.diagnostics.length > 0) {
+          const d = res.ast.diagnostics[0];
+          setCodeError(`Рядок ${d.line}, поз. ${d.col}: ${d.message}`);
+          return;
+        }
         onChange({ ...ast, children: res.ast.children || [] });
         setCodeError(null);
         setCodeMode(false);
@@ -559,6 +566,70 @@ export const ScriptBuilder: React.FC<ScriptBuilderProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
+          {!codeMode && mode !== 'trigger' && (
+            <select
+              aria-label="Швидкі сніпети моду"
+              value=""
+              onChange={(e) => {
+                const v = e.target.value;
+                if (!v) return;
+                const presets: Record<string, AstNode[]> = {
+                  roshen_plus_50: [
+                    {
+                      type: 'block',
+                      key: 'add_to_variable',
+                      op: '=',
+                      children: [
+                        { type: 'prop', key: 'var', op: '=', value: 'roshen_chocolates' },
+                        { type: 'prop', key: 'value', op: '=', value: '50' },
+                      ],
+                    },
+                  ],
+                  roshen_init: [
+                    { type: 'prop', key: 'roshen_init_economy', op: '=', value: 'yes' },
+                  ],
+                  mig_prestige_5: [
+                    {
+                      type: 'block',
+                      key: 'add_to_variable',
+                      op: '=',
+                      children: [
+                        { type: 'prop', key: 'var', op: '=', value: 'mig_prestige_perm_bonus' },
+                        { type: 'prop', key: 'value', op: '=', value: '5' },
+                      ],
+                    },
+                  ],
+                  mig_crime_minus_5: [
+                    {
+                      type: 'block',
+                      key: 'add_to_variable',
+                      op: '=',
+                      children: [
+                        { type: 'prop', key: 'var', op: '=', value: 'mig_crime_perm_reduction' },
+                        { type: 'prop', key: 'value', op: '=', value: '5' },
+                      ],
+                    },
+                  ],
+                  pp_and_stab: [
+                    { type: 'prop', key: 'add_political_power', op: '=', value: '50' },
+                    { type: 'prop', key: 'add_stability', op: '=', value: '0.05' },
+                  ],
+                };
+                const nodes = presets[v];
+                if (nodes) {
+                  updateAtPath([], (children) => [...children, ...nodes]);
+                }
+              }}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-amber-200 focus:outline-none"
+            >
+              <option value="">⚡ Сніпети моду...</option>
+              <option value="roshen_plus_50">Roshen: +50 шоколадок</option>
+              <option value="roshen_init">Roshen: ініціалізувати економіку</option>
+              <option value="mig_prestige_5">Міграція: +5 Престижу (постійно)</option>
+              <option value="mig_crime_minus_5">Міграція: -5 Злочинності (постійно)</option>
+              <option value="pp_and_stab">Політика: +50 PP і +5% Стабільності</option>
+            </select>
+          )}
           {!codeMode && (
             <button
               type="button"

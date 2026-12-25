@@ -12,10 +12,14 @@ import {
   FilePlus2,
   Copy,
   Image as ImageIcon,
+  Undo2,
+  Redo2,
+  Crosshair,
 } from 'lucide-react';
 import type { AstNode, FocusFile, FocusNodeData, FocusTreeData, ModIndex } from '../types';
 import { api } from '../api';
 import { ScriptBuilder } from './ScriptBuilder';
+import { useStudio } from './StudioContext';
 import {
   CountryFlag,
   GfxIcon,
@@ -83,19 +87,40 @@ const BADGE_COLORS = {
 };
 
 export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, confirmDialog, promptDialog, setTabDirty } = useStudio();
   const [files, setFiles] = useState<FocusFile[]>([]);
   const [fileIdx, setFileIdx] = useState(0);
   const [treeIdx, setTreeIdx] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [multiSelectedIds, setMultiSelectedIds] = useState<Set<string>>(() => new Set());
   const [saving, setSaving] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+  const [dirty, setDirty] = useState(false);
   const [iconPickerOpen, setIconPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setTabDirty('focuses', dirty);
+  }, [dirty, setTabDirty]);
+
+  // Undo / Redo history for current tree focuses
+  const [undoStack, setUndoStack] = useState<FocusTreeData[]>([]);
+  const [redoStack, setRedoStack] = useState<FocusTreeData[]>([]);
+  const cleanUndoDepth = useRef(0);
 
   // Pan & zoom state
   const [pan, setPan] = useState({ x: 80, y: 60 });
   const [zoom, setZoom] = useState(1);
+  const canvasRef = useRef<HTMLDivElement | null>(null);
   const draggingCanvas = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
-  const draggingNode = useRef<{ id: string; startX: number; startY: number; origX: number; origY: number } | null>(null);
+  const draggingNode = useRef<{
+    id: string;
+    startX: number;
+    startY: number;
+    origPositions: Map<string, { x: number; y: number }>;
+    pushedUndo?: boolean;
+  } | null>(null);
+
+  // Drag-to-connect prerequisite state
+  const [connecting, setConnecting] = useState<{ fromId: string; x: number; y: number } | null>(null);
 
   const loadFiles = () => {
     api.getFocuses().then((data) => {
@@ -110,14 +135,34 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     loadFiles();
   }, []);
 
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [dirty]);
+
   const currentFile = files[fileIdx];
   const currentTree = currentFile?.trees[treeIdx];
   const selectedFocus = currentTree?.focuses.find((f) => f.id === selectedId) || null;
   const currentTreeTag = detectTreeTag(currentFile?.file || '', currentTree, modIndex?.countries);
 
-  // Index all shared focus branches across all files (root ID + bounding box)
+  // Index all shared focus branches across all files (root ID + bounding box + focuses)
   const sharedBranches = useMemo(() => {
-    const out: { id: string; file: string; name: string; minX: number; maxX: number; minY: number; maxY: number }[] = [];
+    const out: {
+      id: string;
+      file: string;
+      name: string;
+      minX: number;
+      maxX: number;
+      minY: number;
+      maxY: number;
+      focuses: FocusNodeData[];
+      positions: Map<string, { absX: number; absY: number }>;
+    }[] = [];
     for (const f of files) {
       for (const t of f.trees) {
         if (!t.isShared || t.focuses.length === 0) continue;
@@ -129,7 +174,6 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
           if (p.absY < minY) minY = p.absY;
           if (p.absY > maxY) maxY = p.absY;
         }
-        // Root focus is the one without prerequisites (or first focus)
         const root = t.focuses.find((foc) => !foc.prerequisites?.length) || t.focuses[0];
         out.push({
           id: root.id,
@@ -139,6 +183,8 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
           maxX: Number.isFinite(maxX) ? maxX : 0,
           minY: Number.isFinite(minY) ? minY : 0,
           maxY: Number.isFinite(maxY) ? maxY : 0,
+          focuses: t.focuses,
+          positions: pos,
         });
       }
     }
@@ -150,7 +196,33 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     [currentTree]
   );
 
-  const updateCurrentTree = (updater: (tree: FocusTreeData) => FocusTreeData) => {
+  // Detect overlapping grid coordinates (absX, absY)
+  const collidingIds = useMemo(() => {
+    const counts = new Map<string, string[]>();
+    for (const [id, p] of positions.entries()) {
+      const k = `${p.absX},${p.absY}`;
+      const arr = counts.get(k) || [];
+      arr.push(id);
+      counts.set(k, arr);
+    }
+    const res = new Set<string>();
+    for (const arr of counts.values()) {
+      if (arr.length > 1) arr.forEach((id) => res.add(id));
+    }
+    return res;
+  }, [positions]);
+
+  const pushUndoSnapshot = () => {
+    if (!currentTree) return;
+    setUndoStack((prev) => [...prev.slice(-39), structuredClone(currentTree)]);
+    setRedoStack([]);
+  };
+
+  const updateCurrentTree = (updater: (tree: FocusTreeData) => FocusTreeData, recordUndo = true) => {
+    if (recordUndo && currentTree) {
+      pushUndoSnapshot();
+    }
+    setDirty(true);
     setFiles((prev) =>
       prev.map((f, fi) =>
         fi === fileIdx
@@ -161,6 +233,51 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
           : f
       )
     );
+  };
+
+  const handleUndo = () => {
+    if (undoStack.length === 0 || !currentTree) return;
+    const prevTree = undoStack[undoStack.length - 1];
+    const nextUndoLen = undoStack.length - 1;
+    setRedoStack((r) => [...r, structuredClone(currentTree)]);
+    setUndoStack((u) => u.slice(0, -1));
+    setDirty(nextUndoLen !== cleanUndoDepth.current);
+    setFiles((prev) =>
+      prev.map((f, fi) =>
+        fi === fileIdx
+          ? { ...f, trees: f.trees.map((t, ti) => (ti === treeIdx ? prevTree : t)) }
+          : f
+      )
+    );
+  };
+
+  const handleRedo = () => {
+    if (redoStack.length === 0 || !currentTree) return;
+    const nextTree = redoStack[redoStack.length - 1];
+    const nextUndoLen = undoStack.length + 1;
+    setUndoStack((u) => [...u, structuredClone(currentTree)]);
+    setRedoStack((r) => r.slice(0, -1));
+    setDirty(nextUndoLen !== cleanUndoDepth.current);
+    setFiles((prev) =>
+      prev.map((f, fi) =>
+        fi === fileIdx
+          ? { ...f, trees: f.trees.map((t, ti) => (ti === treeIdx ? nextTree : t)) }
+          : f
+      )
+    );
+  };
+
+  const centerOnFocus = (focusId: string) => {
+    const p = positions.get(focusId);
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!p || !rect) return;
+    const worldX = p.absX * CELL_W + NODE_W / 2;
+    const worldY = p.absY * CELL_H + NODE_H / 2;
+    setPan({
+      x: rect.width / 2 - worldX * zoom,
+      y: rect.height / 2 - worldY * zoom,
+    });
+    setSelectedId(focusId);
   };
 
   const updateSelectedFocus = (updater: (foc: FocusNodeData) => FocusNodeData) => {
@@ -223,8 +340,14 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     setSelectedId(copy.id);
   };
 
-  const createNewTreeFile = () => {
-    const tag = prompt('Введіть тег країни для нового дерева фокусів (напр. HLS, KSR, OKC):', 'HLS');
+  const createNewTreeFile = async () => {
+    const tag = await promptDialog({
+      title: 'Нове дерево фокусів',
+      message: 'Введіть 3-літерний тег країни (напр. HLS, KSR, OKC):',
+      defaultValue: 'HLS',
+      pattern: /^[A-Za-z0-9_]{2,10}$/,
+      patternError: 'Дозволені лише латиниця, цифри та _',
+    });
     if (!tag) return;
     const clean = tag.trim().replace(/[^a-zA-Z0-9_]/g, '');
     const file = `common/national_focus/${clean}_focus.txt`;
@@ -258,12 +381,24 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
     setSelectedId(null);
   };
 
-  const createNewSharedBranch = () => {
-    const raw = prompt('Назва нової спільної гілки (напр. roshen_economy або air_reform):', 'shared_branch');
+  const createNewSharedBranch = async () => {
+    const raw = await promptDialog({
+      title: 'Нова спільна гілка (shared_focus)',
+      message: 'Введіть назву гілки (напр. roshen_economy або air_reform):',
+      defaultValue: 'shared_branch',
+      pattern: /^[A-Za-z0-9_]+$/,
+      patternError: 'Використовуйте лише латиницю, цифри та _',
+    });
     if (!raw) return;
     const clean = raw.trim().replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
     const rootId = `SHARED_${clean.toUpperCase()}_start`;
-    const xStr = prompt('Початкова координата X на загальному полотні (напр. 26):', '26');
+    const xStr = await promptDialog({
+      title: 'Початкова координата X',
+      message: 'Координата X на загальному полотні (напр. 26):',
+      defaultValue: '26',
+      pattern: /^-?\d+$/,
+      patternError: 'Введіть ціле число',
+    });
     const startX = Number(xStr) || 26;
     const file = `common/national_focus/shared_${clean}.txt`;
     const newTree: FocusTreeData = {
@@ -305,20 +440,26 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
 
   const deleteCurrentFile = async () => {
     if (!currentFile) return;
-    if (!confirm(`Видалити файл дерева фокусів "${currentFile.file}"?`)) return;
+    const ok = await confirmDialog({
+      title: 'Видалити файл дерева фокусів?',
+      message: `Файл "${currentFile.file}" буде остаточно видалено з mod/.`,
+      confirmLabel: 'Видалити',
+      danger: true,
+    });
+    if (!ok) return;
     await api.deleteFile(currentFile.file);
     const next = files.filter((_, i) => i !== fileIdx);
     setFiles(next);
     setFileIdx(0);
     setTreeIdx(0);
     setSelectedId(next[0]?.trees[0]?.focuses[0]?.id || null);
+    notify(`Видалено ${currentFile.file}`, 'info');
     onRefreshIndex();
   };
 
   const handleSave = async () => {
     if (!currentFile) return;
     setSaving(true);
-    setStatus(null);
     try {
       await api.saveFocuses(currentFile.file, currentFile.trees);
       const locEntries: Record<string, string> = {};
@@ -332,14 +473,38 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         const base = currentFile.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'focuses';
         await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
-      setStatus('Збережено у mod/ + локалізацію!');
+      setDirty(false);
+      cleanUndoDepth.current = undoStack.length;
+      notify('Дерево фокусів і локалізацію збережено!', 'success');
       onRefreshIndex();
     } catch (e) {
-      setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка збереження: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  // Keyboard shortcuts: Ctrl+S (Save), Ctrl+Z / Ctrl+Shift+Z (Undo/Redo)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        handleSave();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        handleUndo();
+      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+        const tag = (e.target as HTMLElement)?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const handleCanvasMouseDown = (e: React.MouseEvent) => {
     if ((e.target as HTMLElement).closest('[data-focus-node]')) return;
@@ -352,6 +517,15 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
   };
 
   const handleCanvasMouseMove = (e: React.MouseEvent) => {
+    if (connecting && canvasRef.current) {
+      const rect = canvasRef.current.getBoundingClientRect();
+      setConnecting({
+        ...connecting,
+        x: (e.clientX - rect.left - pan.x) / zoom,
+        y: (e.clientY - rect.top - pan.y) / zoom,
+      });
+      return;
+    }
     if (draggingCanvas.current) {
       const dx = e.clientX - draggingCanvas.current.startX;
       const dy = e.clientY - draggingCanvas.current.startY;
@@ -361,19 +535,53 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
       const dy = (e.clientY - draggingNode.current.startY) / zoom;
       const stepX = Math.round(dx / CELL_W);
       const stepY = Math.round(dy / CELL_H);
-      const targetId = draggingNode.current.id;
-      const nx = draggingNode.current.origX + stepX;
-      const ny = draggingNode.current.origY + stepY;
-      updateCurrentTree((tree) => ({
-        ...tree,
-        focuses: tree.focuses.map((f) => (f.id === targetId ? { ...f, x: nx, y: ny } : f)),
-      }));
+      const origPositions = draggingNode.current.origPositions;
+      let changed = false;
+      for (const [id, orig] of origPositions.entries()) {
+        const cur = currentTree.focuses.find((f) => f.id === id);
+        if (cur && (cur.x !== orig.x + stepX || cur.y !== orig.y + stepY)) {
+          changed = true;
+          break;
+        }
+      }
+      if (changed) {
+        const recordUndo = !draggingNode.current.pushedUndo;
+        draggingNode.current.pushedUndo = true;
+        updateCurrentTree(
+          (tree) => ({
+            ...tree,
+            focuses: tree.focuses.map((f) => {
+              const orig = origPositions.get(f.id);
+              return orig ? { ...f, x: orig.x + stepX, y: orig.y + stepY } : f;
+            }),
+          }),
+          recordUndo
+        );
+      }
     }
   };
 
   const handleCanvasMouseUp = () => {
     draggingCanvas.current = null;
     draggingNode.current = null;
+    setConnecting(null);
+  };
+
+  const handleCanvasWheel = (e: React.WheelEvent) => {
+    if (!canvasRef.current) return;
+    const rect = canvasRef.current.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const delta = e.deltaY < 0 ? 0.1 : -0.1;
+    const nextZoom = Math.min(1.8, Math.max(0.35, Number((zoom + delta).toFixed(2))));
+    if (nextZoom === zoom) return;
+    const worldX = (mouseX - pan.x) / zoom;
+    const worldY = (mouseY - pan.y) / zoom;
+    setZoom(nextZoom);
+    setPan({
+      x: mouseX - worldX * nextZoom,
+      y: mouseY - worldY * nextZoom,
+    });
   };
 
   return (
@@ -487,27 +695,84 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
         </div>
 
         <div className="flex items-center gap-2">
-          {status && (
-            <span className="inline-flex items-center gap-1 text-xs text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              {status}
+          {multiSelectedIds.size > 1 && (
+            <button
+              type="button"
+              onClick={() => setMultiSelectedIds(new Set())}
+              title="Клікніть щоб скинути мультивиділення (Shift+Click для додавання)"
+              className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2 py-1 text-[11px] font-medium text-sky-300"
+            >
+              Виділено: {multiSelectedIds.size} ×
+            </button>
+          )}
+          {collidingIds.size > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/15 px-2 py-1 text-[11px] font-medium text-rose-300">
+              <AlertTriangle className="h-3 w-3" /> Колізія координат ({collidingIds.size})
             </span>
           )}
+
+          {currentTree && currentTree.focuses.length > 0 && (
+            <select
+              aria-label="Перейти до фокусу"
+              value=""
+              onChange={(e) => {
+                if (e.target.value) centerOnFocus(e.target.value);
+              }}
+              className="hidden max-w-[170px] rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-slate-300 xl:block"
+            >
+              <option value="">🎯 Знайти фокус...</option>
+              {currentTree.focuses.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.locName || f.id}
+                </option>
+              ))}
+            </select>
+          )}
+
           <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950">
             <button
-              onClick={() => setZoom((z) => Math.max(0.4, Number((z - 0.1).toFixed(2))))}
+              type="button"
+              aria-label="Скасувати (Ctrl+Z)"
+              title="Скасувати (Ctrl+Z)"
+              disabled={undoStack.length === 0}
+              onClick={handleUndo}
+              className="p-1.5 text-slate-300 hover:text-white disabled:opacity-30"
+            >
+              <Undo2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Повторити (Ctrl+Shift+Z)"
+              title="Повторити (Ctrl+Shift+Z)"
+              disabled={redoStack.length === 0}
+              onClick={handleRedo}
+              className="border-l border-slate-800 p-1.5 text-slate-300 hover:text-white disabled:opacity-30"
+            >
+              <Redo2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950">
+            <button
+              type="button"
+              aria-label="Зменшити масштаб"
+              onClick={() => setZoom((z) => Math.max(0.35, Number((z - 0.1).toFixed(2))))}
               className="p-1.5 text-slate-400 hover:text-white"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
             <span className="px-2 font-mono text-xs text-slate-300">{Math.round(zoom * 100)}%</span>
             <button
+              type="button"
+              aria-label="Збільшити масштаб"
               onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.1).toFixed(2))))}
               className="p-1.5 text-slate-400 hover:text-white"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
             <button
+              type="button"
+              aria-label="Скинути камеру"
               onClick={() => {
                 setPan({ x: 80, y: 60 });
                 setZoom(1);
@@ -520,12 +785,15 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
           </div>
 
           <button
+            type="button"
             onClick={handleSave}
             disabled={saving || !currentFile}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50 ${
+              dirty ? 'bg-amber-600 hover:bg-amber-500' : 'bg-emerald-600 hover:bg-emerald-500'
+            }`}
           >
             <Save className="h-3.5 w-3.5" />
-            {saving ? 'Збереження...' : 'Зберегти'}
+            {saving ? 'Збереження...' : dirty ? 'Зберегти •' : 'Зберегти'}
           </button>
         </div>
       </div>
@@ -534,11 +802,13 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
       <div className="flex flex-1 overflow-hidden">
         {/* Interactive Canvas */}
         <div
+          ref={canvasRef}
           className="canvas-grid relative flex-1 cursor-grab overflow-hidden bg-slate-950 active:cursor-grabbing"
           onMouseDown={handleCanvasMouseDown}
           onMouseMove={handleCanvasMouseMove}
           onMouseUp={handleCanvasMouseUp}
           onMouseLeave={handleCanvasMouseUp}
+          onWheel={handleCanvasWheel}
         >
           <div
             style={{
@@ -601,10 +871,28 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                     </React.Fragment>
                   );
                 })}
+                {/* Live Drag-to-Connect Preview Line */}
+                {connecting && (() => {
+                  const sp = positions.get(connecting.fromId);
+                  if (!sp) return null;
+                  const sx = sp.absX * CELL_W + NODE_W / 2;
+                  const sy = sp.absY * CELL_H + NODE_H;
+                  return (
+                    <line
+                      x1={sx}
+                      y1={sy}
+                      x2={connecting.x}
+                      y2={connecting.y}
+                      stroke="#fbbf24"
+                      strokeWidth={2.5}
+                      strokeDasharray="6,4"
+                    />
+                  );
+                })()}
               </g>
             </svg>
 
-            {/* Reserved Zones for ALL attached Shared Focus Branches */}
+            {/* Reserved Zones + Preview Nodes for ALL attached Shared Focus Branches */}
             {(currentTree?.shared_focuses || []).map((sfId) => {
               const info = sharedBranches.find((b) => b.id === sfId);
               const minX = info ? info.minX : 12;
@@ -612,20 +900,46 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
               const minY = info ? info.minY : 0;
               const maxY = info ? info.maxY : 5;
               return (
-                <div
-                  key={sfId}
-                  style={{
-                    left: minX * CELL_W,
-                    top: minY * CELL_H,
-                    width: (maxX - minX) * CELL_W + NODE_W,
-                    height: (maxY - minY) * CELL_H + NODE_H,
-                  }}
-                  className="pointer-events-none absolute rounded-2xl border-2 border-dashed border-sky-500/35 bg-sky-500/5 p-3"
-                >
-                  <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-semibold text-sky-300">
-                    {sfId} (x = {minX}..{maxX}, y = {minY}..{maxY})
-                  </span>
-                </div>
+                <React.Fragment key={sfId}>
+                  <div
+                    style={{
+                      left: minX * CELL_W,
+                      top: minY * CELL_H,
+                      width: (maxX - minX) * CELL_W + NODE_W,
+                      height: (maxY - minY) * CELL_H + NODE_H,
+                    }}
+                    className="pointer-events-none absolute rounded-2xl border-2 border-dashed border-sky-500/35 bg-sky-500/5 p-3"
+                  >
+                    <span className="rounded bg-sky-500/20 px-2 py-1 text-xs font-semibold text-sky-300">
+                      {sfId} (x = {minX}..{maxX}, y = {minY}..{maxY})
+                    </span>
+                  </div>
+                  {info?.focuses.map((sf) => {
+                    const sp = info.positions.get(sf.id) || { absX: sf.x, absY: sf.y };
+                    return (
+                      <div
+                        key={`ghost-${sfId}-${sf.id}`}
+                        style={{
+                          left: sp.absX * CELL_W,
+                          top: sp.absY * CELL_H,
+                          width: NODE_W,
+                          minHeight: NODE_H,
+                        }}
+                        className="pointer-events-none absolute flex select-none items-start gap-2 rounded-xl border border-sky-500/30 bg-slate-900/55 p-2.5 opacity-65"
+                      >
+                        <GfxIcon name={sf.icon} className="h-9 w-9 rounded bg-slate-950/60 p-0.5" />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-[11px] font-semibold text-sky-200">
+                            {sf.locName || sf.id}
+                          </div>
+                          <div className="truncate font-mono text-[9px] text-sky-400/70">
+                            {sf.id}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </React.Fragment>
               );
             })}
 
@@ -633,6 +947,8 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             {currentTree?.focuses.map((foc) => {
               const p = positions.get(foc.id) || { absX: foc.x, absY: foc.y };
               const isSelected = foc.id === selectedId;
+              const isMultiSelected = multiSelectedIds.has(foc.id);
+              const isColliding = collidingIds.has(foc.id);
               const rewards = summarizeAstEffects(foc.completion_reward, modIndex);
               return (
                 <div
@@ -640,14 +956,46 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                   data-focus-node
                   onMouseDown={(e) => {
                     e.stopPropagation();
+                    let activeSet = new Set(multiSelectedIds);
+                    if (e.shiftKey) {
+                      if (activeSet.has(foc.id)) activeSet.delete(foc.id);
+                      else activeSet.add(foc.id);
+                      setMultiSelectedIds(activeSet);
+                    } else if (!activeSet.has(foc.id)) {
+                      activeSet = new Set([foc.id]);
+                      setMultiSelectedIds(activeSet);
+                    }
                     setSelectedId(foc.id);
+
+                    const origPositions = new Map<string, { x: number; y: number }>();
+                    const idsToMove = activeSet.has(foc.id) ? activeSet : new Set([foc.id]);
+                    for (const f of currentTree?.focuses || []) {
+                      if (idsToMove.has(f.id)) origPositions.set(f.id, { x: f.x, y: f.y });
+                    }
                     draggingNode.current = {
                       id: foc.id,
                       startX: e.clientX,
                       startY: e.clientY,
-                      origX: foc.x,
-                      origY: foc.y,
+                      origPositions,
+                      pushedUndo: false,
                     };
+                  }}
+                  onMouseUp={(e) => {
+                    if (connecting && connecting.fromId !== foc.id) {
+                      e.stopPropagation();
+                      const parentId = connecting.fromId;
+                      updateCurrentTree((t) => ({
+                        ...t,
+                        focuses: t.focuses.map((f) => {
+                          if (f.id !== foc.id) return f;
+                          const already = (f.prerequisites || []).some((g) => g.includes(parentId));
+                          if (already) return f;
+                          return { ...f, prerequisites: [...(f.prerequisites || []), [parentId]] };
+                        }),
+                      }));
+                      notify(`Зв’язано: ${parentId} → ${foc.id}`, 'success');
+                      setConnecting(null);
+                    }
                   }}
                   style={{
                     left: p.absX * CELL_W,
@@ -655,9 +1003,13 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                     width: NODE_W,
                     minHeight: NODE_H,
                   }}
-                  className={`absolute flex select-none flex-col justify-between rounded-xl border p-2.5 shadow-xl transition-shadow ${
-                    isSelected
+                  className={`group absolute flex select-none flex-col justify-between rounded-xl border p-2.5 shadow-xl transition-shadow ${
+                    isColliding
+                      ? 'border-rose-500 bg-rose-950/50 ring-2 ring-rose-500/40'
+                      : isSelected
                       ? 'border-amber-400 bg-slate-800/95 ring-2 ring-amber-400/30'
+                      : isMultiSelected
+                      ? 'border-sky-400 bg-slate-800/90 ring-2 ring-sky-400/30'
                       : 'border-slate-700 bg-slate-900/95 hover:border-slate-500'
                   }`}
                 >
@@ -691,10 +1043,81 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
                       <span className="text-[10px] italic text-slate-500">Без нагород</span>
                     )}
                   </div>
+
+                  {/* Drag-to-connect handle (bottom center) */}
+                  <button
+                    type="button"
+                    aria-label={`Провести prerequisite від ${foc.id}`}
+                    title="Потягніть до іншого фокусу, щоб додати prerequisite"
+                    onMouseDown={(e) => {
+                      e.stopPropagation();
+                      if (!canvasRef.current) return;
+                      const rect = canvasRef.current.getBoundingClientRect();
+                      setConnecting({
+                        fromId: foc.id,
+                        x: (e.clientX - rect.left - pan.x) / zoom,
+                        y: (e.clientY - rect.top - pan.y) / zoom,
+                      });
+                    }}
+                    className="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-crosshair rounded-full border-2 border-amber-400 bg-slate-950 opacity-0 transition-opacity group-hover:opacity-100 hover:scale-125"
+                  />
                 </div>
               );
             })}
           </div>
+
+          {/* Interactive Minimap */}
+          {currentTree && currentTree.focuses.length > 0 && (() => {
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (const p of positions.values()) {
+              if (p.absX < minX) minX = p.absX;
+              if (p.absX > maxX) maxX = p.absX;
+              if (p.absY < minY) minY = p.absY;
+              if (p.absY > maxY) maxY = p.absY;
+            }
+            const spanX = Math.max(4, maxX - minX + 2);
+            const spanY = Math.max(4, maxY - minY + 2);
+            const mapW = 156;
+            const mapH = 96;
+            return (
+              <div
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const r = e.currentTarget.getBoundingClientRect();
+                  const nx = (e.clientX - r.left) / mapW;
+                  const ny = (e.clientY - r.top) / mapH;
+                  const worldX = (minX - 0.5 + nx * spanX) * CELL_W + NODE_W / 2;
+                  const worldY = (minY - 0.5 + ny * spanY) * CELL_H + NODE_H / 2;
+                  const cr = canvasRef.current?.getBoundingClientRect();
+                  if (cr) {
+                    setPan({ x: cr.width / 2 - worldX * zoom, y: cr.height / 2 - worldY * zoom });
+                  }
+                }}
+                title="Мінімапа дерева (клікніть для переходу)"
+                className="absolute bottom-3 right-3 h-24 w-[156px] cursor-pointer overflow-hidden rounded-xl border border-slate-700/90 bg-slate-900/90 shadow-xl backdrop-blur-xs"
+              >
+                <div className="flex items-center gap-1 border-b border-slate-800 px-2 py-0.5 text-[9px] font-semibold text-slate-400">
+                  <Crosshair className="h-2.5 w-2.5 text-amber-400" /> Мінімапа ({currentTree.focuses.length})
+                </div>
+                <div className="relative h-[76px] w-full">
+                  {currentTree.focuses.map((f) => {
+                    const p = positions.get(f.id) || { absX: f.x, absY: f.y };
+                    const left = ((p.absX - minX + 0.5) / spanX) * 100;
+                    const top = ((p.absY - minY + 0.5) / spanY) * 100;
+                    return (
+                      <div
+                        key={f.id}
+                        style={{ left: `${left}%`, top: `${top}%` }}
+                        className={`absolute h-1.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-[2px] ${
+                          f.id === selectedId ? 'bg-amber-400' : 'bg-slate-400/70'
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Canvas Legend */}
           <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-3 rounded-lg border border-slate-800 bg-slate-900/85 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-xs">
@@ -707,6 +1130,7 @@ export const FocusEditor: React.FC<FocusEditorProps> = ({ modIndex, onRefreshInd
             <span className="flex items-center gap-1.5">
               <span className="h-0.5 w-4 border-t-2 border-dashed border-rose-500" /> Взаємовиключно
             </span>
+            <span className="text-slate-500">· Потягніть ● знизу вузла для зв’язку</span>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { Plus, Save, Trash2, CheckCircle2, FilePlus2, Timer } from 'lucide-react
 import type { DecisionCategoryData, DecisionData, DecisionsPayload, ModIndex } from '../types';
 import { api } from '../api';
 import { ScriptBuilder } from './ScriptBuilder';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface DecisionsEditorProps {
   modIndex: ModIndex | null;
@@ -10,6 +11,7 @@ interface DecisionsEditorProps {
 }
 
 export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, promptDialog, setTabDirty } = useStudio();
   const [data, setData] = useState<DecisionsPayload>({ categories: [], decisionFiles: [] });
   const [fileIdx, setFileIdx] = useState(0);
   const [groupIdx, setGroupIdx] = useState(0);
@@ -26,6 +28,7 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
   const currentDecision = currentGroup?.decisions[decIdx] || null;
 
   const updateDecision = (updater: (d: DecisionData) => DecisionData) => {
+    setTabDirty('decisions', true);
     setData((prev) => ({
       ...prev,
       decisionFiles: prev.decisionFiles.map((f, fi) =>
@@ -43,8 +46,14 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
     }));
   };
 
-  const addCategoryAndFile = () => {
-    const raw = prompt('Назва категорії рішень (ID), напр. HLS_economy_decisions:', 'HLS_decisions');
+  const addCategoryAndFile = async () => {
+    const raw = await promptDialog({
+      title: 'Нова категорія рішень',
+      message: 'Введіть ID категорії (напр. HLS_economy_decisions):',
+      defaultValue: 'HLS_decisions',
+      pattern: /^[a-zA-Z0-9_]+$/,
+      patternError: 'Дозволені лише латиниця, цифри та _',
+    });
     if (!raw) return;
     const id = raw.trim().replace(/[^a-zA-Z0-9_]/g, '');
     const catFile = `common/decisions/categories/${id}_categories.txt`;
@@ -140,6 +149,8 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
         const base = currentFile?.file.split(/[\\/]/).pop()?.replace(/\.txt$/i, '') || 'decisions';
         await api.upsertLocalisation(locEntries, `localisation/english/${base}_l_english.yml`);
       }
+      setTabDirty('decisions', false);
+      notify('Рішення та локалізацію збережено!', 'success');
       setStatus('Рішення та категорії збережено!');
       onRefreshIndex();
     } catch (e) {
@@ -148,6 +159,8 @@ export const DecisionsEditor: React.FC<DecisionsEditorProps> = ({ modIndex, onRe
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSave);
 
   return (
     <div className="flex h-full flex-col overflow-hidden">

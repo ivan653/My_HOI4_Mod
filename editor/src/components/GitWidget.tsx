@@ -12,8 +12,10 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import type { GitStatus } from '../types';
+import { useStudio } from './StudioContext';
 
 export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => {
+  const { notify, confirmDialog } = useStudio();
   const [status, setStatus] = useState<GitStatus | null>(null);
   const [setupOpen, setSetupOpen] = useState(false);
   const [remoteUrl, setRemoteUrl] = useState('');
@@ -31,23 +33,32 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
   } | null>(null);
   const [hoi4SettingsOpen, setHoi4SettingsOpen] = useState(false);
   const [hoi4DirInput, setHoi4DirInput] = useState('');
+  const [showChanges, setShowChanges] = useState(false);
 
   const refresh = () => {
-    api.getGitStatus().then((st) => {
-      setStatus(st);
-      setRemoteUrl((prev) => prev || st.remoteUrl || '');
-      setUserName((prev) => prev || st.userName || '');
-      setUserEmail((prev) => prev || st.userEmail || '');
-    });
-    api.getHoi4SyncStatus().then((hs) => {
-      setHoi4Sync(hs);
-      setHoi4DirInput((prev) => prev || hs.targetModDir || '');
-    });
+    api
+      .getGitStatus()
+      .then((st) => {
+        setStatus(st);
+        setRemoteUrl((prev) => prev || st.remoteUrl || '');
+        setUserName((prev) => prev || st.userName || '');
+        setUserEmail((prev) => prev || st.userEmail || '');
+      })
+      .catch(() => {});
+    api
+      .getHoi4SyncStatus()
+      .then((hs) => {
+        setHoi4Sync(hs);
+        setHoi4DirInput((prev) => prev || hs.targetModDir || '');
+      })
+      .catch(() => {});
   };
 
   useEffect(() => {
     refresh();
-    const timer = setInterval(refresh, 8000);
+    const timer = setInterval(() => {
+      if (!document.hidden) refresh();
+    }, 10000);
     return () => clearInterval(timer);
   }, []);
 
@@ -84,13 +95,43 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
             <div className="flex items-center justify-between text-[10px]">
               <span className="font-mono text-amber-300">{status.branch}</span>
               {status.changedFiles.length > 0 ? (
-                <span className="text-amber-400">{status.changedFiles.length} змін(и)</span>
+                <button
+                  type="button"
+                  onClick={() => setShowChanges((v) => !v)}
+                  className="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300 hover:bg-amber-500/25"
+                  title="Показати список змінених файлів"
+                >
+                  {status.changedFiles.length} змін(и) {showChanges ? '▲' : '▼'}
+                </button>
               ) : (
                 <span className="flex items-center gap-1 text-emerald-400">
                   <CheckCircle2 className="h-3 w-3" /> Чисто
                 </span>
               )}
             </div>
+
+            {showChanges && status.changedFiles.length > 0 && (
+              <div className="max-h-28 space-y-0.5 overflow-y-auto rounded-lg border border-slate-800 bg-slate-900/90 p-1.5 font-mono text-[9px]">
+                {status.changedFiles.map((cf, i) => (
+                  <div key={i} className="flex items-center gap-1.5 truncate text-slate-300">
+                    <span
+                      className={`w-4 shrink-0 text-center font-bold ${
+                        cf.status.includes('D')
+                          ? 'text-rose-400'
+                          : cf.status.includes('?') || cf.status.includes('A')
+                          ? 'text-emerald-400'
+                          : 'text-amber-300'
+                      }`}
+                    >
+                      {cf.status || 'M'}
+                    </span>
+                    <span className="truncate" title={cf.file}>
+                      {cf.file}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {status.lastError && (
               <div className="space-y-1.5 rounded bg-rose-500/10 p-1.5 text-[10px] text-rose-300">
@@ -125,11 +166,18 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
                     <button
                       disabled={busy}
                       onClick={async () => {
-                        if (!confirm('Скинути локальні конфліктні зміни та взяти версію з GitHub?')) return;
+                        const ok = await confirmDialog({
+                          title: 'Скинути локальні конфліктні зміни?',
+                          message: 'Локальні зміни буде перезаписано версією з GitHub.',
+                          confirmLabel: 'Взяти з GitHub',
+                          danger: true,
+                        });
+                        if (!ok) return;
                         setBusy(true);
                         try {
                           setStatus(await api.resolveGit('reset_to_remote'));
                           onPulled?.();
+                          notify('Оновлено до версії з GitHub', 'success');
                         } finally {
                           setBusy(false);
                         }
@@ -414,8 +462,9 @@ export const GitWidget: React.FC<{ onPulled?: () => void }> = ({ onPulled }) => 
                       setStatus(st);
                       setToken('');
                       setSetupOpen(false);
+                      notify('Git репозиторій підключено!', 'success');
                     } catch (e) {
-                      alert(String(e));
+                      notify(String(e), 'error');
                     } finally {
                       setBusy(false);
                     }

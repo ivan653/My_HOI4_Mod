@@ -16,6 +16,7 @@ import type { CharacterData, CharacterFile, ModIndex } from '../types';
 import { api } from '../api';
 import { CountryFlag, CountrySelect, GfxIcon } from './UiHelpers';
 import { CROP_SPECS, ImageCropperModal, type CropTargetSpec } from './ImageCropperModal';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface Props {
   modIndex: ModIndex | null;
@@ -58,6 +59,7 @@ function fileToDataUrl(file: File): Promise<string> {
 }
 
 export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, confirmDialog, promptDialog, setTabDirty } = useStudio();
   const [subTab, setSubTab] = useState<'characters' | 'flags'>('characters');
 
   // Characters state
@@ -119,8 +121,14 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
     );
   };
 
-  const addCharacterFile = () => {
-    const tag = prompt('Введіть 3-літерний тег країни (напр. OTN, MLD):', 'OTN');
+  const addCharacterFile = async () => {
+    const tag = await promptDialog({
+      title: 'Новий файл персонажів',
+      message: 'Введіть 3-літерний тег країни (напр. OTN, MLD):',
+      defaultValue: 'OTN',
+      pattern: /^[A-Za-z0-9]{3}$/,
+      patternError: 'Потрібен рівно 3-символьний тег країни',
+    });
     if (!tag) return;
     const clean = tag.trim().toUpperCase().slice(0, 3);
     const file = `common/characters/${clean}.txt`;
@@ -198,13 +206,18 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
         );
       }
       setStatus('Персонажів та локалізацію збережено!');
+      setTabDirty('characters', false);
+      notify('Персонажів та локалізацію збережено!', 'success');
       onRefreshIndex();
     } catch (e) {
       setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSaveCharacters, subTab === 'characters' && Boolean(curFile));
 
   const handlePortraitUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -823,10 +836,17 @@ export const CharactersAndFlagsEditor: React.FC<Props> = ({ modIndex, onRefreshI
                       {hasCustom && (
                         <button
                           onClick={async () => {
-                            if (!confirm(`Видалити прапор ${c.tag}?`)) return;
+                            const ok = await confirmDialog({
+                              title: `Видалити прапор ${c.tag}?`,
+                              message: 'Буде видалено всі 3 розміри прапора з gfx/flags/.',
+                              confirmLabel: 'Видалити',
+                              danger: true,
+                            });
+                            if (!ok) return;
                             await api.deleteFlag(c.tag);
                             setModFlags((prev) => prev.filter((x) => x !== c.tag));
                             setFlagBust((v) => v + 1);
+                            notify(`Прапор ${c.tag} видалено`, 'info');
                           }}
                           className="rounded bg-rose-500/15 px-2 py-1 text-[10px] text-rose-300 hover:bg-rose-500/25"
                         >

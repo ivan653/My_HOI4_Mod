@@ -6,6 +6,7 @@ import { ON_ACTION_HOOKS } from '../data/hoi4Catalog';
 import { ALL_HOI4_MODIFIERS } from '../data/hoi4Modifiers';
 import { ScriptBuilder } from './ScriptBuilder';
 import { CountryFlag, GfxIcon, IconPickerModal, ModifierPickerModal, guessTagFromString } from './UiHelpers';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface Props {
   modIndex: ModIndex | null;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, promptDialog, setTabDirty } = useStudio();
   const [subTab, setSubTab] = useState<
     'ideas' | 'dynamic_modifiers' | 'on_actions' | 'scripted_effects' | 'scripted_triggers'
   >('ideas');
@@ -126,13 +128,18 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
         await api.saveScripted(subTab, curScFile.file, curScFile.items);
       }
       setStatus('Збережено!');
+      setTabDirty('scripts', false);
+      notify('Духи / Скрипти збережено!', 'success');
       onRefreshIndex();
     } catch (e) {
       setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSave);
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -444,8 +451,14 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
               </select>
             )}
             <button
-              onClick={() => {
-                const name = prompt('ID нового динамічного модифікатора (напр. OTN_constitution_mod):', 'my_dynamic_mod');
+              onClick={async () => {
+                const name = await promptDialog({
+                  title: 'Новий динамічний модифікатор',
+                  message: 'ID (напр. OTN_constitution_mod):',
+                  defaultValue: 'my_dynamic_mod',
+                  pattern: /^[A-Za-z0-9_]+$/,
+                  patternError: 'Дозволені лише латиниця, цифри та _',
+                });
                 if (!name) return;
                 const clean = name.trim().replace(/[^A-Za-z0-9_]/g, '');
                 const newItem = {
@@ -777,8 +790,14 @@ export const IdeasAndScriptsEditor: React.FC<Props> = ({ modIndex, onRefreshInde
         <div className="flex flex-1 overflow-hidden">
           <div className="w-72 shrink-0 overflow-y-auto border-r border-slate-800 bg-slate-900/50 p-3">
             <button
-              onClick={() => {
-                const name = prompt('Назва макросу (ID), напр. HLS_give_reward:', 'my_scripted_block');
+              onClick={async () => {
+                const name = await promptDialog({
+                  title: 'Новий макрос (scripted block)',
+                  message: 'Назва макросу (ID), напр. HLS_give_reward:',
+                  defaultValue: 'my_scripted_block',
+                  pattern: /^[A-Za-z0-9_]+$/,
+                  patternError: 'Дозволені лише латиниця, цифри та _',
+                });
                 if (!name) return;
                 const targetFile =
                   curScFile?.file || `common/${subTab}/mod_${subTab}.txt`;

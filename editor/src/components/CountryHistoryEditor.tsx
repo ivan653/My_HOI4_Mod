@@ -4,6 +4,7 @@ import type { ModIndex } from '../types';
 import { api } from '../api';
 import { CountryFlag, CountrySelect, GfxIcon } from './UiHelpers';
 import { StateMapExplorer } from './StateMapExplorer';
+import { useCtrlS, useStudio } from './StudioContext';
 
 interface Props {
   modIndex: ModIndex | null;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export const CountryHistoryEditor: React.FC<Props> = ({ modIndex, onRefreshIndex }) => {
+  const { notify, setTabDirty } = useStudio();
   const [selectedTag, setSelectedTag] = useState('OTN');
   const [data, setData] = useState<{
     tag: string;
@@ -60,13 +62,18 @@ export const CountryHistoryEditor: React.FC<Props> = ({ modIndex, onRefreshIndex
     try {
       await api.saveCountryHistory(data.tag, data);
       setStatus(`Збережено у ${data.file}!`);
+      setTabDirty('country', false);
+      notify(`Країну ${data.tag} збережено`, 'success');
       onRefreshIndex();
     } catch (e) {
       setStatus(`Помилка: ${String(e)}`);
+      notify(`Помилка: ${String(e)}`, 'error');
     } finally {
       setSaving(false);
     }
   };
+
+  useCtrlS(handleSave, Boolean(data));
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
