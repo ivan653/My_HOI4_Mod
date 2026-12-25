@@ -127,7 +127,17 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_ideas = FRU_wise_resources_idea
+			custom_effect_tooltip = FRU_wise_resources_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_res = 0.2 }
+				add_to_variable = { FRU_eco_min_exp = 0.1 }
+				add_to_variable = { FRU_eco_stab = 0.05 }
+				add_to_variable = { FRU_eco_trade_op = 0.2 }
+			}
 		}
 	}
 
@@ -149,7 +159,15 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			add_ideas = FRU_factory_drive_idea
+			custom_effect_tooltip = FRU_factory_drive_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.15 }
+				add_to_variable = { FRU_eco_cg = -0.1 }
+			}
 		}
 	}
 
@@ -168,7 +186,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_timber_coop_idea
+			custom_effect_tooltip = FRU_timber_coop_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_cg = -0.06 }
+				add_to_variable = { FRU_eco_civ_spd = 0.1 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -195,7 +221,16 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_freight_yards_idea
+			custom_effect_tooltip = FRU_freight_yards_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_bld_spd = 0.15 }
+				add_to_variable = { FRU_eco_sup_rng = 0.1 }
+				add_to_variable = { FRU_eco_res = 0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -291,7 +326,14 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 
 		completion_reward = {
-			add_ideas = FRU_prykarpattian_industry_idea
+			custom_effect_tooltip = FRU_prykarpattian_industry_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.1 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -420,7 +462,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_hydro_power_idea
+			custom_effect_tooltip = FRU_hydro_power_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_civ_spd = 0.05 }
+				add_to_variable = { FRU_eco_res = 0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -452,7 +502,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_timber_exports_idea
+			custom_effect_tooltip = FRU_timber_exports_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_cg = -0.03 }
+				add_to_variable = { FRU_eco_trade_op = 0.15 }
+			}
 			add_political_power = 50
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 1
@@ -480,7 +538,16 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_narrow_gauge_rail_idea
+			custom_effect_tooltip = FRU_narrow_gauge_rail_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_sup_rng = 0.1 }
+				add_to_variable = { FRU_eco_rail_spd = 0.15 }
+				add_to_variable = { FRU_eco_node_spd = 0.1 }
+			}
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
 				add_building_construction = {
@@ -514,7 +581,14 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 
 		completion_reward = {
-			add_ideas = FRU_highway_corps_idea
+			custom_effect_tooltip = FRU_highway_corps_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_infra_spd = 0.3 }
+			}
 			random_owned_controlled_state = {
 				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } }
 				add_building_construction = {
@@ -560,7 +634,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_repair_depots_idea
+			custom_effect_tooltip = FRU_repair_depots_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_eq_cap = 0.05 }
+				add_to_variable = { FRU_eco_attr = -0.05 }
+			}
 			add_tech_bonus = {
 				name = FRU_kubaivka_repair_depots
 				bonus = 0.50
@@ -629,7 +711,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_munitions_arsenal_idea
+			custom_effect_tooltip = FRU_munitions_arsenal_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_eff_gain = 0.05 }
+				add_to_variable = { FRU_eco_eff_max = 0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -659,7 +749,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_dispersed_workshops_idea
+			custom_effect_tooltip = FRU_dispersed_workshops_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_air_dmg = -0.15 }
+				add_to_variable = { FRU_eco_eff_ret = 0.1 }
+				add_to_variable = { FRU_eco_eff_start = 0.05 }
+				add_to_variable = { FRU_eco_bld_spd = -0.03 }
+			}
 		}
 	}
 
@@ -681,7 +781,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_kubaivka_combine_idea
+			custom_effect_tooltip = FRU_kubaivka_combine_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.08 }
+				add_to_variable = { FRU_eco_eff_max = 0.05 }
+				add_to_variable = { FRU_eco_stab = -0.05 }
+				add_to_variable = { FRU_eco_cg = 0.03 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -757,7 +867,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_civ_boom_idea
+			custom_effect_tooltip = FRU_civ_boom_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_civ_spd = 0.12 }
+				add_to_variable = { FRU_eco_cg = -0.04 }
+				add_to_variable = { FRU_eco_mil_spd = -0.08 }
+				add_to_variable = { FRU_eco_ws = -0.05 }
+			}
 			add_timed_idea = {
 				idea = FRU_civ_rush_timed_idea
 				days = 180
@@ -784,7 +904,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_arms_conversion_idea
+			custom_effect_tooltip = FRU_arms_conversion_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_mil_spd = 0.12 }
+				add_to_variable = { FRU_eco_conv = -0.25 }
+				add_to_variable = { FRU_eco_civ_spd = -0.1 }
+				add_to_variable = { FRU_eco_stab = -0.05 }
+			}
 			add_timed_idea = {
 				idea = FRU_arms_rush_timed_idea
 				days = 180
@@ -808,7 +938,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_trade_exchange_idea
+			custom_effect_tooltip = FRU_trade_exchange_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_trade_cost = -0.25 }
+				add_to_variable = { FRU_eco_cg = -0.03 }
+				add_to_variable = { FRU_eco_min_exp = 0.05 }
+				add_to_variable = { FRU_eco_res_spd = 0.04 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -870,7 +1010,16 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_heavy_foundries_idea
+			custom_effect_tooltip = FRU_heavy_foundries_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_eff_max = 0.06 }
+				add_to_variable = { FRU_eco_res = 0.06 }
+				add_to_variable = { FRU_eco_stab = -0.04 }
+			}
 			add_resource = {
 				type = steel
 				amount = 6
@@ -908,7 +1057,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_civic_welfare_idea
+			custom_effect_tooltip = FRU_civic_welfare_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_stab = 0.08 }
+				add_to_variable = { FRU_eco_pop = 0.08 }
+				add_to_variable = { FRU_eco_res_spd = 0.05 }
+				add_to_variable = { FRU_eco_cg = 0.04 }
+			}
 			add_stability = 0.05
 		}
 	}
@@ -934,7 +1093,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 
 		completion_reward = {
-			add_ideas = FRU_total_labor_idea
+			custom_effect_tooltip = FRU_total_labor_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.1 }
+				add_to_variable = { FRU_eco_cg = -0.06 }
+				add_to_variable = { FRU_eco_stab = -0.08 }
+				add_to_variable = { FRU_eco_res_spd = -0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -1138,7 +1307,14 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_stability = 0.05
-			add_ideas = FRU_general_foresters_gathering_idea
+			custom_effect_tooltip = FRU_general_foresters_gathering_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_pp_gain = 0.07 }
+			}
 			set_power_balance = {
 				id = FRU_tribal_bop
 				left_side = FRU_bop_warlords_side
@@ -1171,7 +1347,15 @@ focus_tree = {
 				id = FRU_tribal_bop
 				value = 0.20
 			}
-			add_ideas = FRU_bop_stabilized_councils_idea
+			custom_effect_tooltip = FRU_bop_stabilized_councils_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_bop_wk = 0.008 }
+				add_to_variable = { FRU_st_pp_gain = 0.07 }
+			}
 		}
 	}
 	focus = {
@@ -1231,7 +1415,19 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_war_support = 0.05
-			add_ideas = FRU_common_goal_idea
+			custom_effect_tooltip = FRU_common_goal_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_pp_fac = 0.13 }
+				add_to_variable = { FRU_st_stab = 0.1 }
+				add_to_variable = { FRU_st_bld_spd = 0.15 }
+				add_to_variable = { FRU_st_ic = 0.15 }
+				add_to_variable = { FRU_st_org = 0.1 }
+				add_to_variable = { FRU_st_consc_fac = 0.15 }
+			}
 		}
 	}
 	focus = {
@@ -1716,7 +1912,15 @@ focus_tree = {
 				}
 				remove_ideas = FRU_forest_warlords
 			}
-			add_ideas = FRU_civil_state_idea
+			custom_effect_tooltip = FRU_civil_state_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_pp_fac = 0.1 }
+				add_to_variable = { FRU_st_stab = 0.1 }
+			}
 			country_event = {
 				id = fru_focus.3
 			}
@@ -1739,7 +1943,15 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
-			add_ideas = FRU_modern_industry_idea
+			custom_effect_tooltip = FRU_modern_industry_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_bld_spd = 0.1 }
+				add_to_variable = { FRU_st_ic = 0.1 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -1772,7 +1984,14 @@ focus_tree = {
 			factor = 18
 		}
 		completion_reward = {
-			add_ideas = FRU_state_academies_idea
+			custom_effect_tooltip = FRU_state_academies_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_res_spd = 0.1 }
+			}
 			add_tech_bonus = {
 				name = FRU_state_academies
 				bonus = 0.50
@@ -1839,7 +2058,20 @@ focus_tree = {
 				limit = {
 					has_completed_focus = FRU_triumph_of_five_tribes
 				}
-				add_ideas = FRU_legacy_of_vassal_mastery
+				custom_effect_tooltip = FRU_legacy_of_vassal_mastery_dm_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+						add_dynamic_modifier = { modifier = FRU_state_dm }
+					}
+					add_to_variable = { FRU_st_stab = 0.18 }
+					add_to_variable = { FRU_st_cg = -0.1 }
+					add_to_variable = { FRU_st_bld_spd = 0.18 }
+					add_to_variable = { FRU_st_res_spd = 0.12 }
+					add_to_variable = { FRU_st_org = 0.12 }
+					add_to_variable = { FRU_st_pp_fac = 0.1 }
+					add_to_variable = { FRU_st_core_def = 0.1 }
+				}
 				add_stability = 0.08
 				add_war_support = 0.05
 				138 = {
@@ -1860,7 +2092,18 @@ focus_tree = {
 				limit = {
 					has_completed_focus = FRU_council_of_equals
 				}
-				add_ideas = FRU_legacy_of_peaceful_union
+				custom_effect_tooltip = FRU_legacy_of_peaceful_union_dm_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+						add_dynamic_modifier = { modifier = FRU_state_dm }
+					}
+					add_to_variable = { FRU_st_stab = 0.15 }
+					add_to_variable = { FRU_st_cg = -0.08 }
+					add_to_variable = { FRU_st_bld_spd = 0.15 }
+					add_to_variable = { FRU_st_res_spd = 0.1 }
+					add_to_variable = { FRU_st_org = 0.1 }
+				}
 				add_stability = 0.05
 				138 = {
 					add_extra_state_shared_building_slots = 2
@@ -1875,7 +2118,16 @@ focus_tree = {
 				limit = {
 					has_completed_focus = FRU_industrial_mobilization_of_woods
 				}
-				add_ideas = FRU_legacy_of_iron_union
+				custom_effect_tooltip = FRU_legacy_of_iron_union_dm_tt
+				hidden_effect = {
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+						add_dynamic_modifier = { modifier = FRU_state_dm }
+					}
+					add_to_variable = { FRU_st_ws = 0.05 }
+					add_to_variable = { FRU_st_brk = 0.03 }
+					add_to_variable = { FRU_st_stab = -0.05 }
+				}
 				add_war_support = 0.05
 				army_experience = 15
 				138 = {
@@ -1936,7 +2188,19 @@ focus_tree = {
 			}
 			add_ideas = FRU_anarchist_society_economy
 			add_ideas = FRU_anarchist_militia_law
-			add_ideas = FRU_anarchist_chaos_idea
+			custom_effect_tooltip = FRU_anarchist_chaos_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_stab_wk = -0.02 }
+				add_to_variable = { FRU_ana_surr = 0.25 }
+				add_to_variable = { FRU_ana_morale = 0.15 }
+				add_to_variable = { FRU_ana_nsg = 48 }
+				add_to_variable = { FRU_ana_jwgt = -0.35 }
+				add_to_variable = { FRU_ana_occ_comp = -0.25 }
+			}
 		}
 	}
 	focus = {
@@ -2007,7 +2271,18 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_agrarian_communes_idea
+			custom_effect_tooltip = FRU_agrarian_communes_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_cg = -0.05 }
+				add_to_variable = { FRU_ana_res = 0.15 }
+				add_to_variable = { FRU_ana_pop = 0.15 }
+				add_to_variable = { FRU_ana_wk_mp = 8 }
+				add_to_variable = { FRU_ana_pp = -0.1 }
+			}
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -2044,7 +2319,18 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_syndicalist_workshops_idea
+			custom_effect_tooltip = FRU_syndicalist_workshops_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_ic = 0.15 }
+				add_to_variable = { FRU_ana_eff_gain = 0.1 }
+				add_to_variable = { FRU_ana_eff_ret = 0.15 }
+				add_to_variable = { FRU_ana_pp = -0.15 }
+				add_to_variable = { FRU_ana_res_spd = -0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -2070,7 +2356,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_black_tachankas_idea
+			custom_effect_tooltip = FRU_black_tachankas_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_spd = 0.1 }
+				add_to_variable = { FRU_ana_org_mov = -0.15 }
+				add_to_variable = { FRU_ana_brk = 0.08 }
+				add_to_variable = { FRU_ana_max_plan = -0.15 }
+			}
 			army_experience = 20
 			custom_effect_tooltip = FRU_anarchist_black_tachankas_tt
 			hidden_effect = {
@@ -2133,7 +2429,18 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_gift_economy_idea
+			custom_effect_tooltip = FRU_gift_economy_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_cg = -0.05 }
+				add_to_variable = { FRU_ana_bld_spd = 0.1 }
+				add_to_variable = { FRU_ana_sup_con = -0.1 }
+				add_to_variable = { FRU_ana_trade_op = -0.5 }
+				add_to_variable = { FRU_ana_min_exp = -0.1 }
+			}
 			country_event = { id = fru_focus.12 }
 		}
 	}
@@ -2154,7 +2461,16 @@ focus_tree = {
 			factor = 20
 		}
 		completion_reward = {
-			add_ideas = FRU_global_communes_idea
+			custom_effect_tooltip = FRU_global_communes_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_comp = 0.15 }
+				add_to_variable = { FRU_ana_nc_mp = 0.1 }
+				add_to_variable = { FRU_ana_pp = -0.1 }
+			}
 			custom_effect_tooltip = FRU_anarchist_global_defense_council_tt
 		}
 	}
@@ -2173,7 +2489,15 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_anarchist_offensive_idea
+			custom_effect_tooltip = FRU_anarchist_offensive_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_anarchism_dm } } }
+					add_dynamic_modifier = { modifier = FRU_anarchism_dm }
+				}
+				add_to_variable = { FRU_ana_atk = 0.1 }
+				add_to_variable = { FRU_ana_brk = 0.1 }
+			}
 			every_neighbor_country = {
 				limit = {
 					NOT = { is_subject_of = ROOT }
@@ -2214,7 +2538,20 @@ focus_tree = {
 				ideology = fascism
 				popularity = 0.40
 			}
-			add_ideas = FRU_party_wolves_idea
+			custom_effect_tooltip = FRU_party_wolves_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_atk = 0.15 }
+				add_to_variable = { FRU_wlv_brk = 0.1 }
+				add_to_variable = { FRU_wlv_jwgt = -0.25 }
+				add_to_variable = { FRU_wlv_ws = 0.15 }
+				add_to_variable = { FRU_wlv_stab = -0.15 }
+				add_to_variable = { FRU_wlv_cg = 0.05 }
+				add_to_variable = { FRU_wlv_res = -0.1 }
+			}
 			set_variable = { var = FRU_wolf_paranoia value = 20 }
 			activate_mission = FRU_dictator_paranoia_mission
 			custom_effect_tooltip = FRU_fascist_iron_wolves_tt
@@ -2263,7 +2600,18 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_cult_of_wolf_idea
+			custom_effect_tooltip = FRU_cult_of_wolf_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_pp = 0.15 }
+				add_to_variable = { FRU_wlv_ws = 0.1 }
+				add_to_variable = { FRU_wlv_cp = 0.2 }
+				add_to_variable = { FRU_wlv_res = -0.05 }
+				add_to_variable = { FRU_wlv_op = -0.25 }
+			}
 			add_to_variable = { var = FRU_wolf_paranoia value = -15 }
 			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
 			custom_effect_tooltip = FRU_wolves_paranoia_down_15_tt
@@ -2287,7 +2635,18 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_wolf_cartels_idea
+			custom_effect_tooltip = FRU_wolf_cartels_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_ic = 0.1 }
+				add_to_variable = { FRU_wlv_loc_res = 0.1 }
+				add_to_variable = { FRU_wlv_cg = -0.05 }
+				add_to_variable = { FRU_wlv_stab = -0.05 }
+				add_to_variable = { FRU_wlv_pop = -0.05 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -2323,7 +2682,19 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 400
 			army_experience = 25
-			add_ideas = FRU_spartan_woods_idea
+			custom_effect_tooltip = FRU_spartan_woods_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_consc = 0.03 }
+				add_to_variable = { FRU_wlv_org = 0.08 }
+				add_to_variable = { FRU_wlv_train = -0.15 }
+				add_to_variable = { FRU_wlv_civ_spd = -0.15 }
+				add_to_variable = { FRU_wlv_cg = 0.05 }
+				add_to_variable = { FRU_wlv_res = -0.05 }
+			}
 		}
 	}
 	focus = {
@@ -2343,7 +2714,18 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_country_flag = FRU_wolf_secret_police_active
-			add_ideas = FRU_wolf_secret_police_idea
+			custom_effect_tooltip = FRU_wolf_secret_police_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_res_dmg = -0.2 }
+				add_to_variable = { FRU_wlv_root_res = 0.25 }
+				add_to_variable = { FRU_wlv_stab = 0.05 }
+				add_to_variable = { FRU_wlv_pp = -0.05 }
+				add_to_variable = { FRU_wlv_comp = -0.1 }
+			}
 			add_to_variable = { var = FRU_wolf_paranoia value = -20 }
 			clamp_variable = { var = FRU_wolf_paranoia min = 0 max = 100 }
 			custom_effect_tooltip = FRU_wolves_iron_secret_police_tt
@@ -2365,7 +2747,17 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_storm_battalions_idea
+			custom_effect_tooltip = FRU_storm_battalions_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_sf = 0.1 }
+				add_to_variable = { FRU_wlv_atk = 0.05 }
+				add_to_variable = { FRU_wlv_terr = 0.1 }
+				add_to_variable = { FRU_wlv_sup_con = 0.08 }
+			}
 			custom_effect_tooltip = FRU_wolves_storm_battalions_tt
 			hidden_effect = {
 				division_template = {
@@ -2455,7 +2847,18 @@ focus_tree = {
 		}
 		completion_reward = {
 			set_rule = { can_create_factions = yes }
-			add_ideas = FRU_iron_empire_idea
+			custom_effect_tooltip = FRU_iron_empire_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_wolves_dm } } }
+					add_dynamic_modifier = { modifier = FRU_wolves_dm }
+				}
+				add_to_variable = { FRU_wlv_jwgt = -0.25 }
+				add_to_variable = { FRU_wlv_nc_mp = 0.1 }
+				add_to_variable = { FRU_wlv_morale = 0.1 }
+				add_to_variable = { FRU_wlv_stab = -0.08 }
+				add_to_variable = { FRU_wlv_trade_op = -0.35 }
+			}
 			if = {
 				limit = {
 					country_exists = SMN
@@ -2500,22 +2903,73 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 				ideology = communism
-				popularity = 0.10
+				popularity = 0.05
 			}
 			add_stability = -0.03
 			add_political_power = 25
+			if = {
+				limit = { NOT = { has_government = communism } }
+				activate_mission = FRU_commune_uprising_mission
+			}
 			custom_effect_tooltip = FRU_invite_korshiv_advisors_tt
+		}
+	}
+	focus = {
+		id = FRU_commune_red_pamphlets
+		icon = GFX_goal_generic_propaganda
+		x = -1
+		y = 1
+		relative_position_id = FRU_communist_woodcutters_commune
+		cost = 5
+		prerequisite = {
+			focus = FRU_communist_woodcutters_commune
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.04
+			}
+			add_stability = -0.02
+			add_political_power = 15
+		}
+	}
+	focus = {
+		id = FRU_commune_workers_cells
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 1
+		y = 1
+		relative_position_id = FRU_communist_woodcutters_commune
+		cost = 5
+		prerequisite = {
+			focus = FRU_communist_woodcutters_commune
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.04
+			}
+			add_stability = -0.03
+			add_manpower = 200
 		}
 	}
 	focus = {
 		id = FRU_commune_collectivize_sawmills
 		icon = GFX_goal_generic_soviet_construction
 		x = 0
-		y = 1
+		y = 2
 		relative_position_id = FRU_communist_woodcutters_commune
 		cost = 7
 		prerequisite = {
-			focus = FRU_communist_woodcutters_commune
+			focus = FRU_commune_red_pamphlets
+			focus = FRU_commune_workers_cells
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -2524,7 +2978,7 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 				ideology = communism
-				popularity = 0.15
+				popularity = 0.05
 			}
 			add_stability = -0.05
 			add_political_power = -15
@@ -2565,9 +3019,21 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = {
 				ideology = communism
-				popularity = 0.15
+				popularity = 0.04
 			}
-			add_ideas = FRU_party_commune_idea
+			custom_effect_tooltip = FRU_party_commune_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_ic = 0.15 }
+				add_to_variable = { FRU_com_consc_fac = 0.15 }
+				add_to_variable = { FRU_com_bld_spd = 0.1 }
+				add_to_variable = { FRU_com_stab = -0.1 }
+				add_to_variable = { FRU_com_cg = 0.05 }
+				add_to_variable = { FRU_com_pp = -0.1 }
+			}
 			if = {
 				limit = {
 					country_exists = KSR
@@ -2608,7 +3074,16 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_five_year_plan_idea
+			custom_effect_tooltip = FRU_five_year_plan_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_civ_spd = 0.15 }
+				add_to_variable = { FRU_com_mil_spd = 0.15 }
+				add_to_variable = { FRU_com_cg = 0.08 }
+			}
 			add_stability = -0.05
 			138 = {
 				add_extra_state_shared_building_slots = 2
@@ -2678,7 +3153,17 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_own_socialist_path_idea
+			custom_effect_tooltip = FRU_own_socialist_path_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_pp = 0.1 }
+				add_to_variable = { FRU_com_core_def = 0.1 }
+				add_to_variable = { FRU_com_ic = 0.08 }
+				add_to_variable = { FRU_com_stab = 0.05 }
+			}
 			add_political_power = 50
 			set_rule = { can_create_factions = yes }
 		}
@@ -2841,7 +3326,14 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_liberate_workers_idea
+			custom_effect_tooltip = FRU_liberate_workers_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_atk_maj = 0.1 }
+			}
 			every_neighbor_country = {
 				limit = {
 					NOT = { has_government = communism }
@@ -3400,7 +3892,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power = 50
-			add_ideas = FRU_federal_courts_idea
+			custom_effect_tooltip = FRU_federal_courts_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_pp_fac = 0.07 }
+				add_to_variable = { FRU_st_stab = 0.05 }
+				add_to_variable = { FRU_st_cg = 0.03 }
+			}
 			country_event = { id = fru_focus.6 }
 		}
 	}
@@ -3423,7 +3924,16 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_federal_army_idea
+			custom_effect_tooltip = FRU_federal_army_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_org = 0.1 }
+				add_to_variable = { FRU_st_core_def = 0.05 }
+				add_to_variable = { FRU_st_sup_con = 0.05 }
+			}
 			army_experience = 20
 			138 = {
 				add_extra_state_shared_building_slots = 1
@@ -3451,7 +3961,16 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_confederate_pact_idea
+			custom_effect_tooltip = FRU_confederate_pact_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_auton = -0.25 }
+				add_to_variable = { FRU_st_core_def = 0.1 }
+				add_to_variable = { FRU_st_res_spd = -0.05 }
+			}
 			country_event = { id = fru_focus.7 }
 		}
 	}
@@ -3474,7 +3993,18 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
-			add_ideas = FRU_high_council_elders_idea
+			custom_effect_tooltip = FRU_high_council_elders_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_pp_fac = 0.07 }
+				add_to_variable = { FRU_st_cic_ov = 0.15 }
+				add_to_variable = { FRU_st_mic_ov = 0.15 }
+				add_to_variable = { FRU_st_stab = 0.05 }
+				add_to_variable = { FRU_st_ws = -0.05 }
+			}
 			add_political_power = 50
 		}
 	}
@@ -3542,7 +4072,16 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
-			add_ideas = FRU_shared_arsenals_idea
+			custom_effect_tooltip = FRU_shared_arsenals_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_state_dm } } }
+					add_dynamic_modifier = { modifier = FRU_state_dm }
+				}
+				add_to_variable = { FRU_st_ic = 0.1 }
+				add_to_variable = { FRU_st_mic_ov = 0.1 }
+				add_to_variable = { FRU_st_stab = -0.03 }
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -3620,7 +4159,16 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 20
 			add_command_power = 25
-			add_ideas = FRU_officer_school_idea
+			custom_effect_tooltip = FRU_officer_school_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_ldr_cost = -0.25 }
+				add_to_variable = { FRU_arm_ldr_lvl = 1 }
+				add_to_variable = { FRU_arm_max_cp = 25 }
+			}
 		}
 	}
 
@@ -3638,7 +4186,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			army_experience = 15
-			add_ideas = FRU_commander_drills_idea
+			custom_effect_tooltip = FRU_commander_drills_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_ldr_atk = 1 }
+				add_to_variable = { FRU_arm_ldr_def = 1 }
+				add_to_variable = { FRU_arm_xp = 0.1 }
+				add_to_variable = { FRU_arm_cp_mult = 0.15 }
+			}
 		}
 	}
 
@@ -3655,7 +4213,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_ideas = FRU_general_staff_idea
+			custom_effect_tooltip = FRU_general_staff_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_ldr_plan = 1 }
+				add_to_variable = { FRU_arm_ldr_log = 1 }
+				add_to_variable = { FRU_arm_max_plan = 0.1 }
+				add_to_variable = { FRU_arm_plan_spd = 0.1 }
+			}
 			add_command_power = 20
 		}
 	}
@@ -3791,7 +4359,16 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			add_ideas = FRU_quartermaster_corps_idea
+			custom_effect_tooltip = FRU_quartermaster_corps_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_sup_con = -0.08 }
+				add_to_variable = { FRU_arm_oos = -0.1 }
+				add_to_variable = { FRU_arm_sup_rng = 0.1 }
+			}
 		}
 	}
 
@@ -3862,7 +4439,16 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_ideas = FRU_all_weather_logistics_idea
+			custom_effect_tooltip = FRU_all_weather_logistics_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_win_attr = -0.15 }
+				add_to_variable = { FRU_arm_sup_fac = 0.1 }
+				add_to_variable = { FRU_arm_trk_attr = -0.15 }
+			}
 			add_tech_bonus = {
 				name = FRU_winter_forest_logistics
 				bonus = 0.50
@@ -3895,7 +4481,16 @@ focus_tree = {
 				uses = 1
 				category = land_doctrine
 			}
-			add_ideas = FRU_masters_of_forest_idea
+			custom_effect_tooltip = FRU_masters_of_forest_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_army_dm } } }
+					add_dynamic_modifier = { modifier = FRU_army_dm }
+				}
+				add_to_variable = { FRU_arm_org = 0.05 }
+				add_to_variable = { FRU_arm_recon = 0.1 }
+				add_to_variable = { FRU_arm_coord = 0.05 }
+			}
 		}
 	}
 
@@ -3913,7 +4508,17 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_manpower = 150
-			add_ideas = FRU_forest_mobilization_idea
+			custom_effect_tooltip = FRU_forest_mobilization_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_consc = 0.015 }
+				add_to_variable = { FRU_mob_spd = 0.1 }
+				add_to_variable = { FRU_mob_stab = -0.03 }
+				add_to_variable = { FRU_mob_ic = -0.03 }
+			}
 			custom_effect_tooltip = FRU_forest_conscription_registry_tt
 		}
 	}
@@ -3935,7 +4540,18 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_manpower = 200
-			add_ideas = FRU_village_levies_idea
+			custom_effect_tooltip = FRU_village_levies_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_consc_fac = 0.08 }
+				add_to_variable = { FRU_mob_train = -0.08 }
+				add_to_variable = { FRU_mob_core_def = 0.05 }
+				add_to_variable = { FRU_mob_org = -0.05 }
+				add_to_variable = { FRU_mob_cg = 0.02 }
+			}
 		}
 	}
 
@@ -3956,7 +4572,18 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_manpower = 350
-			add_ideas = FRU_strict_draft_idea
+			custom_effect_tooltip = FRU_strict_draft_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_consc = 0.025 }
+				add_to_variable = { FRU_mob_spd = 0.15 }
+				add_to_variable = { FRU_mob_stab = -0.06 }
+				add_to_variable = { FRU_mob_bld_spd = -0.05 }
+				add_to_variable = { FRU_mob_ws = -0.03 }
+			}
 		}
 	}
 
@@ -3975,7 +4602,17 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_manpower = 150
-			add_ideas = FRU_youth_camps_idea
+			custom_effect_tooltip = FRU_youth_camps_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_train = -0.1 }
+				add_to_variable = { FRU_mob_min_trn = -0.05 }
+				add_to_variable = { FRU_mob_xp_loss = -0.05 }
+				add_to_variable = { FRU_mob_res_spd = -0.03 }
+			}
 		}
 	}
 
@@ -3994,7 +4631,16 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_manpower = 150
-			add_ideas = FRU_homefront_workshops_idea
+			custom_effect_tooltip = FRU_homefront_workshops_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_consc_fac = 0.05 }
+				add_to_variable = { FRU_mob_ic = 0.04 }
+				add_to_variable = { FRU_mob_stab = -0.03 }
+			}
 		}
 	}
 
@@ -4013,7 +4659,17 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			add_manpower = 250
-			add_ideas = FRU_continuous_reserves_idea
+			custom_effect_tooltip = FRU_continuous_reserves_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_wk_mp = 12 }
+				add_to_variable = { FRU_mob_consc_fac = 0.05 }
+				add_to_variable = { FRU_mob_cg = 0.03 }
+				add_to_variable = { FRU_mob_stab = -0.04 }
+			}
 		}
 	}
 }

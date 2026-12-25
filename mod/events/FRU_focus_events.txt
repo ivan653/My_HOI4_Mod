@@ -398,3 +398,25 @@ country_event = {
 		add_political_power = 75
 	}
 }
+
+# Event 18: Communist Uprising Civil War (if player fails to transition peacefully in time)
+country_event = {
+	id = fru_focus.18
+	title = fru_focus.18.t
+	desc = fru_focus.18.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = fru_focus.18.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.10
+		add_war_support = 0.05
+		start_civil_war = {
+			ideology = communism
+			size = 0.45
+			stability = 0.50
+			war_support = 0.60
+		}
+	}
+}

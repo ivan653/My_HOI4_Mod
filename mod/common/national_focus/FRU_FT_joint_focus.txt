@@ -78,12 +78,30 @@ joint_focus = {
 	completion_reward_joint_originator = {
 		add_political_power = 50
 		add_stability = 0.05
-		add_ideas = FRU_FT_compact_idea
+		custom_effect_tooltip = FRU_FT_compact_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.05 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.05 }
+			add_to_variable = { FRU_jnt_pop = 0.05 }
+		}
 	}
 
 	completion_reward_joint_member = {
 		add_political_power = 25
-		add_ideas = FRU_FT_compact_idea
+		custom_effect_tooltip = FRU_FT_compact_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.05 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.05 }
+			add_to_variable = { FRU_jnt_pop = 0.05 }
+		}
 	}
 }
 
@@ -118,7 +136,15 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = 50
-		add_ideas = FRU_FT_steel_pool_idea
+		custom_effect_tooltip = FRU_FT_steel_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_res = 0.05 }
+			add_to_variable = { FRU_jnt_mil_spd = 0.05 }
+		}
 		capital_scope = {
 			add_resource = { type = steel amount = 6 }
 			add_extra_state_shared_building_slots = 1
@@ -131,7 +157,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_steel_pool_idea
+		custom_effect_tooltip = FRU_FT_steel_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_res = 0.05 }
+			add_to_variable = { FRU_jnt_mil_spd = 0.05 }
+		}
 	}
 }
 
@@ -166,7 +200,15 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = 50
-		add_ideas = FRU_FT_oil_pool_idea
+		custom_effect_tooltip = FRU_FT_oil_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_fuel = 0.1 }
+			add_to_variable = { FRU_jnt_infra_spd = 0.08 }
+		}
 		capital_scope = {
 			add_resource = { type = oil amount = 6 }
 			add_building_construction = {
@@ -178,7 +220,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_oil_pool_idea
+		custom_effect_tooltip = FRU_FT_oil_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_fuel = 0.1 }
+			add_to_variable = { FRU_jnt_infra_spd = 0.08 }
+		}
 	}
 }
 
@@ -209,7 +259,15 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = -50
-		add_ideas = FRU_FT_construction_fund_idea
+		custom_effect_tooltip = FRU_FT_construction_fund_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_bld_spd = 0.08 }
+			add_to_variable = { FRU_jnt_cg = -0.02 }
+		}
 		138 = {
 			add_extra_state_shared_building_slots = 1
 			add_building_construction = {
@@ -221,7 +279,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_construction_fund_idea
+		custom_effect_tooltip = FRU_FT_construction_fund_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_bld_spd = 0.08 }
+			add_to_variable = { FRU_jnt_cg = -0.02 }
+		}
 		capital_scope = {
 			add_extra_state_shared_building_slots = 1
 		}
@@ -259,7 +325,15 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = 50
-		add_ideas = FRU_FT_rubber_pool_idea
+		custom_effect_tooltip = FRU_FT_rubber_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_res = 0.05 }
+			add_to_variable = { FRU_jnt_civ_spd = 0.05 }
+		}
 		capital_scope = {
 			add_resource = { type = rubber amount = 6 }
 			add_extra_state_shared_building_slots = 1
@@ -267,7 +341,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_rubber_pool_idea
+		custom_effect_tooltip = FRU_FT_rubber_pool_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_res = 0.05 }
+			add_to_variable = { FRU_jnt_civ_spd = 0.05 }
+		}
 	}
 }
 
@@ -302,7 +384,15 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = 50
-		add_ideas = FRU_FT_population_boom_idea
+		custom_effect_tooltip = FRU_FT_population_boom_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pop = 0.1 }
+			add_to_variable = { FRU_jnt_stab = 0.03 }
+		}
 		capital_scope = {
 			add_resource = { type = coal amount = 4 }
 			add_building_construction = {
@@ -314,7 +404,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_population_boom_idea
+		custom_effect_tooltip = FRU_FT_population_boom_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pop = 0.1 }
+			add_to_variable = { FRU_jnt_stab = 0.03 }
+		}
 	}
 }
 
@@ -351,7 +449,16 @@ joint_focus = {
 	ai_will_do = { factor = 15 }
 
 	completion_reward_joint_originator = {
-		add_ideas = FRU_FT_granaries_idea
+		custom_effect_tooltip = FRU_FT_granaries_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pop = 0.12 }
+			add_to_variable = { FRU_jnt_cg = -0.02 }
+			add_to_variable = { FRU_jnt_attr = -0.05 }
+		}
 		capital_scope = {
 			add_extra_state_shared_building_slots = 1
 			add_building_construction = {
@@ -363,7 +470,16 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_granaries_idea
+		custom_effect_tooltip = FRU_FT_granaries_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pop = 0.12 }
+			add_to_variable = { FRU_jnt_cg = -0.02 }
+			add_to_variable = { FRU_jnt_attr = -0.05 }
+		}
 	}
 }
 
@@ -398,12 +514,30 @@ joint_focus = {
 
 	completion_reward_joint_originator = {
 		add_political_power = 75
-		add_ideas = FRU_FT_customs_council_idea
+		custom_effect_tooltip = FRU_FT_customs_council_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.08 }
+			add_to_variable = { FRU_jnt_trade_op = 0.15 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.05 }
+		}
 	}
 
 	completion_reward_joint_member = {
 		add_political_power = 35
-		add_ideas = FRU_FT_customs_council_idea
+		custom_effect_tooltip = FRU_FT_customs_council_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.08 }
+			add_to_variable = { FRU_jnt_trade_op = 0.15 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.05 }
+		}
 	}
 }
 
@@ -436,7 +570,15 @@ joint_focus = {
 	ai_will_do = { factor = 12 }
 
 	completion_reward_joint_originator = {
-		add_ideas = FRU_FT_standards_idea
+		custom_effect_tooltip = FRU_FT_standards_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_ic = 0.06 }
+			add_to_variable = { FRU_jnt_eff_gain = 0.05 }
+		}
 		138 = {
 			add_extra_state_shared_building_slots = 1
 			add_building_construction = {
@@ -454,7 +596,15 @@ joint_focus = {
 	}
 
 	completion_reward_joint_member = {
-		add_ideas = FRU_FT_standards_idea
+		custom_effect_tooltip = FRU_FT_standards_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_ic = 0.06 }
+			add_to_variable = { FRU_jnt_eff_gain = 0.05 }
+		}
 	}
 }
 
@@ -494,12 +644,34 @@ joint_focus = {
 	completion_reward_joint_originator = {
 		add_political_power = 100
 		add_stability = 0.05
-		add_ideas = FRU_FT_prosperous_woods_idea
+		custom_effect_tooltip = FRU_FT_prosperous_woods_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.05 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.07 }
+			add_to_variable = { FRU_jnt_pop = 0.1 }
+			add_to_variable = { FRU_jnt_res = 0.08 }
+			add_to_variable = { FRU_jnt_stab = 0.05 }
+		}
 	}
 
 	completion_reward_joint_member = {
 		add_political_power = 50
 		add_stability = 0.05
-		add_ideas = FRU_FT_prosperous_woods_idea
+		custom_effect_tooltip = FRU_FT_prosperous_woods_idea_dm_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = FRU_joint_compact_dm } } }
+				add_dynamic_modifier = { modifier = FRU_joint_compact_dm }
+			}
+			add_to_variable = { FRU_jnt_pp = 0.05 }
+			add_to_variable = { FRU_jnt_bld_spd = 0.07 }
+			add_to_variable = { FRU_jnt_pop = 0.1 }
+			add_to_variable = { FRU_jnt_res = 0.08 }
+			add_to_variable = { FRU_jnt_stab = 0.05 }
+		}
 	}
 }
