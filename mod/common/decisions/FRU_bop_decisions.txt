@@ -398,17 +398,213 @@ FRU_resources_category = {
 }
 
 FRU_communist_transition_category = {
+	FRU_commune_uprising_mission = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { always = no }
+		available = {
+			has_government = communism
+		}
+		cancel_trigger = {
+			OR = {
+				has_civil_war = yes
+				has_country_flag = FRU_commune_uprising_happened
+				NOT = { has_completed_focus = FRU_communist_woodcutters_commune }
+			}
+		}
+		days_mission_timeout = 180
+		is_good = no
+		fire_only_once = yes
+		timeout_effect = {
+			set_country_flag = FRU_commune_uprising_happened
+			country_event = { id = fru_focus.18 }
+		}
+		complete_effect = {
+			add_political_power = 25
+			add_stability = 0.05
+		}
+	}
+
+	FRU_commune_agitate_sawmills = {
+		icon = GFX_decision_generic_propaganda
+		allowed = { original_tag = FRU }
+		visible = {
+			has_active_mission = FRU_commune_uprising_mission
+			NOT = { has_government = communism }
+		}
+		available = {
+			has_active_mission = FRU_commune_uprising_mission
+		}
+		cost = 30
+		days_remove = 20
+		days_re_enable = 35
+		ai_will_do = {
+			factor = 15
+		}
+		complete_effect = {
+			add_stability = -0.04
+		}
+		remove_effect = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.12
+			}
+			add_days_mission_timeout = {
+				mission = FRU_commune_uprising_mission
+				days = 20
+			}
+			custom_effect_tooltip = FRU_commune_agitate_sawmills_tt
+		}
+	}
+
+	FRU_commune_korshiv_propaganda = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = FRU }
+		visible = {
+			has_active_mission = FRU_commune_uprising_mission
+			NOT = { has_government = communism }
+		}
+		available = {
+			has_active_mission = FRU_commune_uprising_mission
+		}
+		cost = 45
+		days_remove = 20
+		days_re_enable = 45
+		ai_will_do = {
+			factor = 18
+		}
+		complete_effect = {
+			add_stability = -0.04
+		}
+		remove_effect = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.15
+			}
+			add_days_mission_timeout = {
+				mission = FRU_commune_uprising_mission
+				days = 15
+			}
+			custom_effect_tooltip = FRU_commune_korshiv_propaganda_tt
+		}
+	}
+
+	FRU_commune_infiltrate_garrison = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = FRU }
+		visible = {
+			has_active_mission = FRU_commune_uprising_mission
+			NOT = { has_government = communism }
+		}
+		available = {
+			has_active_mission = FRU_commune_uprising_mission
+		}
+		cost = 50
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = decision_cost_CP_15
+		days_remove = 25
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 15
+		}
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+			add_stability = -0.05
+		}
+		remove_effect = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.12
+			}
+			add_war_support = 0.05
+			add_days_mission_timeout = {
+				mission = FRU_commune_uprising_mission
+				days = 25
+			}
+			custom_effect_tooltip = FRU_commune_infiltrate_garrison_tt
+		}
+	}
+
+	FRU_commune_forest_strike = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = FRU }
+		visible = {
+			has_active_mission = FRU_commune_uprising_mission
+			NOT = { has_government = communism }
+		}
+		available = {
+			has_active_mission = FRU_commune_uprising_mission
+			num_of_available_civilian_factories > 0
+		}
+		cost = 35
+		days_remove = 30
+		days_re_enable = 55
+		modifier = {
+			civilian_factory_use = 1
+		}
+		ai_will_do = {
+			factor = 12
+		}
+		complete_effect = {
+			add_stability = -0.05
+		}
+		remove_effect = {
+			add_popularity = {
+				ideology = communism
+				popularity = 0.14
+			}
+			add_days_mission_timeout = {
+				mission = FRU_commune_uprising_mission
+				days = 30
+			}
+			custom_effect_tooltip = FRU_commune_forest_strike_tt
+		}
+	}
+
+	FRU_commune_placate_elders = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = FRU }
+		visible = {
+			has_active_mission = FRU_commune_uprising_mission
+			NOT = { has_government = communism }
+		}
+		available = {
+			has_active_mission = FRU_commune_uprising_mission
+		}
+		cost = 40
+		days_remove = 25
+		days_re_enable = 45
+		ai_will_do = {
+			factor = 10
+		}
+		remove_effect = {
+			add_stability = 0.06
+			add_popularity = {
+				ideology = communism
+				popularity = -0.02
+			}
+			add_days_mission_timeout = {
+				mission = FRU_commune_uprising_mission
+				days = 40
+			}
+			custom_effect_tooltip = FRU_commune_placate_elders_tt
+		}
+	}
+
 	FRU_communist_referendum = {
 		icon = GFX_decision_generic_propaganda
 		allowed = { original_tag = FRU }
 		available = {
-			communism > 0.50
+			communism > 0.55
 		}
 		visible = {
 			has_completed_focus = FRU_communist_woodcutters_commune
 			NOT = { has_government = communism }
 		}
-		cost = 50
+		cost = 75
 		fire_only_once = yes
 		ai_will_do = {
 			factor = 20
@@ -486,7 +682,18 @@ FRU_five_year_plan_category = {
 		ai_will_do = { factor = 10 }
 		remove_effect = {
 			add_stability = -0.04
-			add_ideas = FRU_fyp_civ_push_idea
+			custom_effect_tooltip = FRU_fyp_civ_push_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_ic = 0.05 }
+				add_to_variable = { FRU_com_cg = -0.03 }
+				add_to_variable = { FRU_com_bld_spd = -0.04 }
+				add_to_variable = { FRU_com_stab = -0.03 }
+				set_country_flag = FRU_fyp_civ_done
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -514,7 +721,17 @@ FRU_five_year_plan_category = {
 		ai_will_do = { factor = 10 }
 		remove_effect = {
 			add_stability = -0.05
-			add_ideas = FRU_fyp_mil_push_idea
+			custom_effect_tooltip = FRU_fyp_mil_push_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_mil_spd = 0.08 }
+				add_to_variable = { FRU_com_bld_spd = -0.05 }
+				add_to_variable = { FRU_com_stab = -0.04 }
+				set_country_flag = FRU_fyp_mil_done
+			}
 			138 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -532,8 +749,8 @@ FRU_five_year_plan_category = {
 		available = {
 			has_completed_focus = FRU_commune_five_year_plan
 			OR = {
-				has_idea = FRU_fyp_civ_push_idea
-				has_idea = FRU_fyp_mil_push_idea
+				has_country_flag = FRU_fyp_civ_done
+				has_country_flag = FRU_fyp_mil_done
 			}
 		}
 		visible = {
@@ -545,7 +762,18 @@ FRU_five_year_plan_category = {
 		ai_will_do = { factor = 8 }
 		remove_effect = {
 			add_stability = -0.05
-			add_ideas = FRU_fyp_stakhanovite_idea
+			custom_effect_tooltip = FRU_fyp_stakhanovite_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_ic = 0.12 }
+				add_to_variable = { FRU_com_res = 0.1 }
+				add_to_variable = { FRU_com_bld_spd = -0.06 }
+				add_to_variable = { FRU_com_stab = -0.05 }
+				set_country_flag = FRU_fyp_stakhanovite_done
+			}
 		}
 	}
 
@@ -555,17 +783,17 @@ FRU_five_year_plan_category = {
 		available = {
 			has_completed_focus = FRU_commune_five_year_plan
 			OR = {
-				has_idea = FRU_fyp_civ_push_idea
-				has_idea = FRU_fyp_mil_push_idea
-				has_idea = FRU_fyp_stakhanovite_idea
+				has_country_flag = FRU_fyp_civ_done
+				has_country_flag = FRU_fyp_mil_done
+				has_country_flag = FRU_fyp_stakhanovite_done
 			}
 		}
 		visible = {
 			has_completed_focus = FRU_commune_five_year_plan
 			OR = {
-				has_idea = FRU_fyp_civ_push_idea
-				has_idea = FRU_fyp_mil_push_idea
-				has_idea = FRU_fyp_stakhanovite_idea
+				has_country_flag = FRU_fyp_civ_done
+				has_country_flag = FRU_fyp_mil_done
+				has_country_flag = FRU_fyp_stakhanovite_done
 			}
 		}
 		cost = 40
@@ -574,7 +802,16 @@ FRU_five_year_plan_category = {
 		ai_will_do = { factor = 5 }
 		remove_effect = {
 			add_stability = 0.05
-			add_ideas = FRU_fyp_eased_idea
+			custom_effect_tooltip = FRU_fyp_eased_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_commune_dm } } }
+					add_dynamic_modifier = { modifier = FRU_commune_dm }
+				}
+				add_to_variable = { FRU_com_stab = 0.06 }
+				add_to_variable = { FRU_com_bld_spd = 0.05 }
+				add_to_variable = { FRU_com_cg = 0.03 }
+			}
 		}
 	}
 }
@@ -584,20 +821,27 @@ FRU_mobilization_category = {
 		icon = GFX_decision_generic_military
 		allowed = { original_tag = FRU }
 		available = {
-			has_idea = FRU_forest_mobilization_idea
+			has_dynamic_modifier = { modifier = FRU_mobilization_dm }
 		}
 		visible = {
 			has_completed_focus = FRU_forest_conscription_registry
-			has_idea = FRU_forest_mobilization_idea
+			has_dynamic_modifier = { modifier = FRU_mobilization_dm }
 		}
 		cost = 35
 		days_remove = 45
 		fire_only_once = yes
 		ai_will_do = { factor = 10 }
 		remove_effect = {
-			swap_ideas = {
-				remove_idea = FRU_forest_mobilization_idea
-				add_idea = FRU_forest_mobilization_2_idea
+			custom_effect_tooltip = FRU_mob_expand_draft_upgrade_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_consc = 0.01 }
+				add_to_variable = { FRU_mob_spd = 0.05 }
+				add_to_variable = { FRU_mob_stab = -0.02 }
+				add_to_variable = { FRU_mob_ic = -0.02 }
 			}
 			add_manpower = 200
 		}
@@ -641,7 +885,15 @@ FRU_mobilization_category = {
 		remove_effect = {
 			add_war_support = 0.05
 			add_manpower = 150
-			add_ideas = FRU_recruitment_drive_idea
+			custom_effect_tooltip = FRU_recruitment_drive_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_mobilization_dm } } }
+					add_dynamic_modifier = { modifier = FRU_mobilization_dm }
+				}
+				add_to_variable = { FRU_mob_wk_mp = 3 }
+				add_to_variable = { FRU_mob_pp = -0.05 }
+			}
 		}
 	}
 

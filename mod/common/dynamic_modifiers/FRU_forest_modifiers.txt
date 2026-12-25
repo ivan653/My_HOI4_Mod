@@ -5,3 +5,210 @@ FRU_dense_forest_modifier = {
 	state_production_speed_buildings_factor = -0.15
 	local_building_slots_factor = -0.15
 }
+
+# ==============================================================================
+# CONSOLIDATED COUNTRY NATIONAL SPIRITS (DYNAMIC MODIFIERS) FOR FOREST UNION
+# ==============================================================================
+
+FRU_economy_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+
+	industrial_capacity_factory = FRU_eco_ic
+	local_resources_factor = FRU_eco_res
+	min_export = FRU_eco_min_exp
+	stability_factor = FRU_eco_stab
+	trade_opinion_factor = FRU_eco_trade_op
+	consumer_goods_factor = FRU_eco_cg
+	production_speed_industrial_complex_factor = FRU_eco_civ_spd
+	production_speed_arms_factory_factor = FRU_eco_mil_spd
+	production_speed_buildings_factor = FRU_eco_bld_spd
+	supply_node_range = FRU_eco_sup_rng
+	production_speed_rail_way_factor = FRU_eco_rail_spd
+	production_speed_supply_node_factor = FRU_eco_node_spd
+	production_speed_infrastructure_factor = FRU_eco_infra_spd
+	equipment_capture_factor = FRU_eco_eq_cap
+	attrition = FRU_eco_attr
+	production_factory_efficiency_gain_factor = FRU_eco_eff_gain
+	production_factory_max_efficiency_factor = FRU_eco_eff_max
+	production_factory_start_efficiency_factor = FRU_eco_eff_start
+	line_change_production_efficiency_factor = FRU_eco_eff_ret
+	industry_air_damage_factor = FRU_eco_air_dmg
+	war_support_factor = FRU_eco_ws
+	conversion_cost_civ_to_mil_factor = FRU_eco_conv
+	trade_laws_cost_factor = FRU_eco_trade_cost
+	research_speed_factor = FRU_eco_res_spd
+	monthly_population = FRU_eco_pop
+}
+
+FRU_army_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_infantry_bonus
+
+	army_leader_cost_factor = FRU_arm_ldr_cost
+	army_leader_start_level = FRU_arm_ldr_lvl
+	max_command_power = FRU_arm_max_cp
+	army_leader_start_attack_level = FRU_arm_ldr_atk
+	army_leader_start_defense_level = FRU_arm_ldr_def
+	experience_gain_army_factor = FRU_arm_xp
+	command_power_gain_mult = FRU_arm_cp_mult
+	army_leader_start_planning_level = FRU_arm_ldr_plan
+	army_leader_start_logistics_level = FRU_arm_ldr_log
+	max_planning = FRU_arm_max_plan
+	planning_speed = FRU_arm_plan_spd
+	supply_consumption_factor = FRU_arm_sup_con
+	out_of_supply_factor = FRU_arm_oos
+	supply_node_range = FRU_arm_sup_rng
+	winter_attrition_factor = FRU_arm_win_attr
+	supply_factor = FRU_arm_sup_fac
+	truck_attrition_factor = FRU_arm_trk_attr
+	army_org_factor = FRU_arm_org
+	recon_factor = FRU_arm_recon
+	coordination_bonus = FRU_arm_coord
+}
+
+FRU_mobilization_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_manpower_bonus
+
+	conscription = FRU_mob_consc
+	conscription_factor = FRU_mob_consc_fac
+	mobilization_speed = FRU_mob_spd
+	stability_factor = FRU_mob_stab
+	industrial_capacity_factory = FRU_mob_ic
+	training_time_factor = FRU_mob_train
+	army_core_defence_factor = FRU_mob_core_def
+	army_org_factor = FRU_mob_org
+	consumer_goods_factor = FRU_mob_cg
+	production_speed_buildings_factor = FRU_mob_bld_spd
+	war_support_factor = FRU_mob_ws
+	minimum_training_level = FRU_mob_min_trn
+	experience_loss_factor = FRU_mob_xp_loss
+	research_speed_factor = FRU_mob_res_spd
+	weekly_manpower = FRU_mob_wk_mp
+	political_power_factor = FRU_mob_pp
+}
+
+FRU_state_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_pp_unity_bonus
+
+	political_power_gain = FRU_st_pp_gain
+	political_power_factor = FRU_st_pp_fac
+	power_balance_weekly = FRU_st_bop_wk
+	stability_factor = FRU_st_stab
+	production_speed_buildings_factor = FRU_st_bld_spd
+	industrial_capacity_factory = FRU_st_ic
+	army_org_factor = FRU_st_org
+	conscription_factor = FRU_st_consc_fac
+	research_speed_factor = FRU_st_res_spd
+	consumer_goods_factor = FRU_st_cg
+	army_core_defence_factor = FRU_st_core_def
+	supply_consumption_factor = FRU_st_sup_con
+	subjects_autonomy_gain = FRU_st_auton
+	cic_to_overlord_factor = FRU_st_cic_ov
+	mic_to_overlord_factor = FRU_st_mic_ov
+	war_support_factor = FRU_st_ws
+	breakthrough_factor = FRU_st_brk
+}
+
+FRU_wolves_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_fascism_drift_bonus
+
+	army_attack_factor = FRU_wlv_atk
+	breakthrough_factor = FRU_wlv_brk
+	justify_war_goal_time = FRU_wlv_jwgt
+	war_support_factor = FRU_wlv_ws
+	stability_factor = FRU_wlv_stab
+	consumer_goods_factor = FRU_wlv_cg
+	research_speed_factor = FRU_wlv_res
+	political_power_factor = FRU_wlv_pp
+	command_power_gain_mult = FRU_wlv_cp
+	opinion_gain_monthly_factor = FRU_wlv_op
+	industrial_capacity_factory = FRU_wlv_ic
+	local_resources_factor = FRU_wlv_loc_res
+	monthly_population = FRU_wlv_pop
+	conscription = FRU_wlv_consc
+	army_org_factor = FRU_wlv_org
+	training_time_factor = FRU_wlv_train
+	production_speed_industrial_complex_factor = FRU_wlv_civ_spd
+	resistance_damage_to_garrison = FRU_wlv_res_dmg
+	root_out_resistance_effectiveness_factor = FRU_wlv_root_res
+	compliance_growth = FRU_wlv_comp
+	special_forces_cap = FRU_wlv_sf
+	terrain_penalty_reduction = FRU_wlv_terr
+	supply_consumption_factor = FRU_wlv_sup_con
+	non_core_manpower = FRU_wlv_nc_mp
+	army_morale_factor = FRU_wlv_morale
+	trade_opinion_factor = FRU_wlv_trade_op
+}
+
+FRU_anarchism_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_SPR_anarchist_society
+
+	stability_weekly = FRU_ana_stab_wk
+	surrender_limit = FRU_ana_surr
+	army_morale_factor = FRU_ana_morale
+	no_supply_grace = FRU_ana_nsg
+	justify_war_goal_time = FRU_ana_jwgt
+	compliance_growth_on_our_occupied_states = FRU_ana_occ_comp
+	consumer_goods_factor = FRU_ana_cg
+	local_resources_factor = FRU_ana_res
+	monthly_population = FRU_ana_pop
+	weekly_manpower = FRU_ana_wk_mp
+	political_power_factor = FRU_ana_pp
+	industrial_capacity_factory = FRU_ana_ic
+	production_factory_efficiency_gain_factor = FRU_ana_eff_gain
+	line_change_production_efficiency_factor = FRU_ana_eff_ret
+	research_speed_factor = FRU_ana_res_spd
+	army_speed_factor = FRU_ana_spd
+	org_loss_when_moving = FRU_ana_org_mov
+	breakthrough_factor = FRU_ana_brk
+	max_planning = FRU_ana_max_plan
+	production_speed_buildings_factor = FRU_ana_bld_spd
+	supply_consumption_factor = FRU_ana_sup_con
+	trade_opinion_factor = FRU_ana_trade_op
+	min_export = FRU_ana_min_exp
+	compliance_growth = FRU_ana_comp
+	non_core_manpower = FRU_ana_nc_mp
+	army_attack_factor = FRU_ana_atk
+}
+
+FRU_commune_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_communism_drift_bonus
+
+	industrial_capacity_factory = FRU_com_ic
+	conscription_factor = FRU_com_consc_fac
+	production_speed_buildings_factor = FRU_com_bld_spd
+	stability_factor = FRU_com_stab
+	consumer_goods_factor = FRU_com_cg
+	political_power_factor = FRU_com_pp
+	production_speed_industrial_complex_factor = FRU_com_civ_spd
+	production_speed_arms_factory_factor = FRU_com_mil_spd
+	local_resources_factor = FRU_com_res
+	army_core_defence_factor = FRU_com_core_def
+	army_attack_against_major_factor = FRU_com_atk_maj
+}
+
+FRU_joint_compact_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_goods_red_bonus
+
+	political_power_factor = FRU_jnt_pp
+	production_speed_buildings_factor = FRU_jnt_bld_spd
+	monthly_population = FRU_jnt_pop
+	local_resources_factor = FRU_jnt_res
+	production_speed_arms_factory_factor = FRU_jnt_mil_spd
+	fuel_gain_factor = FRU_jnt_fuel
+	production_speed_infrastructure_factor = FRU_jnt_infra_spd
+	consumer_goods_factor = FRU_jnt_cg
+	production_speed_industrial_complex_factor = FRU_jnt_civ_spd
+	stability_factor = FRU_jnt_stab
+	attrition = FRU_jnt_attr
+	trade_opinion_factor = FRU_jnt_trade_op
+	industrial_capacity_factory = FRU_jnt_ic
+	production_factory_efficiency_gain_factor = FRU_jnt_eff_gain
+}
