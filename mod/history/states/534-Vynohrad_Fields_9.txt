@@ -2,7 +2,7 @@ state = {
 	id = 534
 	name = "STATE_534"
 	state_category = rural
-	manpower = 2176
+	manpower = 2175
 	history = {
 		owner = VYN
 		add_core_of = VYN
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 57 1 } # St. Nicholas Church
 	}
 	provinces = {
-		45 47 57 923 2896
+		45 47 57 923 2896 4027 4028 4302
 	}
 	local_supplies = 0.0
 }

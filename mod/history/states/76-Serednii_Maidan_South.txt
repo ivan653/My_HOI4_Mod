@@ -2,7 +2,7 @@ state = {
 	id = 76
 	name = "STATE_76"
 	state_category = city
-	manpower = 2648
+	manpower = 2647
 	history = {
 		owner = SMN
 		add_core_of = SMN
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 647 2 } # Serednii Maidan
 	}
 	provinces = {
-		626 628 630 631 634 636 641 642 645 646 647 650 651 655 3785
+		626 628 630 631 634 636 641 642 645 646 647 650 651 655 3785 4010 4445 4519
 	}
 	local_supplies = 0.0
 }

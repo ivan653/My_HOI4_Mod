@@ -14,7 +14,7 @@ state = {
 		victory_points = { 292 2 } # Khlibychyn School
 	}
 	provinces = {
-		286 292 296
+		286 292 296 4457 4460
 	}
 	local_supplies = 0.0
 }

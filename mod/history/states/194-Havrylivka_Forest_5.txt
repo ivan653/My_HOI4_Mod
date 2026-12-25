@@ -2,7 +2,7 @@ state = {
 	id = 194
 	name = "STATE_194"
 	state_category = pastoral
-	manpower = 81
+	manpower = 80
 	history = {
 		owner = HVR
 		add_core_of = HVR
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		931 945 959 967 969 973 979 980 3898
+		931 945 959 967 969 973 979 980 3898 4029 4040 4041
 	}
 	local_supplies = 0.0
 }

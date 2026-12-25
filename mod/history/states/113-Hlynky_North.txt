@@ -14,7 +14,7 @@ state = {
 		victory_points = { 754 1 } # Hlynky
 	}
 	provinces = {
-		169 750 752 754
+		169 750 752 754 4502 4503 4508
 	}
 	local_supplies = 0.0
 }

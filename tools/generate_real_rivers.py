@@ -603,7 +603,10 @@ def paint_river_piece(
     w0, w1, w2 = get_width_triple(name, ww)
     n = len(clean_path)
     for idx, (px_x, px_y) in enumerate(clean_path):
-        if idx == 0:
+        if idx == 0 and hit_type in ("water", "source"):
+            # Vanilla HOI4 rule: ONLY independent river systems (reaching sea/lake) get a green (0) source!
+            # Tributaries merging via red (1) MUST start with a normal blue pixel (no green 0),
+            # otherwise HOI4 traces them from 0 and cuts them off before connecting to the main river!
             rivers_arr[px_y, px_x] = 0
         elif idx == n - 1 and hit_type == "river":
             rivers_arr[px_y, px_x] = 1
@@ -653,29 +656,35 @@ def validate_rivers_bmp(rivers_arr: np.ndarray) -> tuple[bool, list[str]]:
     if bad_src > 0:
         errors.append(f"Found {bad_src} invalid source (0) pixels")
 
-    # 3. Check merges (1)
+    # 3. Check merges (1): must have EXACTLY 2 river body neighbors (1 main + 1 tributary), 0 special/water
     ys1, xs1 = np.where(rivers_arr == 1)
     bad_mrg = 0
     for y, x in zip(ys1.tolist(), xs1.tolist()):
         nbs = [int(rivers_arr[y + dy, x + dx]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + dx < W and 0 <= y + dy < H]
         riv_nbs = [v for v in nbs if 3 <= v <= 11]
-        if len(riv_nbs) < 2 or any(v in (0, 1, 2, 254) for v in nbs):
+        if len(riv_nbs) != 2 or any(v in (0, 1, 2, 254) for v in nbs):
             bad_mrg += 1
     if bad_mrg > 0:
         errors.append(f"Found {bad_mrg} invalid merge (1) pixels")
 
-    # 4. Check connected components all reach water (254)
+    # 4. Check connected components: all reach water (254) AND each has EXACTLY 1 green (0) source
     visited = np.zeros((H, W), dtype=bool)
     ys_r, xs_r = np.where(is_riv)
     floating = 0
+    bad_src_count = 0
+    n_systems = 0
     for sy, sx in zip(ys_r.tolist(), xs_r.tolist()):
         if visited[sy, sx]:
             continue
+        n_systems += 1
         q = deque([(sx, sy)])
         visited[sy, sx] = True
         touches_water = False
+        src_cnt = 0
         while q:
             cx, cy = q.popleft()
+            if rivers_arr[cy, cx] == 0:
+                src_cnt += 1
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 nx, ny = cx + dx, cy + dy
                 if 0 <= nx < W and 0 <= ny < H:
@@ -687,8 +696,12 @@ def validate_rivers_bmp(rivers_arr: np.ndarray) -> tuple[bool, list[str]]:
                         q.append((nx, ny))
         if not touches_water:
             floating += 1
+        if src_cnt != 1:
+            bad_src_count += 1
     if floating > 0:
         errors.append(f"Found {floating} floating river components not reaching water")
+    if bad_src_count > 0:
+        errors.append(f"Found {bad_src_count}/{n_systems} river systems without exactly 1 green (0) source")
 
     return (len(errors) == 0), errors
 

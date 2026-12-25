@@ -2,7 +2,7 @@ state = {
 	id = 35
 	name = "STATE_35"
 	state_category = city
-	manpower = 4861
+	manpower = 4860
 	history = {
 		owner = PRS
 		add_core_of = PRS
@@ -16,7 +16,7 @@ state = {
 		victory_points = { 453 2 } # Paryshche School
 	}
 	provinces = {
-		438 440 442 443 444 448 449 450 451 452 453 454 455 462 466 467 468 469
+		438 440 442 443 444 448 449 450 451 452 453 454 455 462 466 467 468 469 3998 4000 4001 4003 4004 4520
 	}
 	local_supplies = 0.0
 }

@@ -14,7 +14,7 @@ state = {
 		victory_points = { 682 2 } # Babianka
 	}
 	provinces = {
-		681 682 683 685
+		681 682 683 685 4353 4362
 	}
 	local_supplies = 0.0
 }

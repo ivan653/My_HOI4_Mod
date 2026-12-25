@@ -2,7 +2,7 @@ state = {
 	id = 396
 	name = "STATE_396"
 	state_category = rural
-	manpower = 1301
+	manpower = 1302
 	history = {
 		owner = KSR
 		add_core_of = KSR
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 3379 1 } # Tsaryna Lavandy
 	}
 	provinces = {
-		3368 3370 3371 3375 3376 3378 3379 3381 3382 3383 3385
+		3368 3370 3371 3375 3376 3378 3379 3381 3382 3383 3385 4230 4231 4489 4493
 	}
 	local_supplies = 0.0
 }

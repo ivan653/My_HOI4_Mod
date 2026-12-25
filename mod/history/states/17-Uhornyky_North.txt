@@ -2,7 +2,7 @@ state = {
 	id = 17
 	name = "STATE_17"
 	state_category = city
-	manpower = 11302
+	manpower = 11303
 	history = {
 		owner = OTN
 		add_core_of = OTN
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 280 5 } # Uhornyky
 	}
 	provinces = {
-		270 273 274 275 277 279 280 281 2918 2919 2920 2999
+		270 273 274 275 277 279 280 281 2918 2919 2920 2999 4335 4343 4344 4366 4369
 	}
 	local_supplies = 0.0
 }

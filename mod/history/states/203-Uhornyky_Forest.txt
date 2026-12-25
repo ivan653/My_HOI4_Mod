@@ -14,7 +14,7 @@ state = {
 		victory_points = { 1024 1 } # Platform 166 km
 	}
 	provinces = {
-		1022 1023 1024
+		1022 1023 1024 4380 4383 4386
 	}
 	local_supplies = 0.0
 }

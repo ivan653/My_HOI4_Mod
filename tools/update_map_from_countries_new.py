@@ -130,12 +130,153 @@ def split_province_bfs(
     return new_pids
 
 
+def fit_provinces_to_rivers(
+    pgrid: np.ndarray,
+    reg1x: np.ndarray,
+    riv_mask: np.ndarray,
+    land_provs: set[int],
+    def_rows: list[list[str]],
+    lib,
+    min_split_px: int = 20,
+) -> tuple[np.ndarray, list[list[str]], set[int]]:
+    """
+    Split any land province that crosses a river in rivers.bmp so every river runs
+    strictly along province borders (just like vanilla HOI4).
+    """
+    h1, w1 = pgrid.shape
+    pgrid = pgrid.copy()
+    is_land = np.isin(pgrid, list(land_provs))
+    orig_pgrid = pgrid.copy()
+
+    row_by_pid = {int(r[0]): list(r) for r in def_rows}
+    used_rgbs = {(int(r[1]), int(r[2]), int(r[3])) for r in def_rows}
+    next_pid = max(row_by_pid.keys()) + 1
+
+    def alloc_rgb() -> tuple[int, int, int]:
+        for r in range(15, 245, 13):
+            for g in range(15, 245, 19):
+                for b in range(15, 245, 23):
+                    if (r, g, b) not in used_rgbs:
+                        used_rgbs.add((r, g, b))
+                        return (r, g, b)
+        raise RuntimeError("Out of RGB colors for new river-split provinces")
+
+    def alloc_pid(parent_pid: int) -> int:
+        nonlocal next_pid
+        npid = next_pid
+        next_pid += 1
+        r, g, b = alloc_rgb()
+        prow = row_by_pid[parent_pid]
+        row_by_pid[npid] = [str(npid), str(r), str(g), str(b), "land", "false", prow[6], prow[7]]
+        land_provs.add(npid)
+        return npid
+
+    # 1. Remove river pixels temporarily so rivers act as strict 1px walls
+    non_riv_land = is_land & (~riv_mask)
+    pgrid[is_land & riv_mask] = 0
+
+    stats = get_bbox_stats(pgrid, land_provs)
+    split_count = 0
+    for pid, (y0, y1, x0, x1, _, _, _) in list(stats.items()):
+        sub = pgrid[y0 : y1 + 1, x0 : x1 + 1]
+        m = (sub == pid).astype(np.uint8)
+        sh, sw = m.shape
+        lbl = np.zeros((sh, sw), dtype=np.int32)
+        nc = lib.label_cc(m.ctypes.data, lbl.ctypes.data, sw, sh)
+        if nc <= 1:
+            continue
+        csz = np.bincount(lbl.ravel())
+        comps = sorted([(int(csz[cid]), cid) for cid in range(1, nc + 1)], reverse=True)
+        # Largest component keeps pid
+        for sz, cid in comps[1:]:
+            if sz >= min_split_px:
+                npid = alloc_pid(pid)
+                sub[lbl == cid] = npid
+                split_count += 1
+            else:
+                sub[lbl == cid] = 0
+
+    # 2. Absorb unassigned non-river slivers into adjacent same-state, non-river land provinces
+    for _ in range(40):
+        uy, ux = np.where(non_riv_land & (pgrid == 0))
+        if len(uy) == 0:
+            break
+        progressed = False
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            ny, nx = uy + dy, ux + dx
+            ok = (ny >= 0) & (ny < h1) & (nx >= 0) & (nx < w1)
+            uy_o, ux_o, ny_o, nx_o = uy[ok], ux[ok], ny[ok], nx[ok]
+            npid = pgrid[ny_o, nx_o]
+            valid = (npid > 0) & non_riv_land[ny_o, nx_o] & (reg1x[ny_o, nx_o] == reg1x[uy_o, ux_o])
+            if np.any(valid):
+                pgrid[uy_o[valid], ux_o[valid]] = npid[valid]
+                progressed = True
+                break
+        if not progressed:
+            break
+
+    # Any remaining unassigned non-river land pockets (completely trapped by rivers + state borders)
+    rem = (non_riv_land & (pgrid == 0)).astype(np.uint8)
+    if np.any(rem):
+        rlbl = np.zeros((h1, w1), dtype=np.int32)
+        nrem = lib.label_cc(rem.ctypes.data, rlbl.ctypes.data, w1, h1)
+        rsz = np.bincount(rlbl.ravel())
+        for cid in range(1, nrem + 1):
+            cm = rlbl == cid
+            ys_c, xs_c = np.where(cm)
+            if int(rsz[cid]) < 6:
+                # Too tiny to be its own province; will be absorbed with adjacent land below
+                continue
+            parent_pid = int(Counter(orig_pgrid[ys_c, xs_c].tolist()).most_common(1)[0][0])
+            if parent_pid not in row_by_pid or row_by_pid[parent_pid][4] != "land":
+                parent_pid = next(iter(land_provs))
+            npid = alloc_pid(parent_pid)
+            pgrid[cm] = npid
+            split_count += 1
+
+    # 3. Assign the 1px river pixels (and any <6px trapped pockets) to an adjacent land province
+    #    (puts the province border edge directly along the river, leaving ZERO 0/black pixels!)
+    for pass_idx in range(200):
+        uy, ux = np.where(is_land & (pgrid == 0))
+        if len(uy) == 0:
+            break
+        progressed = False
+        # Prefer north/west bank consistently so river edge stays smooth
+        for dy, dx in ((-1, 0), (0, -1), (1, 0), (0, 1)):
+            ny, nx = uy + dy, ux + dx
+            ok = (ny >= 0) & (ny < h1) & (nx >= 0) & (nx < w1)
+            uy_o, ux_o, ny_o, nx_o = uy[ok], ux[ok], ny[ok], nx[ok]
+            npid = pgrid[ny_o, nx_o]
+            if pass_idx < 25:
+                valid = (npid > 0) & is_land[ny_o, nx_o] & (reg1x[ny_o, nx_o] == reg1x[uy_o, ux_o])
+            else:
+                valid = (npid > 0) & is_land[ny_o, nx_o]
+            if np.any(valid):
+                pgrid[uy_o[valid], ux_o[valid]] = npid[valid]
+                progressed = True
+                break
+        if not progressed:
+            break
+    assert not np.any(pgrid == 0), f"Unfilled black (0,0,0) pixels left: {int(np.sum(pgrid == 0))}"
+
+    present_pids = set(np.unique(pgrid).tolist())
+    new_def_rows = [
+        row_by_pid[pid]
+        for pid in sorted(row_by_pid)
+        if pid == 0 or row_by_pid[pid][4] != "land" or pid in present_pids
+    ]
+    land_provs = {pid for pid in land_provs if pid in present_pids}
+    print(f"Split provinces along rivers.bmp: created {split_count} new river-bounded provinces (total land: {len(land_provs)}).")
+    return pgrid, new_def_rows, land_provs
+
+
 def enforce_province_constraints(
     pgrid: np.ndarray,
     reg1x: np.ndarray,
     land_provs: set[int],
     def_rows: list[list[str]],
     lib,
+    riv_mask: np.ndarray | None = None,
     max_dim: int = 40,
     max_ratio: float = 3.0,
 ) -> tuple[np.ndarray, list[list[str]], set[int]]:
@@ -249,22 +390,27 @@ def enforce_province_constraints(
             my_regs = sub_r[pmask]
             my_reg = int(Counter(my_regs[my_regs > 0].tolist()).most_common(1)[0][0]) if np.any(my_regs > 0) else 0
 
-            # Find 4-adjacent neighbors
+            # Find 4-adjacent neighbors (tracking whether they share a non-river edge = same bank)
             nb_pids: set[int] = set()
+            same_bank_nbs: set[int] = set()
+            sub_riv = riv_mask[sub_y0 : sub_y1 + 1, sub_x0 : sub_x1 + 1] if riv_mask is not None else None
             py_loc, px_loc = np.where(pmask)
             sh, sw = sub_p.shape
             for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
                 ny, nx = py_loc + dy, px_loc + dx
                 ok = (ny >= 0) & (ny < sh) & (nx >= 0) & (nx < sw)
-                for npid, nreg in zip(sub_p[ny[ok], nx[ok]].tolist(), sub_r[ny[ok], nx[ok]].tolist()):
+                for py_i, px_i, ny_i, nx_i in zip(py_loc[ok].tolist(), px_loc[ok].tolist(), ny[ok].tolist(), nx[ok].tolist()):
+                    npid = int(sub_p[ny_i, nx_i])
+                    nreg = int(sub_r[ny_i, nx_i])
                     if npid != pid and npid in land_provs and (my_reg == 0 or nreg == my_reg):
-                        nb_pids.add(int(npid))
+                        nb_pids.add(npid)
+                        if sub_riv is None or (not sub_riv[py_i, px_i] and not sub_riv[ny_i, nx_i]):
+                            same_bank_nbs.add(npid)
 
             if nb_pids:
-                # Pick neighbor minimizing resulting bbox ratio & keeping w,h <= max_dim
-                my_terr = int(Counter(terr[y0 : y1 + 1, x0 : x1 + 1][pmask[1:-1 if sub_y1 > y1 else None, :]] if False else terr[pgrid == pid].tolist()).most_common(1)[0][0])
+                # Pick neighbor minimizing river-crossing, then over_dim, then resulting bbox ratio
                 best_nb = None
-                best_score = (999, 999.0)
+                best_score = (999, 999, 999.0)
                 for npid in nb_pids:
                     if npid not in stats:
                         continue
@@ -273,7 +419,8 @@ def enforce_province_constraints(
                     ch = max(y1, ny1) - min(y0, ny0) + 1
                     cratio = max(cw / ch, ch / cw)
                     over_dim = 1 if (cw > max_dim or ch > max_dim) else 0
-                    score = (over_dim, cratio)
+                    crosses_river = 0 if npid in same_bank_nbs else 1
+                    score = (crosses_river, over_dim, cratio)
                     if score < best_score:
                         best_score = score
                         best_nb = npid
@@ -385,8 +532,13 @@ def main() -> None:
     pgrid1x, new_def_rows, land_provs, _, _ = fit_provinces_to_regions(
         pgrid1x_orig, reg1x, land_provs, sea_provs, def_rows, lib
     )
+    rivers_arr = np.array(Image.open(MAP_DIR / "rivers.bmp"))
+    riv_mask = rivers_arr <= 11
+    pgrid1x, new_def_rows, land_provs = fit_provinces_to_rivers(
+        pgrid1x, reg1x, riv_mask, land_provs, new_def_rows, lib, min_split_px=20
+    )
     pgrid1x, new_def_rows, land_provs = enforce_province_constraints(
-        pgrid1x, reg1x, land_provs, new_def_rows, lib, max_dim=40, max_ratio=3.0
+        pgrid1x, reg1x, land_provs, new_def_rows, lib, riv_mask=riv_mask, max_dim=40, max_ratio=3.0
     )
 
     stats = get_bbox_stats(pgrid1x, land_provs)
@@ -405,33 +557,8 @@ def main() -> None:
     if args.preview_only:
         return
 
-    # Compact PIDs so definition.csv is strictly contiguous 0..max_pid
-    row_by_pid = {int(r[0]): list(r) for r in new_def_rows}
-    max_existing = max(row_by_pid.keys())
-    present = set(row_by_pid.keys())
-    missing_slots = sorted(set(range(max_existing + 1)) - present)
-    if missing_slots:
-        # Move highest PIDs into missing slots so 0..N is contiguous
-        high_pids = sorted((p for p in present if p > max_existing - len(missing_slots)), reverse=True)
-        remap: dict[int, int] = {}
-        for slot in missing_slots:
-            while high_pids and high_pids[0] <= slot:
-                high_pids.pop(0)
-            if not high_pids:
-                break
-            src = high_pids.pop(0)
-            remap[src] = slot
-        if remap:
-            for src, dst in remap.items():
-                pgrid1x[pgrid1x == src] = dst
-                row = row_by_pid.pop(src)
-                row[0] = str(dst)
-                row_by_pid[dst] = row
-                if src in land_provs:
-                    land_provs.discard(src)
-                    land_provs.add(dst)
-
     # Resolve identical center_x between adjacent land provinces (HOI4 1.20 SIGFPE guard)
+    # BEFORE pruning & compacting PIDs so no 0-pixel provinces can ever remain!
     for _ in range(25):
         adj_pairs: set[tuple[int, int]] = set()
         dv = pgrid1x[:-1, :] != pgrid1x[1:, :]
@@ -467,6 +594,56 @@ def main() -> None:
                         pgrid1x[ymid, x0 - 1] = pid
                         pgrid1x[ymid, x0 - 2] = pid
 
+    # Resolve all 4-way X-crossings (HOI4 MAP_ERROR guard) before compacting PIDs
+    for _ in range(10):
+        a, b, c, d = pgrid1x[:-1, :-1], pgrid1x[:-1, 1:], pgrid1x[1:, :-1], pgrid1x[1:, 1:]
+        xc = (a != b) & (a != c) & (a != d) & (b != c) & (b != d) & (c != d)
+        ys_x, xs_x = np.where(xc)
+        if len(ys_x) == 0:
+            break
+        for y, x in zip(ys_x.tolist(), xs_x.tolist()):
+            vals = [int(pgrid1x[y, x]), int(pgrid1x[y, x + 1]), int(pgrid1x[y + 1, x]), int(pgrid1x[y + 1, x + 1])]
+            if len(set(vals)) < 4:
+                continue
+            if vals[3] in land_provs and vals[2] in land_provs:
+                pgrid1x[y + 1, x + 1] = vals[2]
+            elif vals[1] in land_provs and vals[0] in land_provs:
+                pgrid1x[y, x + 1] = vals[0]
+            elif vals[2] in land_provs and vals[0] in land_provs:
+                pgrid1x[y + 1, x] = vals[0]
+
+    # Prune any land province that lost all pixels, then compact PIDs so definition.csv is strictly 0..max_pid
+    present_on_grid = set(np.unique(pgrid1x).tolist())
+    row_by_pid = {
+        int(r[0]): list(r)
+        for r in new_def_rows
+        if int(r[0]) == 0 or r[4] != "land" or int(r[0]) in present_on_grid
+    }
+    land_provs = {p for p in land_provs if p in present_on_grid}
+    max_existing = max(row_by_pid.keys())
+    present = set(row_by_pid.keys())
+    missing_slots = sorted(set(range(max_existing + 1)) - present)
+    if missing_slots:
+        # Move highest PIDs into missing slots so 0..N is contiguous
+        high_pids = sorted((p for p in present if p > max_existing - len(missing_slots)), reverse=True)
+        remap: dict[int, int] = {}
+        for slot in missing_slots:
+            while high_pids and high_pids[0] <= slot:
+                high_pids.pop(0)
+            if not high_pids:
+                break
+            src = high_pids.pop(0)
+            remap[src] = slot
+        if remap:
+            for src, dst in remap.items():
+                pgrid1x[pgrid1x == src] = dst
+                row = row_by_pid.pop(src)
+                row[0] = str(dst)
+                row_by_pid[dst] = row
+                if src in land_provs:
+                    land_provs.discard(src)
+                    land_provs.add(dst)
+
     # Recompute coastal flag for all land provinces
     coastal_set: set[int] = set()
     for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
@@ -486,10 +663,10 @@ def main() -> None:
         final_rows.append(row)
         lut[pid] = (int(row[1]), int(row[2]), int(row[3]))
 
-    # Write provinces.bmp and definition.csv
+    # Write provinces.bmp and definition.csv (no trailing newline, matching vanilla HOI4)
     Image.fromarray(lut[pgrid1x], mode="RGB").save(MAP_DIR / "provinces.bmp")
     (MAP_DIR / "definition.csv").write_text(
-        "\n".join(";".join(r) for r in final_rows) + "\n", encoding="utf-8"
+        "\n".join(";".join(r) for r in final_rows), encoding="utf-8"
     )
 
     # Update strategicregions/1-Prykarpattia.txt (all non-sea provinces)

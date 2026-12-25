@@ -2,7 +2,7 @@ state = {
 	id = 106
 	name = "STATE_106"
 	state_category = city
-	manpower = 157
+	manpower = 158
 	history = {
 		owner = SDL
 		add_core_of = SDL
@@ -15,7 +15,7 @@ state = {
 		victory_points = { 740 1 } # Sidlyshche
 	}
 	provinces = {
-		738 739 740 3558 3944 3945
+		738 739 740 3558 3944 3945 4505
 	}
 	local_supplies = 0.0
 }

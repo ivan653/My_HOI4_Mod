@@ -2,7 +2,7 @@ state = {
 	id = 65
 	name = "STATE_65"
 	state_category = rural
-	manpower = 4274
+	manpower = 4275
 	history = {
 		owner = KSR
 		add_core_of = KSR
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 327 1 } # Korshiv Care Home
 	}
 	provinces = {
-		312 313 314 317 320 324 327 338 340 345 351 357 364 372 373 380
+		312 313 314 317 320 324 327 338 340 345 351 357 364 372 373 380 3977 3981
 	}
 	local_supplies = 0.0
 }

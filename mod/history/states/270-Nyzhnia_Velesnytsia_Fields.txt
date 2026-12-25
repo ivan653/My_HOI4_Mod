@@ -2,7 +2,7 @@ state = {
 	id = 270
 	name = "STATE_270"
 	state_category = rural
-	manpower = 711
+	manpower = 888
 	history = {
 		owner = NVL
 		add_core_of = NVL
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		1679 1692 1719 1735 1738 1770 1794 1890 1909 1914 1924 1925 1975 1978 1987
+		1679 1692 1719 1735 1738 1770 1794 1890 1909 1914 1924 1925 1975 1978 1987 4102 4109 4126 4129 4293 4295
 	}
 	local_supplies = 0.0
 }

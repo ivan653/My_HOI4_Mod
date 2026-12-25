@@ -2,7 +2,7 @@ state = {
 	id = 464
 	name = "STATE_464"
 	state_category = rural
-	manpower = 2754
+	manpower = 2752
 	history = {
 		owner = HLS
 		add_core_of = HLS
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		2338 2349 2508 2686 2728 2729 2822
+		2338 2349 2508 2686 2728 2729 2822 4177 4190 4191 4196 4197 4198
 	}
 	local_supplies = 0.0
 }

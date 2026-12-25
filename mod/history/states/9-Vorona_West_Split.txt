@@ -2,7 +2,7 @@ state = {
 	id = 9
 	name = "STATE_9"
 	state_category = rural
-	manpower = 2726
+	manpower = 2731
 	history = {
 		owner = OKC
 		add_core_of = OKC
@@ -16,7 +16,7 @@ state = {
 		victory_points = { 413 1 } # Assumption Church
 	}
 	provinces = {
-		41 400 404 407 413 418 426 429 435
+		41 400 404 407 413 418 426 429 435 3989 3993 3995
 	}
 	local_supplies = 0.0
 }

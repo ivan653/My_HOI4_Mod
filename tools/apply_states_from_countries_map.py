@@ -540,7 +540,7 @@ def main(map_path: Path | None = None) -> None:
             lut[int(r[0])] = (int(r[1]), int(r[2]), int(r[3]))
         Image.fromarray(lut[pgrid1x], mode="RGB").save(MAP_DIR / "provinces.bmp")
         (MAP_DIR / "definition.csv").write_text(
-            "\n".join(";".join(r) for r in new_def_rows) + "\n", encoding="utf-8"
+            "\n".join(";".join(r) for r in new_def_rows), encoding="utf-8"
         )
         if split_parent:
             new_pids_sorted = sorted(split_parent.keys())

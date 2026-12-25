@@ -2,7 +2,7 @@ state = {
 	id = 98
 	name = "STATE_98"
 	state_category = city
-	manpower = 735
+	manpower = 928
 	history = {
 		owner = NVL
 		add_core_of = NVL
@@ -14,7 +14,7 @@ state = {
 		victory_points = { 46 1 } # Intercession Church
 	}
 	provinces = {
-		43 46 51 55 56 61 92 1824
+		43 46 51 55 56 61 92 1824 3956 3960 4118 4326
 	}
 	local_supplies = 0.0
 }

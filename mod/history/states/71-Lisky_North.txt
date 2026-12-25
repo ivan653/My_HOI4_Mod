@@ -2,7 +2,7 @@ state = {
 	id = 71
 	name = "STATE_71"
 	state_category = city
-	manpower = 2281
+	manpower = 2282
 	history = {
 		owner = KSR
 		add_core_of = KSR
@@ -15,7 +15,7 @@ state = {
 		victory_points = { 610 1 } # Lisky Shop
 	}
 	provinces = {
-		172 599 601 605 608 610 613 615 616 618 619 622 624 3410 3415 3593 3594
+		172 599 601 605 608 610 613 615 616 618 619 622 624 3410 3415 3593 3594 4007 4008 4239 4511 4513 4524 4528
 	}
 	local_supplies = 0.0
 }
