@@ -60,54 +60,49 @@ $bigH = [Win32IconHelper]::GetSystemMetrics(12)
 $smallW = [Win32IconHelper]::GetSystemMetrics(49)
 $smallH = [Win32IconHelper]::GetSystemMetrics(50)
 
-$hBig = [Win32IconHelper]::LoadImage([IntPtr]::Zero, $IconPath, 1, $bigW, $bigH, 0x10)
-$hSmall = [Win32IconHelper]::LoadImage([IntPtr]::Zero, $IconPath, 1, $smallW, $smallH, 0x10)
+# Load exact system icon sizes (32x32 / 16x16 at 100% DPI) using LR_LOADFROMFILE | LR_SHARED so Explorer never blurs or drops them
+$hBig = [Win32IconHelper]::LoadImage([IntPtr]::Zero, $IconPath, 1, $bigW, $bigH, 0x8010)
+$hSmall = [Win32IconHelper]::LoadImage([IntPtr]::Zero, $IconPath, 1, $smallW, $smallH, 0x8010)
 
 if ($hBig -eq [IntPtr]::Zero -and $hSmall -eq [IntPtr]::Zero) {
     throw "Failed to load icon via Win32 LoadImage: $IconPath"
 }
 
-try {
-    $existing = Get-Process -Name "hoi4" -ErrorAction SilentlyContinue
-    if (-not $existing -and -not $NoLaunch) {
-        Start-Process "steam://rungameid/394360"
-    }
+$existing = Get-Process -Name "hoi4" -ErrorAction SilentlyContinue
+if (-not $existing -and -not $NoLaunch) {
+    Start-Process "steam://rungameid/394360"
+}
 
-    # Wait up to 10 minutes for HOI4 (Paradox launcher may stay open first)
-    $deadline = (Get-Date).AddMinutes(10)
-    $appliedHwnds = @{}
-    $everSawGame = $false
+# Wait up to 10 minutes for HOI4 (Paradox launcher may stay open first)
+$deadline = (Get-Date).AddMinutes(10)
+$appliedHwnds = @{}
+$everSawGame = $false
 
-    while ($true) {
-        $procs = Get-Process -Name "hoi4" -ErrorAction SilentlyContinue
-        if ($procs) {
-            $everSawGame = $true
-            foreach ($p in $procs) {
-                $hwnd = $p.MainWindowHandle
-                if ($hwnd -ne [IntPtr]::Zero) {
-                    $key = $hwnd.ToInt64()
-                    if (-not $appliedHwnds.ContainsKey($key)) {
-                        if ([Win32IconHelper]::ApplyIcon($hwnd, $hBig, $hSmall)) {
-                            $appliedHwnds[$key] = $true
-                        }
-                    } else {
-                        # Re-apply periodically in case game resets window icon during mode switch
-                        [void][Win32IconHelper]::ApplyIcon($hwnd, $hBig, $hSmall)
+while ($true) {
+    $procs = Get-Process -Name "hoi4" -ErrorAction SilentlyContinue
+    if ($procs) {
+        $everSawGame = $true
+        foreach ($p in $procs) {
+            $hwnd = $p.MainWindowHandle
+            if ($hwnd -ne [IntPtr]::Zero) {
+                $key = $hwnd.ToInt64()
+                if (-not $appliedHwnds.ContainsKey($key)) {
+                    if ([Win32IconHelper]::ApplyIcon($hwnd, $hBig, $hSmall)) {
+                        $appliedHwnds[$key] = $true
                     }
+                } else {
+                    # Re-apply periodically in case game resets window icon during mode switch
+                    [void][Win32IconHelper]::ApplyIcon($hwnd, $hBig, $hSmall)
                 }
             }
-            Start-Sleep -Seconds 2
-        } elseif ($everSawGame) {
-            # Game closed cleanly
-            break
-        } elseif ((Get-Date) -gt $deadline) {
-            break
-        } else {
-            Start-Sleep -Milliseconds 500
         }
+        Start-Sleep -Seconds 2
+    } elseif ($everSawGame) {
+        # Game closed cleanly
+        break
+    } elseif ((Get-Date) -gt $deadline) {
+        break
+    } else {
+        Start-Sleep -Milliseconds 500
     }
-}
-finally {
-    if ($hBig -ne [IntPtr]::Zero) { [void][Win32IconHelper]::DestroyIcon($hBig) }
-    if ($hSmall -ne [IntPtr]::Zero) { [void][Win32IconHelper]::DestroyIcon($hSmall) }
 }
