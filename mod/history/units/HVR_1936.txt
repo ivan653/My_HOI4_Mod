@@ -10,126 +10,126 @@ division_template = {
 units = {
 	division = {
 		name = "1st Havrylivka Infantry Division"
-		location = 2300
+		location = 11222
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Havrylivka Infantry Division"
-		location = 2475
+		location = 10536
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Havrylivka Infantry Division"
-		location = 1994
+		location = 11244
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Havrylivka Infantry Division"
-		location = 1898
+		location = 11247
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Havrylivka Infantry Division"
-		location = 1489
+		location = 11391
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Havrylivka Infantry Division"
-		location = 1849
+		location = 10570
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Havrylivka Infantry Division"
-		location = 2474
+		location = 10534
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Havrylivka Infantry Division"
-		location = 2926
+		location = 10484
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Havrylivka Infantry Division"
-		location = 2142
+		location = 10477
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Havrylivka Infantry Division"
-		location = 2519
+		location = 10460
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Havrylivka Infantry Division"
-		location = 2364
+		location = 9735
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Havrylivka Infantry Division"
-		location = 1246
+		location = 9637
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Havrylivka Infantry Division"
-		location = 2071
+		location = 9621
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Havrylivka Infantry Division"
-		location = 2541
+		location = 9530
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Havrylivka Infantry Division"
-		location = 1784
+		location = 9483
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "16th Havrylivka Infantry Division"
-		location = 1933
+		location = 9375
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "17th Havrylivka Infantry Division"
-		location = 2173
+		location = 9372
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "18th Havrylivka Infantry Division"
-		location = 2532
+		location = 9348
 		division_template = "Havrylivka Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

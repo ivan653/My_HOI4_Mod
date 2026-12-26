@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 3698 1 } # Tysmenchany Halt
+		victory_points = { 9506 1 } # Tysmenchany Halt
 	}
 	provinces = {
-		3694 3695 3696 3697 3698 3699 3700 3701 3702
+		9498 9499 9501 9506 9507 9509 9514 9515 9519 9521 9524
 	}
 	local_supplies = 0.0
 }

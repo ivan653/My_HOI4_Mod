@@ -1,0 +1,19 @@
+state = {
+	id = 1349
+	name = "STATE_1349"
+	state_category = rural
+	manpower = 7200
+	history = {
+		owner = BRT
+		add_core_of = BRT
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3054 8243 8244 8258 8265 8742
+	}
+	local_supplies = 0.0
+}

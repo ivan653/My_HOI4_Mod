@@ -11,49 +11,49 @@ division_template = {
 units = {
 	division = {
 		name = "1st Uhornyky Rebel Militia"
-		location = 271
+		location = 11261
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Uhornyky Rebel Militia"
-		location = 282
+		location = 11262
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Uhornyky Rebel Militia"
-		location = 276
+		location = 11263
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Uhornyky Rebel Militia"
-		location = 278
+		location = 11264
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Uhornyky Rebel Militia"
-		location = 271
+		location = 11265
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Uhornyky Rebel Militia"
-		location = 282
+		location = 11261
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Uhornyky Rebel Militia"
-		location = 276
+		location = 11262
 		division_template = "Uhornyky Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

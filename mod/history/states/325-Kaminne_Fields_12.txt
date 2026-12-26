@@ -3,17 +3,14 @@ state = {
 	name = "STATE_325"
 	state_category = rural
 	manpower = 321
+	impassable = yes
 	history = {
-		owner = KMN
-		add_core_of = KMN
 		buildings = {
-			infrastructure = 2
-			arms_factory = 0
-			industrial_complex = 0
+			infrastructure = 0
 		}
 	}
 	provinces = {
-		3812 3813 3814 3815
+		9057 9065 9068 9070 9073 9077 9086
 	}
 	local_supplies = 0.0
 }

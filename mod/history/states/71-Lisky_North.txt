@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 959 2 } # Lisky
-		victory_points = { 965 1 } # Lisky Shop
+		victory_points = { 11675 2 } # Lisky
+		victory_points = { 11679 1 } # Lisky Shop
 	}
 	provinces = {
-		959 960 961 962 963 964 965 966 967 968 969 970 971 972 973 974
+		11673 11674 11675 11676 11677 11678 11679 11680 11681 11682 11683 11684
 	}
 	local_supplies = 0.0
 }

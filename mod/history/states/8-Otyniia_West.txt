@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 3272 1 } # Nova Poshta No. 1
-		victory_points = { 3276 2 } # Slaviia Stadium
+		victory_points = { 11187 1 } # Nova Poshta No. 1
+		victory_points = { 11191 2 } # Slaviia Stadium
 	}
 	provinces = {
-		3272 3273 3274 3275 3276 3277 3278 3279 3280 3281
+		11183 11184 11185 11186 11187 11188 11189 11190 11191 11192
 	}
 	local_supplies = 0.0
 }

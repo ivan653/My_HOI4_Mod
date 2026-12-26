@@ -10,70 +10,70 @@ division_template = {
 units = {
 	division = {
 		name = "1st Paryshche Infantry Division"
-		location = 1070
+		location = 11407
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Paryshche Infantry Division"
-		location = 866
+		location = 9893
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Paryshche Infantry Division"
-		location = 885
+		location = 9773
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Paryshche Infantry Division"
-		location = 1256
+		location = 9675
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Paryshche Infantry Division"
-		location = 1056
+		location = 9476
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Paryshche Infantry Division"
-		location = 1516
+		location = 9449
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Paryshche Infantry Division"
-		location = 850
+		location = 9296
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Paryshche Infantry Division"
-		location = 1501
+		location = 9204
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Paryshche Infantry Division"
-		location = 1001
+		location = 9178
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Paryshche Infantry Division"
-		location = 1295
+		location = 9155
 		division_template = "Paryshche Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

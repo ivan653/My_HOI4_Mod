@@ -1,0 +1,19 @@
+state = {
+	id = 965
+	name = "STATE_965"
+	state_category = pastoral
+	manpower = 5750
+	history = {
+		owner = SKR
+		add_core_of = SKR
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		2856 3215 3220 3221 3223 3225 3227 3228 3231 8454 8468 8966
+	}
+	local_supplies = 0.0
+}

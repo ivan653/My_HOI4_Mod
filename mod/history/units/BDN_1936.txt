@@ -10,70 +10,70 @@ division_template = {
 units = {
 	division = {
 		name = "1st Bodnariv Peasant Division"
-		location = 1535
+		location = 7489
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Bodnariv Peasant Division"
-		location = 1664
+		location = 10316
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Bodnariv Peasant Division"
-		location = 1523
+		location = 8646
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Bodnariv Peasant Division"
-		location = 1979
+		location = 8501
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Bodnariv Peasant Division"
-		location = 2040
+		location = 7653
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Bodnariv Peasant Division"
-		location = 1656
+		location = 7491
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Bodnariv Peasant Division"
-		location = 1371
+		location = 7364
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Bodnariv Peasant Division"
-		location = 1534
+		location = 11998
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Bodnariv Peasant Division"
-		location = 1665
+		location = 10315
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Bodnariv Peasant Division"
-		location = 1663
+		location = 10314
 		division_template = "Bodnariv Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

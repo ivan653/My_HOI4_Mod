@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 3993 1 } # Vorona Halt
+		victory_points = { 11377 1 } # Vorona Halt
 	}
 	provinces = {
-		3984 3985 3986 3987 3988 3989 3990 3991 3992 3993 3994 3995
+		11372 11373 11374 11375 11376 11377 11378 11379 11380 11381 11382 11383
 	}
 	local_supplies = 0.0
 }

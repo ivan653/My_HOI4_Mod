@@ -1,0 +1,498 @@
+objectTypes = {
+	pdxmesh = {
+		name = "baked_house_small_0_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_0_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_0_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_0_2_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_0_2_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_0_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_0_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_1_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_1_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_1_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_1_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_1_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_1_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_1_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_2_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_2_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_2_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_2_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_2_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_2_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_2_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_3_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_3_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_3_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_3_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_3_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_4_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_4_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_4_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_4_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_4_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_4_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_4_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_4_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_4_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_4_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_1_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_1_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_small_5_3_2_mesh"
+		file = "gfx/models/houses/baked/baked_house_small_5_3_2.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_1_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_1_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_2_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_2_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_2_2_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_2_2.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_0_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_0_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_0_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_0_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_1_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_1_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_2_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_2_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_2_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_2_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_2_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_2_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_2_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_0_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_0_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_1_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_1_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_3_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_3_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_4_3_2_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_4_3_2.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_1_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_1_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_3_2_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_3_2.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_med_5_3_3_mesh"
+		file = "gfx/models/houses/baked/baked_house_med_5_3_3.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_0_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_0_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_0_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_0_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_0_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_1_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_1_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_1_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_1_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_1_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_2_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_2_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_2_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_2_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_2_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_3_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_3_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_3_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_3_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_3_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_4_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_4_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_4_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_4_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_4_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_4_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_4_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_4_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_5_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_5_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_5_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_5_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_5_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_5_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_house_large_5_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_house_large_5_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_0_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_0_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_0_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_0_2_1_mesh"
+		file = "gfx/models/houses/baked/baked_barn_0_2_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_0_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_0_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_1_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_1_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_1_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_1_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_1_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_1_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_barn_1_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_2_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_2_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_2_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_2_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_2_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_3_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_3_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_3_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_3_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_3_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_4_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_4_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_4_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_4_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_4_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_4_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_4_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_4_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_4_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_barn_4_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_0_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_1_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_1_1_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_1_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_2_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_3_0_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_3_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_3_1_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_3_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_barn_5_3_2_mesh"
+		file = "gfx/models/houses/baked/baked_barn_5_3_2.mesh"
+	}
+}

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2397 2 } # Holoskiv Station
+		victory_points = { 7980 2 } # Holoskiv Station
 	}
 	provinces = {
-		2397 2398 2399 2400 2401
+		7980 7981 7982 7983 7984
 	}
 	local_supplies = 0.0
 }

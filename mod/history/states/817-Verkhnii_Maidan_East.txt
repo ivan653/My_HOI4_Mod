@@ -1,0 +1,19 @@
+state = {
+	id = 817
+	name = "STATE_817"
+	state_category = city
+	manpower = 18600
+	history = {
+		owner = VMD
+		add_core_of = VMD
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		4358 4366 11916 11917 11918 11919 11920 11921 11922 11923 11924
+	}
+	local_supplies = 0.0
+}

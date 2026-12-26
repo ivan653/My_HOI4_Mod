@@ -4,8 +4,8 @@ state = {
 	state_category = pastoral
 	manpower = 10
 	history = {
-		owner = VSH
-		add_core_of = VSH
+		owner = YVA
+		add_core_of = YVA
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		311 312 313 314 315 316 317
+		9784 9785 9786
 	}
 	local_supplies = 0.0
 }

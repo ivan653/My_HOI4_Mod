@@ -4,8 +4,8 @@ state = {
 	state_category = pastoral
 	manpower = 30
 	history = {
-		owner = KSR
-		add_core_of = KSR
+		owner = RKV
+		add_core_of = RKV
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		368 369 370 371 372 373 374 375 376 377 378 379 380
+		10145 10146 10147 10148 10149 10150 10151 10152 10153 10154 10155 10156 10157
 	}
 	local_supplies = 0.0
 }

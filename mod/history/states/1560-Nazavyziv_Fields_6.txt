@@ -1,0 +1,16 @@
+state = {
+	id = 1560
+	name = "STATE_1560"
+	state_category = rural
+	manpower = 8000
+	impassable = yes
+	history = {
+		buildings = {
+			infrastructure = 0
+		}
+	}
+	provinces = {
+		6467 6468 6469 6470 6471
+	}
+	local_supplies = 0.0
+}

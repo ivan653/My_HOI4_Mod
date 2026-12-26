@@ -10,210 +10,210 @@ division_template = {
 units = {
 	division = {
 		name = "1st Holoskiv Garrison Division"
-		location = 2355
+		location = 11319
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Holoskiv Garrison Division"
-		location = 2086
+		location = 11512
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Holoskiv Garrison Division"
-		location = 2204
+		location = 11516
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Holoskiv Garrison Division"
-		location = 2322
+		location = 6919
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Holoskiv Garrison Division"
-		location = 2241
+		location = 8426
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Holoskiv Garrison Division"
-		location = 2196
+		location = 10408
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Holoskiv Garrison Division"
-		location = 2079
+		location = 7065
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Holoskiv Garrison Division"
-		location = 2064
+		location = 8786
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Holoskiv Garrison Division"
-		location = 2244
+		location = 8429
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Holoskiv Garrison Division"
-		location = 2401
+		location = 7984
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Holoskiv Garrison Division"
-		location = 1669
+		location = 7970
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Holoskiv Garrison Division"
-		location = 1869
+		location = 7522
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Holoskiv Garrison Division"
-		location = 2397
+		location = 7980
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Holoskiv Garrison Division"
-		location = 2317
+		location = 7314
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Holoskiv Garrison Division"
-		location = 2411
+		location = 11507
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "16th Holoskiv Garrison Division"
-		location = 2322
+		location = 6919
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "17th Holoskiv Garrison Division"
-		location = 2160
+		location = 10416
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "18th Holoskiv Garrison Division"
-		location = 2158
+		location = 10414
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "19th Holoskiv Garrison Division"
-		location = 2082
+		location = 7068
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "20th Holoskiv Garrison Division"
-		location = 2159
+		location = 10415
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "21st Holoskiv Garrison Division"
-		location = 1865
+		location = 7011
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "22nd Holoskiv Garrison Division"
-		location = 2412
+		location = 11506
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "23rd Holoskiv Garrison Division"
-		location = 2409
+		location = 11509
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "24th Holoskiv Garrison Division"
-		location = 2412
+		location = 11506
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "25th Holoskiv Garrison Division"
-		location = 2411
+		location = 11507
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "26th Holoskiv Garrison Division"
-		location = 2355
+		location = 11319
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "27th Holoskiv Garrison Division"
-		location = 2086
+		location = 11512
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "28th Holoskiv Garrison Division"
-		location = 2204
+		location = 11516
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "29th Holoskiv Garrison Division"
-		location = 2412
+		location = 11506
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "30th Holoskiv Garrison Division"
-		location = 2409
+		location = 11509
 		division_template = "Holoskiv Garrison Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

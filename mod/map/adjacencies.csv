@@ -1,2 +1,7 @@
 From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
+3820;622;sea;-1;-1;-1;-1;-1;;Prut Bridge H-09 Deliatyn
+5893;1140;sea;-1;-1;-1;-1;-1;;Prut Bridge O090802 Dobrotiv
+6631;1133;sea;-1;-1;-1;-1;-1;;Prut Rail Bridge Lanchyn
+4790;1122;sea;-1;-1;-1;-1;-1;;Prut Bridge Sadzhavka
+829;1957;sea;-1;-1;-1;-1;-1;;Prut Bridge P-24 Kolomyia
 -1;-1;;-1;-1;-1;-1;-1;-1 

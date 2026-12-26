@@ -4,8 +4,8 @@ state = {
 	state_category = city
 	manpower = 123
 	history = {
-		owner = KSR
-		add_core_of = KSR
+		owner = ZHK
+		add_core_of = ZHK
 		buildings = {
 			infrastructure = 4
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		1808 1809 1810 1811 1812
+		11974 11984 11991
 	}
 	local_supplies = 0.0
 }

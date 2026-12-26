@@ -10,105 +10,105 @@ division_template = {
 units = {
 	division = {
 		name = "1st Bortnyky Peasant Division"
-		location = 4030
+		location = 11548
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Bortnyky Peasant Division"
-		location = 3789
+		location = 11549
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Bortnyky Peasant Division"
-		location = 4069
+		location = 11025
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Bortnyky Peasant Division"
-		location = 3179
+		location = 11024
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Bortnyky Peasant Division"
-		location = 3672
+		location = 11011
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Bortnyky Peasant Division"
-		location = 4093
+		location = 3054
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Bortnyky Peasant Division"
-		location = 3589
+		location = 3055
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Bortnyky Peasant Division"
-		location = 3637
+		location = 10956
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Bortnyky Peasant Division"
-		location = 3978
+		location = 8986
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Bortnyky Peasant Division"
-		location = 3554
+		location = 3056
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Bortnyky Peasant Division"
-		location = 3450
+		location = 8777
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Bortnyky Peasant Division"
-		location = 3959
+		location = 3063
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Bortnyky Peasant Division"
-		location = 3718
+		location = 8671
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Bortnyky Peasant Division"
-		location = 3971
+		location = 8251
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Bortnyky Peasant Division"
-		location = 4145
+		location = 3110
 		division_template = "Bortnyky Peasant Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

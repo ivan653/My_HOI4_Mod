@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 2825 2 } # Babianka
+		victory_points = { 11782 2 } # Babianka
 	}
 	provinces = {
-		2822 2823 2824 2825
+		11782 11783 11784
 	}
 	local_supplies = 0.0
 }

@@ -1,0 +1,19 @@
+state = {
+	id = 1352
+	name = "STATE_1352"
+	state_category = rural
+	manpower = 10800
+	history = {
+		owner = HST
+		add_core_of = HST
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		7685 7691 7693 7697 7698 7831 7832 7833 8652 8653 8658 8662
+	}
+	local_supplies = 0.0
+}

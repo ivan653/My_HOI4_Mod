@@ -134,3 +134,33 @@ FT5 = {
 	color = rgb { 54 108 88 }
 	color_ui = rgb { 78 132 112 }
 }
+
+SKR = {
+	color = rgb { 100 220 136 }
+	color_ui = rgb { 124 244 160 }
+}
+
+HST = {
+	color = rgb { 196 148 16 }
+	color_ui = rgb { 220 172 40 }
+}
+
+PRB = {
+	color = rgb { 244 184 16 }
+	color_ui = rgb { 255 208 40 }
+}
+
+ZHK = {
+	color = rgb { 208 76 148 }
+	color_ui = rgb { 232 100 172 }
+}
+
+RKV = {
+	color = rgb { 244 136 148 }
+	color_ui = rgb { 255 160 172 }
+}
+
+VMD = {
+	color = rgb { 112 148 160 }
+	color_ui = rgb { 136 172 184 }
+}

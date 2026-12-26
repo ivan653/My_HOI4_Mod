@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1486 1 } # Molodyliv Church
+		victory_points = { 8119 1 } # Molodyliv Church
 	}
 	provinces = {
-		1476 1477 1478 1479 1480 1481 1482 1483 1484 1485 1486
+		8107 8108 8109 8110 8111 8112 8113 8114 8115 8116 8117 8118 8119
 	}
 	local_supplies = 0.0
 }

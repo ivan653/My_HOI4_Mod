@@ -11,13 +11,13 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 1719 1 } # Hospodar Store
-		victory_points = { 1734 2 } # Korshiv Agrarian Lyceum
-		victory_points = { 1748 5 } # Korshiv
-		victory_points = { 1757 1 } # Korshiv Park
+		victory_points = { 11322 1 } # Korshiv Park
+		victory_points = { 11330 5 } # Korshiv
+		victory_points = { 11341 2 } # Korshiv Agrarian Lyceum
+		victory_points = { 11361 1 } # Hospodar Store
 	}
 	provinces = {
-		1719 1720 1721 1722 1723 1724 1725 1726 1727 1728 1729 1730 1731 1732 1733 1734 1735 1736 1737 1738 1739 1740 1741 1742 1743 1744 1745 1746 1747 1748 1749 1750 1751 1752 1753 1754 1755 1756 1757 1758
+		11321 11322 11323 11324 11325 11326 11327 11328 11329 11330 11331 11332 11333 11334 11335 11336 11337 11338 11339 11340 11341 11342 11343 11344 11345 11346 11347 11348 11349 11350 11351 11352 11353 11354 11355 11356 11357 11358 11359 11360 11361
 	}
 	local_supplies = 0.0
 }

@@ -1,0 +1,19 @@
+state = {
+	id = 840
+	name = "STATE_840"
+	state_category = city
+	manpower = 16200
+	history = {
+		owner = SKR
+		add_core_of = SKR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		8436 8438 8452 8460 8470 8813 8816
+	}
+	local_supplies = 0.0
+}

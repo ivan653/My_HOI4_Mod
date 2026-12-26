@@ -4,18 +4,18 @@ state = {
 	state_category = pastoral
 	manpower = 10
 	history = {
-		owner = KSR
-		add_core_of = KSR
+		owner = RKV
+		add_core_of = RKV
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1123 1 } # Ekvius Equestrian Club
-		victory_points = { 1130 1 } # Krai Neba
+		victory_points = { 10219 1 } # Ekvius Equestrian Club
+		victory_points = { 10229 1 } # Krai Neba
 	}
 	provinces = {
-		1120 1121 1122 1123 1124 1125 1126 1127 1128 1129 1130 1131 1132 1133 1134 1135
+		10219 10220 10221 10222 10223 10224 10225 10226 10227 10228 10229 10230 10231 10232 10233 10234
 	}
 	local_supplies = 0.0
 }

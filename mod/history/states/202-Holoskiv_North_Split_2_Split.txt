@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		2109 2110
+		10421 10422
 	}
 	local_supplies = 0.0
 }

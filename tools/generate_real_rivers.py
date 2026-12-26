@@ -27,35 +27,41 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import generate_geojson_map as ggm
+
 ROOT = Path(__file__).resolve().parent.parent
 MOD_DIR = ROOT / "mod"
 MAP_DIR = MOD_DIR / "map"
-GEOJSON_PATH = ROOT / "planet_24.675,48.609_25.060,48.775.osm.geojson"
+GEOJSON_PATH = Path(ggm.GEOJSON_PATH)
 DEM_PATH = ROOT / "tools" / "dem_cache.npy"
 
-LON_MIN, LAT_MIN = 24.675, 48.609
-LON_MAX, LAT_MAX = 25.060, 48.775
-W, H = 2048, 1024
-RX0, RY0, RX1, RY1 = 374, 100, 1674, 924
+LON_MIN, LAT_MIN = ggm.LON_MIN, ggm.LAT_MIN
+LON_MAX, LAT_MAX = ggm.LON_MAX, ggm.LAT_MAX
+W, H = ggm.W, ggm.H
+RX0, RY0, RX1, RY1 = ggm.RX0, ggm.RY0, ggm.RX1, ggm.RY1
 
 # River importance tiers (HOI4 rivers.bmp width indices: 3=narrowest .. 6=widest here)
+# Note: Прут is carved as a continuous impassable lake (254) with designated crossings!
 TRUNK_RIVERS = {
-    "Ворона": (4, 5, 6),      # Main river of western/central Prykarpattia (81 km)
-    "Стримба": (4, 5, 5),     # Major left tributary of Vorona (44 km)
-    "Товмачик": (3, 4, 5),    # Major left tributary of Prut (33 km)
-    "Добровідка": (3, 4, 5),  # Left tributary of Prut
-    "Чернява": (3, 4, 5),     # Left tributary of Prut
-    "Велесничка": (3, 4, 5),  # Major right tributary of Vorona (24 km)
-    "Рокитна": (3, 3, 4),     # Outlet river in NW reaching northern border
-    "Тлумачик": (3, 3, 4),    # Outlet river in north-central reaching northern border
-    "Сербень": (3, 3, 4),     # Outlet river in north-east reaching northern border
+    "Ворона": (4, 5, 6),                 # Main river of central Prykarpattia (81 km)
+    "Бистриця Надвірнянська": (5, 6, 7), # Major Carpathian river (Nadvirna)
+    "Бистриця Солотвинська": (4, 5, 6),  # Major western river
+    "Стримба": (4, 5, 5),                # Major left tributary of Vorona (44 km)
+    "Товмачик": (3, 4, 5),               # Major left tributary of Prut (33 km)
+    "Добровідка": (3, 4, 5),             # Left tributary of Prut
+    "Чернява": (3, 4, 5),                # Left tributary of Prut
+    "Велесничка": (3, 4, 5),             # Major right tributary of Vorona (24 km)
+    "Пістинька": (4, 5, 6),              # Major right tributary of Prut (Kolomyia)
+    "Лючка": (3, 4, 5),                  # Right tributary of Pistynka / Prut
+    "Рокитна": (3, 3, 4),                # Outlet river in NW reaching northern border
+    "Тлумачик": (3, 3, 4),               # Outlet river in north-central reaching northern border
+    "Біленька": (3, 4, 4),               # Main river through Otyniia (Обрашина/Біленька) into Vorona
+    "Опрашина": (3, 3, 4),               # Tributary/branch in Otyniia
 }
 
 MEDIUM_RIVERS = {
     "Турка": (3, 4, 4),
     "Коломийка": (3, 4, 4),
-    "Біленька": (3, 4, 4),
-    "Опрашина": (3, 3, 4),
     "Тлумачик": (3, 3, 4),
     "Полимський": (3, 3, 4),
     "Чорний": (3, 3, 3),
@@ -735,7 +741,8 @@ def render_previews(
         3: (65, 145, 225),    # small stream
         4: (30, 105, 205),    # medium river
         5: (15, 70, 175),     # large river
-        6: (8, 42, 135),      # major trunk (Vorona)
+        6: (8, 42, 135),      # major trunk (Vorona / Bystrytsia)
+        7: (4, 24, 95),       # largest Carpathian trunk
     }
     for idx, col in riv_colors.items():
         canvas[rivers_arr == idx] = col
@@ -766,19 +773,43 @@ def render_previews(
     im_d.crop((RX0 - 20, RY0 - 20, RX1 + 20, RY1 + 20)).save(diag_path)
 
 
+def build_continuous_prut_mask(feats: list[dict]) -> np.ndarray:
+    """
+    Rasterize the Prut river (name == 'Прут') as a 100% continuous, unbroken water channel
+    (width=5px inside the land rectangle) so it acts as an impassable lake barrier crossed
+    only at designated bridge adjacencies.
+    """
+    img = Image.new("L", (W, H), 0)
+    dr = ImageDraw.Draw(img)
+    for ft in feats:
+        g = ft.get("geometry") or {}
+        p = ft.get("properties") or {}
+        if g.get("type") == "LineString" and p.get("name") == "Прут" and p.get("waterway") == "river":
+            pts = [lonlat_to_px(lon, lat) for lon, lat in g["coordinates"]]
+            for piece in clip_polyline_to_rect(pts, RX0, RY0, RX1 - 1, RY1 - 1):
+                if len(piece) >= 2:
+                    dr.line(piece, fill=255, width=5)
+    arr = np.array(img) > 0
+    # Restrict strictly to land rectangle
+    in_rect = np.zeros((H, W), dtype=bool)
+    in_rect[RY0:RY1, RX0:RX1] = True
+    return arr & in_rect
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview-only", action="store_true", help="Only generate preview images, do not overwrite mod/map/rivers.bmp")
     args = parser.parse_args()
 
     dem = np.load(DEM_PATH)
-    water_mask = load_water_mask_from_provinces()
-    rivers_arr = np.full((H, W), 255, dtype=np.uint8)
-    rivers_arr[water_mask] = 254
-
     with GEOJSON_PATH.open("r", encoding="utf-8") as f:
         data = json.load(f)
     feats = data["features"]
+
+    prut_mask = build_continuous_prut_mask(feats)
+    water_mask = load_water_mask_from_provinces() | prut_mask
+    rivers_arr = np.full((H, W), 255, dtype=np.uint8)
+    rivers_arr[water_mask] = 254
 
     raw_items: list[tuple[str, str, list[tuple[float, float]]]] = []
     for ft in feats:
@@ -790,6 +821,9 @@ def main() -> None:
         if ww not in ("river", "stream", "canal", "drain"):
             continue
         name = p.get("name", "")
+        if name == "Прут":
+            # Prut is already carved as a continuous 254 lake barrier
+            continue
         pts = [lonlat_to_px(lon, lat) for lon, lat in g["coordinates"]]
         for piece in clip_polyline_to_rect(pts, RX0, RY0, RX1 - 1, RY1 - 1):
             if poly_len(piece) >= 4.0:

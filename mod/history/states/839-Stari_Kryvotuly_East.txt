@@ -1,0 +1,20 @@
+state = {
+	id = 839
+	name = "STATE_839"
+	state_category = city
+	manpower = 21000
+	history = {
+		owner = SKR
+		add_core_of = SKR
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 8456 2 } # Stari Kryvotuly
+	}
+	provinces = {
+		8435 8456 8787 8788 8789 8793 8796 8797 8799 8800 8801 8807 8809 8814 8815
+	}
+	local_supplies = 0.0
+}

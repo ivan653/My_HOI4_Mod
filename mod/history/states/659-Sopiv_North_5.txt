@@ -1,0 +1,16 @@
+state = {
+	id = 659
+	name = "STATE_659"
+	state_category = city
+	manpower = 16800
+	impassable = yes
+	history = {
+		buildings = {
+			infrastructure = 0
+		}
+	}
+	provinces = {
+		1811 1818 2030 2032 2035 2036 2038 2040
+	}
+	local_supplies = 0.0
+}

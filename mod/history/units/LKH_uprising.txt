@@ -11,77 +11,77 @@ division_template = {
 units = {
 	division = {
 		name = "1st Lisnyi Khlibychyn Rebel Militia"
-		location = 295
+		location = 11271
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Lisnyi Khlibychyn Rebel Militia"
-		location = 285
+		location = 11272
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Lisnyi Khlibychyn Rebel Militia"
-		location = 294
+		location = 11273
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Lisnyi Khlibychyn Rebel Militia"
-		location = 298
+		location = 11274
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Lisnyi Khlibychyn Rebel Militia"
-		location = 289
+		location = 11275
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Lisnyi Khlibychyn Rebel Militia"
-		location = 290
+		location = 11276
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Lisnyi Khlibychyn Rebel Militia"
-		location = 295
+		location = 11277
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Lisnyi Khlibychyn Rebel Militia"
-		location = 285
+		location = 11271
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Lisnyi Khlibychyn Rebel Militia"
-		location = 294
+		location = 11272
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Lisnyi Khlibychyn Rebel Militia"
-		location = 298
+		location = 11273
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Lisnyi Khlibychyn Rebel Militia"
-		location = 289
+		location = 11274
 		division_template = "Lisnyi Khlibychyn Militia"
 		start_experience_factor = 0.1
 		start_equipment_factor = 1.0

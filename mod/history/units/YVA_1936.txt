@@ -10,70 +10,70 @@ division_template = {
 units = {
 	division = {
 		name = "1st Yavir Agro Guard Division"
-		location = 195
+		location = 3998
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Yavir Agro Guard Division"
-		location = 196
+		location = 4001
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Yavir Agro Guard Division"
-		location = 287
+		location = 9928
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Yavir Agro Guard Division"
-		location = 82
+		location = 9871
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Yavir Agro Guard Division"
-		location = 673
+		location = 9850
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Yavir Agro Guard Division"
-		location = 568
+		location = 9825
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Yavir Agro Guard Division"
-		location = 258
+		location = 9803
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Yavir Agro Guard Division"
-		location = 570
+		location = 9837
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Yavir Agro Guard Division"
-		location = 59
+		location = 4002
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Yavir Agro Guard Division"
-		location = 192
+		location = 4004
 		division_template = "Yavir Agro Guard Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

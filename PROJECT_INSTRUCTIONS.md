@@ -55,7 +55,7 @@ These technical constraints were discovered and verified while debugging the cus
 - **Flags:** Uncompressed 32-bit `.tga` in `gfx/flags/` (`82x52`), `gfx/flags/medium/` (`41x26`), and `gfx/flags/small/` (`10x7`).
 - **Rivers (`rivers.bmp`):** Strictly 1-pixel-wide, 4-connected paths (no 2×2 blocks, no diagonal jumps), starting with index `0` (green source) and terminating adjacent to index `254` (water).
 - **Documentation Language:** Always write all project instructions, lore documents, and technical notes in **English**.
-- **Automatic Skill Updates:** Whenever significant new technical experience, engine invariants, or workflow fixes are discovered during a task, automatically update the relevant `.agent/skills/*/SKILL.md` file with the new findings.
+- **Automatic Skill Updates:** Whenever significant new technical experience, algorithms, engine invariants, or workflow fixes are discovered during a task, **always proactively propose** updating (or update) the relevant `.agent/skills/*/SKILL.md` file with the new findings, canonical entry-point scripts, and parameter-sync rules (see `.agent/rules/proactive-skill-updates.md`).
 
 ### 7. AI Army Retention & Mobilization Laws (`_manpower.txt`)
 - **AI Defines & Strategy:** Because Prykarpattia states have small populations (`675–88k`) and `0–7` military factories, vanilla `NAI` (`WANTED_UNITS_MANPOWER_DIVISOR = 21000`) causes AI countries to disband their starting divisions. Keep `mod/common/defines/01_prykarpattia_ai_defines.lua` (`WANTED_UNITS_MANPOWER_DIVISOR = 25`, `WANTED_UNITS_WEIGHT_FRONTS_WANT = 0.85`, `WANTED_UNITS_MIN_DEFENCE_FACTOR = 1.5`) and `mod/common/ai_strategy/00_prykarpattia_global_ai.txt` (`build_army = 30`).

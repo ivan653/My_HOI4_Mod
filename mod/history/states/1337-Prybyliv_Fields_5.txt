@@ -1,0 +1,19 @@
+state = {
+	id = 1337
+	name = "STATE_1337"
+	state_category = rural
+	manpower = 8000
+	history = {
+		owner = PRB
+		add_core_of = PRB
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		3062 7838 7847 8726 8741
+	}
+	local_supplies = 0.0
+}

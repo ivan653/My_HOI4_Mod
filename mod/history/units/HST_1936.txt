@@ -1,0 +1,23 @@
+division_template = {
+	name = "Local Militia"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Hostiv Militia"
+		location = 11672
+		division_template = "Local Militia"
+		start_experience_factor = 0.2
+	}
+	division = {
+		name = "2nd Hostiv Militia"
+		location = 11040
+		division_template = "Local Militia"
+		start_experience_factor = 0.2
+	}
+}

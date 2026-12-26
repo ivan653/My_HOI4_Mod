@@ -1,0 +1,17 @@
+strategic_region={
+	id=17
+	name="STRATEGICREGION_17"
+	naval_terrain=water_shallow_sea
+	provinces={
+		1 2 3 4 11048 11049 11050 11051 11052 11053 11054 11055 11056 11057 11058 11059 11060 11061 11062 11063 11064 11065 11066 11067 11068 11069 11070 11071 11072 11073 11074 11075
+	}
+	weather={
+		period={
+			between={ 0.0 30.11 }
+			temperature={ 5.0 22.0 }
+			no_phenomenon=0.700
+			rain_light=0.200
+			rain_heavy=0.100
+		}
+	}
+}

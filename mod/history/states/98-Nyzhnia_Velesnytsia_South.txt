@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 2848 1 } # Intercession Church
+		victory_points = { 11863 1 } # Intercession Church
 	}
 	provinces = {
-		2844 2845 2846 2847 2848 2849 2850 2851 2852 2853
+		11859 11860 11861 11862 11863 11864 11865 11866 11867 11868
 	}
 	local_supplies = 0.0
 }

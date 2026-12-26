@@ -4,8 +4,8 @@ state = {
 	state_category = rural
 	manpower = 1008
 	history = {
-		owner = TRH
-		add_core_of = TRH
+		owner = HST
+		add_core_of = HST
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		3931 3932 3933 3934 3935 3936
+		7681 7683 7684 7688 7689 7695 7696 7700
 	}
 	local_supplies = 0.0
 }

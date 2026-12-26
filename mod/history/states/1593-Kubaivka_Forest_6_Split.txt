@@ -1,0 +1,19 @@
+state = {
+	id = 1593
+	name = "STATE_1593"
+	state_category = pastoral
+	manpower = 2035
+	history = {
+		owner = VSH
+		add_core_of = VSH
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		10933 10936 10937
+	}
+	local_supplies = 0.0
+}

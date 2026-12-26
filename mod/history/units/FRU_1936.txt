@@ -10,175 +10,175 @@ division_template = {
 units = {
 	division = {
 		name = "1st Forest Union Rifle Division"
-		location = 124
+		location = 11650
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Forest Union Rifle Division"
-		location = 1182
+		location = 11948
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Forest Union Rifle Division"
-		location = 775
+		location = 12002
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Forest Union Rifle Division"
-		location = 742
+		location = 12003
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Forest Union Rifle Division"
-		location = 450
+		location = 2380
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Forest Union Rifle Division"
-		location = 445
+		location = 12010
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Forest Union Rifle Division"
-		location = 209
+		location = 12011
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Forest Union Rifle Division"
-		location = 177
+		location = 12016
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Forest Union Rifle Division"
-		location = 23
+		location = 11949
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Forest Union Rifle Division"
-		location = 1679
+		location = 10925
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Forest Union Rifle Division"
-		location = 12
+		location = 8409
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Forest Union Rifle Division"
-		location = 825
+		location = 10886
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "13th Forest Union Rifle Division"
-		location = 2016
+		location = 10854
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "14th Forest Union Rifle Division"
-		location = 107
+		location = 10841
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "15th Forest Union Rifle Division"
-		location = 1336
+		location = 10824
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "16th Forest Union Rifle Division"
-		location = 2227
+		location = 10790
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "17th Forest Union Rifle Division"
-		location = 430
+		location = 10784
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "18th Forest Union Rifle Division"
-		location = 1168
+		location = 10771
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "19th Forest Union Rifle Division"
-		location = 1559
+		location = 10712
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "20th Forest Union Rifle Division"
-		location = 1541
+		location = 10706
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "21st Forest Union Rifle Division"
-		location = 94
+		location = 10695
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "22nd Forest Union Rifle Division"
-		location = 339
+		location = 10685
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "23rd Forest Union Rifle Division"
-		location = 891
+		location = 10668
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "24th Forest Union Rifle Division"
-		location = 2296
+		location = 10664
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "25th Forest Union Rifle Division"
-		location = 610
+		location = 10657
 		division_template = "Forest Union Rifle Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 536 2 } # Serednii Maidan
+		victory_points = { 11729 2 } # Serednii Maidan
 	}
 	provinces = {
-		527 528 529 530 531 532 533 534 535 536 537 538 539 540
+		11725 11726 11727 11728 11729 11730 11731 11732 11733 11734 11735 11736 11737 11738
 	}
 	local_supplies = 0.0
 }

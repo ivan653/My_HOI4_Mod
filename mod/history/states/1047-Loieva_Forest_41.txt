@@ -1,0 +1,16 @@
+state = {
+	id = 1047
+	name = "STATE_1047"
+	state_category = pastoral
+	manpower = 5500
+	impassable = yes
+	history = {
+		buildings = {
+			infrastructure = 0
+		}
+	}
+	provinces = {
+		4656 4659 4669 6316 6317 6318 6319 6320 6321 6323
+	}
+	local_supplies = 0.0
+}

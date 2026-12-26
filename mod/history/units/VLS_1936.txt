@@ -10,84 +10,84 @@ division_template = {
 units = {
 	division = {
 		name = "1st Volosiv Infantry Division"
-		location = 3305
+		location = 11459
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Volosiv Infantry Division"
-		location = 3016
+		location = 11480
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Volosiv Infantry Division"
-		location = 3306
+		location = 11449
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "4th Volosiv Infantry Division"
-		location = 2908
+		location = 10547
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "5th Volosiv Infantry Division"
-		location = 2482
+		location = 10510
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "6th Volosiv Infantry Division"
-		location = 3158
+		location = 10502
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "7th Volosiv Infantry Division"
-		location = 2728
+		location = 9662
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "8th Volosiv Infantry Division"
-		location = 3378
+		location = 9603
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "9th Volosiv Infantry Division"
-		location = 2994
+		location = 9407
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "10th Volosiv Infantry Division"
-		location = 3245
+		location = 9257
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "11th Volosiv Infantry Division"
-		location = 3327
+		location = 9165
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "12th Volosiv Infantry Division"
-		location = 3507
+		location = 9140
 		division_template = "Volosiv Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

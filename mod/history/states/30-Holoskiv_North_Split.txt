@@ -11,11 +11,11 @@ state = {
 			arms_factory = 1
 			industrial_complex = 0
 		}
-		victory_points = { 2354 1 } # Chaina Bar
-		victory_points = { 2355 3 } # Holoskiv
+		victory_points = { 11318 1 } # Chaina Bar
+		victory_points = { 11319 3 } # Holoskiv
 	}
 	provinces = {
-		2353 2354 2355
+		11318 11319 11320
 	}
 	local_supplies = 0.0
 }

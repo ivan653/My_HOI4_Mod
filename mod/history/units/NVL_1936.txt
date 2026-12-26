@@ -10,21 +10,21 @@ division_template = {
 units = {
 	division = {
 		name = "1st Nyzhnia Velesnytsia Division"
-		location = 2847
+		location = 11864
 		division_template = "Nyzhnia Velesnytsia Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "2nd Nyzhnia Velesnytsia Division"
-		location = 3118
+		location = 10455
 		division_template = "Nyzhnia Velesnytsia Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0
 	}
 	division = {
 		name = "3rd Nyzhnia Velesnytsia Division"
-		location = 3081
+		location = 9038
 		division_template = "Nyzhnia Velesnytsia Infantry Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

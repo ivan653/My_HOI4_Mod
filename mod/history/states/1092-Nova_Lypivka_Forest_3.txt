@@ -1,0 +1,19 @@
+state = {
+	id = 1092
+	name = "STATE_1092"
+	state_category = pastoral
+	manpower = 5750
+	history = {
+		owner = OKC
+		add_core_of = OKC
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		9263 9264 9269 9279 9572 9573 9574 9578 9580 9581 9587
+	}
+	local_supplies = 0.0
+}

@@ -1,0 +1,19 @@
+state = {
+	id = 953
+	name = "STATE_953"
+	state_category = pastoral
+	manpower = 5750
+	history = {
+		owner = ZHK
+		add_core_of = ZHK
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		7874 7876 7877 7884 7885 7886 7887 7890 7892 7894 7895 7900
+	}
+	local_supplies = 0.0
+}

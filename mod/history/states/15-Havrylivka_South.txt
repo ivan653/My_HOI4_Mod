@@ -11,12 +11,12 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 1993 1 } # Havrylivka Memorial
-		victory_points = { 1994 2 } # Havrylivka Council
-		victory_points = { 2000 2 } # Havrylivka School
+		victory_points = { 11237 2 } # Havrylivka School
+		victory_points = { 11243 1 } # Havrylivka Memorial
+		victory_points = { 11244 2 } # Havrylivka Council
 	}
 	provinces = {
-		1991 1992 1993 1994 1995 1996 1997 1998 1999 2000 2001 2002 2003 2004 2005 2006 2007 2008
+		11229 11230 11231 11232 11233 11234 11235 11236 11237 11238 11239 11240 11241 11242 11243 11244 11245
 	}
 	local_supplies = 0.0
 }

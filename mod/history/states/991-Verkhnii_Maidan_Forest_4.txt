@@ -1,0 +1,19 @@
+state = {
+	id = 991
+	name = "STATE_991"
+	state_category = pastoral
+	manpower = 4000
+	history = {
+		owner = VMD
+		add_core_of = VMD
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		9816 9819 9820 9821 9822
+	}
+	local_supplies = 0.0
+}

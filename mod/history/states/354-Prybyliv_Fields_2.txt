@@ -4,17 +4,17 @@ state = {
 	state_category = rural
 	manpower = 1372
 	history = {
-		owner = BRT
-		add_core_of = BRT
+		owner = PRB
+		add_core_of = PRB
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 3959 3 } # Prybyliv
+		victory_points = { 8731 3 } # Prybyliv
 	}
 	provinces = {
-		3954 3955 3956 3957 3958 3959 3960 3961 3962
+		8720 8722 8727 8729 8731 8732 8735 8736 8739 8740
 	}
 	local_supplies = 0.0
 }

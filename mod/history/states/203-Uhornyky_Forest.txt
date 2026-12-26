@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 2557 1 } # Platform 166 km
+		victory_points = { 10419 1 } # Platform 166 km
 	}
 	provinces = {
-		2555 2556 2557 2558
+		10419 10420
 	}
 	local_supplies = 0.0
 }

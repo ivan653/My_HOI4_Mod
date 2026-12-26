@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 3337 3 } # Torhovytsia
-		victory_points = { 3342 1 } # Torhovytsia Church
+		victory_points = { 11419 1 } # Torhovytsia Church
+		victory_points = { 11424 3 } # Torhovytsia
 	}
 	provinces = {
-		3328 3329 3330 3331 3332 3333 3334 3335 3336 3337 3338 3339 3340 3341 3342 3343 3344
+		11417 11418 11419 11420 11421 11422 11423 11424 11425 11426 11427 11428 11429 11430 11431 11432 11433
 	}
 	local_supplies = 0.0
 }

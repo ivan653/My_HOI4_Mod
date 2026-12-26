@@ -1,0 +1,19 @@
+state = {
+	id = 1004
+	name = "STATE_1004"
+	state_category = pastoral
+	manpower = 4250
+	history = {
+		owner = VLS
+		add_core_of = VLS
+		buildings = {
+			infrastructure = 1
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		10515 10519 10520 10525 10526
+	}
+	local_supplies = 0.0
+}

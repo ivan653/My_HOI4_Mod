@@ -1,0 +1,16 @@
+state = {
+	id = 999
+	name = "STATE_999"
+	state_category = pastoral
+	manpower = 7000
+	impassable = yes
+	history = {
+		buildings = {
+			infrastructure = 0
+		}
+	}
+	provinces = {
+		5002 5010 6180 6181 6182 6183 6184 6186 6187 6190 9698 9699 9700 9701 9702 9703 9704
+	}
+	local_supplies = 0.0
+}

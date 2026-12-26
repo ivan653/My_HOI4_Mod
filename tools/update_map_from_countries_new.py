@@ -195,17 +195,17 @@ def lloyd_partition_component(
     seeds = pts[seed_indices].copy()  # (k, 2)
     seed_biomes = pt_biomes[seed_indices].copy() if pt_biomes is not None else None
 
-    # 2. Lloyd relaxation iterations (with gentle 0.76x biome affinity in final 3 passes)
+    # 2. Lloyd relaxation iterations (with crisp biome affinity + biome-pure centroids in final passes)
     labels_1d = np.ones(n, dtype=np.int32)
     for it in range(n_iters):
         dy = pts[:, 0:1] - seeds[None, :, 0]
         dx = pts[:, 1:2] - seeds[None, :, 1]
         dist2 = dy * dy + dx * dx
-        if pt_biomes is not None and seed_biomes is not None and it >= n_iters - 3:
-            # Gentle biome affinity (0.76^2 = 0.58 on dist^2) snaps borders onto smooth forest/urban edges
-            # without ever creating thin fingers or C-shapes!
+        if pt_biomes is not None and seed_biomes is not None and it >= n_iters - 4:
+            # Crisp biome affinity (0.53^2 = 0.28 on dist^2) snaps borders tightly onto urban/forest edges
+            # while keeping compact convex shapes (smoothing + PCA bisection follow).
             same_b = pt_biomes[:, None] == seed_biomes[None, :]
-            dist2 = np.where(same_b, dist2 * 0.58, dist2)
+            dist2 = np.where(same_b, dist2 * 0.28, dist2)
         labels_1d = (np.argmin(dist2, axis=1) + 1).astype(np.int32)
 
         if it < n_iters - 1:
@@ -213,7 +213,19 @@ def lloyd_partition_component(
                 cm = labels_1d == cid
                 if not np.any(cm):
                     continue
-                cpts = pts[cm]
+                if pt_biomes is not None and seed_biomes is not None:
+                    bvals, bcnts = np.unique(pt_biomes[cm], return_counts=True)
+                    maj_b = bvals[int(np.argmax(bcnts))]
+                    seed_biomes[cid - 1] = maj_b
+                    # In final 3 passes, center each seed strictly on its majority-biome pixels
+                    # so urban/forest seeds don't get pulled out into surrounding plains!
+                    if it >= n_iters - 4:
+                        cm_pure = cm & (pt_biomes == maj_b)
+                        cpts = pts[cm_pure] if np.any(cm_pure) else pts[cm]
+                    else:
+                        cpts = pts[cm]
+                else:
+                    cpts = pts[cm]
                 my, mx = float(cpts[:, 0].mean()), float(cpts[:, 1].mean())
                 iy, ix = int(round(my)), int(round(mx))
                 if 0 <= iy < sh and 0 <= ix < sw and mask[iy, ix]:
@@ -221,14 +233,73 @@ def lloyd_partition_component(
                 else:
                     cd2 = (cpts[:, 0] - my) ** 2 + (cpts[:, 1] - mx) ** 2
                     seeds[cid - 1] = cpts[int(np.argmin(cd2))]
-                if pt_biomes is not None and seed_biomes is not None:
-                    # Update seed biome to majority biome of its cell
-                    bvals, bcnts = np.unique(pt_biomes[cm], return_counts=True)
-                    seed_biomes[cid - 1] = bvals[int(np.argmax(bcnts))]
 
     local_lbl = np.zeros((sh, sw), dtype=np.int32)
     local_lbl[ys, xs] = labels_1d
     local_lbl = _repair_connectivity_local(local_lbl, mask, k, lib)
+
+    # 3. Safe post-Lloyd biome-edge snap: cleanly trims 3-8px plains/forest/urban halos along
+    #    existing province borders without shrinking any province < 90px or bloating > 420px / 39px bbox.
+    if terr_sub is not None and k > 1:
+        cell_maj = np.full(k + 1, -1, dtype=np.int16)
+        cell_cnt = np.bincount(local_lbl.ravel(), minlength=k + 1).astype(np.int32)
+        y_min = np.full(k + 1, sh, dtype=np.int32)
+        y_max = np.full(k + 1, -1, dtype=np.int32)
+        x_min = np.full(k + 1, sw, dtype=np.int32)
+        x_max = np.full(k + 1, -1, dtype=np.int32)
+        for cid in range(1, k + 1):
+            if cell_cnt[cid] == 0:
+                continue
+            cy_c, cx_c = np.where(local_lbl == cid)
+            y_min[cid], y_max[cid] = int(cy_c.min()), int(cy_c.max())
+            x_min[cid], x_max[cid] = int(cx_c.min()), int(cx_c.max())
+            tv = terr_sub[cy_c, cx_c]
+            n_c = len(tv)
+            if int(np.sum(tv == 13)) / n_c >= 0.35:
+                cell_maj[cid] = 13
+            elif int(np.sum(tv == 1)) / n_c >= 0.45:
+                cell_maj[cid] = 1
+            else:
+                cell_maj[cid] = 0
+
+        # Canonical biome map (13=urban, 1=forest, 0=plains)
+        t_canon = np.where(terr_sub == 13, 13, np.where(terr_sub == 1, 1, 0)).astype(np.int16)
+        for _ in range(6):
+            mismatch = mask & (local_lbl > 0) & (cell_maj[local_lbl] != t_canon)
+            if not np.any(mismatch):
+                break
+            my_arr, mx_arr = np.where(mismatch)
+            changed_snap = False
+            for py, px in zip(my_arr.tolist(), mx_arr.tolist()):
+                cid = int(local_lbl[py, px])
+                if cell_cnt[cid] <= 95:
+                    continue
+                tb = int(t_canon[py, px])
+                best_nb = 0
+                best_area = 999999
+                for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    ny, nx = py + dy, px + dx
+                    if 0 <= ny < sh and 0 <= nx < sw:
+                        ncid = int(local_lbl[ny, nx])
+                        if ncid > 0 and ncid != cid and cell_maj[ncid] == tb and cell_cnt[ncid] < 415:
+                            nw = max(x_max[ncid], px) - min(x_min[ncid], px) + 1
+                            nh = max(y_max[ncid], py) - min(y_min[ncid], py) + 1
+                            if nw <= 39 and nh <= 39 and cell_cnt[ncid] < best_area:
+                                best_area = int(cell_cnt[ncid])
+                                best_nb = ncid
+                if best_nb > 0:
+                    local_lbl[py, px] = best_nb
+                    cell_cnt[cid] -= 1
+                    cell_cnt[best_nb] += 1
+                    if py < y_min[best_nb]: y_min[best_nb] = py
+                    if py > y_max[best_nb]: y_max[best_nb] = py
+                    if px < x_min[best_nb]: x_min[best_nb] = px
+                    if px > x_max[best_nb]: x_max[best_nb] = px
+                    changed_snap = True
+            if not changed_snap:
+                break
+        local_lbl = _repair_connectivity_local(local_lbl, mask, k, lib)
+
     local_lbl = _smooth_borders_local(local_lbl, mask, lib)
     return local_lbl
 
@@ -361,11 +432,11 @@ def generate_vanilla_provinces(
         row_by_pid[pid] = list(row)
         used_rgbs.add((int(row[1]), int(row[2]), int(row[3])))
 
-    # Generate plenty of visually distinct RGBs using golden-ratio hue stepping
+    # Generate plenty of visually distinct RGBs (33^3 = 35,937 unique colors for large maps)
     rgb_pool: list[tuple[int, int, int]] = []
-    for r in range(20, 245, 11):
-        for g in range(20, 245, 13):
-            for b in range(20, 245, 17):
+    for r in range(15, 246, 7):
+        for g in range(15, 246, 7):
+            for b in range(15, 246, 7):
                 if (r, g, b) not in used_rgbs:
                     rgb_pool.append((r, g, b))
     rng = np.random.default_rng(42)
@@ -423,10 +494,10 @@ def generate_vanilla_provinces(
         sub_terr = terr[y0 : y1 + 1, x0 : x1 + 1]
         sub_out = np.zeros((sh, sw), dtype=np.int32)
 
-        # Split state by rivers into river-bounded banks
-        non_riv_state = sub_state & (~sub_riv)
+        # Split state by rivers into river-bounded banks (keep u8 buffer alive for ctypes!)
+        non_riv_u8 = np.ascontiguousarray(sub_state & (~sub_riv), dtype=np.uint8)
         lbl_cc = np.zeros((sh, sw), dtype=np.int32)
-        nc = lib.label_cc(non_riv_state.astype(np.uint8).ctypes.data, lbl_cc.ctypes.data, sw, sh)
+        nc = lib.label_cc(non_riv_u8.ctypes.data, lbl_cc.ctypes.data, sw, sh)
         if nc == 0:
             # Entire tiny state sits on river pixels
             pid = alloc_land_pid(majority_terrain(sub_terr[sub_state]))

@@ -11,12 +11,12 @@ state = {
 			arms_factory = 2
 			industrial_complex = 4
 		}
-		victory_points = { 3191 20 } # Otyniia
-		victory_points = { 3194 2 } # Nativity Church
-		victory_points = { 3197 3 } # Otyniia Lyceum
+		victory_points = { 11149 3 } # Otyniia Lyceum
+		victory_points = { 11153 2 } # Nativity Church
+		victory_points = { 11154 20 } # Otyniia
 	}
 	provinces = {
-		3186 3187 3188 3189 3190 3191 3192 3193 3194 3195 3196 3197 3198
+		11148 11149 11150 11151 11152 11153 11154 11155 11156 11157 11158
 	}
 	local_supplies = 0.0
 }

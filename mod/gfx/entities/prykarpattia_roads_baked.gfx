@@ -1,0 +1,218 @@
+objectTypes = {
+	pdxmesh = {
+		name = "baked_road_primary_0_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_0_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_0_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_2_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_2_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_3_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_primary_3_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_primary_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_0_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_0_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_0_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_1_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_1_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_2_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_2_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_2_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_3_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_railway_3_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_railway_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_0_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_0_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_0_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_1_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_1_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_1_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_2_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_2_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_2_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_3_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_3_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_3_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_residential_3_2_1_mesh"
+		file = "gfx/models/roads/baked/baked_road_residential_3_2_1.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_0_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_0_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_0_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_1_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_1_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_1_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_2_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_2_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_2_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_3_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_3_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_tertiary_3_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_tertiary_3_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_0_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_0_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_0_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_0_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_0_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_0_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_1_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_1_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_1_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_1_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_1_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_1_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_2_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_2_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_2_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_2_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_2_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_2_2_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_3_0_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_3_0_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_3_1_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_3_1_0.mesh"
+	}
+	pdxmesh = {
+		name = "baked_road_unclassified_3_2_0_mesh"
+		file = "gfx/models/roads/baked/baked_road_unclassified_3_2_0.mesh"
+	}
+}

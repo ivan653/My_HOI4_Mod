@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 GAME_DIR = "/home/ivan/.local/share/Steam/steamapps/common/Hearts of Iron IV"
 PROJECT_DIR = "/home/ivan/ImportantFiles/My HOI4 Mod"
-GEOJSON_PATH = os.path.join(PROJECT_DIR, "planet_24.675,48.609_25.060,48.775.osm.geojson")
+GEOJSON_PATH = os.path.join(PROJECT_DIR, "planet_24.515,48.490_25.105,48.802.osm.geojson")
 MOD_DIR = os.path.join(PROJECT_DIR, "mod")
 MAP_DIR = os.path.join(MOD_DIR, "map")
 TERRAIN_DIR = os.path.join(MAP_DIR, "terrain")
@@ -32,14 +32,14 @@ STRAT_DIR = os.path.join(MAP_DIR, "strategicregions")
 SUPPLY_DIR = os.path.join(MAP_DIR, "supplyareas")
 STATES_DIR = os.path.join(MOD_DIR, "history", "states")
 
-LON_MIN, LAT_MIN = 24.675, 48.609
-LON_MAX, LAT_MAX = 25.060, 48.775
+LON_MIN, LAT_MIN = 24.515, 48.490
+LON_MAX, LAT_MAX = 25.105, 48.802
 
-W, H = 2048, 1024
+W, H = 3072, 2048
 HALF_W, HALF_H = W // 2, H // 2
-TREE_W, TREE_H = 600, 300
+TREE_W, TREE_H = 900, 600
 
-RX0, RY0, RX1, RY1 = 374, 100, 1674, 924
+RX0, RY0, RX1, RY1 = 546, 236, 2526, 1812
 
 # Exact density ratio: urban = 1.0, plains = 0.75, forest = 0.50
 # Target area in pixels per province = BASE / density (~2.5x denser -> ~3700 provinces)
@@ -62,6 +62,7 @@ BIOME_TARGET_AREA = {
 MAJOR_WATERWAYS = {
     "Стримба", "Ворона", "Товмачик", "Чернява", "Добровідка",
     "Велесничка", "Коломийка", "Турка", "Полимський", "Опрашина", "Біленька",
+    "Прут", "Бистриця Надвірнянська", "Бистриця Солотвинська", "Пістинька", "Лючка",
 }
 
 
@@ -382,14 +383,30 @@ def main():
     raw_bldg_img = rasterize_polygons(feats, lambda p, g: bool(p.get("building")))
     bldg_tight = np.array(raw_bldg_img.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(3))) > 0
 
+    # Fallback for villages mapped only with highway=residential/living_street (no landuse=residential or buildings in OSM)
+    res_road_img = Image.new("L", (W, H), 0)
+    res_road_dr = ImageDraw.Draw(res_road_img)
+    for feat in feats:
+        fp = feat.get("properties") or {}
+        if fp.get("highway") not in ("residential", "living_street"):
+            continue
+        fg = feat.get("geometry") or {}
+        fgt = fg.get("type")
+        fc = fg.get("coordinates") or []
+        flines = [fc] if fgt == "LineString" else (fc if fgt == "MultiLineString" else [])
+        for fl in flines:
+            if len(fl) >= 2:
+                res_road_dr.line([lonlat_to_px(lon, lat) for lon, lat in fl], fill=255, width=9)
+    res_road_mask = np.array(res_road_img.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))) > 0
+
     raw_forest_img = rasterize_polygons(
         feats, lambda p, g: p.get("natural") == "wood" or p.get("landuse") == "forest"
     )
     closed_forest = raw_forest_img.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
     forest_mask = np.array(closed_forest) > 0
 
-    # Real residential/commercial footprint + tight building fallback outside forests
-    urban_mask = res_closed | (bldg_tight & (~forest_mask))
+    # Real residential/commercial footprint + tight building & residential-street fallback outside forests
+    urban_mask = res_closed | ((bldg_tight | res_road_mask) & (~forest_mask))
 
     farmland_mask = np.array(rasterize_polygons(
         feats, lambda p, g: p.get("landuse") in ("farmland", "meadow", "orchard") or p.get("natural") == "grassland"
@@ -691,10 +708,12 @@ def main():
     # 5. Partition land into biome-pure, river-respecting provinces!
     print("Partitioning biome-pure, river-bounded provinces (1.0 : 0.75 : 0.50 density)...")
     pid_grid = np.zeros((H, W), dtype=np.int32)
-    pid_grid[(~in_land) & (yy < RY0) & (xx < 1500)] = 1
-    pid_grid[(~in_land) & (yy >= RY1) & (xx > 540)] = 2
-    pid_grid[(~in_land) & ((xx < RX0) | ((yy >= RY1) & (xx <= 540)))] = 3
-    pid_grid[(~in_land) & ((xx >= RX1) | ((yy < RY0) & (xx >= 1500)))] = 4
+    sea_split_hi = int(W * 0.73)
+    sea_split_lo = int(W * 0.27)
+    pid_grid[(~in_land) & (yy < RY0) & (xx < sea_split_hi)] = 1
+    pid_grid[(~in_land) & (yy >= RY1) & (xx > sea_split_lo)] = 2
+    pid_grid[(~in_land) & ((xx < RX0) | ((yy >= RY1) & (xx <= sea_split_lo)))] = 3
+    pid_grid[(~in_land) & ((xx >= RX1) | ((yy < RY0) & (xx >= sea_split_hi)))] = 4
 
     river_barrier = (rivers_arr <= 11)
     next_pid = 5
@@ -1388,7 +1407,7 @@ def main():
         f.write("\n".join(b_lines))
 
     with open(os.path.join(MAP_DIR, "weatherpositions.txt"), "w", encoding="utf-8") as f:
-        f.write("1;1024.00;10.00;512.00;small\n")
+        f.write(f"1;{HALF_W:.2f};10.00;{HALF_H:.2f};small\n")
 
     # 14. default.map, continent.txt, adjacencies.csv, empty files, vanilla copies
     with open(os.path.join(MAP_DIR, "default.map"), "w", encoding="utf-8") as f:

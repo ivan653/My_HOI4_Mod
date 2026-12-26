@@ -1,0 +1,23 @@
+division_template = {
+	name = "Local Militia"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Rakivchyk Militia"
+		location = 11615
+		division_template = "Local Militia"
+		start_experience_factor = 0.2
+	}
+	division = {
+		name = "2nd Rakivchyk Militia"
+		location = 11616
+		division_template = "Local Militia"
+		start_experience_factor = 0.2
+	}
+}

@@ -146,7 +146,7 @@ focus_tree = {
 					type = supply_node
 					level = 1
 					instant_build = yes
-					province = 754
+					province = 10250
 				}
 			}
 			every_owned_state = {

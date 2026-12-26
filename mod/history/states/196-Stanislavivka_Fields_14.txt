@@ -4,8 +4,8 @@ state = {
 	state_category = rural
 	manpower = 10
 	history = {
-		owner = KSR
-		add_core_of = KSR
+		owner = RKV
+		add_core_of = RKV
 		buildings = {
 			infrastructure = 2
 			arms_factory = 0
@@ -13,7 +13,7 @@ state = {
 		}
 	}
 	provinces = {
-		975 976 977 978 979
+		10448 10449 10450 10451 10452 10453
 	}
 	local_supplies = 0.0
 }

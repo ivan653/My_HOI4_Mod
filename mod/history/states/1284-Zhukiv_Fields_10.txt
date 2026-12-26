@@ -1,0 +1,19 @@
+state = {
+	id = 1284
+	name = "STATE_1284"
+	state_category = rural
+	manpower = 8400
+	history = {
+		owner = ZHK
+		add_core_of = ZHK
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		8045 8050 8608 8611 8612 8615
+	}
+	local_supplies = 0.0
+}

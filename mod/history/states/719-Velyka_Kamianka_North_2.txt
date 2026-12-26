@@ -1,0 +1,19 @@
+state = {
+	id = 719
+	name = "STATE_719"
+	state_category = city
+	manpower = 16800
+	history = {
+		owner = ZHK
+		add_core_of = ZHK
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		11978 11979 11981 11983 11985 11987 11989 11990
+	}
+	local_supplies = 0.0
+}

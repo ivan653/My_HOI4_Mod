@@ -22,10 +22,10 @@ MAP_DIR = os.path.join(PROJECT_DIR, "mod", "map")
 TERRAIN_DIR = os.path.join(MAP_DIR, "terrain")
 DEM_CACHE_PATH = os.path.join(PROJECT_DIR, "tools", "dem_cache.npy")
 
-W, H = 2048, 1024
+W, H = 3072, 2048
 HALF_W, HALF_H = W // 2, H // 2
-TREE_W, TREE_H = 600, 300
-RX0, RY0, RX1, RY1 = 374, 100, 1674, 924
+TREE_W, TREE_H = 900, 600
+RX0, RY0, RX1, RY1 = 546, 236, 2526, 1812
 
 
 def save_indexed_bmp_vanilla_header(img: Image.Image, path: str) -> None:

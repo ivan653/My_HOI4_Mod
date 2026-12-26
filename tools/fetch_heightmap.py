@@ -20,12 +20,12 @@ PROJECT_DIR = "/home/ivan/ImportantFiles/My HOI4 Mod"
 MAP_DIR = os.path.join(PROJECT_DIR, "mod", "map")
 DEM_CACHE_PATH = os.path.join(PROJECT_DIR, "tools", "dem_cache.npy")
 
-LON_MIN, LAT_MIN = 24.675, 48.609
-LON_MAX, LAT_MAX = 25.060, 48.775
+LON_MIN, LAT_MIN = 24.515, 48.490
+LON_MAX, LAT_MAX = 25.105, 48.802
 
-W, H = 2048, 1024
+W, H = 3072, 2048
 HALF_W, HALF_H = W // 2, H // 2
-RX0, RY0, RX1, RY1 = 374, 100, 1674, 924
+RX0, RY0, RX1, RY1 = 546, 236, 2526, 1812
 
 ZOOM = 13
 TILE_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"

@@ -11,10 +11,10 @@ state = {
 			arms_factory = 0
 			industrial_complex = 0
 		}
-		victory_points = { 1770 1 } # Tsaryna Lavandy
+		victory_points = { 8277 1 } # Tsaryna Lavandy
 	}
 	provinces = {
-		1762 1763 1764 1765 1766 1767 1768 1769 1770 1771 1772 1773 1774 1775
+		8268 8269 8270 8271 8272 8273 8274 8275 8276 8277 8278 8279 8280 8281 8282
 	}
 	local_supplies = 0.0
 }

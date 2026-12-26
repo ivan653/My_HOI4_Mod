@@ -11,11 +11,11 @@ state = {
 			arms_factory = 0
 			industrial_complex = 1
 		}
-		victory_points = { 3012 1 } # Volosiv Shop
-		victory_points = { 3016 3 } # Volosiv
+		victory_points = { 11478 1 } # Volosiv Shop
+		victory_points = { 11480 3 } # Volosiv
 	}
 	provinces = {
-		3006 3007 3008 3009 3010 3011 3012 3013 3014 3015 3016
+		11469 11470 11471 11473 11474 11475 11477 11478 11479 11480 11482
 	}
 	local_supplies = 0.0
 }

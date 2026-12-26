@@ -1,0 +1,20 @@
+state = {
+	id = 836
+	name = "STATE_836"
+	state_category = city
+	manpower = 13800
+	history = {
+		owner = BRT
+		add_core_of = BRT
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+		victory_points = { 7642 2 } # Puzhnyky
+	}
+	provinces = {
+		7642 7644 11006
+	}
+	local_supplies = 0.0
+}

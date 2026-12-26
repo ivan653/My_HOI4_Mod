@@ -1,0 +1,19 @@
+state = {
+	id = 1262
+	name = "STATE_1262"
+	state_category = rural
+	manpower = 8000
+	history = {
+		owner = VMD
+		add_core_of = VMD
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		5586 5588 5591 5593 5595
+	}
+	local_supplies = 0.0
+}
