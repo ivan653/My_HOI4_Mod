@@ -46,10 +46,13 @@ Use this skill when generating, updating, or debugging custom Hearts of Iron IV 
    - **Dynamic Tags (`D01`–`D75`):** When using `replace_path="common/country_tags"` and `replace_path="common/countries"`, always include `zz_dynamic_countries.txt` (`dynamic_tags = yes`) and `D01.txt`–`D75.txt` — otherwise peace conferences crash (`not enough dynamic tags` → `SIGSEGV`).
    - **Railways & Supply:** Trace `railways.txt` through the land province adjacency graph along `railway=rail`, and place `supply_nodes.txt` at key stations.
    - **Localisation & Descriptors:** Put `STATE_*`, `VICTORY_POINTS_*`, `STRATEGICREGION_*`, `SUPPLYAREA_*` in `localisation/english/replace/` (UTF-8 with BOM). Keep `replace_path` (including `common/ai_faction_theaters`) synced in both `mod/descriptor.mod` and `<Paradox User Data>/mod/*.mod`, and provide `tutorial/tutorial.txt` (`tutorial = {}`) + `default = yes` generic focus tree.
+   - **No Post-Hoc `R|r` River Re-Centering:** Never run a post-hoc river-pixel re-centering pass on `provinces.bmp` after `center_x`, `coastal`, `buildings.txt`, `railways.txt`, and `unitstacks.txt` are built — reassigning river pixels shifts bounding boxes and breaks `center_x` uniqueness, coastal ports, and 4-connectivity, causing `SIGSEGV` on campaign launch.
    - **Loading Speed Note:** Editing `provinces.bmp` invalidates `definition.csv.cache` and `naval_dist.cache` (first launch after edits is slower); keeping total provinces compact (~3,800–4,200 with smooth borders) avoids slow `Creating Borders` / precalculation times.
 
-6. **Verification**
-   - Always test with `run_hoi4 -gdpr-compliant -debug` and confirm `0` `MAP_ERROR` entries in `logs/error.log`.
+6. **Verification & Rollback**
+   - Always test with `DISPLAY=:0 "/home/ivan/.local/share/Steam/steamapps/common/Hearts of Iron IV/hoi4" -gdpr-compliant -start_tag=HLS` (or `-debug`) and confirm `0` `MAP_ERROR` entries in `logs/error.log` plus `Launching SINGLEPLAYER-game` → `End RestoreDeviceObjects` in `logs/game.log`.
+   - **Do NOT pass `-hands_off`** when testing campaign startup in this mod — `-hands_off` triggers a false-positive `SIGSEGV` at `Session change` even on clean, working commits.
+   - **Check `git log -n 5` before reverting:** Mod Studio auto-sync can advance `HEAD` with intermediate commits; verify the exact target commit hash before running `git archive <commit> mod/ | tar -x`.
 
 7. **Updating States & Lakes from an Edited `countries_map.png`**
    - **State Borders (`tools/apply_states_from_countries_map.py`):** Changing borders/owners in `countries_map.png` requires rebuilding `mod/history/states/` (contiguous IDs `1..N` covering all land provinces, keeping `victory_points` attached to their province's new state, and preserving capital/uprising IDs), plus remapping `map/supplyareas/`, `events/HLS_uprisings.txt`, `history/countries/*.txt` (`capital`), and `history/units/*_1936.txt` (ensure division spawn `location`s belong to the owning country).
