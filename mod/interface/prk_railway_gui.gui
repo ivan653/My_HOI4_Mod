@@ -1,0 +1,107 @@
+guiTypes = {
+	containerWindowType = {
+		name = "prk_railway_corridor_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 166 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		# Header
+		instantTextboxType = {
+			name = "rw_header_title"
+			position = { x = 14 y = 6 }
+			font = "hoi_18mbs"
+			text = "PRK_RW_UI_HEADER"
+			maxWidth = 310
+			maxHeight = 20
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "rw_blockade_status"
+			position = { x = 326 y = 6 }
+			font = "hoi_16mbs"
+			text = "[GetPRKRailwayBlockadeStatus]"
+			maxWidth = 160
+			maxHeight = 20
+			format = right
+		}
+
+		# ======================================================================
+		# TRACK CONNECTORS (7 segments between 8 nodes)
+		# Node centers at x = 44 + i*56, y = 44 (track y = 53)
+		# ======================================================================
+		iconType = { name = "rw_line_1" spriteType = "GFX_prk_rw_track_seg" position = { x = 58 y = 53 } }
+		iconType = { name = "rw_line_2" spriteType = "GFX_prk_rw_track_seg" position = { x = 114 y = 53 } }
+		iconType = { name = "rw_line_3" spriteType = "GFX_prk_rw_track_seg" position = { x = 170 y = 53 } }
+		iconType = { name = "rw_line_4" spriteType = "GFX_prk_rw_track_seg" position = { x = 226 y = 53 } }
+		iconType = { name = "rw_line_5" spriteType = "GFX_prk_rw_track_seg" position = { x = 282 y = 53 } }
+		iconType = { name = "rw_line_6" spriteType = "GFX_prk_rw_track_seg" position = { x = 338 y = 53 } }
+		iconType = { name = "rw_line_7" spriteType = "GFX_prk_rw_track_seg" position = { x = 394 y = 53 } }
+
+		# ======================================================================
+		# 8 ORDERED CORRIDOR NODES (West -> East)
+		# ======================================================================
+		iconType = { name = "rw_node_1" spriteType = "GFX_prk_rw_node_icons" position = { x = 30 y = 44 } pdx_tooltip = "PRK_RW_NODE_1_TT" }
+		iconType = { name = "rw_node_2" spriteType = "GFX_prk_rw_node_icons" position = { x = 86 y = 44 } pdx_tooltip = "PRK_RW_NODE_2_TT" }
+		iconType = { name = "rw_node_3" spriteType = "GFX_prk_rw_node_icons" position = { x = 142 y = 44 } pdx_tooltip = "PRK_RW_NODE_3_TT" }
+		iconType = { name = "rw_node_4" spriteType = "GFX_prk_rw_node_icons" position = { x = 198 y = 44 } pdx_tooltip = "PRK_RW_NODE_4_TT" }
+		iconType = { name = "rw_node_5" spriteType = "GFX_prk_rw_node_icons" position = { x = 254 y = 44 } pdx_tooltip = "PRK_RW_NODE_5_TT" }
+		iconType = { name = "rw_node_6" spriteType = "GFX_prk_rw_node_icons" position = { x = 310 y = 44 } pdx_tooltip = "PRK_RW_NODE_6_TT" }
+		iconType = { name = "rw_node_7" spriteType = "GFX_prk_rw_node_icons" position = { x = 366 y = 44 } pdx_tooltip = "PRK_RW_NODE_7_TT" }
+		iconType = { name = "rw_node_8" spriteType = "GFX_prk_rw_node_icons" position = { x = 422 y = 44 } pdx_tooltip = "PRK_RW_NODE_8_TT" }
+
+		# Hub stars (S33, S2, S8, S22, S65, S31)
+		iconType = { name = "rw_hub_1" spriteType = "GFX_prk_rw_hub_star" position = { x = 37 y = 34 } pdx_tooltip = "PRK_RW_NODE_1_TT" }
+		iconType = { name = "rw_hub_3" spriteType = "GFX_prk_rw_hub_star" position = { x = 149 y = 34 } pdx_tooltip = "PRK_RW_NODE_3_TT" }
+		iconType = { name = "rw_hub_4" spriteType = "GFX_prk_rw_hub_star" position = { x = 205 y = 34 } pdx_tooltip = "PRK_RW_NODE_4_TT" }
+		iconType = { name = "rw_hub_6" spriteType = "GFX_prk_rw_hub_star" position = { x = 317 y = 34 } pdx_tooltip = "PRK_RW_NODE_6_TT" }
+		iconType = { name = "rw_hub_7" spriteType = "GFX_prk_rw_hub_star" position = { x = 373 y = 34 } pdx_tooltip = "PRK_RW_NODE_7_TT" }
+		iconType = { name = "rw_hub_8" spriteType = "GFX_prk_rw_hub_star" position = { x = 429 y = 34 } pdx_tooltip = "PRK_RW_NODE_8_TT" }
+
+		# Short station labels below nodes
+		instantTextboxType = { name = "rw_lbl_1" position = { x = 18 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_1" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_1_TT" }
+		instantTextboxType = { name = "rw_lbl_2" position = { x = 74 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_2" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_2_TT" }
+		instantTextboxType = { name = "rw_lbl_3" position = { x = 130 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_3" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_3_TT" }
+		instantTextboxType = { name = "rw_lbl_4" position = { x = 186 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_4" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_4_TT" }
+		instantTextboxType = { name = "rw_lbl_5" position = { x = 242 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_5" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_5_TT" }
+		instantTextboxType = { name = "rw_lbl_6" position = { x = 298 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_6" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_6_TT" }
+		instantTextboxType = { name = "rw_lbl_7" position = { x = 354 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_7" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_7_TT" }
+		instantTextboxType = { name = "rw_lbl_8" position = { x = 410 y = 74 } font = "hoi_16mbs" text = "PRK_RW_LBL_8" maxWidth = 52 maxHeight = 16 format = center pdx_tooltip = "PRK_RW_NODE_8_TT" }
+
+		# Summary stats row
+		instantTextboxType = {
+			name = "rw_summary_counts"
+			position = { x = 14 y = 98 }
+			font = "hoi_16mbs"
+			text = "PRK_RW_UI_COUNTS"
+			maxWidth = 472
+			maxHeight = 20
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "rw_summary_bonuses"
+			position = { x = 14 y = 120 }
+			font = "hoi_16mbs"
+			text = "PRK_RW_UI_BONUSES"
+			maxWidth = 472
+			maxHeight = 20
+			format = center
+			pdx_tooltip = "PRK_RW_BONUSES_TT"
+		}
+
+		instantTextboxType = {
+			name = "rw_legend"
+			position = { x = 14 y = 142 }
+			font = "hoi_16mbs"
+			text = "PRK_RW_UI_LEGEND"
+			maxWidth = 472
+			maxHeight = 18
+			format = center
+		}
+	}
+}

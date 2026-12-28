@@ -1,0 +1,57 @@
+# ==============================================================================
+# PRYKARPATTIA RAILWAY CORRIDORS — MODULAR CONFIGURATION
+# ==============================================================================
+# Adding a new corridor (e.g., Ivano-Frankivsk - Nadvirna or Nadvirna - Kolomyia):
+#   1. Register its ordered segment state IDs in global.prk_rw_c<N>_states
+#   2. Register matching hub flags (1 = hub, 0 = track segment) in global.prk_rw_c<N>_hubs
+#   3. Add a call to `prk_rw_eval_corridor = yes` with that corridor's array in
+#      prk_railway_core_effects.txt.
+# ==============================================================================
+
+prk_rw_init_corridors = {
+	# Corridor 1: Ivano-Frankivsk - Kolomyia (8 ordered segments, west -> east)
+	#   1: S33  Vorona East             [OKC] HUB
+	#   2: S421 Vorona Fields 7         [OKC]
+	#   3: S2   Otyniia Railway         [OTN] HUB
+	#   4: S8   Otyniia West (Node)     [OTN] HUB (supply node prov 11191)
+	#   5: S426 Holoskiv Fields 3       [HLS]
+	#   6: S22  Lisnyi Khlibychyn North [HLS] HUB
+	#   7: S65  Kazaniv South 4 (Node)  [KSR] HUB (supply node prov 11643)
+	#   8: S31  Korshiv East            [KSR] HUB
+	clear_array = global.prk_rw_c1_states
+	clear_array = global.prk_rw_c1_hubs
+
+	add_to_array = { global.prk_rw_c1_states = 33 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	add_to_array = { global.prk_rw_c1_states = 421 }
+	add_to_array = { global.prk_rw_c1_hubs = 0 }
+
+	add_to_array = { global.prk_rw_c1_states = 2 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	add_to_array = { global.prk_rw_c1_states = 8 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	add_to_array = { global.prk_rw_c1_states = 426 }
+	add_to_array = { global.prk_rw_c1_hubs = 0 }
+
+	add_to_array = { global.prk_rw_c1_states = 22 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	add_to_array = { global.prk_rw_c1_states = 65 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	add_to_array = { global.prk_rw_c1_states = 31 }
+	add_to_array = { global.prk_rw_c1_hubs = 1 }
+
+	# Future Corridor 2 (Ivano-Frankivsk - Nadvirna):
+	# clear_array = global.prk_rw_c2_states
+	# clear_array = global.prk_rw_c2_hubs
+
+	# Future Corridor 3 (Nadvirna - Kolomyia):
+	# clear_array = global.prk_rw_c3_states
+	# clear_array = global.prk_rw_c3_hubs
+
+	set_global_flag = prk_rw_corridors_initialized
+}

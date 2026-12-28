@@ -1,0 +1,26 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			prk_rw_init_corridors = yes
+			every_country = {
+				prk_rw_recalc_country = yes
+				add_dynamic_modifier = {
+					modifier = prk_railway_corridor_modifier
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			prk_rw_weekly_tick = yes
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			ROOT = { prk_rw_recalc_country = yes }
+			FROM = { prk_rw_recalc_country = yes }
+		}
+	}
+}

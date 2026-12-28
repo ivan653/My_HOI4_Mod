@@ -1,0 +1,32 @@
+scripted_gui = {
+	prk_railway_corridor_ui = {
+		context_type = decision_category
+		window_name = "prk_railway_corridor_ui_window"
+
+		visible = {
+			OR = {
+				check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+				has_country_flag = prk_rw_blockaded
+			}
+		}
+
+		properties = {
+			rw_node_1 = { frame = prk_rw_s1_frame }
+			rw_node_2 = { frame = prk_rw_s2_frame }
+			rw_node_3 = { frame = prk_rw_s3_frame }
+			rw_node_4 = { frame = prk_rw_s4_frame }
+			rw_node_5 = { frame = prk_rw_s5_frame }
+			rw_node_6 = { frame = prk_rw_s6_frame }
+			rw_node_7 = { frame = prk_rw_s7_frame }
+			rw_node_8 = { frame = prk_rw_s8_frame }
+
+			rw_line_1 = { frame = prk_rw_l1_frame }
+			rw_line_2 = { frame = prk_rw_l2_frame }
+			rw_line_3 = { frame = prk_rw_l3_frame }
+			rw_line_4 = { frame = prk_rw_l4_frame }
+			rw_line_5 = { frame = prk_rw_l5_frame }
+			rw_line_6 = { frame = prk_rw_l6_frame }
+			rw_line_7 = { frame = prk_rw_l7_frame }
+		}
+	}
+}

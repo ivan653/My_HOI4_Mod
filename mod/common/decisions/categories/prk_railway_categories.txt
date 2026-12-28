@@ -1,0 +1,17 @@
+PRK_railway_corridors_cat = {
+	icon = generic_train
+	priority = 65
+
+	scripted_gui = prk_railway_corridor_ui
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		OR = {
+			check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+			has_country_flag = prk_rw_blockaded
+		}
+	}
+}

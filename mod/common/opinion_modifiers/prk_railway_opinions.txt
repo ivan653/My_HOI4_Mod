@@ -1,0 +1,6 @@
+opinion_modifiers = {
+	prk_rw_blockade_opinion = {
+		value = -15
+		decay = 1
+	}
+}

@@ -1,0 +1,308 @@
+# ==============================================================================
+# PRYKARPATTIA RAILWAY CORRIDORS — CORE CALCULATION, BLOCKADE & AI ENGINE
+# ==============================================================================
+# HOI4 1.20 invariants respected:
+#   - No >= or <= in check_variable (use compare = greater_than_or_equals etc.)
+#   - No silent-zero var:X.Y chains (always scope into state/country)
+#   - No `if` blocks inside `limit` triggers
+# ==============================================================================
+
+prk_rw_eval_segment_status = {
+	# Expects temp vars: t_sid (state id), t_is_hub (0/1), t_idx (1..8)
+	# Sets temp vars: t_owned (0/1), t_frame (1=other, 2=you, 3=subject, 4=enemy, 5=blockaded)
+	set_temp_variable = { t_owned = 0 }
+	set_temp_variable = { t_frame = 1 }
+
+	var:t_sid = {
+		if = {
+			limit = { is_controlled_by = ROOT }
+			set_temp_variable = { t_owned = 1 }
+			set_temp_variable = { t_frame = 2 }
+		}
+		else_if = {
+			limit = { controller = { is_subject_of = ROOT } }
+			set_temp_variable = { t_owned = 1 }
+			set_temp_variable = { t_frame = 3 }
+		}
+		else_if = {
+			limit = { controller = { has_war_with = ROOT } }
+			set_temp_variable = { t_frame = 4 }
+		}
+		else_if = {
+			limit = { controller = { has_country_flag = prk_rw_blockaded } }
+			set_temp_variable = { t_frame = 5 }
+		}
+	}
+
+	if = {
+		limit = { check_variable = { var = t_owned value = 1 compare = equals } }
+		add_to_variable = { prk_rw_controlled_segs = 1 }
+		add_to_temp_variable = { t_cur_chain = 1 }
+		if = {
+			limit = { check_variable = { var = t_cur_chain value = prk_rw_max_chain compare = greater_than } }
+			set_variable = { prk_rw_max_chain = t_cur_chain }
+		}
+		if = {
+			limit = { check_variable = { var = t_is_hub value = 1 compare = equals } }
+			add_to_variable = { prk_rw_hubs = 1 }
+		}
+	}
+	else = {
+		set_temp_variable = { t_cur_chain = 0 }
+	}
+}
+
+prk_rw_recalc_country = {
+	if = {
+		limit = { NOT = { has_global_flag = prk_rw_corridors_initialized } }
+		prk_rw_init_corridors = yes
+	}
+
+	set_variable = { prk_rw_controlled_segs = 0 }
+	set_variable = { prk_rw_max_chain = 0 }
+	set_variable = { prk_rw_hubs = 0 }
+
+	# Reset UI frames (Corridor 1: 8 nodes, 7 connectors)
+	set_variable = { prk_rw_s1_frame = 1 }
+	set_variable = { prk_rw_s2_frame = 1 }
+	set_variable = { prk_rw_s3_frame = 1 }
+	set_variable = { prk_rw_s4_frame = 1 }
+	set_variable = { prk_rw_s5_frame = 1 }
+	set_variable = { prk_rw_s6_frame = 1 }
+	set_variable = { prk_rw_s7_frame = 1 }
+	set_variable = { prk_rw_s8_frame = 1 }
+	set_variable = { prk_rw_l1_frame = 1 }
+	set_variable = { prk_rw_l2_frame = 1 }
+	set_variable = { prk_rw_l3_frame = 1 }
+	set_variable = { prk_rw_l4_frame = 1 }
+	set_variable = { prk_rw_l5_frame = 1 }
+	set_variable = { prk_rw_l6_frame = 1 }
+	set_variable = { prk_rw_l7_frame = 1 }
+
+	# --- Evaluate Corridor 1 (Ivano-Frankivsk - Kolomyia) ---
+	set_temp_variable = { t_cur_chain = 0 }
+	set_temp_variable = { t_prev_owned = 0 }
+	set_temp_variable = { t_idx = 0 }
+
+	for_each_loop = {
+		array = global.prk_rw_c1_states
+		index = i
+		value = v
+		set_temp_variable = { t_idx = i }
+		add_to_temp_variable = { t_idx = 1 }
+		set_temp_variable = { t_sid = v }
+		set_temp_variable = { t_is_hub = global.prk_rw_c1_hubs^i }
+
+		prk_rw_eval_segment_status = yes
+
+		# Store UI node frame and connector frame
+		if = {
+			limit = { check_variable = { var = t_idx value = 1 compare = equals } }
+			set_variable = { prk_rw_s1_frame = t_frame }
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 2 compare = equals } }
+			set_variable = { prk_rw_s2_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l1_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 3 compare = equals } }
+			set_variable = { prk_rw_s3_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l2_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 4 compare = equals } }
+			set_variable = { prk_rw_s4_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l3_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 5 compare = equals } }
+			set_variable = { prk_rw_s5_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l4_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 6 compare = equals } }
+			set_variable = { prk_rw_s6_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l5_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 7 compare = equals } }
+			set_variable = { prk_rw_s7_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l6_frame = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = t_idx value = 8 compare = equals } }
+			set_variable = { prk_rw_s8_frame = t_frame }
+			if = {
+				limit = {
+					check_variable = { var = t_prev_owned value = 1 compare = equals }
+					check_variable = { var = t_owned value = 1 compare = equals }
+				}
+				set_variable = { prk_rw_l7_frame = 2 }
+			}
+		}
+
+		set_temp_variable = { t_prev_owned = t_owned }
+	}
+
+	# --- Calculate Bonuses ---
+	# 1. Roshen Transit Income (separate from roshen_extra_weekly_income!)
+	#    Formula: 1.5/seg + 1.0*(max_chain - 1) + 2.5/hub; zeroed if blockaded!
+	if = {
+		limit = {
+			has_country_flag = prk_rw_blockaded
+		}
+		set_variable = { roshen_railway_income = 0 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+		}
+		set_variable = { roshen_railway_income = prk_rw_controlled_segs }
+		multiply_variable = { roshen_railway_income = 1.5 }
+
+		if = {
+			limit = { check_variable = { var = prk_rw_max_chain value = 1 compare = greater_than } }
+			set_temp_variable = { t_chain_extra = prk_rw_max_chain }
+			subtract_from_temp_variable = { t_chain_extra = 1 }
+			multiply_temp_variable = { t_chain_extra = 1.0 }
+			add_to_variable = { roshen_railway_income = t_chain_extra }
+		}
+
+		set_temp_variable = { t_hub_inc = prk_rw_hubs }
+		multiply_temp_variable = { t_hub_inc = 2.5 }
+		add_to_variable = { roshen_railway_income = t_hub_inc }
+	}
+	else = {
+		set_variable = { roshen_railway_income = 0 }
+	}
+
+	# 2. Supply factor: +3%/chain + 2%/hub (cap +30%); -10% if blockaded
+	set_variable = { prk_rw_supply_mod = prk_rw_max_chain }
+	multiply_variable = { prk_rw_supply_mod = 0.03 }
+	set_temp_variable = { t_hub_sup = prk_rw_hubs }
+	multiply_temp_variable = { t_hub_sup = 0.02 }
+	add_to_variable = { prk_rw_supply_mod = t_hub_sup }
+	clamp_variable = { var = prk_rw_supply_mod min = 0 max = 0.30 }
+	if = {
+		limit = { has_country_flag = prk_rw_blockaded }
+		subtract_from_variable = { prk_rw_supply_mod = 0.10 }
+	}
+
+	# 3. Construction speed: +2%/chain + 2%/hub (cap +25%)
+	set_variable = { prk_rw_const_mod = prk_rw_max_chain }
+	multiply_variable = { prk_rw_const_mod = 0.02 }
+	set_temp_variable = { t_hub_con = prk_rw_hubs }
+	multiply_temp_variable = { t_hub_con = 0.02 }
+	add_to_variable = { prk_rw_const_mod = t_hub_con }
+	clamp_variable = { var = prk_rw_const_mod min = 0 max = 0.25 }
+
+	# 4. Factory output: +1.5%/chain + 1.5%/hub (cap +20%)
+	set_variable = { prk_rw_ic_mod = prk_rw_max_chain }
+	multiply_variable = { prk_rw_ic_mod = 0.015 }
+	set_temp_variable = { t_hub_ic = prk_rw_hubs }
+	multiply_temp_variable = { t_hub_ic = 0.015 }
+	add_to_variable = { prk_rw_ic_mod = t_hub_ic }
+	clamp_variable = { var = prk_rw_ic_mod min = 0 max = 0.20 }
+
+	# Display percentages for localisation tooltips
+	set_variable = { prk_rw_supply_disp = prk_rw_supply_mod }
+	multiply_variable = { prk_rw_supply_disp = 100 }
+	set_variable = { prk_rw_const_disp = prk_rw_const_mod }
+	multiply_variable = { prk_rw_const_disp = 100 }
+	set_variable = { prk_rw_ic_disp = prk_rw_ic_mod }
+	multiply_variable = { prk_rw_ic_disp = 100 }
+}
+
+prk_rw_weekly_tick = {
+	prk_rw_recalc_country = yes
+
+	# Apply weekly War Exhaustion pressure (+0.5/week) while blockaded
+	if = {
+		limit = { has_country_flag = prk_rw_blockaded }
+		add_to_variable = { prk_war_exhaustion = 0.5 }
+		clamp_variable = { var = prk_war_exhaustion min = 0 max = 100 }
+	}
+
+	# Lightweight AI railway blockade controller
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = prk_rw_blockade_cd }
+			OR = {
+				check_variable = { var = prk_rw_hubs value = 1 compare = greater_than_or_equals }
+				check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
+			}
+		}
+		prk_rw_ai_manage_blockade = yes
+	}
+}
+
+prk_rw_apply_blockade = {
+	# Called in scope of TARGET country; expects ROOT = initiator
+	set_country_flag = { flag = prk_rw_blockaded days = 180 value = 1 }
+	add_opinion_modifier = {
+		target = ROOT
+		modifier = prk_rw_blockade_opinion
+	}
+	prk_rw_recalc_country = yes
+	roshen_recalculate_economy = yes
+
+	ROOT = {
+		set_country_flag = { flag = prk_rw_blockade_cd days = 180 value = 1 }
+	}
+}
+
+prk_rw_ai_manage_blockade = {
+	# Only blockades an enemy at war with ROOT or a rival (< -30 opinion) on the corridor
+	random_other_country = {
+		limit = {
+			NOT = { tag = ROOT }
+			NOT = { is_subject_of = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+			NOT = { has_country_flag = prk_rw_blockaded }
+			check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+			OR = {
+				has_war_with = ROOT
+				has_opinion = { target = ROOT value < -30 }
+			}
+		}
+		prk_rw_apply_blockade = yes
+	}
+}

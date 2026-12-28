@@ -1,0 +1,12 @@
+prk_railway_corridor_modifier = {
+	enable = {
+		OR = {
+			check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+			has_country_flag = prk_rw_blockaded
+		}
+	}
+
+	supply_factor = prk_rw_supply_mod
+	production_speed_buildings_factor = prk_rw_const_mod
+	industrial_capacity_factory = prk_rw_ic_mod
+}

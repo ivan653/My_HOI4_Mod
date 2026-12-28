@@ -1,0 +1,10 @@
+defined_text = {
+	name = GetPRKRailwayBlockadeStatus
+	text = {
+		trigger = { has_country_flag = prk_rw_blockaded }
+		localization_key = PRK_RW_STATUS_BLOCKADED
+	}
+	text = {
+		localization_key = PRK_RW_STATUS_OPEN
+	}
+}
