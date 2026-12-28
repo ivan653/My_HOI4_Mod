@@ -1,0 +1,121 @@
+# ==============================================================================
+# SHARED VALLEY ANTI-COMMUNIST FOCUS BRANCH (SDL, STN, BDN ONLY)
+# ==============================================================================
+shared_focus = {
+	id = VALLEY_ANTICOM_bulwark
+	icon = GFX_goal_anti_comintern_pact
+	x = 52
+	y = 0
+	cost = 5
+	allow_branch = {
+		OR = {
+			original_tag = SDL
+			original_tag = STN
+			original_tag = BDN
+		}
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 12 }
+	completion_reward = {
+		add_political_power = 35
+		add_war_support = 0.05
+		add_popularity = { ideology = communism popularity = -0.05 }
+		country_event = { id = valley_anticom.1 }
+	}
+}
+
+shared_focus = {
+	id = VALLEY_ANTICOM_pact
+	icon = GFX_goal_generic_alliance
+	x = -2
+	y = 1
+	relative_position_id = VALLEY_ANTICOM_bulwark
+	cost = 7
+	prerequisite = { focus = VALLEY_ANTICOM_bulwark }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	ai_will_do = { factor = 10 }
+	completion_reward = {
+		country_event = { id = valley_anticom.2 }
+		if = {
+			limit = {
+				original_tag = SDL
+				has_country_flag = SDL_valley_race_active
+			}
+			add_to_variable = { global.sdl_valley_pts = 10 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_10_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = VALLEY_ANTICOM_partisans
+	icon = GFX_goal_generic_secret_weapon
+	x = 2
+	y = 1
+	relative_position_id = VALLEY_ANTICOM_bulwark
+	cost = 7
+	prerequisite = { focus = VALLEY_ANTICOM_bulwark }
+	bypass = { NOT = { country_exists = KSR } }
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 9 }
+	completion_reward = {
+		country_event = { id = valley_anticom.4 }
+	}
+}
+
+shared_focus = {
+	id = VALLEY_ANTICOM_fortify_east
+	icon = GFX_goal_generic_fortify_city
+	x = 0
+	y = 2
+	relative_position_id = VALLEY_ANTICOM_bulwark
+	cost = 7
+	prerequisite = {
+		focus = VALLEY_ANTICOM_pact
+		focus = VALLEY_ANTICOM_partisans
+	}
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 11 }
+	completion_reward = {
+		if = {
+			limit = { has_idea = valley_anti_communist_resolve }
+			swap_ideas = {
+				remove_idea = valley_anti_communist_resolve
+				add_idea = valley_anti_communist_crusade
+			}
+		}
+		else = {
+			add_ideas = valley_anti_communist_crusade
+		}
+		capital_scope = {
+			add_building_construction = {
+				type = bunker
+				level = 2
+				instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = VALLEY_ANTICOM_strike_korshiv
+	icon = GFX_goal_generic_major_war
+	x = 0
+	y = 3
+	relative_position_id = VALLEY_ANTICOM_bulwark
+	cost = 10
+	prerequisite = { focus = VALLEY_ANTICOM_fortify_east }
+	bypass = { NOT = { country_exists = KSR } }
+	search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 6 }
+	completion_reward = {
+		add_war_support = 0.10
+		add_manpower = 1000
+		create_wargoal = {
+			type = annex_everything
+			target = KSR
+		}
+	}
+}

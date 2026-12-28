@@ -11,6 +11,7 @@ set_technology = {
 
 add_ideas = {
 	peasant_grain_trade
+	valley_anti_communist_resolve
 }
 
 recruit_character = STN_yaroslav_tsyferblat
@@ -24,8 +25,8 @@ set_politics = {
 
 set_popularities = {
 	democratic = 10
-	neutrality = 70
-	communism = 10
+	neutrality = 78
+	communism = 2
 	fascism = 10
 }
 
