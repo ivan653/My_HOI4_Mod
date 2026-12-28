@@ -1,0 +1,17 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_prk_rw_node_icons"
+		texturefile = "gfx/interface/prk_rw_node_icons.tga"
+		noOfFrames = 5
+	}
+	spriteType = {
+		name = "GFX_prk_rw_track_seg"
+		texturefile = "gfx/interface/prk_rw_track_seg.tga"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_prk_rw_hub_star"
+		texturefile = "gfx/interface/prk_rw_hub_star.tga"
+		noOfFrames = 1
+	}
+}

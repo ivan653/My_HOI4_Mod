@@ -1,0 +1,95 @@
+PRK_railway_corridors_cat = {
+	prk_rw_blockade_war_decision = {
+		icon = generic_embargo
+
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				has_war_with = ROOT
+				check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+			}
+		}
+
+		visible = {
+			OR = {
+				check_variable = { var = prk_rw_hubs value = 1 compare = greater_than_or_equals }
+				check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
+			}
+			FROM = {
+				NOT = { has_country_flag = prk_rw_blockaded }
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = prk_rw_blockade_cd }
+			FROM = {
+				NOT = { has_country_flag = prk_rw_blockaded }
+			}
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FROM = {
+				prk_rw_apply_blockade = yes
+			}
+			custom_effect_tooltip = prk_rw_blockade_effect_tt
+		}
+
+		ai_will_do = {
+			base = 50
+		}
+	}
+
+	prk_rw_blockade_peace_decision = {
+		icon = generic_embargo
+
+		target_trigger = {
+			FROM = {
+				NOT = { tag = ROOT }
+				NOT = { is_subject_of = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { has_war_with = ROOT }
+				check_variable = { var = prk_rw_controlled_segs value = 0 compare = greater_than }
+			}
+		}
+
+		visible = {
+			OR = {
+				check_variable = { var = prk_rw_hubs value = 1 compare = greater_than_or_equals }
+				check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
+			}
+			FROM = {
+				NOT = { has_country_flag = prk_rw_blockaded }
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = prk_rw_blockade_cd }
+			FROM = {
+				NOT = { has_country_flag = prk_rw_blockaded }
+			}
+		}
+
+		cost = 50
+		fire_only_once = no
+
+		complete_effect = {
+			FROM = {
+				prk_rw_apply_blockade = yes
+			}
+			custom_effect_tooltip = prk_rw_blockade_effect_tt
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 20
+				FROM = { has_opinion = { target = ROOT value < -30 } }
+			}
+		}
+	}
+}
