@@ -115,7 +115,7 @@ units = {
 	}
 	division = {
 		name = "16th Ost-Kalush Security Division"
-		location = 9242
+		location = 9033
 		division_template = "Ost-Kalush Security Division"
 		start_experience_factor = 0.2
 		start_equipment_factor = 1.0

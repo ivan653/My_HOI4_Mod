@@ -16,6 +16,7 @@
  KSR_viktor_boiechko_desc:0 "A former student of the Korshiv Vocational Agrarian Lyceum who rose to lead the Communist Party dictatorship, maintaining firm order at the center while confronting persistent rural partisans."
  OKC_andrii_tkachuk:0 "Andrii Tkachuk"
  OKC_andrii_tkachuk_desc:0 "Director-General of the Ost-Kalush Company. Having captured Vorona and its surroundings through financial machinations and armed raids, he governs the state strictly as a corporate asset."
+ OKC_wealthy_kalushan:0 "Wealthy Kalushan"
 
  # National Spirits
  HLS_oligarchic_grip:0 "Oligarchic Grip"
@@ -28,6 +29,14 @@
  KSR_rural_partisans_desc:0 "Outlying villages refuse to submit to communist rule, waging an ongoing guerrilla campaign against party garrisons and supply lines."
  OKC_corporate_state:0 "Corporate Asset Management"
  OKC_corporate_state_desc:0 "The Ost-Kalush Company administers its territory like an enterprise—maximizing industrial output and profit at the expense of public goodwill."
+ OKC_raider_legacy:0 "Legacy of Raider Seizures"
+ OKC_raider_legacy_desc:0 "Power in Vorona and Nova Lypivka was seized through financial schemes and armed raids. Locals have not forgotten, and neighboring states distrust every contract signed by the Company."
+ OKC_kalush_chemical_heritage:0 "Kalush Chemical & Ore Heritage"
+ OKC_kalush_chemical_heritage_desc:0 "Engineers from Kalush brought industrial know-how, chemical depots, and the ore base of Mine #9. This fuels output and research, but toxic fumes take a heavy toll on the population."
+ OKC_private_security:0 "Corporate Security Force"
+ OKC_private_security_desc:0 "The Company's twenty divisions are private guards and raiders trained to protect warehouses and collect debts—dependable on home turf, yet poorly suited for prolonged offensive campaigns."
+ OKC_kalush_ore_prospecting:0 "Kalush Geological Survey"
+ OKC_kalush_ore_prospecting_desc:0 "Former Kalush mining surveyors systematically map every seam and tailings heap across the Company's holdings, steadily boosting raw resource extraction."
  FRU_forest_warlords:0 "Coalition of Field Commanders"
  FRU_forest_warlords_desc:0 "The Forest Union is only formally united; autonomous commanders excel at defending their wooded strongholds but resist central authority."
  peasant_grain_trade:0 "Peasant Grain Trade"
