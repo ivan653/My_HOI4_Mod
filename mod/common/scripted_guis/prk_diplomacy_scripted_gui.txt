@@ -116,6 +116,9 @@ scripted_gui = {
 				check_variable = { var = prk_dt_solvent value = 1 compare = equals }
 				check_variable = { var = prk_dt_ai_score value = 0 compare = greater_than_or_equals }
 			}
+			btn_cancel_contract_click_enabled = {
+				check_variable = { var = prk_ui_has_contract value = 1 compare = equals }
+			}
 		}
 
 		effects = {
@@ -186,6 +189,15 @@ scripted_gui = {
 			btn_send_trade_click = {
 				prk_diplo_execute_trade = yes
 			}
+			btn_cancel_contract_click = {
+				var:prk_diplo_target = {
+					if = {
+						limit = { ROOT = { is_in_array = { prk_trade_partners = PREV.id } } }
+						prk_diplo_end_contract_pair = yes
+					}
+				}
+				prk_diplo_refresh_ui = yes
+			}
 		}
 	}
 
@@ -205,18 +217,18 @@ scripted_gui = {
 			btn_sp_subsidy_click_enabled = {
 				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
 				NOT = { has_country_flag = roshen_deficit_active }
-				NOT = { has_country_flag = prk_sp_subsidy_cd }
+				check_variable = { var = prk_ui_cd_sub value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_culture_click_enabled = {
 				has_political_power > 24
 				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
-				NOT = { has_country_flag = prk_sp_culture_cd }
+				check_variable = { var = prk_ui_cd_cul value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_crisis_aid_click_enabled = {
 				check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
-				NOT = { has_country_flag = prk_sp_aid_cd }
+				check_variable = { var = prk_ui_cd_aid value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 				var:prk_diplo_target = {
 					OR = {
@@ -281,12 +293,22 @@ scripted_gui = {
 				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 1 compare = equals } }
 			}
 			btn_sanc_lvl2_click_enabled = {
-				has_political_power > 44
+				OR = {
+					has_political_power > 44
+					AND = {
+						check_variable = { var = prk_ui_tgt_sanctions_us value = 1 compare = equals }
+						has_political_power > 24
+					}
+				}
 				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 2 compare = equals } }
 			}
 			btn_sanc_lvl3_click_enabled = {
 				OR = {
 					has_political_power > 64
+					AND = {
+						check_variable = { var = prk_ui_tgt_sanctions_us value = 1 compare = equals }
+						has_political_power > 39
+					}
 					AND = {
 						has_war_with = var:prk_diplo_target
 						has_political_power > 19

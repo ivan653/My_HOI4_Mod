@@ -426,11 +426,21 @@ guiTypes = {
 
 		buttonType = {
 			name = "btn_send_trade"
-			position = { x = 190 y = 392 }
+			position = { x = 104 y = 392 }
 			quadTextureSprite = "GFX_button_148x34"
 			buttonFont = "hoi_16mbs"
 			buttonText = "PRK_DIPLO_CONFIRM_DEAL"
 			clicksound = click_send
+		}
+
+		buttonType = {
+			name = "btn_cancel_contract"
+			position = { x = 276 y = 392 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_DIPLO_CANCEL_CONTRACT"
+			pdx_tooltip = "PRK_DIPLO_CANCEL_CONTRACT_TT"
+			clicksound = click_close
 		}
 	}
 
@@ -552,7 +562,7 @@ guiTypes = {
 				font = "hoi_18mbs"
 				text = "PRK_DIPLO_SANC_HEADER"
 				maxWidth = 488
-				maxHeight = 62
+				maxHeight = 70
 				format = center
 			}
 

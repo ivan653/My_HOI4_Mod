@@ -95,6 +95,8 @@ def run_layer1_static() -> list[str]:
                 errors.append(f"Potential silent-zero chained var:X.Y at {p.name}:{idx}: {line.strip()}")
             if re.search(r"limit\s*=\s*\{[^}]*\bif\s*=", line):
                 errors.append(f"Forbidden `if` inside `limit` at {p.name}:{idx}")
+            if "GFX_button_190x34" in line:
+                errors.append(f"Invalid vanilla sprite GFX_button_190x34 at {p.name}:{idx}")
 
     for p in yml_files:
         if not p.exists():
@@ -104,6 +106,8 @@ def run_layer1_static() -> list[str]:
         if not raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"Missing UTF-8 BOM in {p.name}")
         txt = raw.decode("utf-8-sig")
+        if "•" in txt:
+            errors.append(f"Unsupported bullet character '•' (renders as '?') in {p.name}")
         if "PRK_ECON_DIPLOMACY_ACTION_TITLE:0" not in txt:
             errors.append(f"Missing uppercase PRK_ECON_DIPLOMACY_ACTION_TITLE in {p.name}")
         if "PRK_ECON_DIPLOMACY_ACTION_ACTION_DESC:0" not in txt:
@@ -248,14 +252,23 @@ def calc_trade(
 
 
 def calc_buyout_price(
-    civs: int, mils: int, pop_k: float, is_our_core: bool, is_owner_core: bool
+    civs: int, mils: int, pop_k: float, is_our_core: bool, is_owner_core: bool, is_neighbor: bool = True
 ) -> int:
     price = 40.0 + civs * 25.0 + mils * 25.0 + pop_k * 4.0
     if is_our_core:
         price -= 25.0
     elif is_owner_core:
         price += 60.0
+    price *= 0.80 if is_neighbor else 1.25
     return int(round(max(30.0, min(500.0, price))))
+
+
+def calc_subsidy_inf_gain(target_factories: int) -> int:
+    if target_factories <= 2:
+        return 18
+    if target_factories >= 8:
+        return 5
+    return 10
 
 
 def can_vassalize(
@@ -296,8 +309,8 @@ def calc_sanctions(sanctioners: list[tuple[int, bool]], tgt_civ_inc: float, tgt_
     cg = min(0.25, pressure * 0.0025)
     const = max(-0.15, pressure * -0.0015)
     stab = max(-0.10, pressure * -0.001)
-    roshen_cap = max(0.0, min(15.0, (tgt_civ_inc + tgt_trade_inc + 4.0) * 0.40))
-    roshen_pen = min(roshen_cap, pressure * 0.15)
+    roshen_cap = max(0.0, min(30.0, (tgt_civ_inc + tgt_trade_inc + 4.0) * 0.40))
+    roshen_pen = min(roshen_cap, pressure * 0.25)
     prestige = max(-25.0, pressure * -0.25)
     we_wk = min(1.2, pressure * 0.012)
     return {
@@ -354,10 +367,16 @@ def run_layer3_named(countries: dict[str, CountryBaseline]) -> list[str]:
     sol, mkt, sc = calc_trade(12, 1, 2, 2, 5, 100, 10, False, True, True, False, False, False, 10, False, 0, False)
     check(sol and abs(mkt - 5.0) < 0.01 and sc >= 0, f"Fair 50-Roshen 12w loan to deficit target should accept (mkt={mkt}, sc={sc})")
 
-    # 5. State Buyout pricing
-    p_core = calc_buyout_price(1, 0, 2.0, True, False)
-    p_enemy_core = calc_buyout_price(1, 0, 2.0, False, True)
-    check(p_enemy_core - p_core == 85, f"Enemy core buyout should cost +85 more than our core ({p_core} vs {p_enemy_core})")
+    # 5. State Buyout pricing (including border adjacency -20% / +25%)
+    p_core = calc_buyout_price(1, 0, 2.0, True, False, True)
+    p_enemy_core = calc_buyout_price(1, 0, 2.0, False, True, True)
+    p_enclave = calc_buyout_price(1, 0, 2.0, False, True, False)
+    check(p_enemy_core > p_core, f"Enemy core buyout should cost more than our core ({p_core} vs {p_enemy_core})")
+    check(p_enclave > p_enemy_core, f"Distant enclave must cost more than bordering state ({p_enemy_core} vs {p_enclave})")
+
+    # 5b. Scaled Soft Power Influence Gain
+    check(calc_subsidy_inf_gain(1) > calc_subsidy_inf_gain(5) > calc_subsidy_inf_gain(10),
+          "Subsidy influence gain must scale down smoothly for larger targets (18 > 10 > 5)")
 
     # 6. Peaceful Vassalization Relative Strength & Existential Resolve
     if all(t in countries for t in ("HLS", "KSR", "STR", "OTN", "BDN")):
@@ -428,7 +447,7 @@ def run_layer4_fuzzer(countries: dict[str, CountryBaseline], runs: int = 500) ->
         n_sanc = rng.randint(1, 6)
         sanc_list = [(rng.randint(1, 3), rng.choice([True, False])) for _ in range(n_sanc)]
         res = calc_sanctions(sanc_list, rng.uniform(0, 30), rng.uniform(0, 15))
-        if res["pressure"] > 100.0 or res["cg"] > 0.25 + 1e-9 or res["prestige"] < -25.0 - 1e-9 or res["roshen_pen"] > 15.0 + 1e-9:
+        if res["pressure"] > 100.0 or res["cg"] > 0.25 + 1e-9 or res["prestige"] < -25.0 - 1e-9 or res["roshen_pen"] > 30.0 + 1e-9:
             exploits.append(f"Fuzz#{i}: Sanction cap breach: {res}")
 
     return exploits

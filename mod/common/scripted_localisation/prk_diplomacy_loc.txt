@@ -107,3 +107,21 @@ defined_text = {
 	text = { trigger = { check_variable = { var = prk_bo_status value = 4 compare = equals } } localization_key = PRK_BO_STATUS_INF }
 	text = { localization_key = PRK_BO_STATUS_ROSHEN }
 }
+
+defined_text = {
+	name = GetPrkCounterSancText
+	text = {
+		trigger = { check_variable = { var = prk_ui_tgt_sanctions_us value = 1 compare = equals } }
+		localization_key = PRK_SANC_COUNTER_ACTIVE
+	}
+	text = { localization_key = PRK_SANC_COUNTER_NONE }
+}
+
+defined_text = {
+	name = GetPrkIncItemName
+	text = { trigger = { check_variable = { var = prk_inc_item value = 1 compare = equals } } localization_key = PRK_ITEM_1 }
+	text = { trigger = { check_variable = { var = prk_inc_item value = 2 compare = equals } } localization_key = PRK_ITEM_2 }
+	text = { trigger = { check_variable = { var = prk_inc_item value = 4 compare = equals } } localization_key = PRK_ITEM_4 }
+	text = { trigger = { check_variable = { var = prk_inc_item value = 6 compare = equals } } localization_key = PRK_ITEM_6 }
+	text = { localization_key = PRK_ITEM_1 }
+}

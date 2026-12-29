@@ -749,8 +749,19 @@ prk_diplo_execute_trade = {
 				set_variable = { ROOT.prk_tc_offer_@THIS = t_exec_offer }
 			}
 
-			# Apply ongoing resource / civ lease / transit effects immediately
+		if = {
+			limit = { check_variable = { var = prk_dt_item value = 10 compare = greater_than_or_equals } }
+			# Ongoing Civ Lease (10) & Railway Transit (11)
 			prk_diplo_apply_contract_ongoing = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = prk_dt_item value = 7 compare = greater_than_or_equals }
+				check_variable = { var = prk_dt_item value = 9 compare = less_than_or_equals }
+			}
+			# Ongoing Resource transfer (7=Steel, 8=Aluminium, 9=Tungsten)
+			prk_diplo_apply_contract_ongoing = yes
+		}
 		}
 
 		# Small opinion & influence boost for active trade
@@ -847,10 +858,113 @@ prk_diplo_transfer_goods_root_to_target = {
 	}
 }
 
-# Apply ongoing dynamic modifier effects for Civ Lease (10) & Railway Transit (11)
+# Apply ongoing dynamic modifier effects for Resources (7-9), Civ Lease (10) & Railway Transit (11)
 prk_diplo_apply_contract_ongoing = {
 	set_temp_variable = { t_on_qty = prk_dt_qty }
+	set_temp_variable = { t_res_amt = t_on_qty }
+	multiply_temp_variable = { t_res_amt = 8 }
+	set_temp_variable = { t_res_neg = t_res_amt }
+	multiply_temp_variable = { t_res_neg = -1 }
+
 	if = {
+		limit = {
+			check_variable = { var = prk_dt_item value = 7 compare = greater_than_or_equals }
+			check_variable = { var = prk_dt_item value = 9 compare = less_than_or_equals }
+		}
+		set_temp_variable = { t_on_item = prk_dt_item }
+		if = {
+			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+			# ROOT buys resource from target
+			var:prk_diplo_target = {
+				if = {
+					limit = { check_variable = { var = t_on_item value = 7 compare = equals } }
+					random_controlled_state = {
+						limit = { check_variable = { var = resource@steel value = 8 compare = greater_than_or_equals } }
+						set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+						add_resource = { type = steel amount = -8 }
+					}
+					ROOT = {
+						capital_scope = {
+							set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+							add_resource = { type = steel amount = 8 }
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { var = t_on_item value = 8 compare = equals } }
+					random_controlled_state = {
+						limit = { check_variable = { var = resource@aluminium value = 8 compare = greater_than_or_equals } }
+						set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+						add_resource = { type = aluminium amount = -8 }
+					}
+					ROOT = {
+						capital_scope = {
+							set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+							add_resource = { type = aluminium amount = 8 }
+						}
+					}
+				}
+				else = {
+					random_controlled_state = {
+						limit = { check_variable = { var = resource@tungsten value = 8 compare = greater_than_or_equals } }
+						set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+						add_resource = { type = tungsten amount = -8 }
+					}
+					ROOT = {
+						capital_scope = {
+							set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+							add_resource = { type = tungsten amount = 8 }
+						}
+					}
+				}
+			}
+		}
+		else = {
+			# ROOT sells resource to target
+			if = {
+				limit = { check_variable = { var = t_on_item value = 7 compare = equals } }
+				random_controlled_state = {
+					limit = { check_variable = { var = resource@steel value = 8 compare = greater_than_or_equals } }
+					set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+					add_resource = { type = steel amount = -8 }
+				}
+				var:prk_diplo_target = {
+					capital_scope = {
+						set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+						add_resource = { type = steel amount = 8 }
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { var = t_on_item value = 8 compare = equals } }
+				random_controlled_state = {
+					limit = { check_variable = { var = resource@aluminium value = 8 compare = greater_than_or_equals } }
+					set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+					add_resource = { type = aluminium amount = -8 }
+				}
+				var:prk_diplo_target = {
+					capital_scope = {
+						set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+						add_resource = { type = aluminium amount = 8 }
+					}
+				}
+			}
+			else = {
+				random_controlled_state = {
+					limit = { check_variable = { var = resource@tungsten value = 8 compare = greater_than_or_equals } }
+					set_variable = { ROOT.prk_tc_src_state_@PREV = THIS.id }
+					add_resource = { type = tungsten amount = -8 }
+				}
+				var:prk_diplo_target = {
+					capital_scope = {
+						set_variable = { ROOT.prk_tc_dst_state_@PREV = THIS.id }
+						add_resource = { type = tungsten amount = 8 }
+					}
+				}
+			}
+		}
+	}
+	else_if = {
 		limit = { check_variable = { var = prk_dt_item value = 10 compare = equals } }
 		if = {
 			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
@@ -898,11 +1012,51 @@ prk_diplo_recalc_ongoing_mods = {
 # Cancel trade contract between THIS and PREV (called inside partner scope)
 prk_diplo_end_contract_pair = {
 	# THIS = partner, PREV = contract owner
+	set_temp_variable = { t_c_partner = THIS.id }
 	set_temp_variable = { t_c_item = PREV.prk_tc_item_@THIS }
 	set_temp_variable = { t_c_dir = PREV.prk_tc_dir_@THIS }
 	set_temp_variable = { t_c_qty = PREV.prk_tc_qty_@THIS }
 
+	# Reverse ongoing resource contracts (7=Steel, 8=Aluminium, 9=Tungsten)
 	if = {
+		limit = {
+			check_variable = { var = t_c_item value = 7 compare = greater_than_or_equals }
+			check_variable = { var = t_c_item value = 9 compare = less_than_or_equals }
+		}
+		if = {
+			limit = { PREV = { has_variable = prk_tc_src_state_@var:t_c_partner } }
+			var:PREV.prk_tc_src_state_@var:t_c_partner = {
+				if = {
+					limit = { check_variable = { var = t_c_item value = 7 compare = equals } }
+					add_resource = { type = steel amount = 8 }
+				}
+				else_if = {
+					limit = { check_variable = { var = t_c_item value = 8 compare = equals } }
+					add_resource = { type = aluminium amount = 8 }
+				}
+				else = {
+					add_resource = { type = tungsten amount = 8 }
+				}
+			}
+		}
+		if = {
+			limit = { PREV = { has_variable = prk_tc_dst_state_@var:t_c_partner } }
+			var:PREV.prk_tc_dst_state_@var:t_c_partner = {
+				if = {
+					limit = { check_variable = { var = t_c_item value = 7 compare = equals } }
+					add_resource = { type = steel amount = -8 }
+				}
+				else_if = {
+					limit = { check_variable = { var = t_c_item value = 8 compare = equals } }
+					add_resource = { type = aluminium amount = -8 }
+				}
+				else = {
+					add_resource = { type = tungsten amount = -8 }
+				}
+			}
+		}
+	}
+	else_if = {
 		limit = { check_variable = { var = t_c_item value = 10 compare = equals } }
 		if = {
 			limit = { check_variable = { var = t_c_dir value = 1 compare = equals } }
@@ -930,12 +1084,14 @@ prk_diplo_end_contract_pair = {
 	}
 
 	PREV = {
-		clear_variable = prk_tc_item_@PREV
-		clear_variable = prk_tc_dir_@PREV
-		clear_variable = prk_tc_qty_@PREV
-		clear_variable = prk_tc_weeks_@PREV
-		clear_variable = prk_tc_offer_@PREV
-		remove_from_array = { prk_trade_partners = PREV.id }
+		clear_variable = prk_tc_item_@var:t_c_partner
+		clear_variable = prk_tc_dir_@var:t_c_partner
+		clear_variable = prk_tc_qty_@var:t_c_partner
+		clear_variable = prk_tc_weeks_@var:t_c_partner
+		clear_variable = prk_tc_offer_@var:t_c_partner
+		clear_variable = prk_tc_src_state_@var:t_c_partner
+		clear_variable = prk_tc_dst_state_@var:t_c_partner
+		remove_from_array = { prk_trade_partners = t_c_partner }
 	}
 }
 
@@ -954,7 +1110,7 @@ prk_diplo_cancel_trade_with_root = {
 }
 
 # ==============================================================================
-# INCOMING AI TRADE OFFER TO PLAYER (REAL TOPBAR ALERT)
+# INCOMING AI TRADE OFFER TO PLAYER (REAL TOPBAR ALERT — MULTI-COMMODITY)
 # ==============================================================================
 prk_diplo_accept_incoming = {
 	if = {
@@ -963,7 +1119,7 @@ prk_diplo_accept_incoming = {
 			var:prk_inc_sender = { exists = yes NOT = { has_war_with = ROOT } }
 		}
 		set_temp_variable = { t_inc_p = prk_inc_price }
-		# Player accepts AI's offer (AI buys 500 Inf Eq or 1000 Fuel from player for prk_inc_price Roshen)
+		# 1 = Infantry Eq (500), 2 = Artillery (50), 4 = FPV Drones (100), 6 = Fuel (1000)
 		if = {
 			limit = { check_variable = { var = prk_inc_item value = 1 compare = equals } }
 			if = {
@@ -973,6 +1129,32 @@ prk_diplo_accept_incoming = {
 				var:prk_inc_sender = {
 					subtract_from_variable = { roshen_chocolates = t_inc_p }
 					add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT }
+					add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_inc_item value = 2 compare = equals } }
+			if = {
+				limit = { has_equipment = { artillery_equipment > 49 } }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = -50 }
+				add_to_variable = { roshen_chocolates = t_inc_p }
+				var:prk_inc_sender = {
+					subtract_from_variable = { roshen_chocolates = t_inc_p }
+					add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = ROOT }
+					add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_inc_item value = 4 compare = equals } }
+			if = {
+				limit = { has_equipment = { fpv_drone_equipment > 99 } }
+				add_equipment_to_stockpile = { type = fpv_drone_equipment amount = -100 }
+				add_to_variable = { roshen_chocolates = t_inc_p }
+				var:prk_inc_sender = {
+					subtract_from_variable = { roshen_chocolates = t_inc_p }
+					add_equipment_to_stockpile = { type = fpv_drone_equipment amount = 100 producer = ROOT }
 					add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
 				}
 			}
