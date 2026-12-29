@@ -224,27 +224,33 @@ scripted_gui = {
 				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
 				check_variable = { var = roshen_chocolates value = prk_sp_tranche compare = greater_than_or_equals }
 				NOT = { has_country_flag = roshen_deficit_active }
-				check_variable = { var = prk_ui_cd_sub value = 0 compare = equals }
+				check_variable = { var = prk_ui_cd_inv value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_culture_click_enabled = {
 				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
 				has_political_power > 24
 				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
-				check_variable = { var = prk_ui_cd_cul value = 0 compare = equals }
+				check_variable = { var = prk_ui_cd_inv value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_crisis_aid_click_enabled = {
-				check_variable = { var = prk_ui_inv_accept_score value = -15 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_inv_accept_score value = -10 compare = greater_than_or_equals }
 				check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
 				check_variable = { var = prk_ui_cd_aid value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 				var:prk_diplo_target = {
 					OR = {
 						has_country_flag = roshen_deficit_active
-						check_variable = { var = roshen_chocolates value = 15 compare = less_than }
+						check_variable = { var = roshen_chocolates value = 20 compare = less_than }
 					}
 				}
+			}
+			btn_sp_concession_click_enabled = {
+				check_variable = { var = prk_ui_tgt_inf value = 45 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_inv_accept_score value = -5 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_cd_conc value = 0 compare = equals }
+				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_alliance_click_enabled = {
 				check_variable = { var = prk_ui_can_ally value = 1 compare = equals }
@@ -276,6 +282,9 @@ scripted_gui = {
 			}
 			btn_sp_crisis_aid_click = {
 				prk_diplo_action_crisis_aid = yes
+			}
+			btn_sp_concession_click = {
+				prk_diplo_action_concession = yes
 			}
 			btn_sp_buyout_mode_click = {
 				if = {

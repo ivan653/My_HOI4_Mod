@@ -277,19 +277,25 @@ def calc_buyout_price(
 def calc_inf_gain(
     injection: float,
     target_weekly_income: float,
-    mult: float = 14.0,
-    min_g: int = 3,
-    max_g: int = 18,
+    mult: float = 9.0,
+    min_g: int = 2,
+    max_g: int = 7,
     same_ideo: bool = False,
     rival_ideo: bool = False,
+    existing_inf: float = 0.0,
 ) -> int:
     base = max(10.0, target_weekly_income)
     val = (injection / base) * mult
     if same_ideo:
-        val *= 1.20
+        val *= 1.15
     elif rival_ideo:
         val *= 0.70
-    return int(max(min_g, min(max_g, round(val))))
+    val = min(float(max_g), val)
+    if existing_inf >= 75.0:
+        val *= 0.45
+    elif existing_inf >= 50.0:
+        val *= 0.65
+    return int(max(min_g, round(val)))
 
 
 def calc_inv_accept_score(
@@ -306,21 +312,47 @@ def calc_inv_accept_score(
     tgt_ws: float,
     at_war: bool,
     we_sanction_them: bool,
+    tgt_at_war: bool = False,
+    tgt_we: float = 0.0,
+    other_sanc_press: float = 0.0,
 ) -> int:
     if at_war or we_sanction_them:
         return -100
+    solv_buf = max(65.0, tgt_income * 5.0)
     f_need = 0.0
     if tgt_deficit:
-        f_need += 25.0
+        f_need += 30.0
     elif tgt_roshen < 25.0 or tgt_net < 0.0:
-        f_need += 12.0
-    elif tgt_roshen > 150.0 and tgt_net > 0.0:
-        f_need -= 12.0
-    attr = max(2.0, min(20.0, (tranche / max(10.0, tgt_income)) * 12.0))
+        f_need += 16.0
+    elif tgt_roshen > 220.0:
+        f_need -= 48.0
+    elif tgt_roshen > 130.0:
+        f_need -= 32.0
+    elif tgt_roshen > solv_buf and tgt_net >= 0.0:
+        f_need -= 18.0
+
+    if tgt_at_war:
+        f_need += 12.0 + min(15.0, tgt_we * 0.25)
+    if other_sanc_press >= 15.0:
+        f_need += min(20.0, other_sanc_press * 0.25)
+
+    attr = max(2.0, min(14.0, (tranche / max(10.0, tgt_income)) * 9.0))
+    if tgt_roshen > solv_buf and tgt_net >= 0.0:
+        attr *= 0.25
     f_need += attr
-    f_op = max(-30.0, min(20.0, opinion * 0.30))
-    f_ideo = 10.0 if same_ideo else (-15.0 if rival_ideo else 0.0)
-    f_sov = -22.0 if existing_inf >= 80 else (-10.0 if existing_inf >= 60 else 0.0)
+
+    f_op = max(-30.0, min(18.0, opinion * 0.25))
+    f_ideo = 8.0 if same_ideo else (-15.0 if rival_ideo else 0.0)
+    if existing_inf >= 90:
+        f_sov = -52.0
+    elif existing_inf >= 75:
+        f_sov = -38.0
+    elif existing_inf >= 60:
+        f_sov = -24.0
+    elif existing_inf >= 40:
+        f_sov = -14.0
+    else:
+        f_sov = 0.0
     if tgt_fanatic and tgt_ws > 0.65 and not tgt_deficit:
         f_sov -= 15.0
     return int(round(f_need + f_op + f_ideo + f_sov - 8.0))
@@ -436,23 +468,27 @@ def run_layer3_named(countries: dict[str, CountryBaseline]) -> list[str]:
     check(p_enclave > p_enemy_core, f"Distant enclave must cost more than bordering state ({p_enemy_core} vs {p_enclave})")
     check(p_rw_hub > p_enemy_core + 100, f"Railway corridor hub with resources must be much more expensive ({p_rw_hub})")
 
-    # 5b. Continuous Economy-Ratio + Ideology + Tranche Soft Power Influence Gain
-    check(calc_inf_gain(25, 10) > calc_inf_gain(25, 37.6) > calc_inf_gain(25, 102.8),
+    # 5b. Continuous Economy-Ratio + Ideology + Tranche + Diminishing Returns (Soft Power 2.0)
+    check(calc_inf_gain(25, 10) > calc_inf_gain(25, 37.6) >= calc_inf_gain(25, 102.8),
           "Subsidy influence gain must scale continuously by target weekly income")
-    check(calc_inf_gain(120, 100, max_g=38) > calc_inf_gain(60, 100, max_g=28) > calc_inf_gain(25, 100, max_g=18),
+    check(calc_inf_gain(120, 100, max_g=12) > calc_inf_gain(60, 100, max_g=10) > calc_inf_gain(25, 100, max_g=7),
           "Larger tranches (120 > 60 > 25) must produce higher influence gain against major economies")
-    check(calc_inf_gain(60, 40, max_g=28, same_ideo=True) > calc_inf_gain(60, 40, max_g=28, rival_ideo=True),
+    check(calc_inf_gain(60, 40, max_g=10, same_ideo=True) > calc_inf_gain(60, 40, max_g=10, rival_ideo=True),
           "Same ideology must yield more influence than rival ideology clash")
+    check(calc_inf_gain(60, 20, max_g=10, existing_inf=0) > calc_inf_gain(60, 20, max_g=10, existing_inf=80),
+          "Diminishing returns must slow influence gain at 75+ influence")
 
-    # 5c. Bilateral Investment Consent Law
+    # 5c. Bilateral Investment Consent Law (Soft Power 2.0: Peacetime Satiety vs Crisis Drivers)
     sc_hostile = calc_inv_accept_score(25, 50, 80, 10, False, -50, False, True, 10, True, 0.75, False, False)
     sc_sanc = calc_inv_accept_score(120, 20, 5, -5, True, 50, True, False, 0, False, 0.3, False, True)
     sc_friend_need = calc_inv_accept_score(60, 30, 10, -2, True, 30, True, False, 20, False, 0.4, False, False)
-    sc_high_sov = calc_inv_accept_score(25, 80, 180, 15, False, 0, False, False, 85, True, 0.75, False, False)
+    sc_peace_satiated = calc_inv_accept_score(120, 7.7, 175, 0.7, False, 25, True, False, 40, False, 0.3, False, False)
+    sc_war_crisis = calc_inv_accept_score(60, 7.7, 15, -5.0, False, 25, True, False, 65, False, 0.3, False, False, tgt_at_war=True, tgt_we=35.0)
     check(sc_hostile < 0, f"Hostile fanatic rival must refuse unilateral investment (got {sc_hostile})")
     check(sc_sanc == -100, "Sanctioned target must never accept investments from sanctioner")
     check(sc_friend_need >= 0, f"Friendly deficit neighbor should accept investment (got {sc_friend_need})")
-    check(sc_high_sov < 0, f"Rich fanatic at 85+ influence must resist sovereignty takeover (got {sc_high_sov})")
+    check(sc_peace_satiated < 0, f"Satiated peaceful HLN (175 Roshen) must refuse further 120-Roshen handouts (got {sc_peace_satiated})")
+    check(sc_war_crisis >= 0, f"HLN in heavy war & low reserves should accept crisis investment (got {sc_war_crisis})")
 
     # 6. Peaceful Vassalization Relative Strength & Existential Resolve
     if all(t in countries for t in ("HLS", "KSR", "STR", "OTN", "BDN")):

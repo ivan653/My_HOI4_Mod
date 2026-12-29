@@ -497,7 +497,7 @@ guiTypes = {
 			# Investment Actions (Left Column)
 			buttonType = {
 				name = "btn_sp_subsidy"
-				position = { x = 24 y = 104 }
+				position = { x = 24 y = 100 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_SUBSIDY"
@@ -507,7 +507,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_culture"
-				position = { x = 24 y = 146 }
+				position = { x = 24 y = 138 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CULTURE"
@@ -517,7 +517,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_crisis_aid"
-				position = { x = 24 y = 188 }
+				position = { x = 24 y = 176 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CRISIS_AID"
@@ -525,10 +525,20 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			buttonType = {
+				name = "btn_sp_concession"
+				position = { x = 24 y = 214 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_CONCESSION"
+				pdx_tooltip = "PRK_DIPLO_BTN_CONCESSION_TT"
+				clicksound = click_default
+			}
+
 			# Diplomatic Leverage Actions (Right Column)
 			buttonType = {
 				name = "btn_sp_buyout_mode"
-				position = { x = 282 y = 104 }
+				position = { x = 282 y = 100 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "[GetPrkBuyoutModeBtnText]"
@@ -538,7 +548,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_alliance"
-				position = { x = 282 y = 146 }
+				position = { x = 282 y = 138 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_ALLIANCE"
@@ -548,7 +558,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_vassalize"
-				position = { x = 282 y = 188 }
+				position = { x = 282 y = 176 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_VASSALIZE"
@@ -559,14 +569,14 @@ guiTypes = {
 			# Bilateral Recipient Investment Consent Bar
 			iconType = {
 				name = "inv_response_bg"
-				position = { x = 30 y = 234 }
+				position = { x = 30 y = 258 }
 				quadTextureSprite = "GFX_diplo_response_bg"
 				pdx_tooltip = "PRK_DIPLO_INV_CONSENT_TT"
 			}
 
 			instantTextboxType = {
 				name = "inv_reply"
-				position = { x = 100 y = 239 }
+				position = { x = 100 y = 263 }
 				font = "hoi_24header"
 				text = "[GetPrkInvAcceptReply]"
 				maxWidth = 325
@@ -577,7 +587,7 @@ guiTypes = {
 
 			iconType = {
 				name = "inv_accept_icon"
-				position = { x = 426 y = 244 }
+				position = { x = 426 y = 268 }
 				spriteType = "GFX_accept_decline_icon"
 				frame = 1
 				alwaystransparent = yes
@@ -586,11 +596,11 @@ guiTypes = {
 		# Tiers & Rules Explanation Box
 		instantTextboxType = {
 			name = "inf_tiers_desc"
-			position = { x = 24 y = 294 }
+			position = { x = 24 y = 314 }
 			font = "hoi_16mbs"
 			text = "PRK_DIPLO_INF_TIERS_DESC"
 			maxWidth = 480
-			maxHeight = 148
+			maxHeight = 128
 			format = left
 		}
 	}
