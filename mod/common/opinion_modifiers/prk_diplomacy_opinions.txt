@@ -1,0 +1,38 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY, TRADE & SANCTIONS OPINION MODIFIERS
+# ==============================================================================
+
+opinion_modifiers = {
+	prk_diplo_trade_partner = {
+		value = 10
+		decay = 1
+	}
+	prk_diplo_subsidy_opinion = {
+		value = 15
+		decay = 1
+	}
+	prk_diplo_crisis_aid_opinion = {
+		value = 20
+		decay = 1
+	}
+	prk_diplo_buyout_opinion = {
+		value = 10
+		decay = 1
+	}
+	prk_diplo_sanction_lvl1_op = {
+		value = -20
+		decay = 1
+	}
+	prk_diplo_sanction_lvl2_op = {
+		value = -35
+		decay = 1
+	}
+	prk_diplo_sanction_lvl3_op = {
+		value = -50
+		decay = 1
+	}
+	prk_diplo_credit_default_op = {
+		value = -40
+		decay = 1
+	}
+}

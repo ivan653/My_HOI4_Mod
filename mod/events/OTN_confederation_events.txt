@@ -1,0 +1,88 @@
+add_namespace = otn_conf
+
+# 1. Democratic Association Invitation (modular bridge for future Soft Power system)
+country_event = {
+	id = otn_conf.1
+	title = otn_conf.1.t
+	desc = otn_conf.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = otn_conf.1.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 2.0
+				has_government = democratic
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = OTN value > 25 }
+			}
+			modifier = {
+				factor = 0.2
+				num_of_controlled_states > 20
+			}
+		}
+		set_country_flag = otn_confederate_member
+		set_variable = { otn_loyalty = 55 }
+		OTN = {
+			set_autonomy = {
+				target = ROOT
+				autonomous_state = autonomy_otn_associated_partner
+				freedom_level = 0.78
+			}
+		}
+		add_ideas = OTN_confederate_autonomy_spirit
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		roshen_recalculate_economy = yes
+	}
+
+	option = {
+		name = otn_conf.1.b
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 2.5
+				NOT = { has_government = democratic }
+			}
+		}
+		add_opinion_modifier = { target = OTN modifier = small_decrease }
+	}
+}
+
+# 2. Babianka Border Compromise sent to Strupkiv (STR)
+country_event = {
+	id = otn_conf.2
+	title = otn_conf.2.t
+	desc = otn_conf.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = otn_conf.2.a
+		ai_chance = { base = 75 }
+		transfer_state = 346
+		transfer_state = 402
+		diplomatic_relation = {
+			country = OTN
+			relation = non_aggression_pact
+			active = yes
+		}
+		OTN = {
+			add_political_power = 40
+			add_stability = 0.03
+			add_to_variable = { roshen_treasury = 35 }
+			roshen_recalculate_economy = yes
+		}
+	}
+
+	option = {
+		name = otn_conf.2.b
+		ai_chance = { base = 25 }
+		add_opinion_modifier = { target = OTN modifier = small_decrease }
+	}
+}

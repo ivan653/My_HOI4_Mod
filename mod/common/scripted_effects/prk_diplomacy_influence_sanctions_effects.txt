@@ -1,0 +1,814 @@
+# ==============================================================================
+# PRYKARPATTIA — SOFT POWER / INFLUENCE, STATE BUYOUT, SANCTIONS & AI MANAGER
+# ==============================================================================
+
+# ==============================================================================
+# 1. REFRESH UNIFIED UI DISPLAY VARIABLES (ZERO SILENT-ZERO var:X.Y READS)
+# ==============================================================================
+prk_diplo_refresh_ui = {
+	if = {
+		limit = {
+			has_variable = prk_diplo_target
+			var:prk_diplo_target = { exists = yes }
+		}
+		prk_diplo_calc_trade = yes
+
+		# Copy target metrics safely onto ROOT for GUI localisation
+		set_temp_variable = { t_inf = 0 }
+		set_temp_variable = { t_sanc_lvl = 0 }
+		set_temp_variable = { t_sanc_press = 0 }
+		set_temp_variable = { t_tgt_roshen = 0 }
+		set_temp_variable = { t_tgt_net = 0 }
+		set_temp_variable = { t_tgt_states = 0 }
+		set_temp_variable = { t_tgt_facs = 0 }
+		set_temp_variable = { t_tgt_divs = 0 }
+		set_temp_variable = { t_tgt_sub = 0 }
+		set_temp_variable = { t_tgt_fac_in = 0 }
+		set_temp_variable = { t_tgt_deficit = 0 }
+		set_temp_variable = { t_tgt_fanatic = 0 }
+		set_temp_variable = { t_tgt_ws = 0 }
+		set_temp_variable = { t_tgt_op = 0 }
+
+		var:prk_diplo_target = {
+			if = {
+				limit = { has_variable = prk_inf_from_@ROOT }
+				set_temp_variable = { t_inf = prk_inf_from_@ROOT }
+			}
+			if = {
+				limit = { has_variable = prk_sanc_lvl_@ROOT }
+				set_temp_variable = { t_sanc_lvl = prk_sanc_lvl_@ROOT }
+			}
+			set_temp_variable = { t_sanc_press = prk_sanction_pressure }
+			set_temp_variable = { t_tgt_roshen = roshen_chocolates }
+			set_temp_variable = { t_tgt_net = roshen_weekly_net }
+			set_temp_variable = { t_tgt_states = num_owned_states }
+			set_temp_variable = { t_tgt_facs = num_of_factories }
+			set_temp_variable = { t_tgt_divs = num_divisions }
+			if = {
+				limit = { is_subject = yes }
+				set_temp_variable = { t_tgt_sub = 1 }
+			}
+			if = {
+				limit = { is_in_faction = yes }
+				set_temp_variable = { t_tgt_fac_in = 1 }
+			}
+			if = {
+				limit = { has_country_flag = roshen_deficit_active }
+				set_temp_variable = { t_tgt_deficit = 1 }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+					}
+				}
+				set_temp_variable = { t_tgt_fanatic = 1 }
+			}
+			set_temp_variable = { t_tgt_ws = has_war_support }
+			set_temp_variable = { t_tgt_op = opinion@ROOT }
+		}
+
+		set_variable = { prk_ui_tgt_inf = t_inf }
+		set_variable = { prk_ui_sanc_lvl = t_sanc_lvl }
+		set_variable = { prk_ui_sanc_press = t_sanc_press }
+		set_variable = { prk_ui_tgt_roshen = t_tgt_roshen }
+		set_variable = { prk_ui_tgt_net = t_tgt_net }
+		set_variable = { prk_ui_tgt_op = t_tgt_op }
+
+		# Railway sanction multiplier indicator (100% or 140%)
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = prk_rw_hubs value = 1 compare = greater_than_or_equals }
+					check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
+				}
+			}
+			set_variable = { prk_ui_rw_sanc_pct = 140 }
+		}
+		else = {
+			set_variable = { prk_ui_rw_sanc_pct = 100 }
+		}
+
+		# Relative Strength Guard for Peaceful Economic Vassalization (90+ Influence)
+		# Blocked if target has >60% of our states OR >60% of our factories OR >50% of our divisions
+		set_temp_variable = { t_max_states = num_owned_states }
+		multiply_temp_variable = { t_max_states = 0.60 }
+		set_temp_variable = { t_max_facs = num_of_factories }
+		multiply_temp_variable = { t_max_facs = 0.60 }
+		set_temp_variable = { t_max_divs = num_divisions }
+		multiply_temp_variable = { t_max_divs = 0.50 }
+
+		set_variable = { prk_ui_can_vassalize = 1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = t_inf value = 90 compare = less_than }
+					check_variable = { var = t_tgt_sub value = 1 compare = equals }
+					check_variable = { var = t_tgt_fac_in value = 1 compare = equals }
+					check_variable = { var = t_tgt_states value = t_max_states compare = greater_than }
+					check_variable = { var = t_tgt_facs value = t_max_facs compare = greater_than }
+					check_variable = { var = t_tgt_divs value = t_max_divs compare = greater_than }
+					has_war_with = var:prk_diplo_target
+				}
+			}
+			set_variable = { prk_ui_can_vassalize = 0 }
+		}
+		# Existential Resolve guard: fanatic regimes with high war support (>0.65) resist unless in Roshen deficit
+		if = {
+			limit = {
+				check_variable = { var = t_tgt_fanatic value = 1 compare = equals }
+				check_variable = { var = t_tgt_ws value = 0.65 compare = greater_than }
+				check_variable = { var = t_tgt_deficit value = 0 compare = equals }
+			}
+			set_variable = { prk_ui_can_vassalize = 0 }
+		}
+
+		# Alliance eligibility (75+ Influence, not in faction, opinion >= 0)
+		set_variable = { prk_ui_can_ally = 1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = t_inf value = 75 compare = less_than }
+					check_variable = { var = t_tgt_fac_in value = 1 compare = equals }
+					check_variable = { var = t_tgt_sub value = 1 compare = equals }
+					check_variable = { var = t_tgt_op value = 0 compare = less_than }
+					has_war_with = var:prk_diplo_target
+				}
+			}
+			set_variable = { prk_ui_can_ally = 0 }
+		}
+
+		# Pre-calculate State Buyout prices & status for all target states (instant map-picker clarity)
+		var:prk_diplo_target = {
+			every_owned_state = {
+				prk_diplo_calc_state_buyout = yes
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 2. SOFT POWER / INFLUENCE ACTIONS
+# ==============================================================================
+prk_diplo_action_subsidy = {
+	# 25 Roshen -> +12 Influence, +15 Opinion (30d cooldown per target)
+	if = {
+		limit = {
+			check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+			NOT = { has_country_flag = roshen_deficit_active }
+			NOT = { has_war_with = var:prk_diplo_target }
+			NOT = { has_country_flag = prk_sp_subsidy_cd }
+		}
+		subtract_from_variable = { roshen_chocolates = 25 }
+		set_country_flag = { flag = prk_sp_subsidy_cd days = 30 value = 1 }
+		var:prk_diplo_target = {
+			add_to_variable = { roshen_chocolates = 25 }
+			if = {
+				limit = { NOT = { is_in_array = { prk_inf_partners = ROOT.id } } }
+				add_to_array = { prk_inf_partners = ROOT.id }
+			}
+			add_to_variable = { prk_inf_from_@ROOT = 12 }
+			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
+			add_opinion_modifier = { target = ROOT modifier = prk_diplo_subsidy_opinion }
+			roshen_recalculate_economy = yes
+		}
+		roshen_recalculate_economy = yes
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+prk_diplo_action_cultural_mission = {
+	# 25 PP + 15 Roshen -> +10 Influence + ideological drift when >=50 Influence
+	if = {
+		limit = {
+			has_political_power > 24
+			check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
+			NOT = { has_war_with = var:prk_diplo_target }
+			NOT = { has_country_flag = prk_sp_culture_cd }
+		}
+		add_political_power = -25
+		subtract_from_variable = { roshen_chocolates = 15 }
+		set_country_flag = { flag = prk_sp_culture_cd days = 30 value = 1 }
+		var:prk_diplo_target = {
+			if = {
+				limit = { NOT = { is_in_array = { prk_inf_partners = ROOT.id } } }
+				add_to_array = { prk_inf_partners = ROOT.id }
+			}
+			add_to_variable = { prk_inf_from_@ROOT = 10 }
+			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
+			set_country_flag = { flag = prk_sp_culture_from_@ROOT days = 180 value = 1 }
+			prk_diplo_recalc_ideology_drift = yes
+		}
+		roshen_recalculate_economy = yes
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+prk_diplo_action_crisis_aid = {
+	# 40 Roshen when target has <15 Roshen or deficit -> +22 Influence, +20 Opinion
+	if = {
+		limit = {
+			check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
+			NOT = { has_war_with = var:prk_diplo_target }
+			NOT = { has_country_flag = prk_sp_aid_cd }
+			var:prk_diplo_target = {
+				OR = {
+					has_country_flag = roshen_deficit_active
+					check_variable = { var = roshen_chocolates value = 15 compare = less_than }
+				}
+			}
+		}
+		subtract_from_variable = { roshen_chocolates = 40 }
+		set_country_flag = { flag = prk_sp_aid_cd days = 60 value = 1 }
+		var:prk_diplo_target = {
+			add_to_variable = { roshen_chocolates = 40 }
+			if = {
+				limit = { NOT = { is_in_array = { prk_inf_partners = ROOT.id } } }
+				add_to_array = { prk_inf_partners = ROOT.id }
+			}
+			add_to_variable = { prk_inf_from_@ROOT = 22 }
+			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
+			add_opinion_modifier = { target = ROOT modifier = prk_diplo_crisis_aid_opinion }
+			roshen_recalculate_economy = yes
+		}
+		roshen_recalculate_economy = yes
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+prk_diplo_action_alliance = {
+	# Requires 75+ Influence, creates/joins faction or signs NAP + guarantee
+	prk_diplo_refresh_ui = yes
+	if = {
+		limit = { check_variable = { var = prk_ui_can_ally value = 1 compare = equals } }
+		if = {
+			limit = { is_faction_leader = yes }
+			var:prk_diplo_target = {
+				ROOT = { add_to_faction = PREV }
+			}
+		}
+		else_if = {
+			limit = { is_in_faction = no }
+			create_faction = PRK_ROSHEN_ECONOMIC_PACT
+			var:prk_diplo_target = {
+				ROOT = { add_to_faction = PREV }
+			}
+		}
+		else = {
+			var:prk_diplo_target = {
+				diplomatic_relation = { country = ROOT relation = non_aggression_pact active = yes }
+				diplomatic_relation = { country = ROOT relation = guarantee active = yes }
+			}
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+prk_diplo_action_vassalize = {
+	# Requires 90+ Influence + Relative Strength Guard + Existential Resolve check
+	prk_diplo_refresh_ui = yes
+	if = {
+		limit = {
+			check_variable = { var = prk_ui_can_vassalize value = 1 compare = equals }
+			has_political_power > 49
+		}
+		add_political_power = -50
+		var:prk_diplo_target = {
+			ROOT = { puppet = PREV }
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+# ==============================================================================
+# 3. IMPROVED STATE BUYOUT CALCULATOR & EXECUTION (50+ INFLUENCE)
+# ==============================================================================
+# Called in STATE scope; ROOT = buyer (player), THIS = selected state
+prk_diplo_calc_state_buyout = {
+	set_variable = { prk_bo_price = 40 }
+
+	# Factories & Population
+	set_temp_variable = { t_civ = industrial_complex_level }
+	multiply_temp_variable = { t_civ = 25 }
+	add_to_variable = { prk_bo_price = t_civ }
+
+	set_temp_variable = { t_mil = arms_factory_level }
+	multiply_temp_variable = { t_mil = 25 }
+	add_to_variable = { prk_bo_price = t_mil }
+
+	set_temp_variable = { t_pop = state_population_k }
+	multiply_temp_variable = { t_pop = 4 }
+	add_to_variable = { prk_bo_price = t_pop }
+
+	# Core / Claim adjustment
+	if = {
+		limit = { is_core_of = ROOT }
+		subtract_from_variable = { prk_bo_price = 25 }
+	}
+	else_if = {
+		limit = {
+			owner = { PREV = { is_core_of = PREV } }
+		}
+		add_to_variable = { prk_bo_price = 60 }
+	}
+
+	clamp_variable = { var = prk_bo_price min = 30 max = 500 }
+	round_variable = prk_bo_price
+
+	set_temp_variable = { t_bo_p = prk_bo_price }
+	# Eligibility flags for clear UI feedback (0 = OK, 1..5 = specific reason)
+	set_variable = { prk_bo_status = 0 }
+	if = {
+		limit = { is_capital = yes }
+		set_variable = { prk_bo_status = 1 } # Capital cannot be bought
+	}
+	else_if = {
+		limit = { owner = { check_variable = { var = num_owned_states value = 2 compare = less_than } } }
+		set_variable = { prk_bo_status = 2 } # Last remaining state
+	}
+	else_if = {
+		limit = { owner = { has_war_with = ROOT } }
+		set_variable = { prk_bo_status = 3 } # At war
+	}
+	else_if = {
+		limit = { owner = { check_variable = { var = prk_inf_from_@ROOT value = 50 compare = less_than } } }
+		set_variable = { prk_bo_status = 4 } # Needs 50+ Influence
+	}
+	else_if = {
+		limit = { ROOT = { check_variable = { var = roshen_chocolates value = t_bo_p compare = less_than } } }
+		set_variable = { prk_bo_status = 5 } # Insufficient Roshen
+	}
+}
+
+prk_diplo_execute_state_buyout = {
+	# Called in STATE scope; ROOT = buyer, THIS = state
+	prk_diplo_calc_state_buyout = yes
+	if = {
+		limit = { check_variable = { var = prk_bo_status value = 0 compare = equals } }
+		set_temp_variable = { t_cost = prk_bo_price }
+		ROOT = { subtract_from_variable = { roshen_chocolates = t_cost } }
+		owner = {
+			add_to_variable = { roshen_chocolates = t_cost }
+			subtract_from_variable = { prk_inf_from_@ROOT = 35 }
+			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
+			add_opinion_modifier = { target = ROOT modifier = prk_diplo_buyout_opinion }
+			roshen_recalculate_economy = yes
+		}
+		ROOT = {
+			transfer_state = PREV
+			roshen_recalculate_economy = yes
+			prk_diplo_refresh_ui = yes
+		}
+	}
+}
+
+# ==============================================================================
+# 4. STACKING SANCTIONS & EMBARGOES (AMPLIFIED BY RAILWAY CONTROL)
+# ==============================================================================
+# Called in ROOT scope; expects temp var t_new_lvl (1=Targeted, 2=Embargo, 3=Blockade)
+prk_diplo_impose_sanction = {
+	set_temp_variable = { t_pp_cost = 25 }
+	if = {
+		limit = { check_variable = { var = t_new_lvl value = 2 compare = equals } }
+		set_temp_variable = { t_pp_cost = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { var = t_new_lvl value = 3 compare = equals } }
+		if = {
+			limit = { has_war_with = var:prk_diplo_target }
+			set_temp_variable = { t_pp_cost = 20 }
+		}
+		else = {
+			set_temp_variable = { t_pp_cost = 65 }
+		}
+	}
+
+	if = {
+		limit = { check_variable = { var = political_power value = t_pp_cost compare = greater_than_or_equals } }
+		set_temp_variable = { t_neg_pp = t_pp_cost }
+		multiply_temp_variable = { t_neg_pp = -1 }
+		add_political_power = t_neg_pp
+
+		var:prk_diplo_target = {
+			if = {
+				limit = { NOT = { is_in_array = { prk_sanctioned_by = ROOT.id } } }
+				add_to_array = { prk_sanctioned_by = ROOT.id }
+			}
+			set_variable = { prk_sanc_lvl_@ROOT = t_new_lvl }
+
+			if = {
+				limit = { check_variable = { var = t_new_lvl value = 1 compare = equals } }
+				add_opinion_modifier = { target = ROOT modifier = prk_diplo_sanction_lvl1_op }
+			}
+			else_if = {
+				limit = { check_variable = { var = t_new_lvl value = 2 compare = equals } }
+				add_opinion_modifier = { target = ROOT modifier = prk_diplo_sanction_lvl2_op }
+			}
+			else = {
+				add_opinion_modifier = { target = ROOT modifier = prk_diplo_sanction_lvl3_op }
+			}
+
+			# Embargo / Blockade cancels active trade contracts both ways
+			if = {
+				limit = { check_variable = { var = t_new_lvl value = 2 compare = greater_than_or_equals } }
+				if = {
+					limit = { ROOT = { is_in_array = { prk_trade_partners = PREV.id } } }
+					ROOT = {
+						var:prk_diplo_target = { prk_diplo_end_contract_pair = yes }
+					}
+				}
+				if = {
+					limit = { is_in_array = { prk_trade_partners = ROOT.id } }
+					ROOT = { prk_diplo_end_contract_pair = yes }
+				}
+			}
+
+			prk_diplo_recalc_sanctions = yes
+			roshen_recalculate_economy = yes
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+prk_diplo_lift_sanction = {
+	var:prk_diplo_target = {
+		if = {
+			limit = { is_in_array = { prk_sanctioned_by = ROOT.id } }
+			remove_from_array = { prk_sanctioned_by = ROOT.id }
+		}
+		clear_variable = prk_sanc_lvl_@ROOT
+		prk_diplo_recalc_sanctions = yes
+		roshen_recalculate_economy = yes
+	}
+	prk_diplo_refresh_ui = yes
+}
+
+# Recalculate stacking sanction pressure on THIS country (scope-safe, uses PREV)
+prk_diplo_recalc_sanctions = {
+	set_variable = { prk_sanction_pressure = 0 }
+	set_variable = { prk_sanction_count = 0 }
+
+	for_each_scope_loop = {
+		array = prk_sanctioned_by
+		# THIS = sanctioner, PREV = sanctioned target
+		if = {
+			limit = { exists = yes }
+			set_temp_variable = { t_lvl = PREV.prk_sanc_lvl_@THIS }
+			set_temp_variable = { t_base = 0 }
+			if = {
+				limit = { check_variable = { var = t_lvl value = 1 compare = equals } }
+				set_temp_variable = { t_base = 15 }
+			}
+			else_if = {
+				limit = { check_variable = { var = t_lvl value = 2 compare = equals } }
+				set_temp_variable = { t_base = 30 }
+			}
+			else_if = {
+				limit = { check_variable = { var = t_lvl value = 3 compare = equals } }
+				set_temp_variable = { t_base = 45 }
+			}
+
+			# Railway Corridor Amplification: x1.4 if sanctioner controls a hub or >=2 segments
+			if = {
+				limit = {
+					OR = {
+						check_variable = { var = prk_rw_hubs value = 1 compare = greater_than_or_equals }
+						check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
+					}
+				}
+				multiply_temp_variable = { t_base = 1.4 }
+			}
+
+			if = {
+				limit = { check_variable = { var = t_base value = 0 compare = greater_than } }
+				PREV = {
+					add_to_variable = { prk_sanction_pressure = t_base }
+					add_to_variable = { prk_sanction_count = 1 }
+				}
+			}
+		}
+	}
+
+	clamp_variable = { var = prk_sanction_pressure min = 0 max = 100 }
+
+	# Dynamic Modifier Outputs (capped cleanly)
+	# Consumer Goods: +0.25% per pressure (cap +25%)
+	set_variable = { prk_sanc_cg_mod = prk_sanction_pressure }
+	multiply_variable = { prk_sanc_cg_mod = 0.0025 }
+	clamp_variable = { var = prk_sanc_cg_mod min = 0 max = 0.25 }
+
+	# Construction Speed: -0.15% per pressure (cap -15%)
+	set_variable = { prk_sanc_const_mod = prk_sanction_pressure }
+	multiply_variable = { prk_sanc_const_mod = -0.0015 }
+	clamp_variable = { var = prk_sanc_const_mod min = -0.15 max = 0 }
+
+	# Stability: -0.10% per pressure (cap -10%)
+	set_variable = { prk_sanc_stab_mod = prk_sanction_pressure }
+	multiply_variable = { prk_sanc_stab_mod = -0.001 }
+	clamp_variable = { var = prk_sanc_stab_mod min = -0.10 max = 0 }
+
+	# Roshen Weekly Sanction Penalty: 0.15/pt, capped at 15/wk AND 40% of (civ + trade + 4)
+	set_variable = { roshen_sanctions_penalty = prk_sanction_pressure }
+	multiply_variable = { roshen_sanctions_penalty = 0.15 }
+	set_temp_variable = { t_sanc_cap = roshen_civ_income }
+	add_to_temp_variable = { t_sanc_cap = roshen_trade_income }
+	add_to_temp_variable = { t_sanc_cap = 4 }
+	multiply_temp_variable = { t_sanc_cap = 0.40 }
+	clamp_temp_variable = { var = t_sanc_cap min = 0 max = 15 }
+	if = {
+		limit = { check_variable = { var = roshen_sanctions_penalty value = t_sanc_cap compare = greater_than } }
+		set_variable = { roshen_sanctions_penalty = t_sanc_cap }
+	}
+
+	# Migration Prestige Penalty: -0.25 per pressure (cap -25)
+	set_variable = { mig_prestige_diplo_mod = prk_sanction_pressure }
+	multiply_variable = { mig_prestige_diplo_mod = -0.25 }
+	clamp_variable = { var = mig_prestige_diplo_mod min = -25 max = 0 }
+
+	# War Exhaustion weekly pressure: +0.012 per pressure (cap +1.2/wk)
+	set_variable = { prk_sanc_we_weekly = prk_sanction_pressure }
+	multiply_variable = { prk_sanc_we_weekly = 0.012 }
+	clamp_variable = { var = prk_sanc_we_weekly min = 0 max = 1.2 }
+
+	# Display percentages
+	set_variable = { prk_sanc_cg_disp = prk_sanc_cg_mod }
+	multiply_variable = { prk_sanc_cg_disp = 100 }
+}
+
+# Recalculate ideological drift from Soft Power investors with >=50 Influence
+prk_diplo_recalc_ideology_drift = {
+	set_variable = { prk_sp_drift_dem = 0 }
+	set_variable = { prk_sp_drift_com = 0 }
+	set_variable = { prk_sp_drift_fas = 0 }
+	set_variable = { prk_sp_drift_neu = 0 }
+
+	for_each_scope_loop = {
+		array = prk_inf_partners
+		# THIS = investor, PREV = target
+		if = {
+			limit = {
+				exists = yes
+				PREV = {
+					check_variable = { var = prk_inf_from_@PREV value = 50 compare = greater_than_or_equals }
+				}
+			}
+			set_temp_variable = { t_drift = 0.02 }
+			if = {
+				limit = { PREV = { has_country_flag = prk_sp_culture_from_@PREV } }
+				set_temp_variable = { t_drift = 0.05 }
+			}
+			if = {
+				limit = { has_government = democratic }
+				PREV = { add_to_variable = { prk_sp_drift_dem = t_drift } }
+			}
+			else_if = {
+				limit = { has_government = communism }
+				PREV = { add_to_variable = { prk_sp_drift_com = t_drift } }
+			}
+			else_if = {
+				limit = { has_government = fascism }
+				PREV = { add_to_variable = { prk_sp_drift_fas = t_drift } }
+			}
+			else = {
+				PREV = { add_to_variable = { prk_sp_drift_neu = t_drift } }
+			}
+		}
+	}
+
+	clamp_variable = { var = prk_sp_drift_dem min = 0 max = 0.10 }
+	clamp_variable = { var = prk_sp_drift_com min = 0 max = 0.10 }
+	clamp_variable = { var = prk_sp_drift_fas min = 0 max = 0.10 }
+	clamp_variable = { var = prk_sp_drift_neu min = 0 max = 0.10 }
+}
+
+# ==============================================================================
+# 5. WEEKLY TICK — CONTRACTS, CREDIT REPAYMENT, INFLUENCE DRIFT, SANCTIONS, AI
+# ==============================================================================
+prk_diplo_weekly_tick = {
+	# 5a. Process active weekly trade contracts & credits
+	set_variable = { roshen_trade_income = 0 }
+	# Add transit quota Roshen bonus (+2.5/wk per active quota)
+	if = {
+		limit = { check_variable = { var = prk_transit_quotas value = 0 compare = greater_than } }
+		set_temp_variable = { t_tr_inc = prk_transit_quotas }
+		multiply_temp_variable = { t_tr_inc = 2.5 }
+		add_to_variable = { roshen_trade_income = t_tr_inc }
+	}
+
+	for_each_scope_loop = {
+		array = prk_trade_partners
+		# THIS = partner, PREV = contract owner
+		if = {
+			limit = {
+				OR = {
+					exists = no
+					has_war_with = PREV
+					PREV = { check_variable = { var = prk_tc_weeks_@PREV value = 1 compare = less_than } }
+				}
+			}
+			prk_diplo_end_contract_pair = yes
+		}
+		else = {
+			set_temp_variable = { t_item = PREV.prk_tc_item_@THIS }
+			set_temp_variable = { t_dir = PREV.prk_tc_dir_@THIS }
+			set_temp_variable = { t_offer = PREV.prk_tc_offer_@THIS }
+
+			# Decrement weeks
+			PREV = { subtract_from_variable = { prk_tc_weeks_@PREV = 1 } }
+
+			# Handle Roshen flow + credit default check
+			if = {
+				limit = { check_variable = { var = t_item value = 12 compare = equals } }
+				# Credit Loan repayment: dir=1 means partner repays PREV; dir=2 means PREV repays partner
+				if = {
+					limit = { check_variable = { var = t_dir value = 1 compare = equals } }
+					if = {
+						limit = { has_country_flag = roshen_deficit_active }
+						# Credit Default!
+						add_opinion_modifier = { target = PREV modifier = prk_diplo_credit_default_op }
+						subtract_from_variable = { mig_prestige = 8 }
+						clamp_variable = { var = mig_prestige min = 0 max = 100 }
+						prk_diplo_end_contract_pair = yes
+					}
+					else = {
+						subtract_from_variable = { roshen_chocolates = t_offer }
+						PREV = { add_to_variable = { roshen_chocolates = t_offer } }
+					}
+				}
+				else = {
+					if = {
+						limit = { PREV = { has_country_flag = roshen_deficit_active } }
+						PREV = {
+							add_opinion_modifier = { target = PREV modifier = prk_diplo_credit_default_op }
+							subtract_from_variable = { mig_prestige = 8 }
+							clamp_variable = { var = mig_prestige min = 0 max = 100 }
+						}
+						prk_diplo_end_contract_pair = yes
+					}
+					else = {
+						PREV = { subtract_from_variable = { roshen_chocolates = t_offer } }
+						add_to_variable = { roshen_chocolates = t_offer }
+					}
+				}
+			}
+			else = {
+				# Standard weekly trade contract
+				if = {
+					limit = { check_variable = { var = t_dir value = 1 compare = equals } }
+					PREV = { subtract_from_variable = { roshen_chocolates = t_offer } }
+					add_to_variable = { roshen_chocolates = t_offer }
+				}
+				else = {
+					subtract_from_variable = { roshen_chocolates = t_offer }
+					PREV = { add_to_variable = { roshen_chocolates = t_offer } }
+				}
+				# Passive +0.5/wk Influence while trading
+				if = {
+					limit = { NOT = { is_in_array = { prk_inf_partners = PREV.id } } }
+					add_to_array = { prk_inf_partners = PREV.id }
+				}
+				add_to_variable = { prk_inf_from_@PREV = 0.5 }
+				clamp_variable = { var = prk_inf_from_@PREV min = 0 max = 100 }
+			}
+		}
+	}
+
+	# 5b. Natural Soft Power decay (-0.4/wk unless trading or same ideology)
+	for_each_scope_loop = {
+		array = prk_inf_partners
+		# THIS = investor, PREV = target
+		if = {
+			limit = { exists = yes }
+			set_temp_variable = { t_decay = 0.4 }
+			if = {
+				limit = { has_government = PREV }
+				set_temp_variable = { t_decay = 0.15 }
+			}
+			PREV = {
+				subtract_from_variable = { prk_inf_from_@PREV = t_decay }
+				clamp_variable = { var = prk_inf_from_@PREV min = 0 max = 100 }
+			}
+		}
+	}
+
+	# 5c. Recalculate Sanctions, Ideological Drift & War Exhaustion Pressure
+	prk_diplo_recalc_sanctions = yes
+	prk_diplo_recalc_ideology_drift = yes
+
+	if = {
+		limit = {
+			check_variable = { var = prk_sanc_we_weekly value = 0 compare = greater_than }
+			OR = {
+				has_war = yes
+				check_variable = { var = prk_sanction_pressure value = 45 compare = greater_than_or_equals }
+			}
+		}
+		add_to_variable = { prk_war_exhaustion = prk_sanc_we_weekly }
+		clamp_variable = { var = prk_war_exhaustion min = 0 max = 100 }
+	}
+
+	# 5d. Unified AI Economic Diplomacy Controller (runs every 4 weeks per AI)
+	if = {
+		limit = { is_ai = yes }
+		add_to_variable = { prk_dt_ai_cd = 1 }
+		if = {
+			limit = { check_variable = { var = prk_dt_ai_cd value = 4 compare = greater_than_or_equals } }
+			set_variable = { prk_dt_ai_cd = 0 }
+			prk_diplo_ai_manage = yes
+		}
+	}
+
+	# Refresh player UI if open
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+# ==============================================================================
+# 6. UNIFIED AI CONTROLLER (SANCTIONS, COUNTER-SANCTIONS, SOFT POWER, TRADE)
+# ==============================================================================
+prk_diplo_ai_manage = {
+	# 6a. Counter-Sanctions & Wartime Sanctions (never bankrupt PP: keep >= 50 PP)
+	if = {
+		limit = { has_political_power > 65 }
+		random_other_country = {
+			limit = {
+				exists = yes
+				NOT = { is_subject_of = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_in_array = { prk_sanctioned_by = ROOT.id } }
+				OR = {
+					has_war_with = ROOT
+					is_in_array = { ROOT.prk_sanctioned_by = THIS.id }
+					has_opinion = { target = ROOT value < -35 }
+				}
+			}
+			ROOT = {
+				set_variable = { prk_diplo_target = PREV.id }
+				if = {
+					limit = { has_war_with = PREV }
+					set_temp_variable = { t_new_lvl = 3 }
+				}
+				else_if = {
+					limit = { is_in_array = { prk_sanctioned_by = PREV.id } }
+					set_temp_variable = { t_new_lvl = 2 }
+				}
+				else = {
+					set_temp_variable = { t_new_lvl = 1 }
+				}
+				prk_diplo_impose_sanction = yes
+			}
+		}
+	}
+
+	# 6b. Surplus Roshen Investment (NEVER bankrupt own economy: requires >90 Roshen & net > +5)
+	if = {
+		limit = {
+			NOT = { has_country_flag = roshen_deficit_active }
+			check_variable = { var = roshen_chocolates value = 90 compare = greater_than }
+			check_variable = { var = roshen_weekly_net value = 5 compare = greater_than }
+		}
+		set_temp_variable = { t_our_facs = num_of_factories }
+		# Option 1: Soft power subsidy into a smaller friendly neighbor
+		random_neighbor_country = {
+			limit = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				has_opinion = { target = ROOT value > -10 }
+				check_variable = { var = num_of_factories value = t_our_facs compare = less_than }
+				check_variable = { var = prk_inf_from_@ROOT value = 85 compare = less_than }
+			}
+			ROOT = {
+				set_variable = { prk_diplo_target = PREV.id }
+				prk_diplo_action_subsidy = yes
+			}
+		}
+
+		# Option 2: Propose real equipment/fuel trade to player if AI needs rifles
+		if = {
+			limit = {
+				NOT = { has_equipment = { infantry_equipment > 800 } }
+				check_variable = { var = roshen_chocolates value = 40 compare = greater_than }
+			}
+			random_other_country = {
+				limit = {
+					is_ai = no
+					exists = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { has_country_flag = prk_diplo_incoming_pending }
+					has_equipment = { infantry_equipment > 700 }
+				}
+				set_variable = { prk_inc_sender = ROOT.id }
+				set_variable = { prk_inc_item = 1 }
+				set_variable = { prk_inc_price = 18 }
+				set_country_flag = prk_diplo_incoming_pending
+			}
+		}
+	}
+}

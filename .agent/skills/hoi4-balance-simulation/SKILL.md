@@ -54,6 +54,7 @@ Never ship a complex interactive, diplomatic, or economic mechanic to in-game te
 - **Unclipped `selected_state_context` Map Pickers:** Vanilla `selected_state_view` clips child windows outside `434px` width. Omit `parent_window_token = selected_state_view` and float at `orientation = LOWER_LEFT` (`x = 444`) so the picker is never clipped.
 - **AI vs. Player Shared State Variable Races:** Pause AI weekly builders that write per-state variables (like `prk_pd_state_cost`) while `any_country = { is_ai = no has_country_flag = ... }` has the corresponding player GUI open.
 - **Low-VP Map Occupation:** Many Prykarpattia field/forest states have `0` Victory Points, so vanilla `surrender_progress` underreports territorial losses; always use `max(surrender_progress, occupied_states_ratio * 0.85)` for War Exhaustion and Peace Acceptance.
+- **`on_startup` Scope Is `None`:** Top-level calls to scripted effects inside `on_startup = { effect = { ... } }` fail with `Invalid Scope ... provided: None`. Always invoke init/array effects inside `every_country` / `random_country` (guarded by a global flag), and inside reusable multi-caller scripted effects prefer `for_each_scope_loop` + `PREV` over `ROOT` so the effect works identically from `on_startup`, `on_weekly`, `on_state_control_changed`, and target-scoped diplomacy/decisions.
 
 ---
 

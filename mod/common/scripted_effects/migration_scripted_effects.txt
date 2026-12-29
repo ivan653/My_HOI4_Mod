@@ -96,6 +96,10 @@ migration_recalculate = {
 		limit = { has_variable = roshen_budget_mig_prestige }
 		add_to_variable = { mig_prestige_econ_mod = roshen_budget_mig_prestige }
 	}
+	if = {
+		limit = { has_variable = mig_prestige_diplo_mod }
+		add_to_variable = { mig_prestige_econ_mod = mig_prestige_diplo_mod }
+	}
 	add_to_variable = { mig_prestige_target = mig_prestige_econ_mod }
 
 	# War & war duration factor: -10 base at war + -0.5 per week (up to -20 extra)

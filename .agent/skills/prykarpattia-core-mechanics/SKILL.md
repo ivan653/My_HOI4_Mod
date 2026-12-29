@@ -62,11 +62,14 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
 ### Architecture & Formulas
 - **Corridor 1 — Ivano-Frankivsk — Kolomyia (8 ordered segments, 6 hubs ★):** `S33 Vorona East` ★ (`OKC`), `S421 Vorona Fields 7` (`OKC`), `S2 Otyniia Railway` ★ (`OTN`), `S8 Otyniia West` ★ (`OTN`, Supply Node `prov=11191`), `S426 Holoskiv Fields 3` (`HLS`), `S22 Lisnyi Khlibychyn North` ★ (`HLS`), `S65 Kazaniv South 4` ★ (`KSR`, Supply Node `prov=11643`), `S31 Korshiv East` ★ (`KSR`). Future corridors (**Ivano-Frankivsk — Nadvirna**, **Nadvirna — Kolomyia**) drop in as `global.prk_rw_c2_*` / `c3_*` arrays.
 - **Control Rule:** Only own-controlled or subject-controlled (`is_subject_of`) segments count toward `prk_rw_controlled_segs`, `prk_rw_max_chain`, and `prk_rw_hubs`.
-- **Bonuses (`prk_railway_corridor_modifier`, silent at `0` segments unless blockaded):**
+- **Bonuses (`prk_railway_corridor_modifier`, visible National Spirit via `GFX_idea_generic_railroads`, silent at `0` segments unless blockaded):**
   - **Transit Roshen (`roshen_railway_income`, separate from `roshen_extra_weekly_income`):** `+1.5/seg + 1.0*max(0, max_chain - 1) + 2.5/hub` (`0` when blockaded).
   - **Supply Factor:** `+3%/max_chain + 2%/hub` (cap `+30%`, `-10%` when blockaded).
   - **Construction Speed:** `+2%/max_chain + 2%/hub` (cap `+25%`).
   - **Factory Output:** `+1.5%/max_chain + 1.5%/hub` (cap `+20%`).
+  - **Live Spirit Tooltip:** `prk_railway_corridor_modifier_desc` duplicates segment/chain/hub counts, blockade status, and `roshen_railway_income`.
+- **Map Visibility (VPs on all 8 segments):** Every segment has a map VP label, including `8008` (*Vorona Crossing*, `S421`) and `11643` (*Kazaniv Rail Node* on the Supply Node, `S65`).
+- **Scope Rule:** `prk_rw_init_corridors` runs inside `every_country` (not top-level `on_startup` where scope is `None`), and `prk_rw_recalc_country` uses `for_each_scope_loop` + `PREV` instead of `ROOT` so it works identically across `on_startup`, `on_weekly`, `on_state_control_changed`, and target-scoped blockade effects.
 - **Railway Blockade (180 days, `0 PP` at war / `50 PP` at peace, `-15` opinion, AI-enabled):** Target loses `100%` of `roshen_railway_income`, suffers `-10%` `supply_factor`, and gains `+0.5/wk` `prk_war_exhaustion`; initiator earns no tariff Roshen.
 
 ---

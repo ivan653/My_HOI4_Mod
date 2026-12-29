@@ -1,0 +1,7 @@
+# Override vanilla DLC default integrated warlord subject to prevent leaking onto mod subjects
+autonomy_state = {
+	id = autonomy_sea_integrated_warlord_subject
+	is_puppet = yes
+	min_freedom_level = 0.2
+	allowed = { always = no }
+}

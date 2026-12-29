@@ -1,0 +1,25 @@
+division_template = {
+	name = "Hlyboka Forest Guard"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Hlyboka Forest Division"
+		location = 11931
+		division_template = "Hlyboka Forest Guard"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "2nd Hlyboka Forest Division"
+		location = 11935
+		division_template = "Hlyboka Forest Guard"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+	}
+}

@@ -1,0 +1,109 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY SCRIPTED LOCALISATION
+# ==============================================================================
+
+defined_text = {
+	name = GetPrkTabTradeText
+	text = {
+		trigger = { check_variable = { var = prk_diplo_tab value = 1 compare = equals } }
+		localization_key = PRK_TAB_TRADE_ACTIVE
+	}
+	text = { localization_key = PRK_TAB_TRADE }
+}
+
+defined_text = {
+	name = GetPrkTabInfText
+	text = {
+		trigger = { check_variable = { var = prk_diplo_tab value = 2 compare = equals } }
+		localization_key = PRK_TAB_INF_ACTIVE
+	}
+	text = { localization_key = PRK_TAB_INF }
+}
+
+defined_text = {
+	name = GetPrkTabSancText
+	text = {
+		trigger = { check_variable = { var = prk_diplo_tab value = 3 compare = equals } }
+		localization_key = PRK_TAB_SANC_ACTIVE
+	}
+	text = { localization_key = PRK_TAB_SANC }
+}
+
+defined_text = {
+	name = GetPrkDirBuyText
+	text = {
+		trigger = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+		localization_key = PRK_DIR_BUY_ACTIVE
+	}
+	text = { localization_key = PRK_DIR_BUY }
+}
+
+defined_text = {
+	name = GetPrkDirSellText
+	text = {
+		trigger = { check_variable = { var = prk_dt_dir value = 2 compare = equals } }
+		localization_key = PRK_DIR_SELL_ACTIVE
+	}
+	text = { localization_key = PRK_DIR_SELL }
+}
+
+defined_text = {
+	name = GetPrkTradeItemName
+	text = { trigger = { check_variable = { var = prk_dt_item value = 1 compare = equals } } localization_key = PRK_ITEM_1 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 2 compare = equals } } localization_key = PRK_ITEM_2 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 3 compare = equals } } localization_key = PRK_ITEM_3 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 4 compare = equals } } localization_key = PRK_ITEM_4 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 5 compare = equals } } localization_key = PRK_ITEM_5 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 6 compare = equals } } localization_key = PRK_ITEM_6 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 7 compare = equals } } localization_key = PRK_ITEM_7 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 8 compare = equals } } localization_key = PRK_ITEM_8 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 9 compare = equals } } localization_key = PRK_ITEM_9 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 10 compare = equals } } localization_key = PRK_ITEM_10 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 11 compare = equals } } localization_key = PRK_ITEM_11 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 12 compare = equals } } localization_key = PRK_ITEM_12 }
+	text = { localization_key = PRK_ITEM_1 }
+}
+
+defined_text = {
+	name = GetPrkTradeTermName
+	text = { trigger = { check_variable = { var = prk_dt_term value = 1 compare = equals } } localization_key = PRK_TERM_ONCE }
+	text = { trigger = { check_variable = { var = prk_dt_term value = 2 compare = equals } } localization_key = PRK_TERM_12W }
+	text = { trigger = { check_variable = { var = prk_dt_term value = 3 compare = equals } } localization_key = PRK_TERM_26W }
+	text = { trigger = { check_variable = { var = prk_dt_term value = 4 compare = equals } } localization_key = PRK_TERM_52W }
+	text = { localization_key = PRK_TERM_ONCE }
+}
+
+defined_text = {
+	name = GetPrkTradeAiReply
+	text = {
+		trigger = {
+			check_variable = { var = prk_dt_solvent value = 1 compare = equals }
+			check_variable = { var = prk_dt_ai_score value = 0 compare = greater_than_or_equals }
+		}
+		localization_key = PRK_TRADE_AI_ACCEPT
+	}
+	text = {
+		trigger = { check_variable = { var = prk_dt_solvent value = 0 compare = equals } }
+		localization_key = PRK_TRADE_AI_BLOCKED
+	}
+	text = { localization_key = PRK_TRADE_AI_DECLINE }
+}
+
+defined_text = {
+	name = GetPrkBuyoutModeBtnText
+	text = {
+		trigger = { has_country_flag = prk_diplo_buyout_mode }
+		localization_key = PRK_DIPLO_BTN_BUYOUT_ON
+	}
+	text = { localization_key = PRK_DIPLO_BTN_BUYOUT_OFF }
+}
+
+defined_text = {
+	name = GetPrkBoStatusText
+	text = { trigger = { check_variable = { var = prk_bo_status value = 0 compare = equals } } localization_key = PRK_BO_STATUS_OK }
+	text = { trigger = { check_variable = { var = prk_bo_status value = 1 compare = equals } } localization_key = PRK_BO_STATUS_CAP }
+	text = { trigger = { check_variable = { var = prk_bo_status value = 2 compare = equals } } localization_key = PRK_BO_STATUS_LAST }
+	text = { trigger = { check_variable = { var = prk_bo_status value = 3 compare = equals } } localization_key = PRK_BO_STATUS_WAR }
+	text = { trigger = { check_variable = { var = prk_bo_status value = 4 compare = equals } } localization_key = PRK_BO_STATUS_INF }
+	text = { localization_key = PRK_BO_STATUS_ROSHEN }
+}

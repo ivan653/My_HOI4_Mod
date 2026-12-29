@@ -1,0 +1,375 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY, TRADE, SOFT POWER & SANCTIONS SCRIPTED GUIS
+# ==============================================================================
+# Note: Each tab panel is its own top-level scripted_gui block with `visible =`
+# so switching tabs always hides inactive tabs reliably in HOI4 1.20.
+
+scripted_gui = {
+	# 1. Real Incoming AI Trade Offer Alert (Topbar)
+	prk_diplo_incoming_alert_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_incoming_alert_container"
+		parent_window_token = top_bar
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_incoming_pending
+		}
+
+		effects = {
+			btn_incoming_alert_click = {
+				if = {
+					limit = { has_country_flag = prk_diplo_incoming_open }
+					clr_country_flag = prk_diplo_incoming_open
+				}
+				else = {
+					set_country_flag = prk_diplo_incoming_open
+				}
+			}
+		}
+	}
+
+	# 2. Incoming AI Trade Offer Popup
+	prk_diplo_incoming_popup_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_incoming_popup"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_incoming_pending
+			has_country_flag = prk_diplo_incoming_open
+		}
+
+		effects = {
+			btn_inc_accept_click = {
+				prk_diplo_accept_incoming = yes
+			}
+			btn_inc_decline_click = {
+				prk_diplo_decline_incoming = yes
+			}
+		}
+	}
+
+	# 3. Main Frame Window (Header, Target Strip & 3 Tab Buttons)
+	prk_diplo_main_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_main_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+			var:prk_diplo_target = { exists = yes }
+		}
+
+		properties = {
+			target_flag = {
+				image = "[?prk_diplo_target.GetFlag]"
+			}
+		}
+
+		effects = {
+			btn_close_click = {
+				clr_country_flag = prk_diplo_window_open
+				clr_country_flag = prk_diplo_catalog_open
+				clr_country_flag = prk_diplo_buyout_mode
+			}
+
+			tab_trade_btn_click = {
+				set_variable = { prk_diplo_tab = 1 }
+				clr_country_flag = prk_diplo_buyout_mode
+				prk_diplo_refresh_ui = yes
+			}
+			tab_influence_btn_click = {
+				set_variable = { prk_diplo_tab = 2 }
+				clr_country_flag = prk_diplo_catalog_open
+				prk_diplo_refresh_ui = yes
+			}
+			tab_sanctions_btn_click = {
+				set_variable = { prk_diplo_tab = 3 }
+				clr_country_flag = prk_diplo_catalog_open
+				clr_country_flag = prk_diplo_buyout_mode
+				prk_diplo_refresh_ui = yes
+			}
+		}
+	}
+
+	# 3A. Tab 1: Trade & Credits
+	prk_diplo_tab_trade_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_tab_trade_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+			var:prk_diplo_target = { exists = yes }
+			check_variable = { var = prk_diplo_tab value = 1 compare = equals }
+		}
+
+		properties = {
+			accept_icon = {
+				frame = prk_dt_accept_frame
+			}
+		}
+
+		triggers = {
+			btn_send_trade_click_enabled = {
+				check_variable = { var = prk_dt_solvent value = 1 compare = equals }
+				check_variable = { var = prk_dt_ai_score value = 0 compare = greater_than_or_equals }
+			}
+		}
+
+		effects = {
+			btn_dir_buy_click = {
+				set_variable = { prk_dt_dir = 1 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_dir_sell_click = {
+				set_variable = { prk_dt_dir = 2 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_trade_reset_click = {
+				prk_diplo_reset_draft = yes
+			}
+			btn_open_catalog_click = {
+				set_country_flag = prk_diplo_catalog_open
+			}
+			btn_catalog_list_click = {
+				set_country_flag = prk_diplo_catalog_open
+			}
+			btn_term_once_click = {
+				set_variable = { prk_dt_term = 1 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_term_weekly_click = {
+				add_to_variable = { prk_dt_term = 1 }
+				if = {
+					limit = {
+						OR = {
+							check_variable = { var = prk_dt_term value = 2 compare = less_than }
+							check_variable = { var = prk_dt_term value = 4 compare = greater_than }
+						}
+					}
+					set_variable = { prk_dt_term = 2 }
+				}
+				prk_diplo_refresh_ui = yes
+			}
+			btn_qty_sub_click = {
+				if = {
+					limit = { check_variable = { var = prk_dt_qty value = 1 compare = greater_than } }
+					subtract_from_variable = { prk_dt_qty = 1 }
+				}
+				prk_diplo_refresh_ui = yes
+			}
+			btn_qty_add_click = {
+				if = {
+					limit = { check_variable = { var = prk_dt_qty value = 10 compare = less_than } }
+					add_to_variable = { prk_dt_qty = 1 }
+				}
+				prk_diplo_refresh_ui = yes
+			}
+			btn_offer_sub_click = {
+				subtract_from_variable = { prk_dt_offer = 5 }
+				clamp_variable = { var = prk_dt_offer min = 5 max = 500 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_offer_add_click = {
+				add_to_variable = { prk_dt_offer = 5 }
+				clamp_variable = { var = prk_dt_offer min = 5 max = 500 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_offer_match_click = {
+				set_variable = { prk_dt_offer = prk_dt_market }
+				round_variable = prk_dt_offer
+				clamp_variable = { var = prk_dt_offer min = 5 max = 500 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_send_trade_click = {
+				prk_diplo_execute_trade = yes
+			}
+		}
+	}
+
+	# 3B. Tab 2: Soft Power & Influence
+	prk_diplo_tab_influence_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_tab_influence_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+			var:prk_diplo_target = { exists = yes }
+			check_variable = { var = prk_diplo_tab value = 2 compare = equals }
+		}
+
+		triggers = {
+			btn_sp_subsidy_click_enabled = {
+				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+				NOT = { has_country_flag = roshen_deficit_active }
+				NOT = { has_country_flag = prk_sp_subsidy_cd }
+				NOT = { has_war_with = var:prk_diplo_target }
+			}
+			btn_sp_culture_click_enabled = {
+				has_political_power > 24
+				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
+				NOT = { has_country_flag = prk_sp_culture_cd }
+				NOT = { has_war_with = var:prk_diplo_target }
+			}
+			btn_sp_crisis_aid_click_enabled = {
+				check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
+				NOT = { has_country_flag = prk_sp_aid_cd }
+				NOT = { has_war_with = var:prk_diplo_target }
+				var:prk_diplo_target = {
+					OR = {
+						has_country_flag = roshen_deficit_active
+						check_variable = { var = roshen_chocolates value = 15 compare = less_than }
+					}
+				}
+			}
+			btn_sp_alliance_click_enabled = {
+				check_variable = { var = prk_ui_can_ally value = 1 compare = equals }
+			}
+			btn_sp_vassalize_click_enabled = {
+				check_variable = { var = prk_ui_can_vassalize value = 1 compare = equals }
+				has_political_power > 49
+			}
+		}
+
+		effects = {
+			btn_sp_subsidy_click = {
+				prk_diplo_action_subsidy = yes
+			}
+			btn_sp_culture_click = {
+				prk_diplo_action_cultural_mission = yes
+			}
+			btn_sp_crisis_aid_click = {
+				prk_diplo_action_crisis_aid = yes
+			}
+			btn_sp_buyout_mode_click = {
+				if = {
+					limit = { has_country_flag = prk_diplo_buyout_mode }
+					clr_country_flag = prk_diplo_buyout_mode
+				}
+				else = {
+					set_country_flag = prk_diplo_buyout_mode
+					prk_diplo_refresh_ui = yes
+				}
+			}
+			btn_sp_alliance_click = {
+				prk_diplo_action_alliance = yes
+			}
+			btn_sp_vassalize_click = {
+				prk_diplo_action_vassalize = yes
+			}
+		}
+	}
+
+	# 3C. Tab 3: Sanctions, Embargoes & Economic Pressure
+	prk_diplo_tab_sanctions_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_tab_sanctions_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+			var:prk_diplo_target = { exists = yes }
+			check_variable = { var = prk_diplo_tab value = 3 compare = equals }
+		}
+
+		triggers = {
+			btn_sanc_lvl1_click_enabled = {
+				has_political_power > 24
+				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 1 compare = equals } }
+			}
+			btn_sanc_lvl2_click_enabled = {
+				has_political_power > 44
+				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 2 compare = equals } }
+			}
+			btn_sanc_lvl3_click_enabled = {
+				OR = {
+					has_political_power > 64
+					AND = {
+						has_war_with = var:prk_diplo_target
+						has_political_power > 19
+					}
+				}
+				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 3 compare = equals } }
+			}
+			btn_sanc_lift_click_enabled = {
+				check_variable = { var = prk_ui_sanc_lvl value = 0 compare = greater_than }
+			}
+		}
+
+		effects = {
+			btn_sanc_lvl1_click = {
+				set_temp_variable = { t_new_lvl = 1 }
+				prk_diplo_impose_sanction = yes
+			}
+			btn_sanc_lvl2_click = {
+				set_temp_variable = { t_new_lvl = 2 }
+				prk_diplo_impose_sanction = yes
+			}
+			btn_sanc_lvl3_click = {
+				set_temp_variable = { t_new_lvl = 3 }
+				prk_diplo_impose_sanction = yes
+			}
+			btn_sanc_lift_click = {
+				prk_diplo_lift_sanction = yes
+			}
+		}
+	}
+
+	# 4. Trade Catalog Selector Popup
+	prk_diplo_catalog_gui = {
+		context_type = player_context
+		window_name = "prk_diplo_catalog_popup"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_diplo_window_open
+			has_country_flag = prk_diplo_catalog_open
+		}
+
+		effects = {
+			btn_cat_close_click = { clr_country_flag = prk_diplo_catalog_open }
+			pick_item_1_click = { set_variable = { prk_dt_item = 1 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_2_click = { set_variable = { prk_dt_item = 2 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_3_click = { set_variable = { prk_dt_item = 3 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_4_click = { set_variable = { prk_dt_item = 4 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_5_click = { set_variable = { prk_dt_item = 5 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_6_click = { set_variable = { prk_dt_item = 6 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_7_click = { set_variable = { prk_dt_item = 7 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_8_click = { set_variable = { prk_dt_item = 8 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_9_click = { set_variable = { prk_dt_item = 9 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_10_click = { set_variable = { prk_dt_item = 10 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_11_click = { set_variable = { prk_dt_item = 11 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_12_click = { set_variable = { prk_dt_item = 12 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+		}
+	}
+
+	# 5. Improved Unclipped Map State-Picker for Peaceful Buyout (selected_state_context)
+	prk_diplo_buyout_picker_gui = {
+		context_type = selected_state_context
+		window_name = "prk_diplo_buyout_picker_window"
+
+		visible = {
+			ROOT = {
+				is_ai = no
+				has_country_flag = prk_diplo_window_open
+				has_country_flag = prk_diplo_buyout_mode
+			}
+			is_owned_by = var:ROOT.prk_diplo_target
+		}
+
+		triggers = {
+			btn_bo_confirm_click_enabled = {
+				check_variable = { var = prk_bo_status value = 0 compare = equals }
+			}
+		}
+
+		effects = {
+			btn_bo_confirm_click = {
+				prk_diplo_execute_state_buyout = yes
+			}
+		}
+	}
+}

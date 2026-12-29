@@ -1,0 +1,25 @@
+division_template = {
+	name = "Uhornyky Parish Guard"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1st Uhornyky Guard Division"
+		location = 11250
+		division_template = "Uhornyky Parish Guard"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+	}
+	division = {
+		name = "2nd Uhornyky Guard Division"
+		location = 11259
+		division_template = "Uhornyky Parish Guard"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.9
+	}
+}

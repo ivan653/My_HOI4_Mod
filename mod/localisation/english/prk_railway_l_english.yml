@@ -33,3 +33,6 @@
  PRK_RW_UI_BONUSES:0 "Roshen: §G+[?roshen_railway_income|1]/wk§!  Supply: §G[?prk_rw_supply_disp|0]%§!  Build: §G+[?prk_rw_const_disp|0]%§!  IC: §G+[?prk_rw_ic_disp|1]%§!"
  PRK_RW_BONUSES_TT:0 "§YRailway Corridor Bonus Breakdown§!\nOnly your own and subject-controlled segments count.\n\nRoshen/week: §G+1.5§! per segment, §G+1.0§! per contiguous segment beyond 1, §G+2.5§! per hub (zeroed if blockaded).\nSupply Factor: §G+3%§! per max chain + §G+2%§! per hub (cap +30%, §R-10%§! if blockaded).\nConstruction Speed: §G+2%§! per max chain + §G+2%§! per hub (cap +25%).\nFactory Output: §G+1.5%§! per max chain + §G+1.5%§! per hub (cap +20%)."
  PRK_RW_UI_LEGEND:0 "§GYou§!  §CSubject§!  §REnemy§!  §OBlockaded§!  §gOther§!  (* = Key Hub)"
+ prk_railway_corridor_modifier_desc:0 "§YLine: Ivano-Frankivsk — Kolomyia§!  ([GetPRKRailwayBlockadeStatus])\nSegments: §Y[?prk_rw_controlled_segs|0]/8§!  |  Max Chain: §Y[?prk_rw_max_chain|0]§!  |  Hubs: §Y[?prk_rw_hubs|0]/6§!\nTransit Roshen: §G+[?roshen_railway_income|1]/week§!\n\nOnly own and subject-controlled segments count. Contiguous stretches and key junction hubs multiply supply, construction speed, factory output, and weekly Roshen transit income."
+ VICTORY_POINTS_8008:0 "Vorona Crossing"
+ VICTORY_POINTS_11643:0 "Kazaniv Rail Node"

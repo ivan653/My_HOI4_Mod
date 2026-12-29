@@ -1,0 +1,10 @@
+OTN_confederation_category = {
+	icon = generic_democracy
+	allowed = {
+		original_tag = OTN
+	}
+	visible = {
+		original_tag = OTN
+	}
+	priority = 10
+}

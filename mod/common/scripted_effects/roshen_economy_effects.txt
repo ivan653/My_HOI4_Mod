@@ -104,6 +104,14 @@ roshen_recalculate_economy = {
 		limit = { has_variable = roshen_railway_income }
 		add_to_variable = { roshen_weekly_income = roshen_railway_income }
 	}
+	if = {
+		limit = { has_variable = roshen_trade_income }
+		add_to_variable = { roshen_weekly_income = roshen_trade_income }
+	}
+	if = {
+		limit = { has_variable = roshen_sanctions_penalty }
+		subtract_from_variable = { roshen_weekly_income = roshen_sanctions_penalty }
+	}
 
 	# 4. Count Regular, Mercenary, and Drone/NRK Battalions
 	set_temp_variable = { total_bats = num_battalions }

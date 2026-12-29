@@ -1,0 +1,735 @@
+guiTypes = {
+	# ==========================================================================
+	# 1. REAL INCOMING AI TRADE OFFER ALERT (Topbar — only shown when AI offers)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_incoming_alert_container"
+		position = { x = 1030 y = 38 }
+		size = { width = 43 height = 38 }
+		Orientation = UPPER_LEFT
+		clipping = no
+
+		buttonType = {
+			name = "btn_incoming_alert"
+			quadTextureSprite = "GFX_global_diplorequest_icons"
+			position = { x = 0 y = 0 }
+			frame = 1
+			pdx_tooltip = "PRK_DIPLO_INC_ALERT_TT"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "incoming_alert_glow"
+			spriteType = "GFX_yellow_alert_glow"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "incoming_alert_choco_badge"
+			spriteType = "GFX_roshen_chocolate_icon"
+			position = { x = 10 y = 24 }
+			scale = 0.65
+			alwaystransparent = yes
+		}
+	}
+
+	# Incoming AI Trade Offer Popup
+	containerWindowType = {
+		name = "prk_diplo_incoming_popup"
+		position = { x = -190 y = -110 }
+		size = { width = 380 height = 220 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "inc_title"
+			position = { x = 16 y = 16 }
+			font = "hoi_24header"
+			text = "PRK_DIPLO_INC_TITLE"
+			maxWidth = 348
+			maxHeight = 28
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "inc_body"
+			position = { x = 20 y = 58 }
+			font = "hoi_16mbs"
+			text = "PRK_DIPLO_INC_BODY"
+			maxWidth = 340
+			maxHeight = 86
+			format = center
+		}
+
+		buttonType = {
+			name = "btn_inc_decline"
+			position = { x = 44 y = 164 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_DIPLO_DECLINE"
+			clicksound = click_close
+		}
+
+		buttonType = {
+			name = "btn_inc_accept"
+			position = { x = 212 y = 164 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_DIPLO_ACCEPT"
+			clicksound = click_send
+		}
+	}
+
+	# ==========================================================================
+	# 2. MAIN UNIFIED ECONOMIC DIPLOMACY WINDOW (Vanilla 1940s Style, 3 Tabs)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_main_window"
+		position = { x = -280 y = -306 }
+		size = { width = 560 height = 612 }
+		moveable = no
+		click_to_front = no
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		# --- Header ---
+		instantTextboxType = {
+			name = "header_title"
+			position = { x = 20 y = 14 }
+			font = "hoi_24header"
+			text = "PRK_DIPLO_WIN_TITLE"
+			maxWidth = 480
+			maxHeight = 28
+			format = center
+		}
+
+		buttonType = {
+			name = "btn_close"
+			position = { x = 518 y = 12 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			shortcut = "ESCAPE"
+		}
+
+		# --- Target Info Strip ---
+		containerWindowType = {
+			name = "target_strip"
+			position = { x = 16 y = 46 }
+			size = { width = 528 height = 56 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			iconType = {
+				name = "target_flag"
+				quadTextureSprite = "GFX_flag_small2"
+				position = { x = 14 y = 14 }
+			}
+
+			instantTextboxType = {
+				name = "target_summary"
+				position = { x = 64 y = 10 }
+				font = "hoi_16mbs"
+				text = "PRK_DIPLO_TARGET_STRIP"
+				maxWidth = 450
+				maxHeight = 38
+				format = left
+			}
+		}
+
+		# --- 3 Navigation Tabs ---
+		buttonType = {
+			name = "tab_trade_btn"
+			position = { x = 24 y = 108 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "[GetPrkTabTradeText]"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "tab_influence_btn"
+			position = { x = 206 y = 108 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "[GetPrkTabInfText]"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "tab_sanctions_btn"
+			position = { x = 388 y = 108 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "[GetPrkTabSancText]"
+			clicksound = click_default
+		}
+	}
+
+	# ==========================================================================
+	# 2A. TAB 1: BILATERAL TRADE & CREDITS (Top-level window for reliable tab switch)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_tab_trade_window"
+		position = { x = -264 y = -158 }
+		size = { width = 528 height = 448 }
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+			# Direction buttons: Buy vs Sell
+			buttonType = {
+				name = "btn_dir_buy"
+				position = { x = 20 y = 14 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkDirBuyText]"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_dir_sell"
+				position = { x = 178 y = 14 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkDirSellText]"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_trade_reset"
+				position = { x = 414 y = 16 }
+				quadTextureSprite = "GFX_button_94x31"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_RESET"
+				clicksound = click_default
+			}
+
+			# Vanilla Lend-Lease Rectangular Item Card
+			containerWindowType = {
+				name = "trade_item_card"
+				position = { x = 20 y = 58 }
+				size = { width = 487 height = 72 }
+
+				buttonType = {
+					name = "btn_open_catalog"
+					spriteType = "GFX_lendlease_big_bg"
+					position = { x = 0 y = 0 }
+					pdx_tooltip = "PRK_DIPLO_OPEN_CATALOG_TT"
+					clicksound = click_default
+				}
+
+				instantTextboxType = {
+					name = "card_item_name"
+					position = { x = 10 y = 8 }
+					font = "hoi_18mbs"
+					text = "[GetPrkTradeItemName]"
+					maxWidth = 175
+					maxHeight = 28
+					fixedsize = yes
+					format = center
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "card_item_sub"
+					position = { x = 10 y = 38 }
+					font = "hoi_16mbs"
+					text = "PRK_DIPLO_CLICK_CATALOG"
+					maxWidth = 175
+					maxHeight = 24
+					format = center
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "btn_term_once"
+					position = { x = 205 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "PRK_DIPLO_BTN_ONCE"
+					clicksound = click_default
+				}
+
+				buttonType = {
+					name = "btn_term_weekly"
+					position = { x = 280 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "PRK_DIPLO_BTN_WEEKLY"
+					clicksound = click_default
+				}
+
+				buttonType = {
+					name = "btn_catalog_list"
+					position = { x = 365 y = 7 }
+					quadTextureSprite = "GFX_small_button_71x26"
+					buttonFont = "hoi_16mbs"
+					buttonText = "PRK_DIPLO_BTN_LIST"
+					clicksound = click_default
+				}
+
+				buttonType = {
+					name = "btn_qty_sub"
+					quadTextureSprite = "GFX_zoom_out"
+					position = { x = 196 y = 39 }
+					scale = 0.9
+					clicksound = click_default
+				}
+
+				iconType = {
+					name = "qty_bg"
+					position = { x = 223 y = 37 }
+					quadTextureSprite = "GFX_generic_text_bg_60"
+					alwaystransparent = yes
+				}
+
+				instantTextboxType = {
+					name = "qty_val"
+					position = { x = 226 y = 41 }
+					font = "hoi_18mbs"
+					text = "[?prk_dt_unit_disp|0]"
+					maxWidth = 54
+					maxHeight = 22
+					format = center
+					alwaystransparent = yes
+				}
+
+				buttonType = {
+					name = "btn_qty_add"
+					quadTextureSprite = "GFX_zoom_in"
+					position = { x = 285 y = 39 }
+					scale = 0.9
+					clicksound = click_default
+				}
+
+				instantTextboxType = {
+					name = "term_desc"
+					position = { x = 315 y = 40 }
+					font = "hoi_16mbs"
+					text = "[GetPrkTradeTermName]"
+					maxWidth = 165
+					maxHeight = 24
+					format = center
+					alwaystransparent = yes
+				}
+			}
+
+			# Roshen Offer Row
+			instantTextboxType = {
+				name = "lbl_offer"
+				position = { x = 24 y = 152 }
+				font = "hoi_18mbs"
+				text = "PRK_DIPLO_ROSHEN_OFFER_LBL"
+				maxWidth = 190
+				maxHeight = 26
+				format = left
+			}
+
+			buttonType = {
+				name = "btn_offer_sub"
+				quadTextureSprite = "GFX_zoom_out"
+				position = { x = 216 y = 150 }
+				scale = 0.95
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "offer_bg"
+				position = { x = 246 y = 148 }
+				quadTextureSprite = "GFX_generic_text_bg_60"
+				alwaystransparent = yes
+			}
+
+			instantTextboxType = {
+				name = "val_offer"
+				position = { x = 249 y = 152 }
+				font = "hoi_18mbs"
+				text = "[?prk_dt_offer|0]"
+				maxWidth = 54
+				maxHeight = 22
+				format = center
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "btn_offer_add"
+				quadTextureSprite = "GFX_zoom_in"
+				position = { x = 310 y = 150 }
+				scale = 0.95
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_offer_match"
+				position = { x = 352 y = 148 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_MATCH_MARKET"
+				clicksound = click_default
+			}
+
+			# Market & Solvency Summary
+			instantTextboxType = {
+				name = "trade_summary"
+				position = { x = 24 y = 202 }
+				font = "hoi_16mbs"
+				text = "PRK_DIPLO_TRADE_SUMMARY"
+				maxWidth = 480
+				maxHeight = 110
+				format = center
+			}
+
+			# Vanilla AI Response Bar
+			iconType = {
+				name = "diplo_response_bg"
+				position = { x = 30 y = 326 }
+				quadTextureSprite = "GFX_diplo_response_bg"
+				pdx_tooltip = "PRK_DIPLO_TRADE_AI_TT"
+			}
+
+			instantTextboxType = {
+				name = "diplo_reply"
+				position = { x = 100 y = 331 }
+				font = "hoi_24header"
+				text = "[GetPrkTradeAiReply]"
+				maxWidth = 325
+				maxHeight = 40
+				format = center
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "accept_icon"
+				position = { x = 426 y = 336 }
+				spriteType = "GFX_accept_decline_icon"
+				frame = 1
+				alwaystransparent = yes
+			}
+
+		buttonType = {
+			name = "btn_send_trade"
+			position = { x = 190 y = 392 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_DIPLO_CONFIRM_DEAL"
+			clicksound = click_send
+		}
+	}
+
+	# ==========================================================================
+	# 2B. TAB 2: SOFT POWER & INFLUENCE (Top-level window for reliable tab switch)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_tab_influence_window"
+		position = { x = -264 y = -158 }
+		size = { width = 528 height = 448 }
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+			instantTextboxType = {
+				name = "inf_header"
+				position = { x = 20 y = 14 }
+				font = "hoi_18mbs"
+				text = "PRK_DIPLO_INF_HEADER"
+				maxWidth = 488
+				maxHeight = 56
+				format = center
+			}
+
+			# Investment Actions (Left Column)
+			buttonType = {
+				name = "btn_sp_subsidy"
+				position = { x = 24 y = 84 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_SUBSIDY"
+				pdx_tooltip = "PRK_DIPLO_BTN_SUBSIDY_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sp_culture"
+				position = { x = 24 y = 132 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_CULTURE"
+				pdx_tooltip = "PRK_DIPLO_BTN_CULTURE_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sp_crisis_aid"
+				position = { x = 24 y = 180 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_CRISIS_AID"
+				pdx_tooltip = "PRK_DIPLO_BTN_CRISIS_AID_TT"
+				clicksound = click_default
+			}
+
+			# Diplomatic Leverage Actions (Right Column)
+			buttonType = {
+				name = "btn_sp_buyout_mode"
+				position = { x = 282 y = 84 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkBuyoutModeBtnText]"
+				pdx_tooltip = "PRK_DIPLO_BTN_BUYOUT_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sp_alliance"
+				position = { x = 282 y = 132 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_ALLIANCE"
+				pdx_tooltip = "PRK_DIPLO_BTN_ALLIANCE_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sp_vassalize"
+				position = { x = 282 y = 180 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_VASSALIZE"
+				pdx_tooltip = "PRK_DIPLO_BTN_VASSALIZE_TT"
+				clicksound = click_default
+			}
+
+		# Tiers & Rules Explanation Box
+		instantTextboxType = {
+			name = "inf_tiers_desc"
+			position = { x = 24 y = 236 }
+			font = "hoi_16mbs"
+			text = "PRK_DIPLO_INF_TIERS_DESC"
+			maxWidth = 480
+			maxHeight = 195
+			format = left
+		}
+	}
+
+	# ==========================================================================
+	# 2C. TAB 3: SANCTIONS, EMBARGOES & ECONOMIC PRESSURE (Top-level window)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_tab_sanctions_window"
+		position = { x = -264 y = -158 }
+		size = { width = 528 height = 448 }
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+			instantTextboxType = {
+				name = "sanc_header"
+				position = { x = 20 y = 14 }
+				font = "hoi_18mbs"
+				text = "PRK_DIPLO_SANC_HEADER"
+				maxWidth = 488
+				maxHeight = 62
+				format = center
+			}
+
+			buttonType = {
+				name = "btn_sanc_lvl1"
+				position = { x = 44 y = 92 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_SANC1"
+				pdx_tooltip = "PRK_DIPLO_BTN_SANC1_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sanc_lvl2"
+				position = { x = 44 y = 140 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_SANC2"
+				pdx_tooltip = "PRK_DIPLO_BTN_SANC2_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sanc_lvl3"
+				position = { x = 44 y = 188 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_SANC3"
+				pdx_tooltip = "PRK_DIPLO_BTN_SANC3_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sanc_lift"
+				position = { x = 282 y = 140 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_SANC_LIFT"
+				pdx_tooltip = "PRK_DIPLO_BTN_SANC_LIFT_TT"
+				clicksound = click_default
+			}
+
+		instantTextboxType = {
+			name = "sanc_effects_desc"
+			position = { x = 24 y = 244 }
+			font = "hoi_16mbs"
+			text = "PRK_DIPLO_SANC_DESC"
+			maxWidth = 480
+			maxHeight = 190
+			format = left
+		}
+	}
+
+	# ==========================================================================
+	# 3. TRADE CATALOG SELECTOR POPUP (12 Items, 2 Columns x 6 Rows)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_catalog_popup"
+		position = { x = 288 y = -260 }
+		size = { width = 478 height = 520 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "cat_title"
+			position = { x = 16 y = 14 }
+			font = "hoi_18mbs"
+			text = "PRK_DIPLO_CATALOG_TITLE"
+			maxWidth = 400
+			maxHeight = 24
+			format = left
+		}
+
+		buttonType = {
+			name = "btn_cat_close"
+			position = { x = 440 y = 10 }
+			quadTextureSprite = "GFX_closebutton_small_2"
+			clicksound = click_close
+		}
+
+		# Left Column (Items 1..6: Equipment & Fuel)
+		buttonType = { name = "pick_item_1" position = { x = 14 y = 52 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_1" clicksound = click_default }
+		buttonType = { name = "pick_item_2" position = { x = 14 y = 122 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_2" clicksound = click_default }
+		buttonType = { name = "pick_item_3" position = { x = 14 y = 192 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_3" clicksound = click_default }
+		buttonType = { name = "pick_item_4" position = { x = 14 y = 262 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_4" clicksound = click_default }
+		buttonType = { name = "pick_item_5" position = { x = 14 y = 332 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_5" clicksound = click_default }
+		buttonType = { name = "pick_item_6" position = { x = 14 y = 402 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_6" clicksound = click_default }
+
+		# Right Column (Items 7..12: Resources, Industry, Transit, Credit)
+		buttonType = { name = "pick_item_7" position = { x = 243 y = 52 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_7" clicksound = click_default }
+		buttonType = { name = "pick_item_8" position = { x = 243 y = 122 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_8" clicksound = click_default }
+		buttonType = { name = "pick_item_9" position = { x = 243 y = 192 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_9" clicksound = click_default }
+		buttonType = { name = "pick_item_10" position = { x = 243 y = 262 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_10" clicksound = click_default }
+		buttonType = { name = "pick_item_11" position = { x = 243 y = 332 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_11" clicksound = click_default }
+		buttonType = { name = "pick_item_12" position = { x = 243 y = 402 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_12" clicksound = click_default }
+
+		instantTextboxType = {
+			name = "cat_hint"
+			position = { x = 16 y = 456 }
+			font = "hoi_16mbs"
+			text = "PRK_DIPLO_CATALOG_HINT"
+			maxWidth = 446
+			maxHeight = 48
+			format = center
+		}
+	}
+
+	# ==========================================================================
+	# 4. IMPROVED FLOATING MAP STATE-PICKER FOR PEACEFUL BUYOUT (Unclipped)
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_diplo_buyout_picker_window"
+		position = { x = 444 y = -215 }
+		size = { width = 276 height = 186 }
+		orientation = LOWER_LEFT
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "bo_title"
+			position = { x = 12 y = 10 }
+			font = "hoi_18mbs"
+			text = "PRK_BO_PICKER_TITLE"
+			maxWidth = 252
+			maxHeight = 24
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "bo_stats"
+			position = { x = 12 y = 38 }
+			font = "hoi_16mbs"
+			text = "PRK_BO_PICKER_STATS"
+			maxWidth = 252
+			maxHeight = 44
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "bo_price_line"
+			position = { x = 12 y = 84 }
+			font = "hoi_16mbs"
+			text = "PRK_BO_PICKER_PRICE"
+			maxWidth = 252
+			maxHeight = 22
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "bo_status_line"
+			position = { x = 12 y = 108 }
+			font = "hoi_16mbs"
+			text = "[GetPrkBoStatusText]"
+			maxWidth = 252
+			maxHeight = 24
+			format = center
+		}
+
+		buttonType = {
+			name = "btn_bo_confirm"
+			position = { x = 27 y = 138 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_BO_PICKER_BTN"
+			clicksound = click_send
+		}
+	}
+}

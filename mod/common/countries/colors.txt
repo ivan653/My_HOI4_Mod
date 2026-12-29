@@ -169,3 +169,23 @@ VMD = {
 	color = rgb { 112 148 160 }
 	color_ui = rgb { 136 172 184 }
 }
+
+ZKR = {
+	color = rgb { 68 130 210 }
+	color_ui = rgb { 92 154 234 }
+}
+
+HLY = {
+	color = rgb { 48 148 188 }
+	color_ui = rgb { 72 172 212 }
+}
+
+HRB = {
+	color = rgb { 62 118 168 }
+	color_ui = rgb { 86 142 192 }
+}
+
+UHN = {
+	color = rgb { 94 128 224 }
+	color_ui = rgb { 118 152 248 }
+}

@@ -1,0 +1,49 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY, TRADE, SOFT POWER & SANCTIONS ON_ACTIONS
+# ==============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				prk_diplo_init_country = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			prk_diplo_weekly_tick = yes
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			ROOT = { prk_diplo_cancel_trade_with_from = yes }
+			FROM = { prk_diplo_cancel_trade_with_root = yes }
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						is_ai = no
+						has_country_flag = prk_diplo_window_open
+					}
+				}
+				ROOT = { prk_diplo_refresh_ui = yes }
+			}
+			if = {
+				limit = {
+					FROM = {
+						is_ai = no
+						has_country_flag = prk_diplo_window_open
+					}
+				}
+				FROM = { prk_diplo_refresh_ui = yes }
+			}
+		}
+	}
+}

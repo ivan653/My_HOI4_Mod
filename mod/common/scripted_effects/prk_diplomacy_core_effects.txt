@@ -1,0 +1,1002 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY & BILATERAL TRADE CORE ENGINE
+# ==============================================================================
+# HOI4 1.20 invariants enforced:
+#   - Never use >= or <= in check_variable (use compare = greater_than_or_equals)
+#   - Never read chained var:X.Y directly (always scope into var:X -> temp var)
+#   - Never use `if` inside `limit`
+#   - Never use `country = var:...` in diplomatic_relation (scope into var:X)
+# ==============================================================================
+
+prk_diplo_init_country = {
+	set_variable = { roshen_trade_income = 0 }
+	set_variable = { roshen_sanctions_penalty = 0 }
+	set_variable = { mig_prestige_diplo_mod = 0 }
+
+	set_variable = { prk_sanction_pressure = 0 }
+	set_variable = { prk_sanction_count = 0 }
+	set_variable = { prk_sanc_cg_mod = 0 }
+	set_variable = { prk_sanc_const_mod = 0 }
+	set_variable = { prk_sanc_stab_mod = 0 }
+	set_variable = { prk_sanc_we_weekly = 0 }
+
+	set_variable = { prk_transit_quotas = 0 }
+	set_variable = { prk_transit_supply_mod = 0 }
+	set_variable = { prk_transit_ic_mod = 0 }
+
+	set_variable = { prk_civ_lease_net = 0 }
+	set_variable = { prk_civ_lease_const_mod = 0 }
+	set_variable = { prk_civ_lease_cg_mod = 0 }
+
+	set_variable = { prk_sp_drift_dem = 0 }
+	set_variable = { prk_sp_drift_com = 0 }
+	set_variable = { prk_sp_drift_fas = 0 }
+	set_variable = { prk_sp_drift_neu = 0 }
+
+	set_variable = { prk_diplo_tab = 1 }
+	set_variable = { prk_dt_item = 1 }
+	set_variable = { prk_dt_dir = 1 }
+	set_variable = { prk_dt_qty = 1 }
+	set_variable = { prk_dt_term = 1 }
+	set_variable = { prk_dt_offer = 15 }
+	set_variable = { prk_dt_ai_cd = 0 }
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_sanctions_modifier } } }
+		add_dynamic_modifier = { modifier = prk_sanctions_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_trade_transit_modifier } } }
+		add_dynamic_modifier = { modifier = prk_trade_transit_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_civ_lease_modifier } } }
+		add_dynamic_modifier = { modifier = prk_civ_lease_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_soft_power_ideology_modifier } } }
+		add_dynamic_modifier = { modifier = prk_soft_power_ideology_modifier }
+	}
+}
+
+prk_diplo_init_draft = {
+	if = {
+		limit = { NOT = { has_variable = prk_dt_item } }
+		set_variable = { prk_dt_item = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = prk_dt_dir } }
+		set_variable = { prk_dt_dir = 1 } # 1 = Buy from target, 2 = Sell to target
+	}
+	if = {
+		limit = { NOT = { has_variable = prk_dt_qty } }
+		set_variable = { prk_dt_qty = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = prk_dt_term } }
+		set_variable = { prk_dt_term = 1 } # 1 = Once, 2 = 12w, 3 = 26w, 4 = 52w
+	}
+	if = {
+		limit = { NOT = { has_variable = prk_dt_offer } }
+		set_variable = { prk_dt_offer = 15 }
+	}
+}
+
+prk_diplo_reset_draft = {
+	set_variable = { prk_dt_item = 1 }
+	set_variable = { prk_dt_dir = 1 }
+	set_variable = { prk_dt_qty = 1 }
+	set_variable = { prk_dt_term = 1 }
+	set_variable = { prk_dt_offer = 15 }
+	prk_diplo_refresh_ui = yes
+}
+
+# ==============================================================================
+# TRADE PRICING, SOLVENCY & FAIR AI ACCEPTANCE CALCULATOR
+# ==============================================================================
+# Catalog (prk_dt_item = 1..12):
+#   1: Infantry Equipment (500/batch, base 12)
+#   2: Artillery (50/batch, base 20)
+#   3: Support Equipment (100/batch, base 16)
+#   4: FPV Drones (100/batch, base 24)
+#   5: Combat NRK (25/batch, base 34)
+#   6: Fuel (1000/batch, base 12)
+#   7: Steel (8/batch, base 14) [Weekly contract]
+#   8: Aluminium (8/batch, base 16) [Weekly contract]
+#   9: Tungsten (8/batch, base 18) [Weekly contract]
+#  10: Civilian Industry Lease (1 lease, base 24) [Weekly contract]
+#  11: Railway Transit Quota (1 quota, base 16) [Weekly contract]
+#  12: Roshen Credit Loan (25 principal/batch, +20% interest) [Weekly repayment]
+prk_diplo_calc_trade = {
+	# Clamp draft inputs
+	clamp_variable = { var = prk_dt_item min = 1 max = 12 }
+	clamp_variable = { var = prk_dt_dir min = 1 max = 2 }
+	clamp_variable = { var = prk_dt_qty min = 1 max = 10 }
+	clamp_variable = { var = prk_dt_term min = 1 max = 4 }
+	clamp_variable = { var = prk_dt_offer min = 5 max = 500 }
+
+	# Resources (7-9), Civ Lease (10), Transit (11), Credit (12) require weekly term (2..4)
+	if = {
+		limit = {
+			check_variable = { var = prk_dt_item value = 7 compare = greater_than_or_equals }
+			check_variable = { var = prk_dt_term value = 1 compare = equals }
+		}
+		set_variable = { prk_dt_term = 2 }
+	}
+
+	# Base price & unit display per batch
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 1 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 500 }
+		set_temp_variable = { t_base_p = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 2 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 50 }
+		set_temp_variable = { t_base_p = 20 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 3 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 100 }
+		set_temp_variable = { t_base_p = 16 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 4 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 100 }
+		set_temp_variable = { t_base_p = 24 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 5 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 25 }
+		set_temp_variable = { t_base_p = 34 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 6 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 1000 }
+		set_temp_variable = { t_base_p = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 7 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 8 }
+		set_temp_variable = { t_base_p = 14 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 8 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 8 }
+		set_temp_variable = { t_base_p = 16 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 9 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 8 }
+		set_temp_variable = { t_base_p = 18 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 10 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 1 }
+		set_temp_variable = { t_base_p = 24 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 11 compare = equals } }
+		set_variable = { prk_dt_unit_disp = 1 }
+		set_temp_variable = { t_base_p = 16 }
+	}
+	else = {
+		# Item 12: Credit Loan (25 principal per batch)
+		set_variable = { prk_dt_unit_disp = 25 }
+		set_temp_variable = { t_base_p = 25 }
+	}
+
+	multiply_variable = { prk_dt_unit_disp = prk_dt_qty }
+
+	# Term weeks
+	if = {
+		limit = { check_variable = { var = prk_dt_term value = 1 compare = equals } }
+		set_variable = { prk_dt_weeks = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_term value = 2 compare = equals } }
+		set_variable = { prk_dt_weeks = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_term value = 3 compare = equals } }
+		set_variable = { prk_dt_weeks = 26 }
+	}
+	else = {
+		set_variable = { prk_dt_weeks = 52 }
+	}
+
+	# Market value calculation:
+	# - Once (term = 1): full lump-sum market value = t_base_p * qty
+	# - Weekly (term = 2..4, items 1..11): weekly market value = t_base_p * qty * 0.25 (rounded min 2)
+	# - Credit Loan (item 12): fair weekly repayment = (principal * 1.20) / weeks
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+		set_variable = { prk_dt_market = prk_dt_unit_disp }
+		multiply_variable = { prk_dt_market = 1.20 }
+		divide_variable = { prk_dt_market = prk_dt_weeks }
+		if = {
+			limit = { check_variable = { var = prk_dt_market value = 1 compare = less_than } }
+			set_variable = { prk_dt_market = 1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_term value = 1 compare = equals } }
+		set_variable = { prk_dt_market = t_base_p }
+		multiply_variable = { prk_dt_market = prk_dt_qty }
+	}
+	else = {
+		set_variable = { prk_dt_market = t_base_p }
+		multiply_variable = { prk_dt_market = prk_dt_qty }
+		multiply_variable = { prk_dt_market = 0.25 }
+		if = {
+			limit = { check_variable = { var = prk_dt_market value = 2 compare = less_than } }
+			set_variable = { prk_dt_market = 2 }
+		}
+	}
+
+	# Read target state safely via scope (zero silent-zero var:X.Y reads)
+	set_temp_variable = { t_tgt_roshen = 0 }
+	set_temp_variable = { t_tgt_net = 0 }
+	set_temp_variable = { t_tgt_deficit = 0 }
+	set_temp_variable = { t_tgt_war = 0 }
+	set_temp_variable = { t_tgt_rw = 0 }
+	set_temp_variable = { t_tgt_civs = 0 }
+	set_temp_variable = { t_tgt_has_stock = 1 }
+	set_temp_variable = { t_our_has_stock = 1 }
+	set_temp_variable = { t_opinion = 0 }
+	set_temp_variable = { t_same_ideo = 0 }
+	set_temp_variable = { t_at_war_with_us = 0 }
+	set_temp_variable = { t_embargoed = 0 }
+	set_temp_variable = { t_our_inf = 0 }
+	set_temp_variable = { t_has_contract = 0 }
+
+	if = {
+		limit = { is_in_array = { prk_trade_partners = prk_diplo_target } }
+		set_temp_variable = { t_has_contract = 1 }
+	}
+
+	var:prk_diplo_target = {
+		set_temp_variable = { t_tgt_roshen = roshen_chocolates }
+		set_temp_variable = { t_tgt_net = roshen_weekly_net }
+		if = {
+			limit = { has_country_flag = roshen_deficit_active }
+			set_temp_variable = { t_tgt_deficit = 1 }
+		}
+		if = {
+			limit = { has_war = yes }
+			set_temp_variable = { t_tgt_war = 1 }
+		}
+		if = {
+			limit = { has_war_with = ROOT }
+			set_temp_variable = { t_at_war_with_us = 1 }
+		}
+		if = {
+			limit = { has_variable = prk_rw_controlled_segs }
+			set_temp_variable = { t_tgt_rw = prk_rw_controlled_segs }
+		}
+		set_temp_variable = { t_tgt_civs = num_of_civilian_factories }
+		set_temp_variable = { t_opinion = opinion@ROOT }
+		if = {
+			limit = { has_government = ROOT }
+			set_temp_variable = { t_same_ideo = 1 }
+		}
+		if = {
+			limit = { has_variable = prk_inf_from_@ROOT }
+			set_temp_variable = { t_our_inf = prk_inf_from_@ROOT }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = prk_sanc_lvl_@ROOT value = 2 compare = greater_than_or_equals }
+					ROOT = { check_variable = { var = prk_sanc_lvl_@PREV value = 2 compare = greater_than_or_equals } }
+				}
+			}
+			set_temp_variable = { t_embargoed = 1 }
+		}
+
+		# Check seller stock when ROOT is buying from target (prk_dt_dir = 1)
+		if = {
+			limit = { ROOT = { check_variable = { var = prk_dt_dir value = 1 compare = equals } } }
+			if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 1 compare = equals } } }
+				if = {
+					limit = { NOT = { has_equipment = { infantry_equipment > 499 } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 2 compare = equals } } }
+				if = {
+					limit = { NOT = { has_equipment = { artillery_equipment > 49 } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 3 compare = equals } } }
+				if = {
+					limit = { NOT = { has_equipment = { support_equipment > 99 } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 4 compare = equals } } }
+				if = {
+					limit = { NOT = { has_equipment = { fpv_drone_equipment > 99 } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 5 compare = equals } } }
+				if = {
+					limit = { NOT = { has_equipment = { combat_nrk_equipment > 24 } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 6 compare = equals } } }
+				if = {
+					limit = { check_variable = { var = fuel_k value = 1 compare = less_than } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 7 compare = equals } } }
+				if = {
+					limit = { NOT = { any_controlled_state = { check_variable = { var = resource@steel value = 8 compare = greater_than_or_equals } } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 8 compare = equals } } }
+				if = {
+					limit = { NOT = { any_controlled_state = { check_variable = { var = resource@aluminium value = 8 compare = greater_than_or_equals } } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 9 compare = equals } } }
+				if = {
+					limit = { NOT = { any_controlled_state = { check_variable = { var = resource@tungsten value = 8 compare = greater_than_or_equals } } } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 10 compare = equals } } }
+				if = {
+					limit = { check_variable = { var = num_of_civilian_factories value = 2 compare = less_than } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 11 compare = equals } } }
+				if = {
+					limit = { check_variable = { var = prk_rw_controlled_segs value = 1 compare = less_than } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
+		}
+	}
+
+	# Check our stock when ROOT is selling to target (prk_dt_dir = 2)
+	if = {
+		limit = { check_variable = { var = prk_dt_dir value = 2 compare = equals } }
+		if = {
+			limit = { check_variable = { var = prk_dt_item value = 1 compare = equals } }
+			if = {
+				limit = { NOT = { has_equipment = { infantry_equipment > 499 } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 2 compare = equals } }
+			if = {
+				limit = { NOT = { has_equipment = { artillery_equipment > 49 } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 3 compare = equals } }
+			if = {
+				limit = { NOT = { has_equipment = { support_equipment > 99 } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 4 compare = equals } }
+			if = {
+				limit = { NOT = { has_equipment = { fpv_drone_equipment > 99 } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 5 compare = equals } }
+			if = {
+				limit = { NOT = { has_equipment = { combat_nrk_equipment > 24 } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 6 compare = equals } }
+			if = {
+				limit = { check_variable = { var = fuel_k value = 1 compare = less_than } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 7 compare = equals } }
+			if = {
+				limit = { NOT = { any_controlled_state = { check_variable = { var = resource@steel value = 8 compare = greater_than_or_equals } } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 8 compare = equals } }
+			if = {
+				limit = { NOT = { any_controlled_state = { check_variable = { var = resource@aluminium value = 8 compare = greater_than_or_equals } } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 9 compare = equals } }
+			if = {
+				limit = { NOT = { any_controlled_state = { check_variable = { var = resource@tungsten value = 8 compare = greater_than_or_equals } } } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 10 compare = equals } }
+			if = {
+				limit = { check_variable = { var = num_of_civilian_factories value = 2 compare = less_than } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 11 compare = equals } }
+			if = {
+				limit = { check_variable = { var = prk_rw_controlled_segs value = 1 compare = less_than } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+	}
+
+	# --- SOLVENCY LAW ---
+	set_variable = { prk_dt_solvent = 1 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { var = t_at_war_with_us value = 1 compare = equals }
+				check_variable = { var = t_embargoed value = 1 compare = equals }
+			}
+		}
+		set_variable = { prk_dt_solvent = 0 }
+	}
+	# Only one active weekly contract per pair at a time
+	if = {
+		limit = {
+			check_variable = { var = prk_dt_term value = 2 compare = greater_than_or_equals }
+			check_variable = { var = t_has_contract value = 1 compare = equals }
+		}
+		set_variable = { prk_dt_solvent = 0 }
+	}
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+		# Credit Loan: dir=1 means ROOT lends to target; dir=2 means target lends to ROOT
+		if = {
+			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+			if = {
+				limit = { check_variable = { var = roshen_chocolates value = prk_dt_unit_disp compare = less_than } }
+				set_variable = { prk_dt_solvent = 0 }
+			}
+		}
+		else = {
+			if = {
+				limit = { check_variable = { var = t_tgt_roshen value = prk_dt_unit_disp compare = less_than } }
+				set_variable = { prk_dt_solvent = 0 }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+		# Buying from target: ROOT pays prk_dt_offer, target supplies stock
+		if = {
+			limit = { check_variable = { var = t_tgt_has_stock value = 0 compare = equals } }
+			set_variable = { prk_dt_solvent = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_dt_term value = 1 compare = equals }
+				check_variable = { var = roshen_chocolates value = prk_dt_offer compare = less_than }
+			}
+			set_variable = { prk_dt_solvent = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_dt_term value = 2 compare = greater_than_or_equals }
+				has_country_flag = roshen_deficit_active
+			}
+			set_variable = { prk_dt_solvent = 0 }
+		}
+	}
+	else = {
+		# Selling to target: target pays prk_dt_offer, ROOT supplies stock
+		if = {
+			limit = { check_variable = { var = t_our_has_stock value = 0 compare = equals } }
+			set_variable = { prk_dt_solvent = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_dt_term value = 1 compare = equals }
+				check_variable = { var = t_tgt_roshen value = prk_dt_offer compare = less_than }
+			}
+			set_variable = { prk_dt_solvent = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = prk_dt_term value = 2 compare = greater_than_or_equals }
+				check_variable = { var = t_tgt_deficit value = 1 compare = equals }
+			}
+			set_variable = { prk_dt_solvent = 0 }
+		}
+	}
+
+	# --- FAIR AI ACCEPTANCE SCORE ---
+	# Price differential from target's perspective:
+	# - Buying from target (dir=1, items 1..11): target receives offer, gives market -> (offer - market) * 2
+	# - Selling to target (dir=2, items 1..11): target pays offer, receives market -> (market - offer) * 2
+	# - Credit Loan (item 12):
+	#     dir=1 (ROOT lends to target): target pays prk_dt_offer/wk vs fair prk_dt_market -> (market - offer) * 4
+	#     dir=2 (target lends to ROOT): target receives prk_dt_offer/wk vs fair prk_dt_market -> (offer - market) * 4
+	set_temp_variable = { t_price_diff = 0 }
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+		if = {
+			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+			set_temp_variable = { t_price_diff = prk_dt_market }
+			subtract_from_temp_variable = { t_price_diff = prk_dt_offer }
+			multiply_temp_variable = { t_price_diff = 4 }
+		}
+		else = {
+			set_temp_variable = { t_price_diff = prk_dt_offer }
+			subtract_from_temp_variable = { t_price_diff = prk_dt_market }
+			multiply_temp_variable = { t_price_diff = 4 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+		set_temp_variable = { t_price_diff = prk_dt_offer }
+		subtract_from_temp_variable = { t_price_diff = prk_dt_market }
+		multiply_temp_variable = { t_price_diff = 2 }
+	}
+	else = {
+		set_temp_variable = { t_price_diff = prk_dt_market }
+		subtract_from_temp_variable = { t_price_diff = prk_dt_offer }
+		multiply_temp_variable = { t_price_diff = 2 }
+	}
+
+	# Soft-power / diplomacy sweeteners (NON-FUNGIBILITY LAW: capped at +20)
+	set_temp_variable = { t_op_mod = t_opinion }
+	multiply_temp_variable = { t_op_mod = 0.15 }
+	clamp_temp_variable = { var = t_op_mod min = -20 max = 12 }
+
+	set_temp_variable = { t_ideo_mod = 0 }
+	if = {
+		limit = { check_variable = { var = t_same_ideo value = 1 compare = equals } }
+		set_temp_variable = { t_ideo_mod = 5 }
+	}
+
+	set_temp_variable = { t_inf_mod = t_our_inf }
+	multiply_temp_variable = { t_inf_mod = 0.15 }
+	clamp_temp_variable = { var = t_inf_mod min = 0 max = 12 }
+
+	set_temp_variable = { t_soft_total = t_op_mod }
+	add_to_temp_variable = { t_soft_total = t_ideo_mod }
+	add_to_temp_variable = { t_soft_total = t_inf_mod }
+	clamp_temp_variable = { var = t_soft_total min = -25 max = 20 }
+
+	# Scarcity & Deficit modifier
+	set_temp_variable = { t_scarcity = 0 }
+	if = {
+		limit = {
+			check_variable = { var = prk_dt_dir value = 1 compare = equals }
+			check_variable = { var = t_tgt_deficit value = 1 compare = equals }
+		}
+		# Target in Roshen deficit eagerly accepts Roshen inflows / loans
+		set_temp_variable = { t_scarcity = 12 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = prk_dt_dir value = 1 compare = equals }
+			check_variable = { var = t_tgt_war value = 1 compare = equals }
+			check_variable = { var = prk_dt_item value = 5 compare = less_than_or_equals }
+		}
+		# Target at war is reluctant to sell weapons
+		set_temp_variable = { t_scarcity = -18 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = prk_dt_dir value = 2 compare = equals }
+			check_variable = { var = t_tgt_war value = 1 compare = equals }
+			check_variable = { var = prk_dt_item value = 5 compare = less_than_or_equals }
+		}
+		# Target at war eagerly buys weapons
+		set_temp_variable = { t_scarcity = 12 }
+	}
+
+	# Non-Fungibility Floor: cannot buy below 65% of market value (or sell above 135%)
+	set_temp_variable = { t_nf_pen = 0 }
+	if = {
+		limit = {
+			NOT = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+			check_variable = { var = prk_dt_dir value = 1 compare = equals }
+		}
+		set_temp_variable = { t_floor = prk_dt_market }
+		multiply_temp_variable = { t_floor = 0.65 }
+		if = {
+			limit = { check_variable = { var = prk_dt_offer value = t_floor compare = less_than } }
+			set_temp_variable = { t_nf_pen = -60 }
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+			check_variable = { var = prk_dt_dir value = 2 compare = equals }
+		}
+		set_temp_variable = { t_ceil = prk_dt_market }
+		multiply_temp_variable = { t_ceil = 1.35 }
+		if = {
+			limit = { check_variable = { var = prk_dt_offer value = t_ceil compare = greater_than } }
+			set_temp_variable = { t_nf_pen = -60 }
+		}
+	}
+
+	# Final AI Score = price_diff + soft_total + scarcity + nf_pen - 5 (base reluctance)
+	set_variable = { prk_dt_ai_score = t_price_diff }
+	add_to_variable = { prk_dt_ai_score = t_soft_total }
+	add_to_variable = { prk_dt_ai_score = t_scarcity }
+	add_to_variable = { prk_dt_ai_score = t_nf_pen }
+	subtract_from_variable = { prk_dt_ai_score = 5 }
+
+	# Hard block if insolvent / war / embargoed
+	if = {
+		limit = { check_variable = { var = prk_dt_solvent value = 0 compare = equals } }
+		set_variable = { prk_dt_ai_score = -100 }
+	}
+
+	# Save breakdown for tooltip
+	set_variable = { prk_dt_disp_price = t_price_diff }
+	set_variable = { prk_dt_disp_soft = t_soft_total }
+	set_variable = { prk_dt_disp_scarcity = t_scarcity }
+
+	if = {
+		limit = {
+			check_variable = { var = prk_dt_solvent value = 1 compare = equals }
+			check_variable = { var = prk_dt_ai_score value = 0 compare = greater_than_or_equals }
+		}
+		set_variable = { prk_dt_accept_frame = 2 }
+	}
+	else = {
+		set_variable = { prk_dt_accept_frame = 1 }
+	}
+}
+
+# ==============================================================================
+# EXECUTE TRADE DEAL (ONE-TIME OR WEEKLY CONTRACT)
+# ==============================================================================
+prk_diplo_execute_trade = {
+	prk_diplo_calc_trade = yes
+	if = {
+		limit = {
+			check_variable = { var = prk_dt_solvent value = 1 compare = equals }
+			check_variable = { var = prk_dt_ai_score value = 0 compare = greater_than_or_equals }
+		}
+		set_temp_variable = { t_qty_units = prk_dt_unit_disp }
+		set_temp_variable = { t_neg_units = t_qty_units }
+		multiply_temp_variable = { t_neg_units = -1 }
+		set_temp_variable = { t_exec_offer = prk_dt_offer }
+		set_temp_variable = { t_exec_item = prk_dt_item }
+		set_temp_variable = { t_exec_dir = prk_dt_dir }
+		set_temp_variable = { t_exec_qty = prk_dt_qty }
+		set_temp_variable = { t_exec_weeks = prk_dt_weeks }
+
+		if = {
+			limit = { check_variable = { var = prk_dt_term value = 1 compare = equals } }
+			# --- ONE-TIME IMMEDIATE TRANSFER (items 1..6) ---
+			if = {
+				limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+				# ROOT buys from target
+				subtract_from_variable = { roshen_chocolates = t_exec_offer }
+				var:prk_diplo_target = {
+					add_to_variable = { roshen_chocolates = t_exec_offer }
+				}
+				prk_diplo_transfer_goods_target_to_root = yes
+			}
+			else = {
+				# ROOT sells to target
+				add_to_variable = { roshen_chocolates = t_exec_offer }
+				var:prk_diplo_target = {
+					subtract_from_variable = { roshen_chocolates = t_exec_offer }
+				}
+				prk_diplo_transfer_goods_root_to_target = yes
+			}
+		}
+		else = {
+			# --- WEEKLY CONTRACT (12 / 26 / 52 weeks) ---
+			# Credit Loan upfront principal transfer (item 12)
+			if = {
+				limit = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
+				if = {
+					limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+					subtract_from_variable = { roshen_chocolates = t_qty_units }
+					var:prk_diplo_target = {
+						add_to_variable = { roshen_chocolates = t_qty_units }
+					}
+				}
+				else = {
+					add_to_variable = { roshen_chocolates = t_qty_units }
+					var:prk_diplo_target = {
+						subtract_from_variable = { roshen_chocolates = t_qty_units }
+					}
+				}
+			}
+
+			# Register weekly contract on ROOT (initiator tracks partner in prk_trade_partners)
+			add_to_array = { prk_trade_partners = prk_diplo_target }
+			var:prk_diplo_target = {
+				set_variable = { ROOT.prk_tc_item_@THIS = t_exec_item }
+				set_variable = { ROOT.prk_tc_dir_@THIS = t_exec_dir }
+				set_variable = { ROOT.prk_tc_qty_@THIS = t_exec_qty }
+				set_variable = { ROOT.prk_tc_weeks_@THIS = t_exec_weeks }
+				set_variable = { ROOT.prk_tc_offer_@THIS = t_exec_offer }
+			}
+
+			# Apply ongoing resource / civ lease / transit effects immediately
+			prk_diplo_apply_contract_ongoing = yes
+		}
+
+		# Small opinion & influence boost for active trade
+		var:prk_diplo_target = {
+			add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
+			if = {
+				limit = { NOT = { is_in_array = { prk_inf_partners = ROOT.id } } }
+				add_to_array = { prk_inf_partners = ROOT.id }
+			}
+			add_to_variable = { prk_inf_from_@ROOT = 3 }
+			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
+			roshen_recalculate_economy = yes
+		}
+		roshen_recalculate_economy = yes
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+# Helper: transfer physical batch (items 1..6) from var:prk_diplo_target -> ROOT
+prk_diplo_transfer_goods_target_to_root = {
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 1 compare = equals } }
+		var:prk_diplo_target = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = t_neg_units }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = t_qty_units producer = PREV } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 2 compare = equals } }
+		var:prk_diplo_target = {
+			add_equipment_to_stockpile = { type = artillery_equipment amount = t_neg_units }
+			ROOT = { add_equipment_to_stockpile = { type = artillery_equipment amount = t_qty_units producer = PREV } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 3 compare = equals } }
+		var:prk_diplo_target = {
+			add_equipment_to_stockpile = { type = support_equipment amount = t_neg_units }
+			ROOT = { add_equipment_to_stockpile = { type = support_equipment amount = t_qty_units producer = PREV } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 4 compare = equals } }
+		var:prk_diplo_target = {
+			add_equipment_to_stockpile = { type = fpv_drone_equipment amount = t_neg_units }
+			ROOT = { add_equipment_to_stockpile = { type = fpv_drone_equipment amount = t_qty_units producer = PREV } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 5 compare = equals } }
+		var:prk_diplo_target = {
+			add_equipment_to_stockpile = { type = combat_nrk_equipment amount = t_neg_units }
+			ROOT = { add_equipment_to_stockpile = { type = combat_nrk_equipment amount = t_qty_units producer = PREV } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 6 compare = equals } }
+		var:prk_diplo_target = { add_fuel = t_neg_units }
+		add_fuel = t_qty_units
+	}
+}
+
+# Helper: transfer physical batch (items 1..6) from ROOT -> var:prk_diplo_target
+prk_diplo_transfer_goods_root_to_target = {
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 1 compare = equals } }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = t_neg_units }
+		var:prk_diplo_target = { add_equipment_to_stockpile = { type = infantry_equipment amount = t_qty_units producer = ROOT } }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 2 compare = equals } }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = t_neg_units }
+		var:prk_diplo_target = { add_equipment_to_stockpile = { type = artillery_equipment amount = t_qty_units producer = ROOT } }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 3 compare = equals } }
+		add_equipment_to_stockpile = { type = support_equipment amount = t_neg_units }
+		var:prk_diplo_target = { add_equipment_to_stockpile = { type = support_equipment amount = t_qty_units producer = ROOT } }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 4 compare = equals } }
+		add_equipment_to_stockpile = { type = fpv_drone_equipment amount = t_neg_units }
+		var:prk_diplo_target = { add_equipment_to_stockpile = { type = fpv_drone_equipment amount = t_qty_units producer = ROOT } }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 5 compare = equals } }
+		add_equipment_to_stockpile = { type = combat_nrk_equipment amount = t_neg_units }
+		var:prk_diplo_target = { add_equipment_to_stockpile = { type = combat_nrk_equipment amount = t_qty_units producer = ROOT } }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 6 compare = equals } }
+		add_fuel = t_neg_units
+		var:prk_diplo_target = { add_fuel = t_qty_units }
+	}
+}
+
+# Apply ongoing dynamic modifier effects for Civ Lease (10) & Railway Transit (11)
+prk_diplo_apply_contract_ongoing = {
+	set_temp_variable = { t_on_qty = prk_dt_qty }
+	if = {
+		limit = { check_variable = { var = prk_dt_item value = 10 compare = equals } }
+		if = {
+			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+			add_to_variable = { prk_civ_lease_net = t_on_qty }
+			var:prk_diplo_target = { subtract_from_variable = { prk_civ_lease_net = t_on_qty } }
+		}
+		else = {
+			subtract_from_variable = { prk_civ_lease_net = t_on_qty }
+			var:prk_diplo_target = { add_to_variable = { prk_civ_lease_net = t_on_qty } }
+		}
+		prk_diplo_recalc_ongoing_mods = yes
+		var:prk_diplo_target = { prk_diplo_recalc_ongoing_mods = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 11 compare = equals } }
+		if = {
+			limit = { check_variable = { var = prk_dt_dir value = 1 compare = equals } }
+			add_to_variable = { prk_transit_quotas = t_on_qty }
+		}
+		else = {
+			var:prk_diplo_target = { add_to_variable = { prk_transit_quotas = t_on_qty } }
+		}
+		prk_diplo_recalc_ongoing_mods = yes
+		var:prk_diplo_target = { prk_diplo_recalc_ongoing_mods = yes }
+	}
+}
+
+prk_diplo_recalc_ongoing_mods = {
+	clamp_variable = { var = prk_transit_quotas min = 0 max = 5 }
+	set_variable = { prk_transit_supply_mod = prk_transit_quotas }
+	multiply_variable = { prk_transit_supply_mod = 0.05 }
+	clamp_variable = { var = prk_transit_supply_mod min = 0 max = 0.20 }
+
+	set_variable = { prk_transit_ic_mod = prk_transit_quotas }
+	multiply_variable = { prk_transit_ic_mod = 0.03 }
+	clamp_variable = { var = prk_transit_ic_mod min = 0 max = 0.12 }
+
+	clamp_variable = { var = prk_civ_lease_net min = -5 max = 5 }
+	set_variable = { prk_civ_lease_const_mod = prk_civ_lease_net }
+	multiply_variable = { prk_civ_lease_const_mod = 0.06 }
+	set_variable = { prk_civ_lease_cg_mod = prk_civ_lease_net }
+	multiply_variable = { prk_civ_lease_cg_mod = -0.03 }
+}
+
+# Cancel trade contract between THIS and PREV (called inside partner scope)
+prk_diplo_end_contract_pair = {
+	# THIS = partner, PREV = contract owner
+	set_temp_variable = { t_c_item = PREV.prk_tc_item_@THIS }
+	set_temp_variable = { t_c_dir = PREV.prk_tc_dir_@THIS }
+	set_temp_variable = { t_c_qty = PREV.prk_tc_qty_@THIS }
+
+	if = {
+		limit = { check_variable = { var = t_c_item value = 10 compare = equals } }
+		if = {
+			limit = { check_variable = { var = t_c_dir value = 1 compare = equals } }
+			PREV = { subtract_from_variable = { prk_civ_lease_net = t_c_qty } }
+			add_to_variable = { prk_civ_lease_net = t_c_qty }
+		}
+		else = {
+			PREV = { add_to_variable = { prk_civ_lease_net = t_c_qty } }
+			subtract_from_variable = { prk_civ_lease_net = t_c_qty }
+		}
+		prk_diplo_recalc_ongoing_mods = yes
+		PREV = { prk_diplo_recalc_ongoing_mods = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = t_c_item value = 11 compare = equals } }
+		if = {
+			limit = { check_variable = { var = t_c_dir value = 1 compare = equals } }
+			PREV = { subtract_from_variable = { prk_transit_quotas = t_c_qty } }
+		}
+		else = {
+			subtract_from_variable = { prk_transit_quotas = t_c_qty }
+		}
+		prk_diplo_recalc_ongoing_mods = yes
+		PREV = { prk_diplo_recalc_ongoing_mods = yes }
+	}
+
+	PREV = {
+		clear_variable = prk_tc_item_@PREV
+		clear_variable = prk_tc_dir_@PREV
+		clear_variable = prk_tc_qty_@PREV
+		clear_variable = prk_tc_weeks_@PREV
+		clear_variable = prk_tc_offer_@PREV
+		remove_from_array = { prk_trade_partners = PREV.id }
+	}
+}
+
+prk_diplo_cancel_trade_with_from = {
+	if = {
+		limit = { is_in_array = { prk_trade_partners = FROM.id } }
+		FROM = { prk_diplo_end_contract_pair = yes }
+	}
+}
+
+prk_diplo_cancel_trade_with_root = {
+	if = {
+		limit = { is_in_array = { prk_trade_partners = ROOT.id } }
+		ROOT = { prk_diplo_end_contract_pair = yes }
+	}
+}
+
+# ==============================================================================
+# INCOMING AI TRADE OFFER TO PLAYER (REAL TOPBAR ALERT)
+# ==============================================================================
+prk_diplo_accept_incoming = {
+	if = {
+		limit = {
+			has_country_flag = prk_diplo_incoming_pending
+			var:prk_inc_sender = { exists = yes NOT = { has_war_with = ROOT } }
+		}
+		set_temp_variable = { t_inc_p = prk_inc_price }
+		# Player accepts AI's offer (AI buys 500 Inf Eq or 1000 Fuel from player for prk_inc_price Roshen)
+		if = {
+			limit = { check_variable = { var = prk_inc_item value = 1 compare = equals } }
+			if = {
+				limit = { has_equipment = { infantry_equipment > 499 } }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -500 }
+				add_to_variable = { roshen_chocolates = t_inc_p }
+				var:prk_inc_sender = {
+					subtract_from_variable = { roshen_chocolates = t_inc_p }
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ROOT }
+					add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_inc_item value = 6 compare = equals } }
+			if = {
+				limit = { check_variable = { var = fuel_k value = 1 compare = greater_than_or_equals } }
+				add_fuel = -1000
+				add_to_variable = { roshen_chocolates = t_inc_p }
+				var:prk_inc_sender = {
+					subtract_from_variable = { roshen_chocolates = t_inc_p }
+					add_fuel = 1000
+					add_opinion_modifier = { target = ROOT modifier = prk_diplo_trade_partner }
+				}
+			}
+		}
+		roshen_recalculate_economy = yes
+	}
+	clr_country_flag = prk_diplo_incoming_pending
+	clr_country_flag = prk_diplo_incoming_open
+}
+
+prk_diplo_decline_incoming = {
+	clr_country_flag = prk_diplo_incoming_pending
+	clr_country_flag = prk_diplo_incoming_open
+}

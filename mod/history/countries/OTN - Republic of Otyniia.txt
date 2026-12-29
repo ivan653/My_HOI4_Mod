@@ -20,8 +20,50 @@ set_popularities = {
 	communism = 10
 	fascism = 10
 }
-add_ideas = { mod_spirit_12 }
+add_ideas = {
+	mod_spirit_12
+	OTN_fragile_confederation
+}
 
 recruit_character = OTN_gen_army_chief
 recruit_character = OTN_gen_navy_chief
 recruit_character = OTN_gen_air_chief
+
+# Autonomous Confederation Members (start as Free Confederates)
+set_autonomy = {
+	target = ZKR
+	autonomous_state = autonomy_otn_free_confederate
+	freedom_level = 0.55
+}
+set_autonomy = {
+	target = HLY
+	autonomous_state = autonomy_otn_free_confederate
+	freedom_level = 0.58
+}
+set_autonomy = {
+	target = HRB
+	autonomous_state = autonomy_otn_free_confederate
+	freedom_level = 0.60
+}
+set_autonomy = {
+	target = UHN
+	autonomous_state = autonomy_otn_free_confederate
+	freedom_level = 0.62
+}
+
+ZKR = {
+	set_country_flag = otn_confederate_member
+	set_variable = { otn_loyalty = 65 }
+}
+HLY = {
+	set_country_flag = otn_confederate_member
+	set_variable = { otn_loyalty = 60 }
+}
+HRB = {
+	set_country_flag = otn_confederate_member
+	set_variable = { otn_loyalty = 55 }
+}
+UHN = {
+	set_country_flag = otn_confederate_member
+	set_variable = { otn_loyalty = 50 }
+}

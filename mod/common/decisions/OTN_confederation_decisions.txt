@@ -1,0 +1,198 @@
+OTN_confederation_category = {
+
+	OTN_grant_roshen_subsidy = {
+		icon = generic_operation
+		cost = 10
+		days_re_enable = 60
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+			}
+		}
+
+		available = {
+			check_variable = { roshen_treasury > 19 }
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_treasury = 20 }
+			roshen_recalculate_economy = yes
+			FROM = {
+				add_to_variable = { roshen_treasury = 20 }
+				roshen_recalculate_economy = yes
+				add_to_variable = { otn_loyalty = 15 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_autonomy_score = { value = -60 localization = OTN_autonomy_subsidy }
+				add_stability = 0.03
+			}
+			custom_effect_tooltip = OTN_grant_roshen_subsidy_tt
+		}
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 0
+				check_variable = { roshen_treasury < 40 }
+			}
+		}
+	}
+
+	OTN_invest_in_member_infra = {
+		icon = generic_construction
+		cost = 25
+		days_re_enable = 90
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+			}
+		}
+
+		available = {
+			check_variable = { roshen_treasury > 14 }
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_treasury = 15 }
+			roshen_recalculate_economy = yes
+			FROM = {
+				capital_scope = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_to_variable = { otn_loyalty = 12 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_autonomy_score = { value = -50 localization = OTN_autonomy_infra }
+			}
+			custom_effect_tooltip = OTN_invest_in_member_infra_tt
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	OTN_grant_sejm_quota = {
+		icon = generic_political_discourse
+		cost = 30
+		days_re_enable = 90
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				add_to_variable = { otn_loyalty = 10 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_popularity = { ideology = democratic popularity = 0.05 }
+				add_autonomy_score = { value = -35 localization = OTN_autonomy_quota }
+			}
+			custom_effect_tooltip = OTN_grant_sejm_quota_tt
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	OTN_promote_to_integrated = {
+		icon = generic_nationalism
+		cost = 50
+		fire_only_once = yes
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+				has_autonomy_state = autonomy_otn_free_confederate
+			}
+		}
+
+		available = {
+			has_completed_focus = OTN_integrated_communes_act
+			FROM = {
+				check_variable = { otn_loyalty > 79 }
+			}
+		}
+
+		complete_effect = {
+			set_autonomy = {
+				target = FROM
+				autonomous_state = autonomy_otn_integrated_commune
+				freedom_level = 0.25
+			}
+			add_stability = 0.02
+			custom_effect_tooltip = OTN_promote_to_integrated_tt
+		}
+
+		ai_will_do = {
+			factor = 8
+		}
+	}
+
+	# Modular bridge for future Soft Power / improved diplomacy system
+	OTN_invite_democratic_partner = {
+		icon = generic_democracy
+		cost = 40
+		days_re_enable = 180
+
+		visible = {
+			has_completed_focus = OTN_open_confederation
+		}
+
+		target_trigger = {
+			FROM = {
+				is_subject = no
+				NOT = { original_tag = OTN }
+				NOT = { has_war_with = OTN }
+				OR = {
+					original_tag = HLN
+					original_tag = UHR
+					original_tag = STR
+					original_tag = BDN
+					original_tag = STN
+					original_tag = SDL
+					original_tag = TRH
+					original_tag = BRT
+					original_tag = BHR
+				}
+			}
+		}
+
+		available = {
+			has_war = no
+			check_variable = { roshen_treasury > 24 }
+			FROM = {
+				has_war = no
+				OR = {
+					has_government = democratic
+					democratic > 0.35
+				}
+				has_opinion = { target = OTN value > 10 }
+			}
+		}
+
+		complete_effect = {
+			subtract_from_variable = { roshen_treasury = 25 }
+			roshen_recalculate_economy = yes
+			FROM = {
+				country_event = { id = otn_conf.1 days = 2 }
+			}
+			custom_effect_tooltip = OTN_invite_democratic_partner_tt
+		}
+
+		ai_will_do = {
+			factor = 3
+		}
+	}
+}

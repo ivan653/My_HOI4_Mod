@@ -1,0 +1,54 @@
+# ==============================================================================
+# PRYKARPATTIA — ECONOMIC DIPLOMACY, SANCTIONS, TRANSIT & SOFT POWER MODIFIERS
+# ==============================================================================
+
+prk_sanctions_modifier = {
+	enable = {
+		check_variable = { var = prk_sanction_pressure value = 0 compare = greater_than }
+	}
+
+	icon = GFX_idea_generic_economic_crisis
+
+	consumer_goods_factor = prk_sanc_cg_mod
+	production_speed_buildings_factor = prk_sanc_const_mod
+	stability_factor = prk_sanc_stab_mod
+}
+
+prk_trade_transit_modifier = {
+	enable = {
+		check_variable = { var = prk_transit_quotas value = 0 compare = greater_than }
+	}
+
+	icon = GFX_idea_generic_railroads
+
+	supply_factor = prk_transit_supply_mod
+	industrial_capacity_factory = prk_transit_ic_mod
+}
+
+prk_civ_lease_modifier = {
+	enable = {
+		OR = {
+			check_variable = { var = prk_civ_lease_net value = 0 compare = greater_than }
+			check_variable = { var = prk_civ_lease_net value = 0 compare = less_than }
+		}
+	}
+
+	production_speed_buildings_factor = prk_civ_lease_const_mod
+	consumer_goods_factor = prk_civ_lease_cg_mod
+}
+
+prk_soft_power_ideology_modifier = {
+	enable = {
+		OR = {
+			check_variable = { var = prk_sp_drift_dem value = 0 compare = greater_than }
+			check_variable = { var = prk_sp_drift_com value = 0 compare = greater_than }
+			check_variable = { var = prk_sp_drift_fas value = 0 compare = greater_than }
+			check_variable = { var = prk_sp_drift_neu value = 0 compare = greater_than }
+		}
+	}
+
+	democratic_drift = prk_sp_drift_dem
+	communism_drift = prk_sp_drift_com
+	fascism_drift = prk_sp_drift_fas
+	neutrality_drift = prk_sp_drift_neu
+}

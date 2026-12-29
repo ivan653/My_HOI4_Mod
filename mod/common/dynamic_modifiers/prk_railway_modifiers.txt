@@ -6,6 +6,8 @@ prk_railway_corridor_modifier = {
 		}
 	}
 
+	icon = GFX_idea_generic_railroads
+
 	supply_factor = prk_rw_supply_mod
 	production_speed_buildings_factor = prk_rw_const_mod
 	industrial_capacity_factory = prk_rw_ic_mod

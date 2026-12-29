@@ -1,0 +1,41 @@
+# ==============================================================================
+# Native Diplomatic Action — Roshen Economic Diplomacy (Trade / Soft Power / Sanctions)
+# Note: In scripted_diplomatic_actions, ROOT = initiator (player), THIS = target!
+# ==============================================================================
+
+scripted_diplomatic_actions = {
+	prk_econ_diplomacy_action = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { tag = ROOT }
+			exists = yes
+		}
+		selectable = {
+			exists = yes
+		}
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		cost = 0
+		command_power = 0
+		icon = 1
+
+		complete_effect = {
+			ROOT = {
+				set_variable = { prk_diplo_target = PREV.id }
+				if = {
+					limit = { NOT = { has_variable = prk_diplo_tab } }
+					set_variable = { prk_diplo_tab = 1 }
+				}
+				prk_diplo_init_draft = yes
+				prk_diplo_refresh_ui = yes
+				set_country_flag = prk_diplo_window_open
+			}
+		}
+
+		ai_desire = {
+			base = 0
+		}
+	}
+}
