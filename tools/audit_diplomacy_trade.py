@@ -97,6 +97,8 @@ def run_layer1_static() -> list[str]:
                 errors.append(f"Forbidden `if` inside `limit` at {p.name}:{idx}")
             if "GFX_button_190x34" in line:
                 errors.append(f"Invalid vanilla sprite GFX_button_190x34 at {p.name}:{idx}")
+            if "@var:" in line:
+                errors.append(f"Invalid Clausewitz suffix '@var:' (use @ROOT/@PREV/@THIS) at {p.name}:{idx}")
 
     for p in yml_files:
         if not p.exists():
@@ -252,23 +254,76 @@ def calc_trade(
 
 
 def calc_buyout_price(
-    civs: int, mils: int, pop_k: float, is_our_core: bool, is_owner_core: bool, is_neighbor: bool = True
+    civs: int,
+    mils: int,
+    pop_k: float,
+    is_our_core: bool,
+    is_owner_core: bool,
+    is_neighbor: bool = True,
+    resources: int = 0,
+    is_rw_corridor: bool = False,
 ) -> int:
-    price = 40.0 + civs * 25.0 + mils * 25.0 + pop_k * 4.0
+    price = 40.0 + civs * 25.0 + mils * 25.0 + pop_k * 4.0 + resources * 6.0
+    if is_rw_corridor:
+        price += 120.0
     if is_our_core:
         price -= 25.0
     elif is_owner_core:
         price += 60.0
     price *= 0.80 if is_neighbor else 1.25
-    return int(round(max(30.0, min(500.0, price))))
+    return int(round(max(30.0, min(650.0, price))))
 
 
-def calc_subsidy_inf_gain(target_factories: int) -> int:
-    if target_factories <= 2:
-        return 18
-    if target_factories >= 8:
-        return 5
-    return 10
+def calc_inf_gain(
+    injection: float,
+    target_weekly_income: float,
+    mult: float = 14.0,
+    min_g: int = 3,
+    max_g: int = 18,
+    same_ideo: bool = False,
+    rival_ideo: bool = False,
+) -> int:
+    base = max(10.0, target_weekly_income)
+    val = (injection / base) * mult
+    if same_ideo:
+        val *= 1.20
+    elif rival_ideo:
+        val *= 0.70
+    return int(max(min_g, min(max_g, round(val))))
+
+
+def calc_inv_accept_score(
+    tranche: float,
+    tgt_income: float,
+    tgt_roshen: float,
+    tgt_net: float,
+    tgt_deficit: bool,
+    opinion: float,
+    same_ideo: bool,
+    rival_ideo: bool,
+    existing_inf: float,
+    tgt_fanatic: bool,
+    tgt_ws: float,
+    at_war: bool,
+    we_sanction_them: bool,
+) -> int:
+    if at_war or we_sanction_them:
+        return -100
+    f_need = 0.0
+    if tgt_deficit:
+        f_need += 25.0
+    elif tgt_roshen < 25.0 or tgt_net < 0.0:
+        f_need += 12.0
+    elif tgt_roshen > 150.0 and tgt_net > 0.0:
+        f_need -= 12.0
+    attr = max(2.0, min(20.0, (tranche / max(10.0, tgt_income)) * 12.0))
+    f_need += attr
+    f_op = max(-30.0, min(20.0, opinion * 0.30))
+    f_ideo = 10.0 if same_ideo else (-15.0 if rival_ideo else 0.0)
+    f_sov = -22.0 if existing_inf >= 80 else (-10.0 if existing_inf >= 60 else 0.0)
+    if tgt_fanatic and tgt_ws > 0.65 and not tgt_deficit:
+        f_sov -= 15.0
+    return int(round(f_need + f_op + f_ideo + f_sov - 8.0))
 
 
 def can_vassalize(
@@ -297,11 +352,16 @@ def can_vassalize(
     return True
 
 
-def calc_sanctions(sanctioners: list[tuple[int, bool]], tgt_civ_inc: float, tgt_trade_inc: float) -> dict[str, float]:
-    # sanctioners: list of (level 1..3, has_railway_ctrl)
+def calc_sanctions(
+    sanctioners: list[tuple[int, bool, float]], tgt_inc: float, tgt_civ_inc: float, tgt_trade_inc: float
+) -> dict[str, float]:
+    # sanctioners: list of (level 1..3, has_railway_ctrl, sanctioner_weekly_income)
+    my_inc = max(10.0, tgt_inc)
     pressure = 0.0
-    for lvl, rw in sanctioners:
+    for lvl, rw, s_inc in sanctioners:
         base = {1: 15.0, 2: 30.0, 3: 45.0}.get(lvl, 0.0)
+        weight = max(0.25, min(1.50, 0.25 + 0.75 * (s_inc / my_inc)))
+        base *= weight
         if rw:
             base *= 1.4
         pressure += base
@@ -367,16 +427,32 @@ def run_layer3_named(countries: dict[str, CountryBaseline]) -> list[str]:
     sol, mkt, sc = calc_trade(12, 1, 2, 2, 5, 100, 10, False, True, True, False, False, False, 10, False, 0, False)
     check(sol and abs(mkt - 5.0) < 0.01 and sc >= 0, f"Fair 50-Roshen 12w loan to deficit target should accept (mkt={mkt}, sc={sc})")
 
-    # 5. State Buyout pricing (including border adjacency -20% / +25%)
+    # 5. State Buyout pricing (adjacency -20%/+25% + railway corridor +120 + resources +6/u)
     p_core = calc_buyout_price(1, 0, 2.0, True, False, True)
     p_enemy_core = calc_buyout_price(1, 0, 2.0, False, True, True)
     p_enclave = calc_buyout_price(1, 0, 2.0, False, True, False)
+    p_rw_hub = calc_buyout_price(1, 0, 2.0, False, True, True, resources=8, is_rw_corridor=True)
     check(p_enemy_core > p_core, f"Enemy core buyout should cost more than our core ({p_core} vs {p_enemy_core})")
     check(p_enclave > p_enemy_core, f"Distant enclave must cost more than bordering state ({p_enemy_core} vs {p_enclave})")
+    check(p_rw_hub > p_enemy_core + 100, f"Railway corridor hub with resources must be much more expensive ({p_rw_hub})")
 
-    # 5b. Scaled Soft Power Influence Gain
-    check(calc_subsidy_inf_gain(1) > calc_subsidy_inf_gain(5) > calc_subsidy_inf_gain(10),
-          "Subsidy influence gain must scale down smoothly for larger targets (18 > 10 > 5)")
+    # 5b. Continuous Economy-Ratio + Ideology + Tranche Soft Power Influence Gain
+    check(calc_inf_gain(25, 10) > calc_inf_gain(25, 37.6) > calc_inf_gain(25, 102.8),
+          "Subsidy influence gain must scale continuously by target weekly income")
+    check(calc_inf_gain(120, 100, max_g=38) > calc_inf_gain(60, 100, max_g=28) > calc_inf_gain(25, 100, max_g=18),
+          "Larger tranches (120 > 60 > 25) must produce higher influence gain against major economies")
+    check(calc_inf_gain(60, 40, max_g=28, same_ideo=True) > calc_inf_gain(60, 40, max_g=28, rival_ideo=True),
+          "Same ideology must yield more influence than rival ideology clash")
+
+    # 5c. Bilateral Investment Consent Law
+    sc_hostile = calc_inv_accept_score(25, 50, 80, 10, False, -50, False, True, 10, True, 0.75, False, False)
+    sc_sanc = calc_inv_accept_score(120, 20, 5, -5, True, 50, True, False, 0, False, 0.3, False, True)
+    sc_friend_need = calc_inv_accept_score(60, 30, 10, -2, True, 30, True, False, 20, False, 0.4, False, False)
+    sc_high_sov = calc_inv_accept_score(25, 80, 180, 15, False, 0, False, False, 85, True, 0.75, False, False)
+    check(sc_hostile < 0, f"Hostile fanatic rival must refuse unilateral investment (got {sc_hostile})")
+    check(sc_sanc == -100, "Sanctioned target must never accept investments from sanctioner")
+    check(sc_friend_need >= 0, f"Friendly deficit neighbor should accept investment (got {sc_friend_need})")
+    check(sc_high_sov < 0, f"Rich fanatic at 85+ influence must resist sovereignty takeover (got {sc_high_sov})")
 
     # 6. Peaceful Vassalization Relative Strength & Existential Resolve
     if all(t in countries for t in ("HLS", "KSR", "STR", "OTN", "BDN")):
@@ -393,17 +469,20 @@ def run_layer3_named(countries: dict[str, CountryBaseline]) -> list[str]:
         check(can_vassalize(countries["HLS"], countries["BDN"], 95, False, False, False, True, 0.80, True),
               "Existential Resolve: fanatic target in Roshen deficit yields at 95 inf")
 
-    # 7. Stacking Sanctions & Railway Amplification
-    s_no_rw = calc_sanctions([(2, False)], 10.0, 5.0)
-    s_rw = calc_sanctions([(2, True)], 10.0, 5.0)
-    check(abs(s_rw["pressure"] - s_no_rw["pressure"] * 1.4) < 0.01, "Railway hub must amplify sanctions by x1.4")
+    # 7. Economic-Weighted Stacking Sanctions & Railway Amplification
+    s_micro = calc_sanctions([(2, False, 5.0)], 100.0, 15.0, 5.0)
+    s_major_no_rw = calc_sanctions([(2, False, 100.0)], 100.0, 15.0, 5.0)
+    s_major_rw = calc_sanctions([(2, True, 100.0)], 100.0, 15.0, 5.0)
+    check(s_micro["pressure"] < s_major_no_rw["pressure"] * 0.4,
+          f"Micro-state embargo must weigh far less than peer major embargo ({s_micro['pressure']} vs {s_major_no_rw['pressure']})")
+    check(abs(s_major_rw["pressure"] - s_major_no_rw["pressure"] * 1.4) < 0.01, "Railway hub must amplify sanctions by x1.4")
 
-    s_stack = calc_sanctions([(3, True), (3, True), (2, True)], 10.0, 5.0)
+    s_stack = calc_sanctions([(3, True, 100.0), (3, True, 100.0), (2, True, 80.0)], 100.0, 15.0, 5.0)
     check(s_stack["pressure"] == 100.0, "Stacked sanctions must cap cleanly at 100%")
     check(s_stack["cg"] <= 0.25 + 1e-9, "Consumer goods sanction cap <= 25%")
     check(s_stack["prestige"] >= -25.0 - 1e-9, "Migration prestige cap >= -25")
     check(s_stack["we_wk"] <= 1.2 + 1e-9, "War exhaustion sanction cap <= 1.2/wk")
-    check(s_stack["roshen_pen"] <= (10.0 + 5.0 + 4.0) * 0.40 + 1e-9, "Roshen sanction deduction capped at 40% of civ+trade+4")
+    check(s_stack["roshen_pen"] <= (15.0 + 5.0 + 4.0) * 0.40 + 1e-9, "Roshen sanction deduction capped at 40% of civ+trade+4")
 
     return fails
 
@@ -443,12 +522,20 @@ def run_layer4_fuzzer(countries: dict[str, CountryBaseline], runs: int = 500) ->
             if can_vassalize(a, b, 100.0, False, False, False, False, 0.3, True):
                 exploits.append(f"Fuzz#{i}: Peer vassalization breach! {a.tag} vassalized {b.tag}")
 
-        # Fuzz 4: Sanctions cap invariants
+        # Fuzz 4: Sanctions cap invariants (economic-weighted)
         n_sanc = rng.randint(1, 6)
-        sanc_list = [(rng.randint(1, 3), rng.choice([True, False])) for _ in range(n_sanc)]
-        res = calc_sanctions(sanc_list, rng.uniform(0, 30), rng.uniform(0, 15))
+        sanc_list = [(rng.randint(1, 3), rng.choice([True, False]), rng.uniform(5, 120)) for _ in range(n_sanc)]
+        res = calc_sanctions(sanc_list, rng.uniform(10, 120), rng.uniform(0, 30), rng.uniform(0, 15))
         if res["pressure"] > 100.0 or res["cg"] > 0.25 + 1e-9 or res["prestige"] < -25.0 - 1e-9 or res["roshen_pen"] > 30.0 + 1e-9:
             exploits.append(f"Fuzz#{i}: Sanction cap breach: {res}")
+
+        # Fuzz 5: Bilateral investment consent — sanctioned/warring targets must NEVER accept
+        sc_inv = calc_inv_accept_score(
+            rng.choice([25, 60, 120]), rng.uniform(5, 120), 0.0, -10.0, True, 100.0, True, False, 0.0, False, 0.2,
+            rng.choice([True, False]), True
+        )
+        if sc_inv >= 0:
+            exploits.append(f"Fuzz#{i}: Sanctioned target accepted investment ({sc_inv})")
 
     return exploits
 

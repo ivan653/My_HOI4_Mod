@@ -63,7 +63,7 @@ guiTypes = {
 			name = "inc_body"
 			position = { x = 20 y = 58 }
 			font = "hoi_16mbs"
-			text = "PRK_DIPLO_INC_BODY"
+			text = "[GetPrkIncBodyText]"
 			maxWidth = 340
 			maxHeight = 86
 			format = center
@@ -460,18 +460,44 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "inf_header"
-				position = { x = 20 y = 14 }
+				position = { x = 20 y = 10 }
 				font = "hoi_18mbs"
 				text = "PRK_DIPLO_INF_HEADER"
 				maxWidth = 488
-				maxHeight = 56
+				maxHeight = 46
 				format = center
+			}
+
+			# Investment Package Tranche Selector (25 / 60 / 120 Roshen)
+			buttonType = {
+				name = "btn_tranche_25"
+				position = { x = 24 y = 60 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkTranche25Text]"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "btn_tranche_60"
+				position = { x = 190 y = 60 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkTranche60Text]"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "btn_tranche_120"
+				position = { x = 356 y = 60 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkTranche120Text]"
+				clicksound = click_default
 			}
 
 			# Investment Actions (Left Column)
 			buttonType = {
 				name = "btn_sp_subsidy"
-				position = { x = 24 y = 84 }
+				position = { x = 24 y = 104 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_SUBSIDY"
@@ -481,7 +507,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_culture"
-				position = { x = 24 y = 132 }
+				position = { x = 24 y = 146 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CULTURE"
@@ -491,7 +517,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_crisis_aid"
-				position = { x = 24 y = 180 }
+				position = { x = 24 y = 188 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CRISIS_AID"
@@ -502,7 +528,7 @@ guiTypes = {
 			# Diplomatic Leverage Actions (Right Column)
 			buttonType = {
 				name = "btn_sp_buyout_mode"
-				position = { x = 282 y = 84 }
+				position = { x = 282 y = 104 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "[GetPrkBuyoutModeBtnText]"
@@ -512,7 +538,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_alliance"
-				position = { x = 282 y = 132 }
+				position = { x = 282 y = 146 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_ALLIANCE"
@@ -522,7 +548,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_vassalize"
-				position = { x = 282 y = 180 }
+				position = { x = 282 y = 188 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_VASSALIZE"
@@ -530,14 +556,41 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			# Bilateral Recipient Investment Consent Bar
+			iconType = {
+				name = "inv_response_bg"
+				position = { x = 30 y = 234 }
+				quadTextureSprite = "GFX_diplo_response_bg"
+				pdx_tooltip = "PRK_DIPLO_INV_CONSENT_TT"
+			}
+
+			instantTextboxType = {
+				name = "inv_reply"
+				position = { x = 100 y = 239 }
+				font = "hoi_24header"
+				text = "[GetPrkInvAcceptReply]"
+				maxWidth = 325
+				maxHeight = 40
+				format = center
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "inv_accept_icon"
+				position = { x = 426 y = 244 }
+				spriteType = "GFX_accept_decline_icon"
+				frame = 1
+				alwaystransparent = yes
+			}
+
 		# Tiers & Rules Explanation Box
 		instantTextboxType = {
 			name = "inf_tiers_desc"
-			position = { x = 24 y = 236 }
+			position = { x = 24 y = 294 }
 			font = "hoi_16mbs"
 			text = "PRK_DIPLO_INF_TIERS_DESC"
 			maxWidth = 480
-			maxHeight = 195
+			maxHeight = 148
 			format = left
 		}
 	}

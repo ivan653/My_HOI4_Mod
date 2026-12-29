@@ -35,4 +35,8 @@ opinion_modifiers = {
 		value = -40
 		decay = 1
 	}
+	prk_diplo_contract_breach_op = {
+		value = -15
+		decay = 1
+	}
 }
