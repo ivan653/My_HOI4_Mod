@@ -1,0 +1,7 @@
+﻿l_english:
+ prk_kolhosp:0 "Kolhosp (Agro-Complex)"
+ prk_kolhosp_plural:0 "Kolhosps"
+ prk_kolhosp_desc:0 "A collective agricultural enterprise producing §G+25 Food / week§! per level (boosted by future Tractor technologies) and supporting rural manpower."
+ prk_food_modifier:0 "Food Supply Status"
+ PRK_FOOD_TOPBAR_VAL:0 "[?prk_food_stockpile|0]"
+ PRK_FOOD_TOPBAR_TT:0 "§YFood Stockpile: [?prk_food_stockpile|0]§!\nWeekly Harvest (States + [?prk_food_kolhosps|0] Kolhosps): §G+[?prk_food_prod|1]§!\nTrade Flow: §Y[?prk_food_trade_net|+1]§!\nConsumption (Pop & Army): §R-[?prk_food_cons|1]§!\nNet Weekly Food: §Y[?prk_food_net|+1]§!\n\n§GSurplus (>=80 & net>0):§! +5% Stability, +10% Monthly Pop, +4 Prestige.\n§RShortage (<0):§! -15% Stability, -15% Army Org, -12 Prestige, +0.5/w War Exhaustion."

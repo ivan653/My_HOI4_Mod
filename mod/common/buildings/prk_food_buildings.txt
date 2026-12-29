@@ -1,0 +1,21 @@
+# ==============================================================================
+# PRYKARPATTIA — KOLHOSP / AGRO-COMPLEX STATE BUILDING (FOOD PRODUCTION)
+# ==============================================================================
+
+buildings = {
+	prk_kolhosp = {
+		show_on_map = 0
+		base_cost = 3200
+		icon_frame = 14
+		value = 2
+		always_shown = yes
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 3
+		}
+		state_modifiers = {
+			local_manpower = 0.05
+		}
+	}
+}

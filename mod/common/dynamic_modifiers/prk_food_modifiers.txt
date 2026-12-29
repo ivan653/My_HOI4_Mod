@@ -1,0 +1,13 @@
+# ==============================================================================
+# PRYKARPATTIA — FOOD RESOURCE DYNAMIC MODIFIER (SURPLUS / SHORTAGE)
+# ==============================================================================
+
+prk_food_modifier = {
+	enable = {
+		always = yes
+	}
+
+	stability_factor = prk_food_stab_mod
+	monthly_population = prk_food_pop_mod
+	army_org_factor = prk_food_org_mod
+}

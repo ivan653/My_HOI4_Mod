@@ -862,6 +862,7 @@ prk_diplo_impose_sanction = {
 		multiply_temp_variable = { t_neg_pp = -1 }
 		add_political_power = t_neg_pp
 
+		set_variable = { prk_last_sanctioned_target = prk_diplo_target }
 		var:prk_diplo_target = {
 			set_country_flag = { flag = prk_sanc_cd_@ROOT days = 30 value = 1 }
 			if = {
@@ -918,6 +919,75 @@ prk_diplo_lift_sanction = {
 	prk_diplo_refresh_ui = yes
 }
 
+# Coalition Sanctions Call: persuade target (40+ Influence or Faction Ally) to join Embargo against prk_last_sanctioned_target
+prk_diplo_action_call_coalition = {
+	if = {
+		limit = {
+			has_political_power > 19
+			has_variable = prk_last_sanctioned_target
+			NOT = { check_variable = { var = prk_last_sanctioned_target value = prk_diplo_target compare = equals } }
+			var:prk_last_sanctioned_target = { exists = yes }
+			var:prk_diplo_target = {
+				NOT = { has_war_with = ROOT }
+				OR = {
+					is_in_faction_with = ROOT
+					check_variable = { var = prk_inf_from_@ROOT value = 40 compare = greater_than_or_equals }
+				}
+			}
+		}
+		add_political_power = -20
+		set_temp_variable = { t_sanc_victim = prk_last_sanctioned_target }
+		var:prk_diplo_target = {
+			set_temp_variable = { t_ally_id = THIS.id }
+			var:t_sanc_victim = {
+				if = {
+					limit = { NOT = { is_in_array = { prk_sanctioned_by = t_ally_id } } }
+					add_to_array = { prk_sanctioned_by = t_ally_id }
+				}
+				set_variable = { prk_sanc_lvl_@PREV = 2 }
+				prk_diplo_recalc_sanctions = yes
+				roshen_recalculate_economy = yes
+			}
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+# Toggle Smuggling / Parallel Imports (active counterplay when sanctioned >=15%)
+prk_diplo_toggle_smuggling = {
+	if = {
+		limit = { has_country_flag = prk_smuggling_active }
+		clr_country_flag = prk_smuggling_active
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_sanction_pressure value = 15 compare = greater_than_or_equals } }
+		set_country_flag = prk_smuggling_active
+	}
+	prk_diplo_recalc_sanctions = yes
+	roshen_recalculate_economy = yes
+	prk_diplo_refresh_ui = yes
+}
+
+# Cycle Trade Policy Stance (1=Open Trade, 2=Protectionism, 3=Autarky; 30 PP, 180d CD)
+prk_diplo_cycle_trade_stance = {
+	if = {
+		limit = {
+			has_political_power > 29
+			NOT = { has_country_flag = prk_trade_stance_cd }
+		}
+		add_political_power = -30
+		set_country_flag = { flag = prk_trade_stance_cd days = 180 value = 1 }
+		add_to_variable = { prk_trade_stance = 1 }
+		if = {
+			limit = { check_variable = { var = prk_trade_stance value = 3 compare = greater_than } }
+			set_variable = { prk_trade_stance = 1 }
+		}
+		prk_diplo_recalc_sanctions = yes
+		roshen_recalculate_economy = yes
+		prk_diplo_refresh_ui = yes
+	}
+}
+
 # No Free Lunch: imposing Embargoes/Blockades creates slight domestic trade friction (+1% / +2% CG, cap +6%)
 prk_diplo_recalc_initiator_friction = {
 	set_variable = { prk_sanc_init_cg_mod = 0 }
@@ -936,7 +1006,7 @@ prk_diplo_recalc_initiator_friction = {
 	clamp_variable = { var = prk_sanc_init_cg_mod min = 0 max = 0.06 }
 }
 
-# Recalculate stacking sanction pressure weighted by Sanctioner Economic Size (0.25..1.50x) + Railway (1.4x)
+# Sanctions 2.0: Single-Country Cap (32% nbr/rail, 22% distant) + Geographic Encirclement + Trade Stance + Smuggling
 prk_diplo_recalc_sanctions = {
 	set_variable = { prk_sanction_pressure = 0 }
 	set_variable = { prk_sanction_count = 0 }
@@ -947,6 +1017,31 @@ prk_diplo_recalc_sanctions = {
 		set_temp_variable = { t_my_inc = 10 }
 	}
 
+	# Count neighbors for Geographic Border Encirclement Factor
+	set_temp_variable = { t_tot_nbrs = 0 }
+	set_temp_variable = { t_blk_nbrs = 0 }
+	every_neighbor_country = {
+		add_to_temp_variable = { t_tot_nbrs = 1 }
+		if = {
+			limit = {
+				OR = {
+					has_war_with = PREV
+					PREV = { is_in_array = { prk_sanctioned_by = PREV.id } }
+				}
+			}
+			add_to_temp_variable = { t_blk_nbrs = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { var = t_tot_nbrs value = 1 compare = less_than } }
+		set_temp_variable = { t_tot_nbrs = 1 }
+	}
+	set_temp_variable = { t_border_share = t_blk_nbrs }
+	divide_temp_variable = { t_border_share = t_tot_nbrs }
+	set_temp_variable = { t_geo_mult = t_border_share }
+	multiply_temp_variable = { t_geo_mult = 0.55 }
+	add_to_temp_variable = { t_geo_mult = 0.60 } # 0.60 (no nbrs) .. 1.15 (full encirclement)
+
 	for_each_scope_loop = {
 		array = prk_sanctioned_by
 		if = {
@@ -955,18 +1050,18 @@ prk_diplo_recalc_sanctions = {
 			set_temp_variable = { t_base = 0 }
 			if = {
 				limit = { check_variable = { var = t_lvl value = 1 compare = equals } }
-				set_temp_variable = { t_base = 15 }
+				set_temp_variable = { t_base = 12 }
 			}
 			else_if = {
 				limit = { check_variable = { var = t_lvl value = 2 compare = equals } }
-				set_temp_variable = { t_base = 30 }
+				set_temp_variable = { t_base = 24 }
 			}
 			else_if = {
 				limit = { check_variable = { var = t_lvl value = 3 compare = equals } }
-				set_temp_variable = { t_base = 45 }
+				set_temp_variable = { t_base = 36 }
 			}
 
-			# Economic weight of sanctioner relative to target: 0.25 + 0.75 * (s_inc / t_my_inc), clamped 0.25..1.50
+			# Economic weight of sanctioner relative to target: 0.25..1.50x
 			set_temp_variable = { t_s_ratio = roshen_weekly_income }
 			divide_temp_variable = { t_s_ratio = t_my_inc }
 			multiply_temp_variable = { t_s_ratio = 0.75 }
@@ -974,7 +1069,8 @@ prk_diplo_recalc_sanctions = {
 			clamp_temp_variable = { var = t_s_ratio min = 0.25 max = 1.50 }
 			multiply_temp_variable = { t_base = t_s_ratio }
 
-			# Railway Corridor Amplification: x1.4 if sanctioner controls a hub or >=2 segments
+			# Railway Corridor Amplification: x1.25 if sanctioner controls a hub or >=2 segments
+			set_temp_variable = { t_has_rw = 0 }
 			if = {
 				limit = {
 					OR = {
@@ -982,7 +1078,24 @@ prk_diplo_recalc_sanctions = {
 						check_variable = { var = prk_rw_controlled_segs value = 2 compare = greater_than_or_equals }
 					}
 				}
-				multiply_temp_variable = { t_base = 1.4 }
+				set_temp_variable = { t_has_rw = 1 }
+				multiply_temp_variable = { t_base = 1.25 }
+			}
+
+			# SINGLE-COUNTRY CAP: max 32% if neighbor or railway hub; max 22% if distant non-rail
+			set_temp_variable = { t_one_cap = 22 }
+			if = {
+				limit = {
+					OR = {
+						is_neighbor_of = PREV
+						check_variable = { var = t_has_rw value = 1 compare = equals }
+					}
+				}
+				set_temp_variable = { t_one_cap = 32 }
+			}
+			if = {
+				limit = { check_variable = { var = t_base value = t_one_cap compare = greater_than } }
+				set_temp_variable = { t_base = t_one_cap }
 			}
 
 			if = {
@@ -993,6 +1106,33 @@ prk_diplo_recalc_sanctions = {
 				}
 			}
 		}
+	}
+
+	# Apply Geographic Encirclement Factor
+	multiply_variable = { prk_sanction_pressure = t_geo_mult }
+
+	# Apply Trade Policy Stance vulnerability (1=Open x1.20, 2=Protectionism x1.0, 3=Autarky x0.65)
+	if = {
+		limit = { check_variable = { var = prk_trade_stance value = 1 compare = equals } }
+		multiply_variable = { prk_sanction_pressure = 1.20 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_trade_stance value = 3 compare = equals } }
+		multiply_variable = { prk_sanction_pressure = 0.65 }
+	}
+
+	# Apply Smuggling / Parallel Imports (-35% pressure if at least 1 non-hostile neighbor remains!)
+	if = {
+		limit = {
+			has_country_flag = prk_smuggling_active
+			check_variable = { var = t_blk_nbrs value = t_tot_nbrs compare = less_than }
+		}
+		multiply_variable = { prk_sanction_pressure = 0.65 }
+		set_variable = { mig_crime_diplo_mod = 14 }
+	}
+	else = {
+		clr_country_flag = prk_smuggling_active
+		set_variable = { mig_crime_diplo_mod = 0 }
 	}
 
 	clamp_variable = { var = prk_sanction_pressure min = 0 max = 100 }
@@ -1106,6 +1246,10 @@ prk_diplo_deliver_weekly_goods = {
 		limit = { check_variable = { var = t_item value = 6 compare = equals } }
 		multiply_temp_variable = { t_w_qty = 250 }
 	}
+	else_if = {
+		limit = { check_variable = { var = t_item value = 13 compare = equals } }
+		multiply_temp_variable = { t_w_qty = 25 }
+	}
 	set_temp_variable = { t_w_neg = t_w_qty }
 	multiply_temp_variable = { t_w_neg = -1 }
 
@@ -1166,6 +1310,15 @@ prk_diplo_deliver_weekly_goods = {
 			PREV = { add_fuel = t_w_qty }
 			set_temp_variable = { t_wk_ok = 1 }
 		}
+		else_if = {
+			limit = {
+				check_variable = { var = t_item value = 13 compare = equals }
+				check_variable = { var = prk_food_stockpile value = t_w_qty compare = greater_than_or_equals }
+			}
+			subtract_from_variable = { prk_food_stockpile = t_w_qty }
+			PREV = { add_to_variable = { prk_food_stockpile = t_w_qty } }
+			set_temp_variable = { t_wk_ok = 1 }
+		}
 	}
 	else = {
 		# PREV sells to partner
@@ -1221,6 +1374,15 @@ prk_diplo_deliver_weekly_goods = {
 			}
 			PREV = { add_fuel = t_w_neg }
 			add_fuel = t_w_qty
+			set_temp_variable = { t_wk_ok = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = t_item value = 13 compare = equals }
+				PREV = { check_variable = { var = prk_food_stockpile value = t_w_qty compare = greater_than_or_equals } }
+			}
+			PREV = { subtract_from_variable = { prk_food_stockpile = t_w_qty } }
+			add_to_variable = { prk_food_stockpile = t_w_qty }
 			set_temp_variable = { t_wk_ok = 1 }
 		}
 	}
@@ -1298,7 +1460,7 @@ prk_diplo_weekly_tick = {
 						limit = { PREV = { has_country_flag = roshen_deficit_active } }
 						PREV = {
 							set_country_flag = { flag = prk_credit_default_penalty days = 365 value = 1 }
-							add_opinion_modifier = { target = var:t_partner modifier = prk_diplo_credit_default_op }
+							add_opinion_modifier = { target = PREV modifier = prk_diplo_credit_default_op }
 							subtract_from_variable = { mig_prestige = 15 }
 							clamp_variable = { var = mig_prestige min = 0 max = 100 }
 							if = {
@@ -1319,7 +1481,12 @@ prk_diplo_weekly_tick = {
 			else = {
 				set_temp_variable = { t_wk_ok = 1 }
 				if = {
-					limit = { check_variable = { var = t_item value = 6 compare = less_than_or_equals } }
+					limit = {
+						OR = {
+							check_variable = { var = t_item value = 6 compare = less_than_or_equals }
+							check_variable = { var = t_item value = 13 compare = equals }
+						}
+					}
 					prk_diplo_deliver_weekly_goods = yes
 				}
 				if = {

@@ -352,6 +352,29 @@ scripted_gui = {
 			btn_sanc_lift_click_enabled = {
 				check_variable = { var = prk_ui_sanc_lvl value = 0 compare = greater_than }
 			}
+			btn_sanc_coalition_click_enabled = {
+				has_political_power > 19
+				has_variable = prk_last_sanctioned_target
+				NOT = { check_variable = { var = prk_last_sanctioned_target value = prk_diplo_target compare = equals } }
+				var:prk_last_sanctioned_target = { exists = yes }
+				var:prk_diplo_target = {
+					NOT = { has_war_with = ROOT }
+					OR = {
+						is_in_faction_with = ROOT
+						check_variable = { var = prk_inf_from_@ROOT value = 40 compare = greater_than_or_equals }
+					}
+				}
+			}
+			btn_sanc_smuggling_click_enabled = {
+				OR = {
+					has_country_flag = prk_smuggling_active
+					check_variable = { var = prk_sanction_pressure value = 15 compare = greater_than_or_equals }
+				}
+			}
+			btn_trade_stance_click_enabled = {
+				has_political_power > 29
+				NOT = { has_country_flag = prk_trade_stance_cd }
+			}
 		}
 
 		effects = {
@@ -369,6 +392,15 @@ scripted_gui = {
 			}
 			btn_sanc_lift_click = {
 				prk_diplo_lift_sanction = yes
+			}
+			btn_sanc_coalition_click = {
+				prk_diplo_action_call_coalition = yes
+			}
+			btn_sanc_smuggling_click = {
+				prk_diplo_toggle_smuggling = yes
+			}
+			btn_trade_stance_click = {
+				prk_diplo_cycle_trade_stance = yes
 			}
 		}
 	}
@@ -398,6 +430,7 @@ scripted_gui = {
 			pick_item_10_click = { set_variable = { prk_dt_item = 10 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 			pick_item_11_click = { set_variable = { prk_dt_item = 11 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 			pick_item_12_click = { set_variable = { prk_dt_item = 12 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_13_click = { set_variable = { prk_dt_item = 13 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 		}
 	}
 

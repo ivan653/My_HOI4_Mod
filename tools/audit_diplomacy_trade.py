@@ -32,6 +32,7 @@ BASE_PRICES = {
     10: 24, # Civ Lease
     11: 16, # Rail Transit
     12: 25, # Credit Loan principal/batch
+    13: 10, # Food / Grain (100/batch)
 }
 
 TERM_WEEKS = {1: 0, 2: 12, 3: 26, 4: 52}
@@ -68,10 +69,18 @@ def run_layer1_static() -> list[str]:
         MOD / "common/scripted_guis/prk_diplomacy_scripted_gui.txt",
         MOD / "common/scripted_localisation/prk_diplomacy_loc.txt",
         MOD / "interface/prk_diplomacy.gui",
+        MOD / "common/buildings/prk_food_buildings.txt",
+        MOD / "common/dynamic_modifiers/prk_food_modifiers.txt",
+        MOD / "common/scripted_effects/prk_food_effects.txt",
+        MOD / "common/on_actions/prk_food_on_actions.txt",
+        MOD / "common/scripted_guis/prk_food_scripted_gui.txt",
+        MOD / "interface/prk_food_topbar.gui",
     ]
     yml_files = [
         MOD / "localisation/english/prk_diplomacy_l_english.yml",
         MOD / "localisation/ukrainian/prk_diplomacy_l_ukrainian.yml",
+        MOD / "localisation/english/prk_food_l_english.yml",
+        MOD / "localisation/ukrainian/prk_food_l_ukrainian.yml",
     ]
 
     for p in script_files:
@@ -110,10 +119,11 @@ def run_layer1_static() -> list[str]:
         txt = raw.decode("utf-8-sig")
         if "•" in txt:
             errors.append(f"Unsupported bullet character '•' (renders as '?') in {p.name}")
-        if "PRK_ECON_DIPLOMACY_ACTION_TITLE:0" not in txt:
-            errors.append(f"Missing uppercase PRK_ECON_DIPLOMACY_ACTION_TITLE in {p.name}")
-        if "PRK_ECON_DIPLOMACY_ACTION_ACTION_DESC:0" not in txt:
-            errors.append(f"Missing uppercase PRK_ECON_DIPLOMACY_ACTION_ACTION_DESC in {p.name}")
+        if "prk_diplomacy" in p.name:
+            if "PRK_ECON_DIPLOMACY_ACTION_TITLE:0" not in txt:
+                errors.append(f"Missing uppercase PRK_ECON_DIPLOMACY_ACTION_TITLE in {p.name}")
+            if "PRK_ECON_DIPLOMACY_ACTION_ACTION_DESC:0" not in txt:
+                errors.append(f"Missing uppercase PRK_ECON_DIPLOMACY_ACTION_ACTION_DESC in {p.name}")
         # Check for silent-zero [?prk_diplo_target.some_var] (allow .GetName / .GetFlag)
         for m in re.finditer(r"\[\?prk_diplo_target\.([A-Za-z0-9_]+)", txt):
             if m.group(1) not in ("GetName", "GetFlag"):
@@ -385,19 +395,40 @@ def can_vassalize(
 
 
 def calc_sanctions(
-    sanctioners: list[tuple[int, bool, float]], tgt_inc: float, tgt_civ_inc: float, tgt_trade_inc: float
+    sanctioners: list[tuple[int, bool, float, bool]],
+    tgt_inc: float,
+    tgt_civ_inc: float,
+    tgt_trade_inc: float,
+    total_neighbors: int = 4,
+    blocked_neighbors: int = 1,
+    trade_stance: int = 2,
+    smuggling: bool = False,
 ) -> dict[str, float]:
-    # sanctioners: list of (level 1..3, has_railway_ctrl, sanctioner_weekly_income)
+    # sanctioners: list of (level 1..3, has_railway_ctrl, sanctioner_weekly_income, is_neighbor)
     my_inc = max(10.0, tgt_inc)
+    border_share = blocked_neighbors / max(1, total_neighbors)
+    geo_mult = 0.60 + 0.55 * border_share
+
     pressure = 0.0
-    for lvl, rw, s_inc in sanctioners:
-        base = {1: 15.0, 2: 30.0, 3: 45.0}.get(lvl, 0.0)
+    for lvl, rw, s_inc, is_nbr in sanctioners:
+        base = {1: 12.0, 2: 24.0, 3: 36.0}.get(lvl, 0.0)
         weight = max(0.25, min(1.50, 0.25 + 0.75 * (s_inc / my_inc)))
         base *= weight
         if rw:
-            base *= 1.4
+            base *= 1.25
+        one_cap = 32.0 if (is_nbr or rw) else 22.0
+        base = min(one_cap, base)
         pressure += base
+
+    pressure *= geo_mult
+    if trade_stance == 1:
+        pressure *= 1.20
+    elif trade_stance == 3:
+        pressure *= 0.65
+    if smuggling and blocked_neighbors < total_neighbors:
+        pressure *= 0.65
     pressure = max(0.0, min(100.0, pressure))
+
     cg = min(0.25, pressure * 0.0025)
     const = max(-0.15, pressure * -0.0015)
     stab = max(-0.10, pressure * -0.001)
@@ -505,20 +536,22 @@ def run_layer3_named(countries: dict[str, CountryBaseline]) -> list[str]:
         check(can_vassalize(countries["HLS"], countries["BDN"], 95, False, False, False, True, 0.80, True),
               "Existential Resolve: fanatic target in Roshen deficit yields at 95 inf")
 
-    # 7. Economic-Weighted Stacking Sanctions & Railway Amplification
-    s_micro = calc_sanctions([(2, False, 5.0)], 100.0, 15.0, 5.0)
-    s_major_no_rw = calc_sanctions([(2, False, 100.0)], 100.0, 15.0, 5.0)
-    s_major_rw = calc_sanctions([(2, True, 100.0)], 100.0, 15.0, 5.0)
-    check(s_micro["pressure"] < s_major_no_rw["pressure"] * 0.4,
-          f"Micro-state embargo must weigh far less than peer major embargo ({s_micro['pressure']} vs {s_major_no_rw['pressure']})")
-    check(abs(s_major_rw["pressure"] - s_major_no_rw["pressure"] * 1.4) < 0.01, "Railway hub must amplify sanctions by x1.4")
-
-    s_stack = calc_sanctions([(3, True, 100.0), (3, True, 100.0), (2, True, 80.0)], 100.0, 15.0, 5.0)
-    check(s_stack["pressure"] == 100.0, "Stacked sanctions must cap cleanly at 100%")
-    check(s_stack["cg"] <= 0.25 + 1e-9, "Consumer goods sanction cap <= 25%")
-    check(s_stack["prestige"] >= -25.0 - 1e-9, "Migration prestige cap >= -25")
-    check(s_stack["we_wk"] <= 1.2 + 1e-9, "War exhaustion sanction cap <= 1.2/wk")
-    check(s_stack["roshen_pen"] <= (15.0 + 5.0 + 4.0) * 0.40 + 1e-9, "Roshen sanction deduction capped at 40% of civ+trade+4")
+    # 7. Sanctions 2.0: Single-Country Cap, Geographic Encirclement, Smuggling & Autarky
+    s_otn_solo = calc_sanctions([(3, True, 98.4, True)], 37.6, 7.5, 0.0, total_neighbors=4, blocked_neighbors=1)
+    s_otn_smug = calc_sanctions([(3, True, 98.4, True)], 37.6, 7.5, 0.0, total_neighbors=4, blocked_neighbors=1, smuggling=True)
+    s_coalition = calc_sanctions([(3, True, 98.4, True), (3, True, 102.8, True), (2, False, 115.0, True)], 37.6, 7.5, 0.0, total_neighbors=4, blocked_neighbors=3)
+    s_autarky = calc_sanctions([(3, True, 98.4, True), (3, True, 102.8, True), (2, False, 115.0, True)], 37.6, 7.5, 0.0, total_neighbors=4, blocked_neighbors=3, trade_stance=3)
+    check(s_otn_solo["pressure"] <= 35.0,
+          f"OTN alone must NEVER cause near-100% sanction pressure on 4-neighbor STR (got {s_otn_solo['pressure']:.1f}%)")
+    check(s_otn_smug["pressure"] < s_otn_solo["pressure"],
+          "Smuggling must reduce sanction pressure when open neighbors exist")
+    check(s_coalition["pressure"] >= 75.0,
+          f"3-neighbor major coalition must exert heavy blockade pressure (got {s_coalition['pressure']:.1f}%)")
+    check(s_autarky["pressure"] < s_coalition["pressure"] * 0.70,
+          "Autarky stance must meaningfully cushion coalition sanctions")
+    check(s_coalition["cg"] <= 0.25 + 1e-9, "Consumer goods sanction cap <= 25%")
+    check(s_coalition["prestige"] >= -25.0 - 1e-9, "Migration prestige cap >= -25")
+    check(s_coalition["we_wk"] <= 1.2 + 1e-9, "War exhaustion sanction cap <= 1.2/wk")
 
     return fails
 
@@ -558,10 +591,12 @@ def run_layer4_fuzzer(countries: dict[str, CountryBaseline], runs: int = 500) ->
             if can_vassalize(a, b, 100.0, False, False, False, False, 0.3, True):
                 exploits.append(f"Fuzz#{i}: Peer vassalization breach! {a.tag} vassalized {b.tag}")
 
-        # Fuzz 4: Sanctions cap invariants (economic-weighted)
+        # Fuzz 4: Sanctions 2.0 cap invariants (single-country cap, geo encirclement, smuggling)
         n_sanc = rng.randint(1, 6)
-        sanc_list = [(rng.randint(1, 3), rng.choice([True, False]), rng.uniform(5, 120)) for _ in range(n_sanc)]
-        res = calc_sanctions(sanc_list, rng.uniform(10, 120), rng.uniform(0, 30), rng.uniform(0, 15))
+        sanc_list = [(rng.randint(1, 3), rng.choice([True, False]), rng.uniform(5, 120), rng.choice([True, False])) for _ in range(n_sanc)]
+        tot_n = rng.randint(1, 6)
+        blk_n = rng.randint(0, tot_n)
+        res = calc_sanctions(sanc_list, rng.uniform(10, 120), rng.uniform(0, 30), rng.uniform(0, 15), tot_n, blk_n, rng.randint(1, 3), rng.choice([True, False]))
         if res["pressure"] > 100.0 or res["cg"] > 0.25 + 1e-9 or res["prestige"] < -25.0 - 1e-9 or res["roshen_pen"] > 30.0 + 1e-9:
             exploits.append(f"Fuzz#{i}: Sanction cap breach: {res}")
 

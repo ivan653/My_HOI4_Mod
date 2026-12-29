@@ -1,0 +1,138 @@
+# ==============================================================================
+# PRYKARPATTIA — FOOD RESOURCE ECONOMY & KOLHOSP PRODUCTION ENGINE
+# ==============================================================================
+
+prk_food_init = {
+	set_variable = { prk_food_stockpile = 100 }
+	set_variable = { prk_food_prod = 0 }
+	set_variable = { prk_food_cons = 0 }
+	set_variable = { prk_food_trade_net = 0 }
+	set_variable = { prk_food_net = 0 }
+	set_variable = { prk_food_kolhosps = 0 }
+	set_variable = { prk_food_stab_mod = 0 }
+	set_variable = { prk_food_pop_mod = 0 }
+	set_variable = { prk_food_org_mod = 0 }
+	set_variable = { mig_prestige_food_mod = 0 }
+
+	# Starting Kolhosps for agrarian breadbasket states & KSR
+	if = {
+		limit = {
+			OR = {
+				tag = BDN
+				tag = TRH
+				tag = BRT
+				tag = SDL
+				tag = BHR
+			}
+		}
+		capital_scope = {
+			add_building_construction = {
+				type = prk_kolhosp
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { tag = KSR }
+		capital_scope = {
+			add_building_construction = {
+				type = prk_kolhosp
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_food_modifier } } }
+		add_dynamic_modifier = { modifier = prk_food_modifier }
+	}
+	prk_food_recalc = yes
+}
+
+prk_food_recalc = {
+	set_variable = { prk_food_prod = 0 }
+	set_variable = { prk_food_kolhosps = 0 }
+
+	every_controlled_state = {
+		# Base rural harvest: 3.0/state (+1.5 extra if rural state with 0 civs)
+		set_temp_variable = { t_st_food = 3 }
+		if = {
+			limit = { check_variable = { var = industrial_complex_level value = 1 compare = less_than } }
+			add_to_temp_variable = { t_st_food = 1.5 }
+		}
+		# Kolhosp production: +25.0 food/week per level!
+		set_temp_variable = { t_kh = building_level@prk_kolhosp }
+		if = {
+			limit = { check_variable = { var = t_kh value = 0 compare = greater_than } }
+			add_to_variable = { PREV.prk_food_kolhosps = t_kh }
+			multiply_temp_variable = { t_kh = 25 }
+			add_to_temp_variable = { t_st_food = t_kh }
+		}
+		add_to_variable = { PREV.prk_food_prod = t_st_food }
+	}
+
+	# Optional future Tractor Tech multiplier hook (defaults to 1.0)
+	if = {
+		limit = {
+			has_variable = prk_food_tech_mult
+			check_variable = { var = prk_food_tech_mult value = 0 compare = greater_than }
+		}
+		multiply_variable = { prk_food_prod = prk_food_tech_mult }
+	}
+
+	# Weekly consumption: 1.0 per 1,000 population + 0.45 per battalion
+	set_variable = { prk_food_cons = roshen_total_pop }
+	divide_variable = { prk_food_cons = 1000 }
+	set_temp_variable = { t_army_food = num_battalions }
+	multiply_temp_variable = { t_army_food = 0.45 }
+	add_to_variable = { prk_food_cons = t_army_food }
+
+	# Net weekly food balance
+	set_variable = { prk_food_net = prk_food_prod }
+	add_to_variable = { prk_food_net = prk_food_trade_net }
+	subtract_from_variable = { prk_food_net = prk_food_cons }
+
+	# Dynamic effects: Surplus vs Shortage/Famine
+	if = {
+		limit = { check_variable = { var = prk_food_stockpile value = 0 compare = less_than } }
+		set_country_flag = prk_food_shortage
+		set_variable = { prk_food_stab_mod = -0.15 }
+		set_variable = { prk_food_pop_mod = -0.15 }
+		set_variable = { prk_food_org_mod = -0.15 }
+		set_variable = { mig_prestige_food_mod = -12 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { var = prk_food_stockpile value = 80 compare = greater_than_or_equals }
+			check_variable = { var = prk_food_net value = 0 compare = greater_than }
+		}
+		clr_country_flag = prk_food_shortage
+		set_variable = { prk_food_stab_mod = 0.05 }
+		set_variable = { prk_food_pop_mod = 0.10 }
+		set_variable = { prk_food_org_mod = 0 }
+		set_variable = { mig_prestige_food_mod = 4 }
+	}
+	else = {
+		clr_country_flag = prk_food_shortage
+		set_variable = { prk_food_stab_mod = 0 }
+		set_variable = { prk_food_pop_mod = 0 }
+		set_variable = { prk_food_org_mod = 0 }
+		set_variable = { mig_prestige_food_mod = 0 }
+	}
+}
+
+prk_food_weekly_tick = {
+	prk_food_recalc = yes
+	add_to_variable = { prk_food_stockpile = prk_food_net }
+	clamp_variable = { var = prk_food_stockpile min = -200 max = 5000 }
+	prk_food_recalc = yes
+
+	# Famine accelerates War Exhaustion (+0.5/week)
+	if = {
+		limit = { has_country_flag = prk_food_shortage }
+		add_to_variable = { prk_war_exhaustion = 0.5 }
+		clamp_variable = { var = prk_war_exhaustion min = 0 max = 100 }
+	}
+}
