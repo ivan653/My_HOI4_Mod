@@ -48,56 +48,33 @@ on_actions = {
 					clr_country_flag = SDL_valley_race_active
 				}
 				else = {
-					# Bi-weekly passive drift (slow & contested, no free steamroll)
+					# Fair bi-weekly passive drift (no suffocating AI double-drain!)
 					if = {
 						limit = { NOT = { has_country_flag = SDL_race_odd_week } }
 						set_country_flag = SDL_race_odd_week
-						# SDL only gains passive +1 if genuinely stronger economically & militarily
 						if = {
-							limit = {
-								num_of_factories > 11
-								num_divisions > 15
-							}
+							limit = { num_of_factories > 10 }
 							add_to_variable = { global.sdl_valley_pts = 1 }
 						}
-						# STN active weekly pushback & rally when SDL leads
 						if = {
 							limit = {
 								country_exists = STN
 								NOT = { is_subject_of = SDL }
+								check_variable = { var = global.stn_valley_pts value = 55 compare = less_than }
 							}
 							add_to_variable = { global.stn_valley_pts = 1 }
-							if = {
-								limit = { check_variable = { var = global.sdl_valley_pts value = global.stn_valley_pts compare = greater_than } }
-								add_to_variable = { global.stn_valley_pts = 2 }
-							}
 						}
-						# BDN active weekly pushback & rally when SDL leads
 						if = {
 							limit = {
 								country_exists = BDN
 								NOT = { is_subject_of = SDL }
+								check_variable = { var = global.bdn_valley_pts value = 45 compare = less_than }
 							}
 							add_to_variable = { global.bdn_valley_pts = 1 }
-							if = {
-								limit = { check_variable = { var = global.sdl_valley_pts value = global.bdn_valley_pts compare = greater_than } }
-								add_to_variable = { global.bdn_valley_pts = 1 }
-							}
 						}
 					}
 					else = {
 						clr_country_flag = SDL_race_odd_week
-						# On alternating weeks, surviving neighbors run coordinated counter-campaigns if SDL has 35+ pts
-						if = {
-							limit = {
-								check_variable = { var = global.sdl_valley_pts value = 35 compare = greater_than_or_equals }
-								OR = {
-									AND = { country_exists = STN NOT = { is_subject_of = SDL } }
-									AND = { country_exists = BDN NOT = { is_subject_of = SDL } }
-								}
-							}
-							subtract_from_variable = { global.sdl_valley_pts = 1 }
-						}
 					}
 
 					# Clamp all scores to 0..100

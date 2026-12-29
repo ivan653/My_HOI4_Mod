@@ -159,8 +159,8 @@ focus_tree = {
 				SDL_recalculate_tunnels = yes
 			}
 			add_stability = 0.05
-			add_to_variable = { roshen_extra_weekly_income = 2.0 }
-			custom_effect_tooltip = SDL_tunnel_silos_tt
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
+			custom_effect_tooltip = SDL_roshen_income_plus_1_tt
 		}
 	}
 
@@ -215,7 +215,7 @@ focus_tree = {
 		ai_will_do = { factor = 7 }
 		completion_reward = {
 			set_country_flag = SDL_tunnel_shoring_done
-			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
 			add_stability = 0.04
 			custom_effect_tooltip = SDL_hydro_pumps_tt
 		}
@@ -286,8 +286,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
-			add_to_variable = { roshen_extra_weekly_income = 3.0 }
-			custom_effect_tooltip = SDL_roshen_income_plus_3_tt
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			custom_effect_tooltip = SDL_roshen_income_plus_1_5_tt
 		}
 	}
 
@@ -335,8 +335,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
-			add_to_variable = { roshen_chocolates = 50 }
-			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			add_to_variable = { roshen_chocolates = 25 }
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
 			custom_effect_tooltip = SDL_roshen_bonus_50_and_2_tt
 		}
 	}
@@ -356,8 +356,8 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			add_stability = 0.04
-			add_to_variable = { roshen_extra_weekly_income = 2.5 }
-			custom_effect_tooltip = SDL_roshen_income_plus_2_5_tt
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
+			custom_effect_tooltip = SDL_roshen_income_plus_1_tt
 		}
 	}
 
@@ -427,8 +427,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
-			add_to_variable = { roshen_chocolates = 40 }
-			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			add_to_variable = { roshen_chocolates = 25 }
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
 			custom_effect_tooltip = SDL_roshen_bonus_40_and_2_tt
 		}
 	}
@@ -595,13 +595,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_to_variable = { roshen_extra_weekly_income = 5.0 }
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
 			102 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			custom_effect_tooltip = SDL_roshen_income_plus_5_tt
+			custom_effect_tooltip = SDL_roshen_income_plus_2_tt
 		}
 	}
 
@@ -656,8 +655,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			add_stability = 0.05
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
 			custom_effect_tooltip = SDL_cheaper_bop_subsidies_tt
 		}
 	}
@@ -707,10 +706,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 			add_popularity = { ideology = democratic popularity = 0.10 }
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_political_power = 40
+			add_stability = 0.05
 		}
 	}
 
@@ -724,14 +722,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 			add_to_variable = { roshen_extra_weekly_income = 2.0 }
 			if = {
 				limit = { country_exists = OTN }
 				OTN = { add_opinion_modifier = { target = SDL modifier = large_increase } }
 			}
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			custom_effect_tooltip = SDL_roshen_income_plus_2_tt
 		}
 	}
 
@@ -808,9 +804,7 @@ focus_tree = {
 				limit = { has_idea = SDL_village_councils }
 				swap_ideas = { remove_idea = SDL_village_councils add_idea = SDL_zemleryika_vertical }
 			}
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_political_power = 45
 		}
 	}
 
@@ -825,11 +819,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_to_variable = { global.sdl_valley_pts = 6 }
-			subtract_from_variable = { global.bdn_valley_pts = 4 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_6_tt
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			add_political_power = 35
+			BDN = { add_opinion_modifier = { target = SDL modifier = medium_increase } }
+			custom_effect_tooltip = SDL_roshen_income_plus_2_tt
 		}
 	}
 
@@ -844,16 +837,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			add_war_support = 0.05
-			add_to_variable = { global.sdl_valley_pts = 6 }
-			subtract_from_variable = { global.stn_valley_pts = 4 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			add_war_support = 0.08
+			add_command_power = 20
 			every_state = {
 				limit = { OR = { state = 139 state = 212 state = 214 } NOT = { is_core_of = SDL } }
 				add_claim_by = SDL
 			}
-			custom_effect_tooltip = SDL_pts_plus_6_tt
 		}
 	}
 
@@ -867,10 +856,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_tech_bonus = { name = SDL_agronomic_academy_sidlyshche bonus = 1.0 uses = 1 category = industry }
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_tech_bonus = { name = SDL_agronomic_academy_sidlyshche bonus = 1.0 uses = 2 category = industry }
+			add_stability = 0.05
 		}
 	}
 
@@ -889,9 +876,7 @@ focus_tree = {
 				limit = { has_idea = SDL_zemleryika_vertical }
 				swap_ideas = { remove_idea = SDL_zemleryika_vertical add_idea = SDL_pragmatic_technocracy }
 			}
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_political_power = 40
 		}
 	}
 
@@ -924,10 +909,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 9 }
 		completion_reward = {
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			102 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_roshen_income_plus_2_tt
 		}
 	}
 
@@ -983,8 +968,6 @@ focus_tree = {
 				limit = { has_idea = SDL_village_councils }
 				swap_ideas = { remove_idea = SDL_village_councils add_idea = SDL_iron_plough_junta }
 			}
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 			country_event = { id = sdl_pol.3 }
 		}
 	}
@@ -1000,13 +983,8 @@ focus_tree = {
 		ai_will_do = { factor = 9 }
 		completion_reward = {
 			add_stability = -0.04
-			add_to_variable = { global.sdl_valley_pts = 8 }
-			subtract_from_variable = { global.stn_valley_pts = 5 }
-			subtract_from_variable = { global.bdn_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_blackmail_elders_tt
+			add_political_power = 75
+			add_command_power = 25
 		}
 	}
 
@@ -1020,7 +998,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_manpower = 1200
+			add_manpower = 400
 			add_war_support = 0.08
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SDL }
 		}
@@ -1037,9 +1015,8 @@ focus_tree = {
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			add_stability = -0.03
-			add_to_variable = { roshen_chocolates = 60 }
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			add_to_variable = { roshen_chocolates = 80 }
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
 			custom_effect_tooltip = SDL_seize_granaries_tt
 		}
 	}
@@ -1116,7 +1093,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_manpower = 1500
+			add_manpower = 500
 			army_experience = 20
 		}
 	}
@@ -1156,8 +1133,6 @@ focus_tree = {
 		ai_will_do = { factor = 15 }
 		completion_reward = {
 			add_political_power = 50
-			add_to_variable = { global.sdl_valley_pts = 8 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 			custom_effect_tooltip = SDL_unlocks_stage2_annexation_tt
 			if = {
 				limit = {
@@ -1274,13 +1249,12 @@ focus_tree = {
 			focus = SDL_march_on_korshiv
 			focus = SDL_claim_upper_prykarpattia
 		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
-		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 15 }
 		completion_reward = {
-			add_political_power = 100
-			add_stability = 0.10
-			add_war_support = 0.10
-			army_experience = 25
+			add_ideas = SDL_heart_of_prykarpattia_idea
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_roshen_income_plus_2_tt
 		}
 	}
 
@@ -1343,7 +1317,7 @@ focus_tree = {
 				swap_ideas = { remove_idea = SDL_peasant_levy_reforming add_idea = SDL_harvest_mobilization_idea }
 			}
 			else = { add_ideas = SDL_harvest_mobilization_idea }
-			add_manpower = 1500
+			add_manpower = 600
 		}
 	}
 
@@ -1419,7 +1393,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			add_manpower = 1200
+			add_manpower = 500
 			add_war_support = 0.05
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = SDL }
 		}
@@ -1483,11 +1457,14 @@ focus_tree = {
 		prerequisite = { focus = SDL_valley_bunker_ring }
 		prerequisite = { focus = SDL_underground_supply_caches }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 7 }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_moles_doctrine_idea }
+				swap_ideas = { remove_idea = SDL_moles_doctrine_idea add_idea = SDL_moles_doctrine_elite }
+			}
 			army_experience = 25
-			add_tech_bonus = { name = SDL_subterranean_sapper_corps bonus = 1.0 uses = 1 category = engineers_tech }
-			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = SDL }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SDL }
 		}
 	}
 
@@ -1502,8 +1479,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_manpower = 2000
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = SDL }
+			if = {
+				limit = { has_idea = SDL_harvest_mobilization_idea }
+				swap_ideas = { remove_idea = SDL_harvest_mobilization_idea add_idea = SDL_harvest_mobilization_elite }
+			}
+			add_manpower = 700
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = SDL }
 		}
 	}
 
@@ -1516,8 +1497,12 @@ focus_tree = {
 		prerequisite = { focus = SDL_repair_depots_sidlyshche }
 		prerequisite = { focus = SDL_armored_combine_prototypes }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 7 }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_tractor_assault_idea }
+				swap_ideas = { remove_idea = SDL_tractor_assault_idea add_idea = SDL_tractor_assault_elite }
+			}
 			army_experience = 25
 			104 = {
 				add_extra_state_shared_building_slots = 1
@@ -1534,10 +1519,11 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 7 }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
+			add_ideas = SDL_artillery_corps_idea
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = SDL }
 			add_tech_bonus = { name = SDL_peasant_artillery_batteries bonus = 1.0 uses = 1 category = artillery }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = SDL }
 		}
 	}
 
@@ -1549,10 +1535,11 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 6 }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
+			add_ideas = SDL_anti_armor_ambush_idea
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 80 producer = SDL }
 			add_tech_bonus = { name = SDL_anti_tank_ambush_teams bonus = 1.0 uses = 1 category = cat_anti_tank }
-			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 50 producer = SDL }
 		}
 	}
 
@@ -1563,11 +1550,11 @@ focus_tree = {
 		y = 4
 		cost = 7
 		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 6 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_command_power = 20
-			add_tech_bonus = { name = SDL_village_signal_runners bonus = 1.0 uses = 1 category = signal_company_tech }
+			add_ideas = SDL_signal_network_idea
+			add_command_power = 25
 		}
 	}
 
@@ -1578,11 +1565,11 @@ focus_tree = {
 		y = 4
 		cost = 7
 		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 6 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
-			army_experience = 15
-			add_tech_bonus = { name = SDL_valley_drone_scouts bonus = 1.0 uses = 1 category = recon_tech }
+			add_ideas = SDL_recon_drones_idea
+			army_experience = 20
 		}
 	}
 
@@ -1594,9 +1581,9 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = SDL_peasant_artillery_batteries focus = SDL_anti_tank_ambush_teams }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 7 }
+		ai_will_do = { factor = 9 }
 		completion_reward = {
-			army_experience = 30
+			add_ideas = SDL_officer_corps_idea
 			add_doctrine_cost_reduction = { name = SDL_sidlyshche_officer_school cost_reduction = 0.50 uses = 1 category = land_doctrine }
 		}
 	}
@@ -1609,10 +1596,10 @@ focus_tree = {
 		cost = 7
 		prerequisite = { focus = SDL_anti_tank_ambush_teams focus = SDL_village_signal_runners }
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
-		ai_will_do = { factor = 6 }
+		ai_will_do = { factor = 8 }
 		completion_reward = {
+			add_ideas = SDL_field_medics_idea
 			add_stability = 0.05
-			add_tech_bonus = { name = SDL_field_kitchens_and_medics bonus = 1.0 uses = 1 category = hospital_tech }
 		}
 	}
 
@@ -1623,15 +1610,15 @@ focus_tree = {
 		y = 5
 		cost = 7
 		prerequisite = { focus = SDL_village_signal_runners focus = SDL_valley_drone_scouts }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 7 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 9 }
 		completion_reward = {
+			add_ideas = SDL_fpv_swarm_idea
 			105 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			army_experience = 25
-			add_tech_bonus = { name = SDL_valley_fpv_workshops bonus = 1.0 uses = 1 category = electronics }
 		}
 	}
 
@@ -1645,16 +1632,33 @@ focus_tree = {
 		prerequisite = { focus = SDL_field_kitchens_and_medics }
 		prerequisite = { focus = SDL_valley_fpv_workshops }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = { factor = 10 }
+		ai_will_do = { factor = 15 }
 		completion_reward = {
-			army_experience = 35
-			add_war_support = 0.10
-			add_doctrine_cost_reduction = { name = SDL_shield_of_the_valley cost_reduction = 0.75 uses = 1 category = land_doctrine }
-			if = {
-				limit = { has_country_flag = SDL_valley_race_active }
-				add_to_variable = { global.sdl_valley_pts = 5 }
-				clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-				custom_effect_tooltip = SDL_pts_plus_5_tt
+			add_ideas = SDL_shield_of_the_valley_idea
+			army_experience = 40
+			division_template = {
+				name = "Sidlyshche Valley Guard"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					artillery_brigade = { x = 2 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"1st Sidlyshche Valley Guard\" division_template = \"Sidlyshche Valley Guard\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					owner = SDL
+				}
+				create_unit = {
+					division = "name = \"2nd Sidlyshche Valley Guard\" division_template = \"Sidlyshche Valley Guard\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					owner = SDL
+				}
 			}
 		}
 	}
@@ -1686,8 +1690,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			add_stability = 0.08
-			add_manpower = 600
+			add_stability = 0.06
+			add_manpower = 300
 		}
 	}
 
@@ -1716,13 +1720,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 7 }
 		completion_reward = {
-			add_command_power = 20
-			if = {
-				limit = { has_country_flag = SDL_valley_race_active }
-				add_to_variable = { global.sdl_valley_pts = 5 }
-				clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-				custom_effect_tooltip = SDL_pts_plus_5_tt
-			}
+			add_command_power = 25
+			add_political_power = 40
+			add_stability = 0.04
 		}
 	}
 

@@ -43,15 +43,8 @@ shared_focus = {
 	ai_will_do = { factor = 10 }
 	completion_reward = {
 		country_event = { id = valley_anticom.2 }
-		if = {
-			limit = {
-				original_tag = SDL
-				has_country_flag = SDL_valley_race_active
-			}
-			add_to_variable = { global.sdl_valley_pts = 10 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_10_tt
-		}
+		add_stability = 0.05
+		add_war_support = 0.05
 	}
 }
 

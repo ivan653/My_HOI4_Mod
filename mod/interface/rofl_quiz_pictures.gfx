@@ -1,0 +1,22 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_rofl_pysanka"
+		texturefile = "gfx/event_pictures/report_event_rofl_pysanka.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_rofl_hoverla"
+		texturefile = "gfx/event_pictures/report_event_rofl_hoverla.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_rofl_dovbush"
+		texturefile = "gfx/event_pictures/report_event_rofl_dovbush.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_rofl_rohatyn"
+		texturefile = "gfx/event_pictures/report_event_rofl_rohatyn.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_rofl_ratusha"
+		texturefile = "gfx/event_pictures/report_event_rofl_ratusha.dds"
+	}
+}

@@ -21,23 +21,23 @@ country_event = {
 		name = sdl_valley.1.a
 		ai_chance = { factor = 65 }
 		set_country_flag = SDL_stage1_resolved
-		set_country_flag = { flag = SDL_stage2_cooldown days = 180 value = 1 }
-		subtract_from_variable = { global.sdl_valley_pts = 45 }
-		add_to_variable = { global.stn_valley_pts = 15 }
+		set_country_flag = { flag = SDL_stage2_cooldown days = 120 value = 1 }
+		subtract_from_variable = { global.sdl_valley_pts = 40 }
+		add_to_variable = { global.stn_valley_pts = 8 }
 		clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 		clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
 		random_list = {
-			70 = {
+			75 = {
 				annex_country = {
 					target = BDN
 					transfer_troops = yes
 				}
 				add_timed_idea = {
 					idea = SDL_annexation_overextension
-					days = 180
+					days = 120
 				}
 			}
-			30 = {
+			25 = {
 				set_country_flag = SDL_refused_by_bdn
 				country_event = { id = sdl_valley.6 days = 3 }
 			}
@@ -85,23 +85,23 @@ country_event = {
 		name = sdl_valley.2.a
 		ai_chance = { factor = 60 }
 		set_country_flag = SDL_stage1_resolved
-		set_country_flag = { flag = SDL_stage2_cooldown days = 180 value = 1 }
-		subtract_from_variable = { global.sdl_valley_pts = 45 }
-		add_to_variable = { global.bdn_valley_pts = 15 }
+		set_country_flag = { flag = SDL_stage2_cooldown days = 120 value = 1 }
+		subtract_from_variable = { global.sdl_valley_pts = 40 }
+		add_to_variable = { global.bdn_valley_pts = 8 }
 		clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 		clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
 		random_list = {
-			60 = {
+			70 = {
 				annex_country = {
 					target = STN
 					transfer_troops = yes
 				}
 				add_timed_idea = {
 					idea = SDL_annexation_overextension
-					days = 180
+					days = 120
 				}
 			}
-			40 = {
+			30 = {
 				set_country_flag = SDL_refused_by_stn
 				country_event = { id = sdl_valley.6 days = 3 }
 			}
