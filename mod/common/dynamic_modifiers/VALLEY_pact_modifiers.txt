@@ -1,0 +1,20 @@
+VALLEY_pact_joint_dm = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_national_unity
+
+	political_power_factor = valley_jnt_pp
+	stability_factor = valley_jnt_stab
+	war_support_factor = valley_jnt_ws
+	industrial_capacity_factory = valley_jnt_ind
+	production_speed_buildings_factor = valley_jnt_bld
+	consumer_goods_factor = valley_jnt_cg
+	monthly_population = valley_jnt_pop
+	max_dig_in_factor = valley_jnt_digin
+	industry_air_damage_factor = valley_jnt_airdef
+	army_core_defence_factor = valley_jnt_coredef
+	army_org_factor = valley_jnt_org
+	army_attack_factor = valley_jnt_atk
+	planning_speed = valley_jnt_plan
+	research_speed_factor = valley_jnt_res
+	trade_opinion_factor = valley_jnt_trade
+}

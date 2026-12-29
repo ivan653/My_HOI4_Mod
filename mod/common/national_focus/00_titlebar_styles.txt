@@ -70,3 +70,39 @@ style = {
 	available = GFX_focus_can_start_joint_ALL
 	current = GFX_focus_current_joint_ALL
 }
+
+style = {
+	name = VALLEY_joint_SDL_style
+
+	unavailable = GFX_focus_unavailable_joint_SDL
+	completed = GFX_focus_completed_joint_SDL
+	available = GFX_focus_can_start_joint_SDL
+	current = GFX_focus_current_joint_SDL
+}
+
+style = {
+	name = VALLEY_joint_STN_style
+
+	unavailable = GFX_focus_unavailable_joint_STN
+	completed = GFX_focus_completed_joint_STN
+	available = GFX_focus_can_start_joint_STN
+	current = GFX_focus_current_joint_STN
+}
+
+style = {
+	name = VALLEY_joint_BDN_style
+
+	unavailable = GFX_focus_unavailable_joint_BDN
+	completed = GFX_focus_completed_joint_BDN
+	available = GFX_focus_can_start_joint_BDN
+	current = GFX_focus_current_joint_BDN
+}
+
+style = {
+	name = VALLEY_joint_ALL_style
+
+	unavailable = GFX_focus_unavailable_joint_VALLEY_ALL
+	completed = GFX_focus_completed_joint_VALLEY_ALL
+	available = GFX_focus_can_start_joint_VALLEY_ALL
+	current = GFX_focus_current_joint_VALLEY_ALL
+}

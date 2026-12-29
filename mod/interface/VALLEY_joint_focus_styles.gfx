@@ -1,0 +1,137 @@
+spriteTypes = {
+	# === SIDLYSHCHE (SDL) JOINT TITLEBAR ===
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_SDL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_SDL_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_SDL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_SDL_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_SDL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_SDL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_SDL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_SDL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	# === STANISLAVIVKA (STN) JOINT TITLEBAR ===
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_STN"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_STN_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_STN"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_STN_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_STN"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_STN_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_STN"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_STN_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	# === BODNARIV (BDN) JOINT TITLEBAR ===
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_BDN"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_BDN_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_BDN"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_BDN_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_BDN"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_BDN_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_BDN"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_BDN_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+
+	# === ALL THREE VILLAGES (SDL + STN + BDN) JOINT TITLEBAR ===
+	spriteType = {
+		name = "GFX_focus_unavailable_joint_VALLEY_ALL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_unavailable_joint_VALLEY_ALL_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_can_start_joint_VALLEY_ALL"
+		textureFile = "gfx/interface/focusview/titlebar/focus_can_start_joint_VALLEY_ALL_bg.dds"
+	}
+	SpriteType = {
+		name = "GFX_focus_current_joint_VALLEY_ALL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_can_start_joint_VALLEY_ALL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/focusview/titlebar/focus_ongoing_mask2.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_ongoing_texture.dds"
+			animationrotation = -90.0
+			animationlooping = yes
+			animationtime = 20.0
+			animationdelay = 0.2
+			animationblendmode = "add"
+			animationtype = "rotating"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	SpriteType = {
+		name = "GFX_focus_completed_joint_VALLEY_ALL"
+		texturefile = "gfx/interface/focusview/titlebar/focus_completed_joint_VALLEY_ALL_bg.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+		legacy_lazy_load = no
+	}
+}

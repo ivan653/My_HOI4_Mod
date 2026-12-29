@@ -1,0 +1,32 @@
+SDL_recalculate_tunnels = {
+	set_variable = { sdl_tunnel_core_def = sdl_tunnel_level }
+	multiply_variable = { sdl_tunnel_core_def = 0.05 }
+
+	set_variable = { sdl_tunnel_dig_in = sdl_tunnel_level }
+	multiply_variable = { sdl_tunnel_dig_in = 0.06 }
+
+	set_variable = { sdl_tunnel_bomb_res = sdl_tunnel_level }
+	multiply_variable = { sdl_tunnel_bomb_res = -0.08 }
+
+	set_variable = { sdl_tunnel_prod = sdl_tunnel_level }
+	multiply_variable = { sdl_tunnel_prod = 0.03 }
+
+	if = {
+		limit = {
+			check_variable = { var = sdl_tunnel_level value = 1 compare = greater_than_or_equals }
+			NOT = { has_dynamic_modifier = { modifier = SDL_subterranean_network_modifier } }
+		}
+		add_dynamic_modifier = { modifier = SDL_subterranean_network_modifier }
+	}
+}
+
+SDL_init_valley_race = {
+	if = {
+		limit = { NOT = { has_global_flag = SDL_valley_race_initialized } }
+		set_global_flag = SDL_valley_race_initialized
+		set_variable = { global.sdl_valley_pts = 15 }
+		set_variable = { global.stn_valley_pts = 15 }
+		set_variable = { global.bdn_valley_pts = 10 }
+	}
+	set_country_flag = SDL_valley_race_active
+}

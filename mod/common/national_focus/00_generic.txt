@@ -10,6 +10,8 @@ focus_tree = {
 
 	shared_focus = SHARED_ARMY_reform
 	shared_focus = UHR_LAKE_joint_pact
+	shared_focus = VALLEY_ANTICOM_bulwark
+	shared_focus = VALLEY_PACT_treaty_of_three_villages
 
 	continuous_focus_position = {
 		x = 50

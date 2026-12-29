@@ -1,0 +1,12 @@
+SDL_subterranean_network_modifier = {
+	enable = {
+		check_variable = { var = sdl_tunnel_level value = 1 compare = greater_than_or_equals }
+	}
+
+	icon = GFX_idea_generic_fortify_the_borders
+
+	army_core_defence_factor = sdl_tunnel_core_def
+	max_dig_in_factor = sdl_tunnel_dig_in
+	industry_air_damage_factor = sdl_tunnel_bomb_res
+	industrial_capacity_factory = sdl_tunnel_prod
+}

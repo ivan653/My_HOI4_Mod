@@ -1,0 +1,127 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SDL = {
+				set_variable = { sdl_tunnel_level = 0 }
+			}
+			# Mutual anti-communist solidarity among SDL, STN, BDN & hostility toward KSR
+			every_country = {
+				limit = {
+					OR = {
+						tag = SDL
+						tag = STN
+						tag = BDN
+					}
+				}
+				if = {
+					limit = { country_exists = KSR }
+					add_opinion_modifier = { target = KSR modifier = valley_anti_communist_hostility }
+					KSR = { add_opinion_modifier = { target = PREV modifier = valley_anti_communist_hostility } }
+				}
+			}
+			SDL = {
+				if = { limit = { country_exists = STN } add_opinion_modifier = { target = STN modifier = valley_anti_communist_solidarity } }
+				if = { limit = { country_exists = BDN } add_opinion_modifier = { target = BDN modifier = valley_anti_communist_solidarity } }
+			}
+			STN = {
+				if = { limit = { country_exists = SDL } add_opinion_modifier = { target = SDL modifier = valley_anti_communist_solidarity } }
+				if = { limit = { country_exists = BDN } add_opinion_modifier = { target = BDN modifier = valley_anti_communist_solidarity } }
+			}
+			BDN = {
+				if = { limit = { country_exists = SDL } add_opinion_modifier = { target = SDL modifier = valley_anti_communist_solidarity } }
+				if = { limit = { country_exists = STN } add_opinion_modifier = { target = STN modifier = valley_anti_communist_solidarity } }
+			}
+		}
+	}
+
+	on_weekly_SDL = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = SDL_valley_race_active
+				}
+				if = {
+					limit = {
+						NOT = { country_exists = BDN }
+						NOT = { country_exists = STN }
+					}
+					clr_country_flag = SDL_valley_race_active
+				}
+				else = {
+					# Bi-weekly passive drift (slow & contested, no free steamroll)
+					if = {
+						limit = { NOT = { has_country_flag = SDL_race_odd_week } }
+						set_country_flag = SDL_race_odd_week
+						# SDL only gains passive +1 if genuinely stronger economically & militarily
+						if = {
+							limit = {
+								num_of_factories > 11
+								num_divisions > 15
+							}
+							add_to_variable = { global.sdl_valley_pts = 1 }
+						}
+						# STN active weekly pushback & rally when SDL leads
+						if = {
+							limit = {
+								country_exists = STN
+								NOT = { is_subject_of = SDL }
+							}
+							add_to_variable = { global.stn_valley_pts = 1 }
+							if = {
+								limit = { check_variable = { var = global.sdl_valley_pts value = global.stn_valley_pts compare = greater_than } }
+								add_to_variable = { global.stn_valley_pts = 2 }
+							}
+						}
+						# BDN active weekly pushback & rally when SDL leads
+						if = {
+							limit = {
+								country_exists = BDN
+								NOT = { is_subject_of = SDL }
+							}
+							add_to_variable = { global.bdn_valley_pts = 1 }
+							if = {
+								limit = { check_variable = { var = global.sdl_valley_pts value = global.bdn_valley_pts compare = greater_than } }
+								add_to_variable = { global.bdn_valley_pts = 1 }
+							}
+						}
+					}
+					else = {
+						clr_country_flag = SDL_race_odd_week
+						# On alternating weeks, surviving neighbors run coordinated counter-campaigns if SDL has 35+ pts
+						if = {
+							limit = {
+								check_variable = { var = global.sdl_valley_pts value = 35 compare = greater_than_or_equals }
+								OR = {
+									AND = { country_exists = STN NOT = { is_subject_of = SDL } }
+									AND = { country_exists = BDN NOT = { is_subject_of = SDL } }
+								}
+							}
+							subtract_from_variable = { global.sdl_valley_pts = 1 }
+						}
+					}
+
+					# Clamp all scores to 0..100
+					clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+					clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+					clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+
+					# Check if a stronger rival sends an ultimatum to SDL
+					if = {
+						limit = {
+							NOT = { has_country_flag = SDL_rival_ultimatum_cd }
+							country_exists = STN
+							NOT = { is_subject_of = SDL }
+							NOT = { has_war_with = STN }
+							check_variable = { var = global.stn_valley_pts value = 65 compare = greater_than_or_equals }
+							set_temp_variable = { stn_lead = global.stn_valley_pts }
+							subtract_from_temp_variable = { stn_lead = global.sdl_valley_pts }
+							check_variable = { var = stn_lead value = 15 compare = greater_than_or_equals }
+						}
+						set_country_flag = { flag = SDL_rival_ultimatum_cd days = 200 value = 1 }
+						country_event = { id = sdl_valley.5 }
+					}
+				}
+			}
+		}
+	}
+}

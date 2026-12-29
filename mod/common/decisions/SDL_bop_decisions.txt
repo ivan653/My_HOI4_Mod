@@ -1,0 +1,636 @@
+SDL_valley_influence_category = {
+	# ==========================================================================
+	# SDL INFLUENCE CAMPAIGNS (ONLY 1 ACTIVE AT A TIME, LONG COOLDOWNS + DEBUFFS)
+	# ==========================================================================
+	SDL_race_grain_fairs = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			NOT = { has_completed_focus = SDL_cooperative_confederation }
+		}
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+		}
+		cost = 35
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_50_roshen
+		days_remove = 35
+		days_re_enable = 90
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+		ai_will_do = { factor = 12 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { roshen_chocolates = 50 }
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 6 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_6_tt
+		}
+	}
+
+	SDL_race_grain_fairs_cheap = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			has_completed_focus = SDL_cooperative_confederation
+		}
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+		}
+		cost = 25
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 35 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_35_roshen
+		days_remove = 35
+		days_re_enable = 80
+		modifier = {
+			consumer_goods_factor = 0.03
+		}
+		ai_will_do = { factor = 14 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { roshen_chocolates = 35 }
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 7 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_7_tt
+		}
+	}
+
+	SDL_race_railway_leverage = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SDL }
+		visible = { has_country_flag = SDL_valley_race_active }
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+		}
+		cost = 50
+		days_remove = 40
+		days_re_enable = 100
+		modifier = {
+			production_speed_buildings_factor = -0.10
+		}
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			subtract_from_variable = { global.stn_valley_pts = 3 }
+			subtract_from_variable = { global.bdn_valley_pts = 3 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_5_rivals_minus_3_tt
+		}
+	}
+
+	SDL_race_border_exercises = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SDL }
+		visible = { has_country_flag = SDL_valley_race_active }
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+			num_divisions > 14
+		}
+		cost = 25
+		custom_cost_trigger = { command_power > 24.9 }
+		custom_cost_text = SDL_cost_25_cp
+		days_remove = 35
+		days_re_enable = 100
+		modifier = {
+			army_org_factor = -0.05
+		}
+		ai_will_do = { factor = 12 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			add_command_power = -25
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 6 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_6_tt
+		}
+	}
+
+	SDL_race_undermine_stn = {
+		icon = GFX_decision_infiltration
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			country_exists = STN
+			NOT = { is_subject_of = SDL }
+		}
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+		}
+		cost = 60
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_25_roshen
+		days_remove = 45
+		days_re_enable = 120
+		modifier = {
+			stability_factor = -0.05
+		}
+		ai_will_do = { factor = 9 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { roshen_chocolates = 25 }
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { global.stn_valley_pts = 7 }
+			add_to_variable = { global.sdl_valley_pts = 2 }
+			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_undermine_stn_tt
+		}
+	}
+
+	SDL_race_undermine_bdn = {
+		icon = GFX_decision_infiltration
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			country_exists = BDN
+			NOT = { is_subject_of = SDL }
+		}
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+		}
+		cost = 55
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_25_roshen
+		days_remove = 45
+		days_re_enable = 120
+		modifier = {
+			stability_factor = -0.05
+		}
+		ai_will_do = { factor = 9 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { roshen_chocolates = 25 }
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { global.bdn_valley_pts = 7 }
+			add_to_variable = { global.sdl_valley_pts = 2 }
+			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_undermine_bdn_tt
+		}
+	}
+
+	# ==========================================================================
+	# AI / RIVAL COUNTER-CAMPAIGN DECISIONS (STN & BDN ACTIVELY PUSH BACK!)
+	# ==========================================================================
+	STN_race_counter_campaign = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = STN }
+		visible = {
+			has_global_flag = SDL_valley_race_initialized
+			SDL = { has_country_flag = SDL_valley_race_active }
+			NOT = { is_subject_of = SDL }
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 55
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 3
+				check_variable = { var = global.sdl_valley_pts value = global.stn_valley_pts compare = greater_than }
+			}
+		}
+		remove_effect = {
+			add_to_variable = { global.stn_valley_pts = 7 }
+			subtract_from_variable = { global.sdl_valley_pts = 4 }
+			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+		}
+	}
+
+	BDN_race_counter_campaign = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = BDN }
+		visible = {
+			has_global_flag = SDL_valley_race_initialized
+			SDL = { has_country_flag = SDL_valley_race_active }
+			NOT = { is_subject_of = SDL }
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 3
+				check_variable = { var = global.sdl_valley_pts value = global.bdn_valley_pts compare = greater_than }
+			}
+		}
+		remove_effect = {
+			add_to_variable = { global.bdn_valley_pts = 6 }
+			subtract_from_variable = { global.sdl_valley_pts = 3 }
+			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 1 UNION PROPOSAL (70+ PTS, +20 LEAD, 1.25x STRENGTH, 100 PP + 50 ROSHEN)
+	# ==========================================================================
+	SDL_race_propose_bdn_stage1 = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			NOT = { has_country_flag = SDL_stage1_resolved }
+			country_exists = BDN
+			NOT = { is_subject_of = SDL }
+			NOT = { has_war_with = BDN }
+		}
+		available = {
+			check_variable = { var = global.sdl_valley_pts value = 70 compare = greater_than_or_equals }
+			custom_trigger_tooltip = {
+				tooltip = SDL_lead_20_bdn_tt
+				set_temp_variable = { lead_bdn = global.sdl_valley_pts }
+				subtract_from_temp_variable = { lead_bdn = global.bdn_valley_pts }
+				check_variable = { var = lead_bdn value = 20 compare = greater_than_or_equals }
+			}
+			strength_ratio = { tag = BDN ratio > 1.25 }
+			NOT = { has_idea = SDL_annexation_overextension }
+		}
+		cost = 100
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_50_roshen
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 50 }
+			country_event = { id = sdl_valley.1 }
+		}
+	}
+
+	SDL_race_propose_stn_stage1 = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			NOT = { has_country_flag = SDL_stage1_resolved }
+			country_exists = STN
+			NOT = { is_subject_of = SDL }
+			NOT = { has_war_with = STN }
+		}
+		available = {
+			check_variable = { var = global.sdl_valley_pts value = 70 compare = greater_than_or_equals }
+			custom_trigger_tooltip = {
+				tooltip = SDL_lead_20_stn_tt
+				set_temp_variable = { lead_stn = global.sdl_valley_pts }
+				subtract_from_temp_variable = { lead_stn = global.stn_valley_pts }
+				check_variable = { var = lead_stn value = 20 compare = greater_than_or_equals }
+			}
+			strength_ratio = { tag = STN ratio > 1.25 }
+			NOT = { has_idea = SDL_annexation_overextension }
+		}
+		cost = 100
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_50_roshen
+		fire_only_once = yes
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 50 }
+			country_event = { id = sdl_valley.2 }
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 2 FINAL UNION (90+ PTS, +25 LEAD, 1.35x STRENGTH, 180D COOLDOWN, 150 PP + 80 ROSHEN)
+	# ==========================================================================
+	SDL_race_propose_bdn_stage2 = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			has_country_flag = SDL_stage1_resolved
+			NOT = { has_country_flag = SDL_stage2_resolved }
+			country_exists = BDN
+			NOT = { is_subject_of = SDL }
+			NOT = { has_war_with = BDN }
+		}
+		available = {
+			has_completed_focus = SDL_three_village_union_act
+			NOT = { has_country_flag = SDL_stage2_cooldown }
+			NOT = { has_idea = SDL_annexation_overextension }
+			check_variable = { var = global.sdl_valley_pts value = 90 compare = greater_than_or_equals }
+			custom_trigger_tooltip = {
+				tooltip = SDL_lead_25_bdn_tt
+				set_temp_variable = { lead_bdn2 = global.sdl_valley_pts }
+				subtract_from_temp_variable = { lead_bdn2 = global.bdn_valley_pts }
+				check_variable = { var = lead_bdn2 value = 25 compare = greater_than_or_equals }
+			}
+			strength_ratio = { tag = BDN ratio > 1.35 }
+		}
+		cost = 150
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 80 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_80_roshen
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 80 }
+			set_country_flag = SDL_stage2_target_bdn
+			country_event = { id = sdl_valley.3 }
+		}
+	}
+
+	SDL_race_propose_stn_stage2 = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { original_tag = SDL }
+		visible = {
+			has_country_flag = SDL_valley_race_active
+			has_country_flag = SDL_stage1_resolved
+			NOT = { has_country_flag = SDL_stage2_resolved }
+			country_exists = STN
+			NOT = { is_subject_of = SDL }
+			NOT = { has_war_with = STN }
+		}
+		available = {
+			has_completed_focus = SDL_three_village_union_act
+			NOT = { has_country_flag = SDL_stage2_cooldown }
+			NOT = { has_idea = SDL_annexation_overextension }
+			check_variable = { var = global.sdl_valley_pts value = 90 compare = greater_than_or_equals }
+			custom_trigger_tooltip = {
+				tooltip = SDL_lead_25_stn_tt
+				set_temp_variable = { lead_stn2 = global.sdl_valley_pts }
+				subtract_from_temp_variable = { lead_stn2 = global.stn_valley_pts }
+				check_variable = { var = lead_stn2 value = 25 compare = greater_than_or_equals }
+			}
+			strength_ratio = { tag = STN ratio > 1.35 }
+		}
+		cost = 150
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 80 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_80_roshen
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 80 }
+			set_country_flag = SDL_stage2_target_stn
+			country_event = { id = sdl_valley.3 }
+		}
+	}
+}
+
+# ==============================================================================
+# UNIQUE MECHANIC: SUBTERRANEAN TUNNEL NETWORK OF ZEMLERYIKA (LEVELS 0 -> 5)
+# ==============================================================================
+SDL_subterranean_category = {
+	SDL_expand_tunnel_network = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			has_country_flag = SDL_tunnels_unlocked
+			check_variable = { var = sdl_tunnel_level value = 5 compare = less_than }
+		}
+		available = {
+			num_of_available_civilian_factories > 0
+		}
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 30 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_30_roshen
+		days_remove = 45
+		days_re_enable = 15
+		modifier = {
+			civilian_factory_use = 1
+		}
+		ai_will_do = { factor = 15 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 30 }
+		}
+		remove_effect = {
+			add_to_variable = { sdl_tunnel_level = 1 }
+			SDL_recalculate_tunnels = yes
+			add_to_variable = { roshen_extra_weekly_income = 1.0 }
+			custom_effect_tooltip = SDL_tunnel_level_up_tt
+			if = {
+				limit = { check_variable = { var = sdl_tunnel_level value = 2 compare = equals } }
+				country_event = { id = sdl_tunnel.1 }
+			}
+			else_if = {
+				limit = { check_variable = { var = sdl_tunnel_level value = 4 compare = equals } }
+				country_event = { id = sdl_tunnel.2 }
+			}
+		}
+	}
+
+	SDL_tunnel_sabotage_op = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			has_country_flag = SDL_tunnels_unlocked
+			check_variable = { var = sdl_tunnel_level value = 2 compare = greater_than_or_equals }
+		}
+		available = {
+			has_war = yes
+		}
+		custom_cost_trigger = { command_power > 19.9 }
+		custom_cost_text = SDL_cost_20_cp
+		days_remove = 60
+		days_re_enable = 90
+		modifier = {
+			breakthrough_factor = 0.15
+			army_attack_factor = 0.10
+		}
+		ai_will_do = { factor = 12 }
+		complete_effect = { add_command_power = -20 }
+	}
+
+	SDL_tunnel_evacuate_workshops = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			has_country_flag = SDL_tunnels_unlocked
+			check_variable = { var = sdl_tunnel_level value = 3 compare = greater_than_or_equals }
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 25
+		days_remove = 90
+		days_re_enable = 120
+		modifier = {
+			industry_free_repair_factor = 0.25
+			industrial_capacity_factory = 0.10
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	SDL_reinforce_tunnel_timbers = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			has_active_mission = SDL_mission_tunnel_shoring
+		}
+		cost = 20
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_15_roshen
+		ai_will_do = { factor = 25 }
+		complete_effect = {
+			subtract_from_variable = { roshen_chocolates = 15 }
+			set_country_flag = SDL_tunnel_shoring_done
+		}
+	}
+}
+
+# ==============================================================================
+# TIMED MISSIONS (QUOTAS & CHALLENGES)
+# ==============================================================================
+SDL_missions_category = {
+	SDL_mission_harvest_quota = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SDL }
+		activation = {
+			has_completed_focus = SDL_valley_development_plan
+			NOT = { has_country_flag = SDL_harvest_quota_finished }
+		}
+		available = {
+			OR = {
+				num_of_civilian_factories > 11
+				check_variable = { var = roshen_chocolates value = 140 compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 180
+		is_good = yes
+		complete_effect = {
+			set_country_flag = SDL_harvest_quota_finished
+			add_stability = 0.05
+			add_to_variable = { roshen_chocolates = 40 }
+			add_to_variable = { global.sdl_valley_pts = 15 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_harvest_quota_win_tt
+		}
+		timeout_effect = {
+			set_country_flag = SDL_harvest_quota_finished
+			add_stability = -0.04
+			subtract_from_variable = { global.sdl_valley_pts = 8 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+		}
+	}
+
+	SDL_mission_arm_granary = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SDL }
+		activation = {
+			has_completed_focus = SDL_valley_development_plan
+			NOT = { has_country_flag = SDL_arm_granary_finished }
+		}
+		available = {
+			num_of_military_factories > 1
+		}
+		days_mission_timeout = 180
+		is_good = yes
+		complete_effect = {
+			set_country_flag = SDL_arm_granary_finished
+			army_experience = 20
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 400
+				producer = SDL
+			}
+		}
+		timeout_effect = {
+			set_country_flag = SDL_arm_granary_finished
+			add_war_support = -0.05
+		}
+	}
+
+	SDL_mission_tunnel_shoring = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = SDL }
+		activation = {
+			check_variable = { var = sdl_tunnel_level value = 4 compare = greater_than_or_equals }
+			NOT = { has_country_flag = SDL_tunnel_shoring_done }
+		}
+		available = {
+			has_country_flag = SDL_tunnel_shoring_done
+		}
+		days_mission_timeout = 150
+		is_good = no
+		timeout_effect = {
+			set_country_flag = SDL_tunnel_shoring_done
+			country_event = { id = sdl_tunnel.3 }
+		}
+	}
+}
+
+SDL_integration_category = {
+	SDL_integrate_bodnariv = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			any_owned_state = {
+				is_core_of = BDN
+				NOT = { is_core_of = SDL }
+			}
+		}
+		available = { owns_state = 137 }
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		remove_effect = {
+			every_owned_state = {
+				limit = {
+					is_core_of = BDN
+					NOT = { is_core_of = SDL }
+				}
+				add_core_of = SDL
+			}
+		}
+	}
+
+	SDL_integrate_stanislavivka = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			any_owned_state = {
+				is_core_of = STN
+				NOT = { is_core_of = SDL }
+			}
+		}
+		available = { owns_state = 124 }
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		remove_effect = {
+			every_owned_state = {
+				limit = {
+					is_core_of = STN
+					NOT = { is_core_of = SDL }
+				}
+				add_core_of = SDL
+			}
+		}
+	}
+}

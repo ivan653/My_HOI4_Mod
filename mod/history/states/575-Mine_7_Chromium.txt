@@ -12,6 +12,9 @@ state = {
 			industrial_complex = 0
 		}
 	}
+	resources = {
+		chromium = 6
+	}
 	provinces = {
 		6946
 	}

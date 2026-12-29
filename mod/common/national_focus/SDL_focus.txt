@@ -1,0 +1,1804 @@
+focus_tree = {
+	id = sdl_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SDL
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	shared_focus = VALLEY_ANTICOM_bulwark
+	shared_focus = VALLEY_PACT_treaty_of_three_villages
+	continuous_focus_position = {
+		x = 50
+		y = 1150
+	}
+
+	# ==========================================================================
+	# BRANCH 1 — INDUSTRY, ROSHEN COMMERCE & SUBTERRANEAN EMPIRE (x = 0..12)
+	# ==========================================================================
+	focus = {
+		id = SDL_sidlyshche_khorosna_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			102 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			116 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SDL_audit_village_workshops
+		icon = GFX_goal_generic_production
+		x = 7
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			102 = { add_extra_state_shared_building_slots = 1 }
+			105 = { add_extra_state_shared_building_slots = 1 }
+			add_tech_bonus = { name = SDL_audit_village_workshops bonus = 0.50 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SDL_valley_development_plan
+		icon = GFX_goal_generic_construction
+		x = 6
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_sidlyshche_khorosna_road }
+		prerequisite = { focus = SDL_audit_village_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_zero_arms_industry }
+				swap_ideas = { remove_idea = SDL_zero_arms_industry add_idea = SDL_zero_arms_industry_reforming }
+			}
+			102 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = SDL_unlocks_economic_missions_tt
+		}
+	}
+
+	# --- Wing 1A: Mine #7 & Subterranean Empire (x = 0..4) ---
+	focus = {
+		id = SDL_reopen_mine_7
+		icon = GFX_goal_generic_construction2
+		x = 2
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_valley_development_plan }
+		available = { controls_state = 575 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			575 = {
+				add_resource = { type = chromium amount = 4 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			set_country_flag = SDL_tunnels_unlocked
+			set_variable = { sdl_tunnel_level = 1 }
+			SDL_recalculate_tunnels = yes
+			custom_effect_tooltip = SDL_unlocks_tunnels_tt
+		}
+	}
+
+	focus = {
+		id = SDL_artel_mining
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_reopen_mine_7 }
+		mutually_exclusive = { focus = SDL_deep_shafts_of_zemleryika }
+		available = { controls_state = 575 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			575 = { add_resource = { type = chromium amount = 4 } }
+			add_stability = 0.05
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			custom_effect_tooltip = SDL_roshen_income_plus_1_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_deep_shafts_of_zemleryika
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 4
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_reopen_mine_7 }
+		mutually_exclusive = { focus = SDL_artel_mining }
+		available = { controls_state = 575 controls_state = 576 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			575 = {
+				add_resource = { type = chromium amount = 10 }
+				add_resource = { type = steel amount = 6 }
+			}
+			576 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { has_idea = SDL_zemleryika_tunnels }
+				swap_ideas = { remove_idea = SDL_zemleryika_tunnels add_idea = SDL_zemleryika_tunnels_deep }
+			}
+			add_stability = -0.06
+			subtract_from_variable = { roshen_extra_weekly_income = 1.0 }
+			custom_effect_tooltip = SDL_roshen_income_minus_1_tt
+		}
+	}
+
+	focus = {
+		id = SDL_underground_grain_silos
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_artel_mining focus = SDL_deep_shafts_of_zemleryika }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			add_stability = 0.05
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_tunnel_silos_tt
+		}
+	}
+
+	focus = {
+		id = SDL_mine_7_smelting_kilns
+		icon = GFX_goal_generic_production2
+		x = 3
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_artel_mining focus = SDL_deep_shafts_of_zemleryika }
+		available = { controls_state = 575 controls_state = 576 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			575 = { add_resource = { type = steel amount = 6 } }
+			576 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_subterranean_command_hub
+		icon = GFX_goal_generic_fortify_city
+		x = 1
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_underground_grain_silos }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			add_command_power = 20
+			army_experience = 15
+			custom_effect_tooltip = SDL_tunnel_level_up_tt
+		}
+	}
+
+	focus = {
+		id = SDL_underground_hydro_pumps
+		icon = GFX_goal_generic_construction
+		x = 3
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_mine_7_smelting_kilns }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			set_country_flag = SDL_tunnel_shoring_done
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			add_stability = 0.04
+			custom_effect_tooltip = SDL_hydro_pumps_tt
+		}
+	}
+
+	focus = {
+		id = SDL_underground_rail_metro
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 6
+		cost = 10
+		prerequisite = { focus = SDL_subterranean_command_hub }
+		prerequisite = { focus = SDL_underground_hydro_pumps }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			add_ideas = SDL_underground_metro_idea
+			102 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			116 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SDL_subterranean_factory_complex
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 7
+		cost = 10
+		prerequisite = { focus = SDL_underground_rail_metro }
+		available = { controls_state = 576 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			576 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	# --- Wing 1B: Roshen Grain Cartel vs Village VPK (x = 6..12) ---
+	focus = {
+		id = SDL_grain_export_cartel
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 7
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_valley_development_plan }
+		mutually_exclusive = { focus = SDL_khorosna_molodyliv_forges }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_fertile_valley }
+				swap_ideas = { remove_idea = SDL_fertile_valley add_idea = SDL_fertile_valley_cartel }
+			}
+			102 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			106 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { roshen_extra_weekly_income = 3.0 }
+			custom_effect_tooltip = SDL_roshen_income_plus_3_tt
+		}
+	}
+
+	focus = {
+		id = SDL_khorosna_molodyliv_forges
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 11
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_valley_development_plan }
+		mutually_exclusive = { focus = SDL_grain_export_cartel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_zero_arms_industry_reforming }
+				swap_ideas = { remove_idea = SDL_zero_arms_industry_reforming add_idea = SDL_khorosna_forges_idea }
+			}
+			else_if = {
+				limit = { has_idea = SDL_zero_arms_industry }
+				swap_ideas = { remove_idea = SDL_zero_arms_industry add_idea = SDL_khorosna_forges_idea }
+			}
+			116 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			101 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_chocolatier_credit_coops
+		icon = GFX_goal_generic_trade
+		x = 6
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_grain_export_cartel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			105 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { roshen_chocolates = 50 }
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_roshen_bonus_50_and_2_tt
+		}
+	}
+
+	focus = {
+		id = SDL_sidlyshche_dairy_combine
+		icon = GFX_goal_generic_consumer_goods
+		x = 8
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_grain_export_cartel }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			104 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.04
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			custom_effect_tooltip = SDL_roshen_income_plus_2_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_munitions_workshops
+		icon = GFX_goal_generic_small_arms
+		x = 10
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_khorosna_molodyliv_forges }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			101 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = SDL }
+			add_tech_bonus = { name = SDL_munitions_workshops bonus = 0.50 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = SDL_khorosna_gunsmith_guild
+		icon = GFX_goal_generic_military_sphere
+		x = 12
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_khorosna_molodyliv_forges }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = SDL_khorosna_gunsmith_idea
+			116 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_valley_rail_spurs
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 6
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_chocolatier_credit_coops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			102 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SDL_molodyliv_grain_elevator
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_sidlyshche_dairy_combine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			101 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { roshen_chocolates = 40 }
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_roshen_bonus_40_and_2_tt
+		}
+	}
+
+	focus = {
+		id = SDL_chemical_fertilizer_plant
+		icon = GFX_goal_generic_oil_refinery
+		x = 10
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_munitions_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			101 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = SDL_chemical_fertilizer_plant bonus = 0.75 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = SDL_scrap_metal_requisition
+		icon = GFX_goal_generic_production
+		x = 12
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_khorosna_gunsmith_guild }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			102 = {
+				add_resource = { type = steel amount = 8 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_chapel_valley_electrification
+		icon = GFX_goal_generic_radar
+		x = 6
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_valley_rail_spurs focus = SDL_molodyliv_grain_elevator }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			576 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = SDL_chapel_valley_electrification bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = SDL_khorosna_machinery_works
+		icon = GFX_goal_generic_production2
+		x = 11
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_chemical_fertilizer_plant focus = SDL_scrap_metal_requisition }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			116 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = SDL_khorosna_machinery_works bonus = 0.75 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SDL_dispersed_village_workshops
+		icon = GFX_goal_generic_construct_civilian
+		x = 7
+		y = 6
+		cost = 7
+		prerequisite = { focus = SDL_chapel_valley_electrification focus = SDL_khorosna_machinery_works }
+		mutually_exclusive = { focus = SDL_concentrated_valley_combines }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = SDL_dispersed_village_workshops bonus = 1.0 uses = 2 category = dispersed_industry }
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = SDL_concentrated_valley_combines
+		icon = GFX_goal_generic_soviet_construction
+		x = 10
+		y = 6
+		cost = 7
+		prerequisite = { focus = SDL_chapel_valley_electrification focus = SDL_khorosna_machinery_works }
+		mutually_exclusive = { focus = SDL_dispersed_village_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = SDL_concentrated_valley_combines bonus = 1.0 uses = 2 category = concentrated_industry }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = SDL_cooperative_welfare
+		icon = GFX_focus_research
+		x = 7
+		y = 7
+		cost = 10
+		prerequisite = { focus = SDL_dispersed_village_workshops focus = SDL_concentrated_valley_combines }
+		mutually_exclusive = { focus = SDL_valley_war_economy }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = SDL_cooperative_welfare_idea
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SDL_valley_war_economy
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 10
+		y = 7
+		cost = 10
+		prerequisite = { focus = SDL_dispersed_village_workshops focus = SDL_concentrated_valley_combines }
+		mutually_exclusive = { focus = SDL_cooperative_welfare }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_fertile_valley_cartel }
+				swap_ideas = { remove_idea = SDL_fertile_valley_cartel add_idea = SDL_fertile_valley_war_economy }
+			}
+			else_if = {
+				limit = { has_idea = SDL_fertile_valley }
+				swap_ideas = { remove_idea = SDL_fertile_valley add_idea = SDL_fertile_valley_war_economy }
+			}
+			102 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			116 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_prykarpattia_breadbasket_hegemon
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 8
+		cost = 10
+		prerequisite = { focus = SDL_subterranean_factory_complex }
+		prerequisite = { focus = SDL_cooperative_welfare focus = SDL_valley_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { roshen_extra_weekly_income = 5.0 }
+			102 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = SDL_roshen_income_plus_5_tt
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 2 — 3 POLITICAL PATHS + VALLEY INFLUENCE RACE + EMPIRE (x = 16..38)
+	# ==========================================================================
+	focus = {
+		id = SDL_sidlyshche_congress
+		icon = GFX_goal_generic_national_unity
+		x = 27
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 50
+			add_command_power = 15
+			SDL_init_valley_race = yes
+			country_event = { id = sdl_pol.1 }
+			custom_effect_tooltip = SDL_unlocks_valley_race_tt
+		}
+	}
+
+	# --- PATH 2A: DEMOCRATIC FEDERATION OF FREE VILLAGES (x = 16..22) ---
+	focus = {
+		id = SDL_council_of_free_communes
+		icon = GFX_goal_support_democracy
+		x = 19
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_sidlyshche_congress }
+		mutually_exclusive = { focus = SDL_zemleryika_vertical_focus }
+		mutually_exclusive = { focus = SDL_order_of_iron_plough }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_village_councils }
+				swap_ideas = { remove_idea = SDL_village_councils add_idea = SDL_free_communes_council }
+			}
+			country_event = { id = sdl_pol.2 }
+		}
+	}
+
+	focus = {
+		id = SDL_cooperative_confederation
+		icon = GFX_goal_generic_improve_relations
+		x = 17
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_council_of_free_communes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_cheaper_bop_subsidies_tt
+		}
+	}
+
+	focus = {
+		id = SDL_khorosna_charter_of_rights
+		icon = GFX_goal_generic_neutrality_focus
+		x = 21
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_council_of_free_communes }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 50
+			116 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_independent_village_courts
+		icon = GFX_goal_generic_forceful_treaty
+		x = 16
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_cooperative_confederation }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = SDL_free_peasant_press
+		icon = GFX_goal_generic_propaganda
+		x = 19
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_cooperative_confederation }
+		prerequisite = { focus = SDL_khorosna_charter_of_rights }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_otyniia_democratic_bridge
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 22
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_khorosna_charter_of_rights }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			if = {
+				limit = { country_exists = OTN }
+				OTN = { add_opinion_modifier = { target = SDL modifier = large_increase } }
+			}
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_federated_tax_compact
+		icon = GFX_goal_generic_trade
+		x = 17
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_independent_village_courts focus = SDL_free_peasant_press }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			add_stability = 0.05
+			custom_effect_tooltip = SDL_roshen_income_plus_2_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_support_molodyliv_rebels
+		icon = GFX_goal_generic_national_unity
+		x = 21
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_free_peasant_press focus = SDL_otyniia_democratic_bridge }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = MLD }
+				MLD = { add_opinion_modifier = { target = SDL modifier = large_increase } }
+				give_guarantee = MLD
+			}
+			else = { add_stability = 0.05 }
+		}
+	}
+
+	focus = {
+		id = SDL_charter_of_prykarpattia_democracy
+		icon = GFX_goal_generic_alliance
+		x = 19
+		y = 5
+		cost = 10
+		prerequisite = { focus = SDL_federated_tax_compact }
+		prerequisite = { focus = SDL_support_molodyliv_rebels }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = SDL_democratic_beacon_idea
+			if = {
+				limit = { country_exists = OTN NOT = { has_war_with = OTN } }
+				give_guarantee = OTN
+				OTN = { give_guarantee = SDL }
+			}
+		}
+	}
+
+	# --- PATH 2B: ZEMLERYIKA'S PRAGMATIC TECHNOCRACY (x = 25..29) ---
+	focus = {
+		id = SDL_zemleryika_vertical_focus
+		icon = GFX_goal_generic_demand_territory
+		x = 27
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_sidlyshche_congress }
+		mutually_exclusive = { focus = SDL_council_of_free_communes }
+		mutually_exclusive = { focus = SDL_order_of_iron_plough }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_village_councils }
+				swap_ideas = { remove_idea = SDL_village_councils add_idea = SDL_zemleryika_vertical }
+			}
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_bodnariv_grain_dependence
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 25
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_zemleryika_vertical_focus }
+		bypass = { NOT = { country_exists = BDN } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_to_variable = { global.sdl_valley_pts = 6 }
+			subtract_from_variable = { global.bdn_valley_pts = 4 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_6_tt
+		}
+	}
+
+	focus = {
+		id = SDL_stanislavivka_forest_dispute
+		icon = GFX_goal_generic_territory_or_war
+		x = 29
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_zemleryika_vertical_focus }
+		bypass = { NOT = { country_exists = STN } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_to_variable = { global.sdl_valley_pts = 6 }
+			subtract_from_variable = { global.stn_valley_pts = 4 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			every_state = {
+				limit = { OR = { state = 139 state = 212 state = 214 } NOT = { is_core_of = SDL } }
+				add_claim_by = SDL
+			}
+			custom_effect_tooltip = SDL_pts_plus_6_tt
+		}
+	}
+
+	focus = {
+		id = SDL_agronomic_academy_sidlyshche
+		icon = GFX_focus_research
+		x = 25
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_bodnariv_grain_dependence }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_tech_bonus = { name = SDL_agronomic_academy_sidlyshche bonus = 1.0 uses = 1 category = industry }
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_pragmatic_technocracy_focus
+		icon = GFX_goal_generic_scientific_exchange
+		x = 27
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_bodnariv_grain_dependence }
+		prerequisite = { focus = SDL_stanislavivka_forest_dispute }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_zemleryika_vertical }
+				swap_ideas = { remove_idea = SDL_zemleryika_vertical add_idea = SDL_pragmatic_technocracy }
+			}
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_bureau_of_subterranean_planning
+		icon = GFX_goal_generic_construction2
+		x = 29
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_stanislavivka_forest_dispute }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = SDL_tunnels_unlocked check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = SDL_valley_railway_compact
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 25
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_agronomic_academy_sidlyshche focus = SDL_pragmatic_technocracy_focus }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			106 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = SDL_pts_plus_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_rationalized_roshen_mint
+		icon = GFX_goal_generic_consumer_goods
+		x = 29
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_pragmatic_technocracy_focus focus = SDL_bureau_of_subterranean_planning }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_to_variable = { roshen_chocolates = 60 }
+			add_to_variable = { roshen_extra_weekly_income = 3.0 }
+			custom_effect_tooltip = SDL_roshen_bonus_60_and_3_tt
+		}
+	}
+
+	focus = {
+		id = SDL_zemleryika_eternal_stewardship
+		icon = GFX_goal_generic_national_unity
+		x = 27
+		y = 5
+		cost = 10
+		prerequisite = { focus = SDL_valley_railway_compact }
+		prerequisite = { focus = SDL_rationalized_roshen_mint }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_pragmatic_technocracy }
+				swap_ideas = { remove_idea = SDL_pragmatic_technocracy add_idea = SDL_eternal_stewardship_idea }
+			}
+			else = { add_ideas = SDL_eternal_stewardship_idea }
+		}
+	}
+
+	# --- PATH 2C: FASCIST ORDER OF THE IRON PLOUGH (x = 32..38) ---
+	focus = {
+		id = SDL_order_of_iron_plough
+		icon = GFX_goal_support_fascism
+		x = 35
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_sidlyshche_congress }
+		mutually_exclusive = { focus = SDL_council_of_free_communes }
+		mutually_exclusive = { focus = SDL_zemleryika_vertical_focus }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_village_councils }
+				swap_ideas = { remove_idea = SDL_village_councils add_idea = SDL_iron_plough_junta }
+			}
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			country_event = { id = sdl_pol.3 }
+		}
+	}
+
+	focus = {
+		id = SDL_blackmail_valley_elders
+		icon = GFX_goal_generic_dangerous_deal
+		x = 33
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_order_of_iron_plough }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			add_stability = -0.04
+			add_to_variable = { global.sdl_valley_pts = 8 }
+			subtract_from_variable = { global.stn_valley_pts = 5 }
+			subtract_from_variable = { global.bdn_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
+			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_blackmail_elders_tt
+		}
+	}
+
+	focus = {
+		id = SDL_youth_plough_brigades
+		icon = GFX_goal_generic_military_sphere
+		x = 37
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_order_of_iron_plough }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_manpower = 1200
+			add_war_support = 0.08
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_seize_valley_granaries
+		icon = GFX_goal_generic_forceful_treaty
+		x = 32
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_blackmail_valley_elders }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_stability = -0.03
+			add_to_variable = { roshen_chocolates = 60 }
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_seize_granaries_tt
+		}
+	}
+
+	focus = {
+		id = SDL_iron_plough_vanguard_focus
+		icon = GFX_goal_generic_major_war
+		x = 35
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_blackmail_valley_elders }
+		prerequisite = { focus = SDL_youth_plough_brigades }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_iron_plough_junta }
+				swap_ideas = { remove_idea = SDL_iron_plough_junta add_idea = SDL_iron_plough_vanguard }
+			}
+			if = {
+				limit = { country_exists = BDN NOT = { is_subject_of = SDL } }
+				create_wargoal = { type = annex_everything target = BDN }
+			}
+			if = {
+				limit = { country_exists = STN NOT = { is_subject_of = SDL } }
+				create_wargoal = { type = annex_everything target = STN }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_penal_mine_battalions
+		icon = GFX_goal_generic_construction2
+		x = 38
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_youth_plough_brigades }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_stability = -0.06
+			if = {
+				limit = { has_country_flag = SDL_tunnels_unlocked check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			575 = { add_resource = { type = steel amount = 6 } }
+		}
+	}
+
+	focus = {
+		id = SDL_purge_village_pacifists
+		icon = GFX_goal_generic_secret_weapon
+		x = 33
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_seize_valley_granaries focus = SDL_iron_plough_vanguard_focus }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_war_support = 0.12
+			add_command_power = 20
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = SDL_blood_and_chernozem
+		icon = GFX_goal_generic_attack_allies
+		x = 37
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_iron_plough_vanguard_focus focus = SDL_penal_mine_battalions }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_manpower = 1500
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = SDL_iron_directorate_of_the_valley
+		icon = GFX_goal_support_fascism
+		x = 35
+		y = 5
+		cost = 10
+		prerequisite = { focus = SDL_purge_village_pacifists }
+		prerequisite = { focus = SDL_blood_and_chernozem }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_iron_plough_vanguard }
+				swap_ideas = { remove_idea = SDL_iron_plough_vanguard add_idea = SDL_iron_directorate_idea }
+			}
+			else = { add_ideas = SDL_iron_directorate_idea }
+		}
+	}
+
+	# --- CONVERGENCE & POST-UNION GEOPOLITICS (y = 6..8) ---
+	focus = {
+		id = SDL_three_village_union_act
+		icon = GFX_goal_generic_alliance
+		x = 27
+		y = 6
+		cost = 10
+		prerequisite = {
+			focus = SDL_charter_of_prykarpattia_democracy
+			focus = SDL_zemleryika_eternal_stewardship
+			focus = SDL_iron_directorate_of_the_valley
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { global.sdl_valley_pts = 8 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_unlocks_stage2_annexation_tt
+			if = {
+				limit = {
+					NOT = { country_exists = BDN }
+					NOT = { country_exists = STN }
+					NOT = { has_idea = SDL_valley_union_spirit }
+				}
+				set_cosmetic_tag = SDL_VALLEY_UNION
+				add_ideas = SDL_valley_union_spirit
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_molodyliv_question
+		icon = GFX_goal_generic_major_war
+		x = 19
+		y = 7
+		cost = 7
+		prerequisite = { focus = SDL_three_village_union_act }
+		bypass = { NOT = { country_exists = HLS } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			create_wargoal = { type = annex_everything target = HLS }
+		}
+	}
+
+	focus = {
+		id = SDL_southern_forest_frontier
+		icon = GFX_goal_generic_fortify_city
+		x = 23
+		y = 7
+		cost = 7
+		prerequisite = { focus = SDL_three_village_union_act }
+		bypass = { NOT = { country_exists = FRU } }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			105 = {
+				add_building_construction = {
+					type = bunker level = 2 instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+			create_wargoal = { type = annex_everything target = FRU }
+		}
+	}
+
+	focus = {
+		id = SDL_strupkiv_border_reckoning
+		icon = GFX_goal_generic_military_deal
+		x = 27
+		y = 7
+		cost = 7
+		prerequisite = { focus = SDL_three_village_union_act }
+		bypass = { NOT = { country_exists = STR } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_war_support = 0.05
+			every_state = {
+				limit = { OR = { state = 580 state = 462 } NOT = { is_owned_by = SDL } }
+				add_claim_by = SDL
+			}
+			create_wargoal = { type = annex_everything target = STR }
+		}
+	}
+
+	focus = {
+		id = SDL_march_on_korshiv
+		icon = GFX_goal_generic_attack_allies
+		x = 31
+		y = 7
+		cost = 7
+		prerequisite = { focus = SDL_three_village_union_act }
+		bypass = { NOT = { country_exists = KSR } }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_war_support = 0.10
+			create_wargoal = { type = annex_everything target = KSR }
+		}
+	}
+
+	focus = {
+		id = SDL_claim_upper_prykarpattia
+		icon = GFX_goal_generic_territory_or_war
+		x = 35
+		y = 7
+		cost = 7
+		prerequisite = { focus = SDL_three_village_union_act }
+		bypass = { NOT = { country_exists = OKC } NOT = { country_exists = TRH } }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			if = { limit = { country_exists = OKC } create_wargoal = { type = annex_everything target = OKC } }
+			if = { limit = { country_exists = TRH } create_wargoal = { type = annex_everything target = TRH } }
+		}
+	}
+
+	focus = {
+		id = SDL_heart_of_prykarpattia
+		icon = GFX_goal_generic_propaganda
+		x = 27
+		y = 8
+		cost = 10
+		prerequisite = {
+			focus = SDL_molodyliv_question
+			focus = SDL_southern_forest_frontier
+			focus = SDL_strupkiv_border_reckoning
+			focus = SDL_march_on_korshiv
+			focus = SDL_claim_upper_prykarpattia
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.10
+			add_war_support = 0.10
+			army_experience = 25
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 3 — UNIQUE MOBILIZATION & ARMY DOCTRINES (x = 42..56, y = 0..6)
+	# ==========================================================================
+	focus = {
+		id = SDL_reform_village_levy
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 49
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_peasant_levy }
+				swap_ideas = { remove_idea = SDL_peasant_levy add_idea = SDL_peasant_levy_reforming }
+			}
+			army_experience = 20
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = SDL_moles_of_zemleryika
+		icon = GFX_goal_generic_defence
+		x = 44
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_reform_village_levy }
+		mutually_exclusive = { focus = SDL_harvest_mobilization }
+		mutually_exclusive = { focus = SDL_tractor_assault_columns }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_peasant_levy_reforming }
+				swap_ideas = { remove_idea = SDL_peasant_levy_reforming add_idea = SDL_moles_doctrine_idea }
+			}
+			else = { add_ideas = SDL_moles_doctrine_idea }
+			add_tech_bonus = { name = SDL_moles_of_zemleryika bonus = 1.0 uses = 1 category = engineers_tech }
+		}
+	}
+
+	focus = {
+		id = SDL_harvest_mobilization
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 49
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_reform_village_levy }
+		mutually_exclusive = { focus = SDL_moles_of_zemleryika }
+		mutually_exclusive = { focus = SDL_tractor_assault_columns }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_peasant_levy_reforming }
+				swap_ideas = { remove_idea = SDL_peasant_levy_reforming add_idea = SDL_harvest_mobilization_idea }
+			}
+			else = { add_ideas = SDL_harvest_mobilization_idea }
+			add_manpower = 1500
+		}
+	}
+
+	focus = {
+		id = SDL_tractor_assault_columns
+		icon = GFX_goal_generic_army_motorized
+		x = 54
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_reform_village_levy }
+		mutually_exclusive = { focus = SDL_moles_of_zemleryika }
+		mutually_exclusive = { focus = SDL_harvest_mobilization }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_peasant_levy_reforming }
+				swap_ideas = { remove_idea = SDL_peasant_levy_reforming add_idea = SDL_tractor_assault_idea }
+			}
+			else = { add_ideas = SDL_tractor_assault_idea }
+			subtract_from_variable = { roshen_extra_weekly_income = 2.0 }
+			custom_effect_tooltip = SDL_roshen_income_minus_2_tt
+			add_tech_bonus = { name = SDL_tractor_assault_columns bonus = 1.0 uses = 1 category = motorized_equipment }
+		}
+	}
+
+	focus = {
+		id = SDL_valley_bunker_ring
+		icon = GFX_goal_generic_fortify_city
+		x = 42
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_moles_of_zemleryika }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SDL_zemleryika_tunnels }
+				swap_ideas = { remove_idea = SDL_zemleryika_tunnels add_idea = SDL_zemleryika_tunnels_deep }
+			}
+			102 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+			116 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+		}
+	}
+
+	focus = {
+		id = SDL_underground_supply_caches
+		icon = GFX_goal_generic_construct_military
+		x = 45
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_moles_of_zemleryika }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = SDL_tunnels_unlocked check_variable = { var = sdl_tunnel_level value = 5 compare = less_than } }
+				add_to_variable = { sdl_tunnel_level = 1 }
+				SDL_recalculate_tunnels = yes
+			}
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SDL }
+			add_tech_bonus = { name = SDL_underground_supply_caches bonus = 1.0 uses = 1 category = logistics_tech }
+		}
+	}
+
+	focus = {
+		id = SDL_seasonal_reserve_cadres
+		icon = GFX_goal_generic_military_sphere
+		x = 48
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_harvest_mobilization }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_manpower = 1200
+			add_war_support = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_peasant_partisan_tactics
+		icon = GFX_goal_generic_special_forces
+		x = 50
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_harvest_mobilization }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 20
+			add_tech_bonus = { name = SDL_peasant_partisan_tactics bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = SDL_repair_depots_sidlyshche
+		icon = GFX_goal_generic_army_tanks
+		x = 53
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_tractor_assault_columns }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			104 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			army_experience = 15
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_armored_combine_prototypes
+		icon = GFX_goal_generic_build_tank
+		x = 56
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_tractor_assault_columns }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { name = SDL_armored_combine_prototypes bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = SDL_subterranean_sapper_corps
+		icon = GFX_goal_generic_construction2
+		x = 44
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_valley_bunker_ring }
+		prerequisite = { focus = SDL_underground_supply_caches }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = { name = SDL_subterranean_sapper_corps bonus = 1.0 uses = 1 category = engineers_tech }
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_endless_harvest_reserves
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 49
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_seasonal_reserve_cadres }
+		prerequisite = { focus = SDL_peasant_partisan_tactics }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_manpower = 2000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_mechanized_tractor_spearhead
+		icon = GFX_goal_generic_army_motorized
+		x = 54
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_repair_depots_sidlyshche }
+		prerequisite = { focus = SDL_armored_combine_prototypes }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			army_experience = 25
+			104 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_peasant_artillery_batteries
+		icon = GFX_goal_generic_army_artillery2
+		x = 43
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_tech_bonus = { name = SDL_peasant_artillery_batteries bonus = 1.0 uses = 1 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_anti_tank_ambush_teams
+		icon = GFX_goal_generic_army_artillery
+		x = 47
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_tech_bonus = { name = SDL_anti_tank_ambush_teams bonus = 1.0 uses = 1 category = cat_anti_tank }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 50 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_village_signal_runners
+		icon = GFX_goal_generic_radar
+		x = 51
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_command_power = 20
+			add_tech_bonus = { name = SDL_village_signal_runners bonus = 1.0 uses = 1 category = signal_company_tech }
+		}
+	}
+
+	focus = {
+		id = SDL_valley_drone_scouts
+		icon = GFX_goal_generic_air_fighter2
+		x = 55
+		y = 4
+		cost = 7
+		prerequisite = { focus = SDL_subterranean_sapper_corps focus = SDL_endless_harvest_reserves focus = SDL_mechanized_tractor_spearhead }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = { name = SDL_valley_drone_scouts bonus = 1.0 uses = 1 category = recon_tech }
+		}
+	}
+
+	focus = {
+		id = SDL_sidlyshche_officer_school
+		icon = GFX_goal_generic_army_doctrines
+		x = 45
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_peasant_artillery_batteries focus = SDL_anti_tank_ambush_teams }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = { name = SDL_sidlyshche_officer_school cost_reduction = 0.50 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SDL_field_kitchens_and_medics
+		icon = GFX_goal_generic_national_unity
+		x = 49
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_anti_tank_ambush_teams focus = SDL_village_signal_runners }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_stability = 0.05
+			add_tech_bonus = { name = SDL_field_kitchens_and_medics bonus = 1.0 uses = 1 category = hospital_tech }
+		}
+	}
+
+	focus = {
+		id = SDL_valley_fpv_workshops
+		icon = GFX_goal_generic_air_bomber
+		x = 53
+		y = 5
+		cost = 7
+		prerequisite = { focus = SDL_village_signal_runners focus = SDL_valley_drone_scouts }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			105 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			army_experience = 25
+			add_tech_bonus = { name = SDL_valley_fpv_workshops bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = SDL_shield_of_the_valley
+		icon = GFX_goal_generic_special_forces
+		x = 49
+		y = 6
+		cost = 10
+		prerequisite = { focus = SDL_sidlyshche_officer_school }
+		prerequisite = { focus = SDL_field_kitchens_and_medics }
+		prerequisite = { focus = SDL_valley_fpv_workshops }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 35
+			add_war_support = 0.10
+			add_doctrine_cost_reduction = { name = SDL_shield_of_the_valley cost_reduction = 0.75 uses = 1 category = land_doctrine }
+			if = {
+				limit = { has_country_flag = SDL_valley_race_active }
+				add_to_variable = { global.sdl_valley_pts = 5 }
+				clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+				custom_effect_tooltip = SDL_pts_plus_5_tt
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH 4 — VALLEY CHRONICLE: CHAPEL, LYCEUM & INTELLIGENCE (x = 60..68)
+	# ==========================================================================
+	focus = {
+		id = SDL_st_joseph_chapel_restoration
+		icon = GFX_goal_generic_national_unity
+		x = 64
+		y = 0
+		cost = 5
+		available = { controls_state = 576 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 9 }
+		completion_reward = {
+			country_event = { id = sdl_flavor.1 }
+		}
+	}
+
+	focus = {
+		id = SDL_parish_charity_granaries
+		icon = GFX_goal_generic_consumer_goods
+		x = 62
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_st_joseph_chapel_restoration }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_stability = 0.08
+			add_manpower = 600
+		}
+	}
+
+	focus = {
+		id = SDL_khorosna_agronomy_lyceum
+		icon = GFX_focus_research
+		x = 66
+		y = 1
+		cost = 7
+		prerequisite = { focus = SDL_st_joseph_chapel_restoration }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_political_power = 30
+			add_tech_bonus = { name = SDL_khorosna_agronomy_lyceum bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = SDL_valley_watchmen_intelligence
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 60
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_parish_charity_granaries }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_command_power = 20
+			if = {
+				limit = { has_country_flag = SDL_valley_race_active }
+				add_to_variable = { global.sdl_valley_pts = 5 }
+				clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+				custom_effect_tooltip = SDL_pts_plus_5_tt
+			}
+		}
+	}
+
+	focus = {
+		id = SDL_prykarpattia_harvest_festival
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 64
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_parish_charity_granaries focus = SDL_khorosna_agronomy_lyceum }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			country_event = { id = sdl_flavor.2 }
+		}
+	}
+
+	focus = {
+		id = SDL_veterinary_horse_breeding
+		icon = GFX_goal_generic_cavalry
+		x = 68
+		y = 2
+		cost = 7
+		prerequisite = { focus = SDL_khorosna_agronomy_lyceum }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = SDL }
+		}
+	}
+
+	focus = {
+		id = SDL_smuggler_network_prut
+		icon = GFX_goal_generic_dangerous_deal
+		x = 62
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_valley_watchmen_intelligence focus = SDL_prykarpattia_harvest_festival }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_stability = -0.04
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			custom_effect_tooltip = SDL_roshen_income_plus_2_5_tt
+		}
+	}
+
+	focus = {
+		id = SDL_sidlyshche_printing_press
+		icon = GFX_goal_generic_propaganda
+		x = 66
+		y = 3
+		cost = 7
+		prerequisite = { focus = SDL_prykarpattia_harvest_festival focus = SDL_veterinary_horse_breeding }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.05
+			add_popularity = { ideology = communism popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = SDL_soul_of_the_valley
+		icon = GFX_goal_generic_national_unity
+		x = 64
+		y = 4
+		cost = 10
+		prerequisite = { focus = SDL_smuggler_network_prut }
+		prerequisite = { focus = SDL_sidlyshche_printing_press }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = SDL_soul_of_the_valley_idea
+		}
+	}
+}

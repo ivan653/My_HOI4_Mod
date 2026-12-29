@@ -1,0 +1,8 @@
+opinion_modifiers = {
+	valley_anti_communist_hostility = {
+		value = -75
+	}
+	valley_anti_communist_solidarity = {
+		value = 50
+	}
+}
