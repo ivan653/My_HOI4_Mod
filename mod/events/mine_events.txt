@@ -123,3 +123,18 @@ country_event = {
 		custom_effect_tooltip = mine_events.5.tt
 	}
 }
+
+# 6. Catastrophic Collapse at Mine #9 (State 14, Aluminium)
+country_event = {
+	id = mine_events.6
+	title = mine_events.6.t
+	desc = mine_events.6.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = mine_events.6.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = mine_events.6.tt
+	}
+}

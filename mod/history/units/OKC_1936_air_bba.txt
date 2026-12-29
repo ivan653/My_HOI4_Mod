@@ -1,0 +1,14 @@
+air_wings = {
+	9 = {
+		small_plane_airframe_0 = {
+			owner = "OKC"
+			amount = 100
+			version_name = "Kalush Fighter I"
+		}
+		small_plane_cas_airframe_0 = {
+			owner = "OKC"
+			amount = 50
+			version_name = "Kalush CAS I"
+		}
+	}
+}

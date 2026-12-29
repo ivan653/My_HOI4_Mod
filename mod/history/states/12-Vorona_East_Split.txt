@@ -3,6 +3,9 @@ state = {
 	name = "STATE_12"
 	state_category = rural
 	manpower = 1872
+	resources = {
+		coal = 7
+	}
 	history = {
 		owner = OKC
 		add_core_of = OKC

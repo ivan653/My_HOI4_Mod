@@ -9,9 +9,75 @@ characters = {
 		country_leader = {
 			ideology = oligarchism
 			desc = OKC_andrii_tkachuk_desc
-			traits = { }
+			traits = { OKC_wealthy_kalushan }
 			expire = "1965.1.1.1"
 			id = -1
+		}
+	}
+
+	OKC_ihor_nasalyk = {
+		name = OKC_ihor_nasalyk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_ihor_nasalyk
+				small = GFX_idea_OKC_ihor_nasalyk
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = OKC_ihor_nasalyk
+			allowed = {
+				original_tag = OKC
+			}
+			traits = { OKC_corrupt_oligarch }
+			can_be_fired = no
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	OKC_oleh_psiuk = {
+		name = OKC_oleh_psiuk
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_oleh_psiuk
+				small = GFX_idea_OKC_oleh_psiuk
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = OKC_oleh_psiuk
+			allowed = {
+				original_tag = OKC
+			}
+			cost = 150
+			traits = { OKC_kalush_culturist }
+			ai_will_do = {
+				factor = 2
+			}
+		}
+	}
+
+	OKC_trash_tiktoker = {
+		name = OKC_trash_tiktoker
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_trash_tiktoker
+				small = GFX_idea_OKC_trash_tiktoker
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = OKC_trash_tiktoker
+			allowed = {
+				original_tag = OKC
+			}
+			cost = 150
+			traits = { OKC_chief_trash_tiktoker }
+			ai_will_do = {
+				factor = 2
+			}
 		}
 	}
 }

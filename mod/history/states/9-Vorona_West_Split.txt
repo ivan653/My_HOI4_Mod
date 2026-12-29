@@ -11,6 +11,9 @@ state = {
 			infrastructure = 2
 			arms_factory = 0
 			industrial_complex = 0
+			11195 = {
+				dam = 1
+			}
 		}
 		victory_points = { 11194 3 } # Vorona
 		victory_points = { 11196 1 } # Vorona Auto Shop

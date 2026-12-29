@@ -7,15 +7,93 @@ set_war_support = 0.40
 
 set_technology = {
 	infantry_weapons = 1
+	tech_support = 1
+	tech_recon = 1
+	gw_artillery = 1
 	uav_tactical_wing_1 = 1
 	ew_jammers_nets_1 = 1
 }
 
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+		aa_lmg = 1
+		engines_1 = 1
+		early_bombs = 1
+	}
+	create_equipment_variant = {
+		name = "Kalush Fighter I"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "Kalush CAS I"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = small_bomb_bay
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+		}
+	}
+	set_air_oob = "OKC_1936_air_bba"
+	else = {
+		set_technology = {
+			early_fighter = 1
+			CAS1 = 1
+		}
+		set_air_oob = "OKC_1936_air_legacy"
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "OKC"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "OKC"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = {
+			type = artillery_equipment_1
+			creator = "OKC"
+		}
+		requested_factories = 1
+		progress = 0.5
+		efficiency = 100
+	}
+}
+
 add_ideas = {
+	limited_conscription
 	OKC_corporate_state
+	OKC_raider_legacy
+	OKC_kalush_chemical_heritage
+	OKC_private_security
+	OKC_kalush_ore_prospecting
 }
 
 recruit_character = OKC_andrii_tkachuk
+recruit_character = OKC_ihor_nasalyk
+activate_advisor = OKC_ihor_nasalyk
+recruit_character = OKC_oleh_psiuk
+recruit_character = OKC_trash_tiktoker
 
 set_politics = {
 	ruling_party = neutrality

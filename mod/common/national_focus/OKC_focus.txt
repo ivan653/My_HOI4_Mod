@@ -18,26 +18,381 @@ focus_tree = {
 	continuous_focus_position = { x = 50 y = 1200 }
 
 	# ==========================================================================
-	# CORPORATE SHADOW OPERATIONS (x = 0..10)
+	# OPENING POLITICAL BRANCH (x = 1..9, y = 0..4)
 	# ==========================================================================
 
 	focus = {
-		id = OKC_drug_trade
+		id = OKC_board_of_vorona
 		icon = GFX_goal_generic_intelligence_exchange
-		x = 4
+		x = 5
 		y = 0
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			add_to_variable = { roshen_currency = 15 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_gain_15_tt
+		}
+	}
+
+	focus = {
+		id = OKC_audit_vorona_assets
+		icon = GFX_goal_generic_consumer_goods
+		x = -3
+		y = 1
+		relative_position_id = OKC_board_of_vorona
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_board_of_vorona
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			add_stability = -0.03
+			32 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 1.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_1_5_tt
+		}
+	}
+
+	focus = {
+		id = OKC_tighten_director_grip
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 1
+		relative_position_id = OKC_board_of_vorona
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_board_of_vorona
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_command_power = 20
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_discipline_security_force
+		icon = GFX_goal_generic_small_arms
+		x = 3
+		y = 1
+		relative_position_id = OKC_board_of_vorona
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_board_of_vorona
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			army_experience = 15
+			if = {
+				limit = { has_idea = OKC_private_security }
+				swap_ideas = {
+					remove_idea = OKC_private_security
+					add_idea = OKC_private_security_reformed
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_charter_of_the_company
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 2
+		relative_position_id = OKC_board_of_vorona
 		cost = 7
 
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = {
+			focus = OKC_audit_vorona_assets
+		}
+		prerequisite = {
+			focus = OKC_tighten_director_grip
+		}
+		prerequisite = {
+			focus = OKC_discipline_security_force
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_0_tt
+		}
+	}
+
+	# --- Path A: Legitimize the Holding (x = 1) ---
+
+	focus = {
+		id = OKC_path_legitimate_holding
+		icon = GFX_goal_generic_improve_relations
+		x = -4
+		y = 1
+		relative_position_id = OKC_charter_of_the_company
+		cost = 10
+
+		prerequisite = {
+			focus = OKC_charter_of_the_company
+		}
+		mutually_exclusive = {
+			focus = OKC_path_hostile_takeover
+			focus = OKC_path_kalush_syndicate
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 6
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = OKC_raider_legacy }
+				swap_ideas = {
+					remove_idea = OKC_raider_legacy
+					add_idea = OKC_reformed_holding
+				}
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_5_tt
+		}
+	}
+
+	focus = {
+		id = OKC_vorona_chamber_of_commerce
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 0
+		y = 1
+		relative_position_id = OKC_path_legitimate_holding
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_path_legitimate_holding
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		ai_will_do = {
 			factor = 10
 		}
 
 		completion_reward = {
-			add_political_power = 50
-			add_ideas = OKC_narcotics_syndicate_idea
-			custom_effect_tooltip = OKC_drug_trade_tt
+			add_stability = 0.05
+			136 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_0_tt
+		}
+	}
+
+	# --- Path B: Hostile Takeover Doctrine (x = 5) ---
+
+	focus = {
+		id = OKC_path_hostile_takeover
+		icon = GFX_goal_generic_major_war
+		x = 0
+		y = 1
+		relative_position_id = OKC_charter_of_the_company
+		cost = 10
+
+		prerequisite = {
+			focus = OKC_charter_of_the_company
+		}
+		mutually_exclusive = {
+			focus = OKC_path_legitimate_holding
+			focus = OKC_path_kalush_syndicate
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = OKC_raider_legacy }
+				swap_ideas = {
+					remove_idea = OKC_raider_legacy
+					add_idea = OKC_corporate_raiders
+				}
+			}
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.10
+			}
+			33 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_asset_seizure_bureaus
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 0
+		y = 1
+		relative_position_id = OKC_path_hostile_takeover
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_path_hostile_takeover
+		}
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_manpower = 1500
+			add_war_support = 0.10
+			add_command_power = 25
+			add_stability = -0.05
+		}
+	}
+
+	# --- Path C: Shadow Kalush Syndicate (x = 9) ---
+
+	focus = {
+		id = OKC_path_kalush_syndicate
+		icon = GFX_goal_generic_dangerous_deal
+		x = 4
+		y = 1
+		relative_position_id = OKC_charter_of_the_company
+		cost = 10
+
+		prerequisite = {
+			focus = OKC_charter_of_the_company
+		}
+		mutually_exclusive = {
+			focus = OKC_path_legitimate_holding
+			focus = OKC_path_hostile_takeover
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = OKC_corporate_state }
+				swap_ideas = {
+					remove_idea = OKC_corporate_state
+					add_idea = OKC_shadow_cartel_state
+				}
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.10
+			}
+			add_to_variable = { roshen_extra_weekly_income = 3.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_3_5_tt
+		}
+	}
+
+	focus = {
+		id = OKC_offshore_chemical_depots
+		icon = GFX_goal_generic_oil_refinery
+		x = 0
+		y = 1
+		relative_position_id = OKC_path_kalush_syndicate
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_path_kalush_syndicate
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = -0.05
+			33 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_currency = 25 }
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_gain_25_weekly_2_5_tt
 		}
 	}
 }

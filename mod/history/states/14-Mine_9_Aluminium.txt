@@ -3,6 +3,9 @@ state = {
 	name = "STATE_14"
 	state_category = mine_site
 	manpower = 61
+	resources = {
+		aluminium = 42
+	}
 	history = {
 		owner = OKC
 		add_core_of = OKC

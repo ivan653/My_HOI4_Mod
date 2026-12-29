@@ -1,0 +1,7 @@
+OKC_raider_seized_territory = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource
+
+	resistance_target = 0.05
+	compliance_growth = -0.05
+}

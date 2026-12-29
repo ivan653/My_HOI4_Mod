@@ -1,0 +1,20 @@
+state = {
+	id = 1595
+	name = "STATE_1595"
+	state_category = rural
+	manpower = 314
+	history = {
+		owner = OKC
+		add_claim_by = VYN
+		add_dynamic_modifier = { modifier = OKC_raider_seized_territory }
+		buildings = {
+			infrastructure = 2
+			arms_factory = 0
+			industrial_complex = 0
+		}
+	}
+	provinces = {
+		9029 9033
+	}
+	local_supplies = 0.0
+}

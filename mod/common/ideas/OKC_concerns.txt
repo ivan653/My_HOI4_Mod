@@ -1,0 +1,34 @@
+ideas = {
+	industrial_concern = {
+		OKC_karpatnaftokhim = {
+			picture = OKC_karpatnaftokhim
+
+			allowed = {
+				original_tag = OKC
+			}
+
+			available = {
+				has_country_flag = OKC_karpatnaftokhim_unlocked
+			}
+
+			cost = 150
+			removal_cost = 10
+
+			research_bonus = {
+				industry = 0.15
+				synth_resources = 0.15
+			}
+
+			modifier = {
+				factory_energy_consumption = 0.03
+				consumer_goods_factor = -0.05
+			}
+
+			traits = { industrial_concern }
+
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+}

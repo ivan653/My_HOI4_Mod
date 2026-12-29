@@ -284,6 +284,177 @@ ideas = {
 			}
 		}
 
+		OKC_raider_legacy = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.05
+				mobilization_speed = 0.10
+				justify_war_goal_time = -0.15
+				stability_factor = -0.05
+				war_support_factor = -0.05
+				improve_relations_maintain_cost_factor = 0.25
+			}
+		}
+
+		OKC_kalush_chemical_heritage = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.15
+				research_speed_factor = 0.05
+				monthly_population = -0.10
+				production_factory_start_efficiency_factor = -0.05
+			}
+		}
+
+		OKC_private_security = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.10
+				experience_gain_army = 0.05
+				max_planning_factor = -0.10
+				army_core_attack_factor = -0.05
+				army_morale_factor = -0.10
+			}
+		}
+
+		OKC_kalush_ore_prospecting = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.10
+			}
+		}
+
+		OKC_private_security_reformed = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.10
+				experience_gain_army = 0.05
+				max_planning_factor = -0.05
+				army_morale_factor = -0.05
+			}
+		}
+
+		OKC_reformed_holding = {
+			picture = generic_foreign_capital
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+				trade_opinion_factor = 0.15
+				improve_relations_maintain_cost_factor = -0.15
+			}
+		}
+
+		OKC_corporate_raiders = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.08
+				mobilization_speed = 0.15
+				justify_war_goal_time = -0.25
+				war_support_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		OKC_shadow_cartel_state = {
+			picture = generic_spy_intel
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.08
+				political_power_gain = 0.15
+				stability_factor = -0.15
+				conscription_factor = -0.10
+			}
+		}
+
 		FRU_forest_warlords = {
 			picture = generic_infantry_bonus
 
