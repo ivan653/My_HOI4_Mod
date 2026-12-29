@@ -14,9 +14,29 @@ prk_sanctions_modifier = {
 	stability_factor = prk_sanc_stab_mod
 }
 
+prk_sanction_initiator_modifier = {
+	enable = {
+		check_variable = { var = prk_sanc_init_cg_mod value = 0 compare = greater_than }
+	}
+
+	consumer_goods_factor = prk_sanc_init_cg_mod
+}
+
+prk_credit_default_modifier = {
+	enable = {
+		has_country_flag = prk_credit_default_penalty
+	}
+
+	icon = GFX_idea_generic_goods_red_bonus
+
+	stability_factor = -0.10
+	consumer_goods_factor = 0.10
+}
+
 prk_trade_transit_modifier = {
 	enable = {
 		check_variable = { var = prk_transit_quotas value = 0 compare = greater_than }
+		NOT = { has_country_flag = prk_rw_blockaded }
 	}
 
 	icon = GFX_idea_generic_railroads

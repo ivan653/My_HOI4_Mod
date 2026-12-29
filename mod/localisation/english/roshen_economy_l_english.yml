@@ -23,7 +23,7 @@
  roshen_cost_60_tt:0 "Requires at least §Y60§! Roshen Chocolates."
 
  ROSHEN_TOPBAR_VALUE:0 "[?roshen_chocolates|0]"
- ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§!\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nTotal Budget Expenses: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\n§GClick to open Tax & Budget window.§!"
+ ROSHEN_TOPBAR_TOOLTIP:0 "§YRoshen Chocolates: [?roshen_chocolates|1]§!\nPopulation Tax ([?roshen_tax_rate|0]%): §G+[?roshen_tax_income|1]§!\nIndustry & Base Income: §G+[?roshen_civ_income|1]§! + 2.0\nRailways: §G+[?roshen_railway_income|1]§!  |  Trade & Contracts: §Y[?roshen_trade_income|+1]§!  |  Sanctions: §R-[?roshen_sanctions_penalty|1]§!\nTotal Budget Expenses: §R-[?roshen_weekly_upkeep|1]§!\nNet Weekly Balance: §Y[?roshen_weekly_net|+1]§!\n\n§GClick to open Tax & Budget window.§!"
 
  ROSHEN_TAB_TAXES:0 "Taxes"
  ROSHEN_TAB_TAXES_ACTIVE:0 "§YTaxes§!"

@@ -105,7 +105,44 @@ defined_text = {
 	text = { trigger = { check_variable = { var = prk_bo_status value = 2 compare = equals } } localization_key = PRK_BO_STATUS_LAST }
 	text = { trigger = { check_variable = { var = prk_bo_status value = 3 compare = equals } } localization_key = PRK_BO_STATUS_WAR }
 	text = { trigger = { check_variable = { var = prk_bo_status value = 4 compare = equals } } localization_key = PRK_BO_STATUS_INF }
+	text = { trigger = { check_variable = { var = prk_bo_status value = 6 compare = equals } } localization_key = PRK_BO_STATUS_RW }
 	text = { localization_key = PRK_BO_STATUS_ROSHEN }
+}
+
+defined_text = {
+	name = GetPrkTranche25Text
+	text = { trigger = { check_variable = { var = prk_sp_tranche value = 25 compare = equals } } localization_key = PRK_TRANCHE_25_ACTIVE }
+	text = { localization_key = PRK_TRANCHE_25 }
+}
+
+defined_text = {
+	name = GetPrkTranche60Text
+	text = { trigger = { check_variable = { var = prk_sp_tranche value = 60 compare = equals } } localization_key = PRK_TRANCHE_60_ACTIVE }
+	text = { localization_key = PRK_TRANCHE_60 }
+}
+
+defined_text = {
+	name = GetPrkTranche120Text
+	text = { trigger = { check_variable = { var = prk_sp_tranche value = 120 compare = equals } } localization_key = PRK_TRANCHE_120_ACTIVE }
+	text = { localization_key = PRK_TRANCHE_120 }
+}
+
+defined_text = {
+	name = GetPrkInvAcceptReply
+	text = {
+		trigger = { check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals } }
+		localization_key = PRK_INV_ACCEPT
+	}
+	text = { localization_key = PRK_INV_DECLINE }
+}
+
+defined_text = {
+	name = GetPrkIncBodyText
+	text = {
+		trigger = { check_variable = { var = prk_inc_type value = 2 compare = equals } }
+		localization_key = PRK_DIPLO_INC_BODY_INV
+	}
+	text = { localization_key = PRK_DIPLO_INC_BODY }
 }
 
 defined_text = {

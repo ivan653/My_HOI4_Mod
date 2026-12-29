@@ -213,20 +213,29 @@ scripted_gui = {
 			check_variable = { var = prk_diplo_tab value = 2 compare = equals }
 		}
 
+		properties = {
+			inv_accept_icon = {
+				frame = prk_ui_inv_accept_frame
+			}
+		}
+
 		triggers = {
 			btn_sp_subsidy_click_enabled = {
-				check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
+				check_variable = { var = roshen_chocolates value = prk_sp_tranche compare = greater_than_or_equals }
 				NOT = { has_country_flag = roshen_deficit_active }
 				check_variable = { var = prk_ui_cd_sub value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_culture_click_enabled = {
+				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
 				has_political_power > 24
 				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
 				check_variable = { var = prk_ui_cd_cul value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_crisis_aid_click_enabled = {
+				check_variable = { var = prk_ui_inv_accept_score value = -15 compare = greater_than_or_equals }
 				check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
 				check_variable = { var = prk_ui_cd_aid value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
@@ -247,6 +256,18 @@ scripted_gui = {
 		}
 
 		effects = {
+			btn_tranche_25_click = {
+				set_variable = { prk_sp_tranche = 25 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_tranche_60_click = {
+				set_variable = { prk_sp_tranche = 60 }
+				prk_diplo_refresh_ui = yes
+			}
+			btn_tranche_120_click = {
+				set_variable = { prk_sp_tranche = 120 }
+				prk_diplo_refresh_ui = yes
+			}
 			btn_sp_subsidy_click = {
 				prk_diplo_action_subsidy = yes
 			}
@@ -289,10 +310,12 @@ scripted_gui = {
 
 		triggers = {
 			btn_sanc_lvl1_click_enabled = {
+				check_variable = { var = prk_ui_cd_sanc value = 0 compare = equals }
 				has_political_power > 24
 				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 1 compare = equals } }
 			}
 			btn_sanc_lvl2_click_enabled = {
+				check_variable = { var = prk_ui_cd_sanc value = 0 compare = equals }
 				OR = {
 					has_political_power > 44
 					AND = {
@@ -303,6 +326,7 @@ scripted_gui = {
 				NOT = { check_variable = { var = prk_ui_sanc_lvl value = 2 compare = equals } }
 			}
 			btn_sanc_lvl3_click_enabled = {
+				check_variable = { var = prk_ui_cd_sanc value = 0 compare = equals }
 				OR = {
 					has_political_power > 64
 					AND = {
