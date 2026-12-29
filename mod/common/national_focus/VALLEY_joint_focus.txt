@@ -1,0 +1,472 @@
+# ==============================================================================
+# JOINT FOCUS BRANCH: THREE-VILLAGE VALLEY PACT (SDL + STN + BDN)
+# Styled after Vanilla HOI4 Saadabad Pact with Flag-Badged Titlebar Styles
+# ==============================================================================
+
+joint_focus = {
+	id = VALLEY_PACT_treaty_of_three_villages
+	icon = GFX_goal_generic_alliance
+	text_icon = VALLEY_joint_ALL_style
+	x = 0
+	y = 0
+	cost = 5
+
+	offset = {
+		x = 84
+		y = 0
+		trigger = {
+			original_tag = SDL
+		}
+	}
+
+	offset = {
+		x = 62
+		y = 0
+		trigger = {
+			OR = {
+				original_tag = STN
+				original_tag = BDN
+			}
+		}
+	}
+
+	allow_branch = {
+		OR = {
+			original_tag = SDL
+			original_tag = STN
+			original_tag = BDN
+		}
+	}
+
+	joint_trigger = {
+		OR = {
+			original_tag = SDL
+			original_tag = STN
+			original_tag = BDN
+		}
+	}
+
+	available = {
+		NOT = { has_war_with = SDL }
+		NOT = { has_war_with = STN }
+		NOT = { has_war_with = BDN }
+	}
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 45
+		add_stability = 0.05
+		add_to_variable = { roshen_extra_weekly_income = 1.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_treaty_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = VALLEY_pact_joint_dm } } }
+				add_dynamic_modifier = { modifier = VALLEY_pact_joint_dm }
+			}
+			add_to_variable = { valley_jnt_pp = 0.05 }
+			add_to_variable = { valley_jnt_stab = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 25
+		add_stability = 0.03
+		add_to_variable = { roshen_extra_weekly_income = 1.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_treaty_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = VALLEY_pact_joint_dm } } }
+				add_dynamic_modifier = { modifier = VALLEY_pact_joint_dm }
+			}
+			add_to_variable = { valley_jnt_pp = 0.05 }
+			add_to_variable = { valley_jnt_stab = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+}
+
+# ==============================================================================
+# LEFT COLUMN — SIDLYSHCHE (SDL) CONTRIBUTION (Flag Badge: SDL)
+# ==============================================================================
+joint_focus = {
+	id = VALLEY_PACT_sdl_mine_7_exports
+	icon = GFX_goal_generic_construction2
+	text_icon = VALLEY_joint_SDL_style
+	x = -4
+	y = 1
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_treaty_of_three_villages }
+
+	available = {
+		original_tag = SDL
+		controls_state = 575
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 12 }
+
+	completion_reward_joint_originator = {
+		575 = { add_resource = { type = chromium amount = 4 } }
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_mine7_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_ind = 0.05 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_to_variable = { roshen_extra_weekly_income = 1.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_mine7_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_ind = 0.05 }
+		}
+	}
+}
+
+joint_focus = {
+	id = VALLEY_PACT_sdl_subterranean_shelters
+	icon = GFX_goal_generic_fortify_city
+	text_icon = VALLEY_joint_SDL_style
+	x = 0
+	y = 1
+	relative_position_id = VALLEY_PACT_sdl_mine_7_exports
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_sdl_mine_7_exports }
+
+	available = {
+		original_tag = SDL
+	}
+
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 10 }
+
+	completion_reward_joint_originator = {
+		army_experience = 15
+		if = {
+			limit = {
+				has_country_flag = SDL_tunnels_unlocked
+				check_variable = { var = sdl_tunnel_level value = 5 compare = less_than }
+			}
+			add_to_variable = { sdl_tunnel_level = 1 }
+			SDL_recalculate_tunnels = yes
+		}
+		custom_effect_tooltip = VALLEY_PACT_shelters_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_digin = 0.10 }
+			add_to_variable = { valley_jnt_airdef = -0.15 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		custom_effect_tooltip = VALLEY_PACT_shelters_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_digin = 0.10 }
+			add_to_variable = { valley_jnt_airdef = -0.15 }
+		}
+	}
+}
+
+# ==============================================================================
+# CENTER COLUMN — STANISLAVIVKA (STN) CONTRIBUTION (Flag Badge: STN)
+# ==============================================================================
+joint_focus = {
+	id = VALLEY_PACT_stn_eastern_watch
+	icon = GFX_goal_generic_defence
+	text_icon = VALLEY_joint_STN_style
+	x = 0
+	y = 1
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_treaty_of_three_villages }
+
+	available = {
+		original_tag = STN
+		controls_state = 124
+	}
+
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 12 }
+
+	completion_reward_joint_originator = {
+		124 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			add_building_construction = {
+				type = bunker level = 2 instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+		custom_effect_tooltip = VALLEY_PACT_eastern_watch_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_ws = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		custom_effect_tooltip = VALLEY_PACT_eastern_watch_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_ws = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+}
+
+joint_focus = {
+	id = VALLEY_PACT_stn_forest_timber_trust
+	icon = GFX_goal_generic_construct_civ_factory
+	text_icon = VALLEY_joint_STN_style
+	x = 0
+	y = 1
+	relative_position_id = VALLEY_PACT_stn_eastern_watch
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_stn_eastern_watch }
+
+	available = {
+		original_tag = STN
+		controls_state = 124
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 10 }
+
+	completion_reward_joint_originator = {
+		124 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_timber_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_bld = 0.10 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_timber_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_bld = 0.10 }
+		}
+	}
+}
+
+# ==============================================================================
+# RIGHT COLUMN — BODNARIV (BDN) CONTRIBUTION (Flag Badge: BDN)
+# ==============================================================================
+joint_focus = {
+	id = VALLEY_PACT_bdn_northern_granaries
+	icon = GFX_goal_generic_consumer_goods
+	text_icon = VALLEY_joint_BDN_style
+	x = 4
+	y = 1
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_treaty_of_three_villages }
+
+	available = {
+		original_tag = BDN
+		controls_state = 137
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+	ai_will_do = { factor = 12 }
+
+	completion_reward_joint_originator = {
+		add_manpower = 500
+		137 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		custom_effect_tooltip = VALLEY_PACT_granaries_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_pop = 0.10 }
+			add_to_variable = { valley_jnt_cg = -0.04 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		custom_effect_tooltip = VALLEY_PACT_granaries_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_pop = 0.10 }
+			add_to_variable = { valley_jnt_cg = -0.04 }
+		}
+	}
+}
+
+joint_focus = {
+	id = VALLEY_PACT_bdn_strupkiv_shield
+	icon = GFX_goal_generic_military_sphere
+	text_icon = VALLEY_joint_BDN_style
+	x = 0
+	y = 1
+	relative_position_id = VALLEY_PACT_bdn_northern_granaries
+	cost = 7
+	prerequisite = { focus = VALLEY_PACT_bdn_northern_granaries }
+
+	available = {
+		original_tag = BDN
+		controls_state = 137
+	}
+
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 10 }
+
+	completion_reward_joint_originator = {
+		army_experience = 15
+		137 = {
+			add_building_construction = {
+				type = bunker level = 2 instant_build = yes
+				province = { all_provinces = yes limit_to_border = yes }
+			}
+		}
+		custom_effect_tooltip = VALLEY_PACT_shield_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_org = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		custom_effect_tooltip = VALLEY_PACT_shield_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_org = 0.05 }
+			add_to_variable = { valley_jnt_coredef = 0.05 }
+		}
+	}
+}
+
+# ==============================================================================
+# SHARED INTEGRATION & GRAND CAPSTONE (Flag Badge: ALL 3 FLAGS)
+# ==============================================================================
+joint_focus = {
+	id = VALLEY_PACT_joint_grain_exchange
+	icon = GFX_goal_generic_positive_trade_relations
+	text_icon = VALLEY_joint_ALL_style
+	x = -2
+	y = 3
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 7
+	prerequisite = {
+		focus = VALLEY_PACT_sdl_subterranean_shelters
+		focus = VALLEY_PACT_stn_forest_timber_trust
+		focus = VALLEY_PACT_bdn_strupkiv_shield
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 10 }
+
+	completion_reward_joint_originator = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_exchange_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_trade = 0.15 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = VALLEY_PACT_exchange_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_trade = 0.15 }
+		}
+	}
+}
+
+joint_focus = {
+	id = VALLEY_PACT_joint_defense_staff
+	icon = GFX_goal_generic_army_doctrines
+	text_icon = VALLEY_joint_ALL_style
+	x = 2
+	y = 3
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 7
+	prerequisite = {
+		focus = VALLEY_PACT_sdl_subterranean_shelters
+		focus = VALLEY_PACT_stn_forest_timber_trust
+		focus = VALLEY_PACT_bdn_strupkiv_shield
+	}
+
+	search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	ai_will_do = { factor = 10 }
+
+	completion_reward_joint_originator = {
+		army_experience = 25
+		add_doctrine_cost_reduction = {
+			name = VALLEY_PACT_joint_defense_staff
+			cost_reduction = 0.50
+			uses = 1
+			category = land_doctrine
+		}
+		custom_effect_tooltip = VALLEY_PACT_staff_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_atk = 0.05 }
+			add_to_variable = { valley_jnt_plan = 0.10 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		army_experience = 15
+		custom_effect_tooltip = VALLEY_PACT_staff_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_atk = 0.05 }
+			add_to_variable = { valley_jnt_plan = 0.10 }
+		}
+	}
+}
+
+joint_focus = {
+	id = VALLEY_PACT_unbreakable_valley_entente
+	icon = GFX_goal_generic_national_unity
+	text_icon = VALLEY_joint_ALL_style
+	x = 0
+	y = 4
+	relative_position_id = VALLEY_PACT_treaty_of_three_villages
+	cost = 10
+	prerequisite = { focus = VALLEY_PACT_joint_grain_exchange }
+	prerequisite = { focus = VALLEY_PACT_joint_defense_staff }
+
+	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+	ai_will_do = { factor = 15 }
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+		custom_effect_tooltip = VALLEY_PACT_entente_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_res = 0.08 }
+			add_to_variable = { valley_jnt_ind = 0.10 }
+			add_to_variable = { valley_jnt_stab = 0.08 }
+			add_to_variable = { valley_jnt_ws = 0.08 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		custom_effect_tooltip = VALLEY_PACT_entente_tt
+		hidden_effect = {
+			add_to_variable = { valley_jnt_res = 0.08 }
+			add_to_variable = { valley_jnt_ind = 0.10 }
+			add_to_variable = { valley_jnt_stab = 0.08 }
+			add_to_variable = { valley_jnt_ws = 0.08 }
+		}
+	}
+}

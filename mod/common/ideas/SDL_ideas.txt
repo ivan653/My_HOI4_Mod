@@ -380,5 +380,87 @@ ideas = {
 				army_org_factor = -0.10
 			}
 		}
+
+		# ======================================================================
+		# EXPANDED TREE SPIRITS (INDUSTRY, POLITICAL CAPSTONES, CULTURE)
+		# ======================================================================
+		SDL_khorosna_gunsmith_idea = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		SDL_underground_metro_idea = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.10
+				attrition = -0.10
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		SDL_democratic_beacon_idea = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				research_speed_factor = 0.05
+				consumer_goods_factor = -0.05
+				political_power_gain = 0.15
+			}
+		}
+
+		SDL_eternal_stewardship_idea = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.12
+				research_speed_factor = 0.08
+				industrial_capacity_factory = 0.08
+				political_power_gain = 0.15
+			}
+		}
+
+		SDL_iron_directorate_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				breakthrough_factor = 0.08
+				justify_war_goal_time = -0.40
+				conscription = 0.02
+				stability_factor = -0.08
+			}
+		}
+
+		SDL_soul_of_the_valley_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				war_support_factor = 0.08
+				research_speed_factor = 0.05
+				political_power_gain = 0.15
+				communism_drift = -0.05
+			}
+		}
 	}
 }

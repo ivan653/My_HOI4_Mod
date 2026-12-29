@@ -7,6 +7,13 @@ shared_focus = {
 	x = 52
 	y = 0
 	cost = 5
+	offset = {
+		x = 22
+		y = 0
+		trigger = {
+			original_tag = SDL
+		}
+	}
 	allow_branch = {
 		OR = {
 			original_tag = SDL

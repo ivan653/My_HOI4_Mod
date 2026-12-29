@@ -2,6 +2,7 @@ add_namespace = sdl_valley
 add_namespace = sdl_tunnel
 add_namespace = sdl_pol
 add_namespace = valley_anticom
+add_namespace = sdl_flavor
 
 # ==============================================================================
 # VALLEY INFLUENCE RACE EVENTS (ACCEPT / REFUSE / CONFEDERATION)
@@ -515,5 +516,52 @@ country_event = {
 			limit = { country_exists = KSR }
 			KSR = { add_stability = -0.02 }
 		}
+	}
+}
+
+# ==============================================================================
+# CULTURE & LANDMARK FLAVOR EVENTS (ST. JOSEPH CHAPEL & HARVEST FESTIVAL)
+# ==============================================================================
+country_event = {
+	id = sdl_flavor.1
+	title = sdl_flavor.1.t
+	desc = sdl_flavor.1.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+
+	option = {
+		name = sdl_flavor.1.a
+		add_stability = 0.06
+		add_political_power = 30
+	}
+}
+
+country_event = {
+	id = sdl_flavor.2
+	title = sdl_flavor.2.t
+	desc = sdl_flavor.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	# Invite neighboring villages to build influence
+	option = {
+		name = sdl_flavor.2.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.04
+		add_to_variable = { roshen_chocolates = 25 }
+		if = {
+			limit = { has_country_flag = SDL_valley_race_active }
+			add_to_variable = { global.sdl_valley_pts = 5 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+		}
+	}
+
+	# Turn the festival into a patriotic militia parade
+	option = {
+		name = sdl_flavor.2.b
+		ai_chance = { factor = 40 }
+		add_war_support = 0.06
+		army_experience = 15
+		add_manpower = 400
 	}
 }
