@@ -1,7 +1,71 @@
 SDL_valley_influence_category = {
 	# ==========================================================================
-	# SDL INFLUENCE CAMPAIGNS (ONLY 1 ACTIVE AT A TIME, LONG COOLDOWNS + DEBUFFS)
+	# SDL SACRIFICE CAMPAIGNS (EARN POINTS BY SACRIFICING ECONOMY / ARMY / ROSHEN)
 	# ==========================================================================
+	# 1. Economic Sacrifice: 2 Civs + Consumer Goods + 40 Roshen -> +12 pts
+	SDL_race_economic_sacrifice = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SDL }
+		visible = { has_country_flag = SDL_valley_race_active }
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+			num_of_available_civilian_factories > 1
+		}
+		cost = 25
+		custom_cost_trigger = {
+			check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
+		}
+		custom_cost_text = SDL_cost_40_roshen
+		days_remove = 45
+		days_re_enable = 75
+		modifier = {
+			civilian_factory_use = 2
+			consumer_goods_factor = 0.08
+		}
+		ai_will_do = { factor = 14 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			subtract_from_variable = { roshen_chocolates = 40 }
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 12 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_12_tt
+		}
+	}
+
+	# 2. Army Sacrifice: -400 Infantry Eq, -300 MP, -8% Army Org -> +12 pts
+	SDL_race_army_sacrifice = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SDL }
+		visible = { has_country_flag = SDL_valley_race_active }
+		available = {
+			NOT = { has_country_flag = SDL_race_action_in_progress }
+			has_equipment = { infantry_equipment > 399 }
+			has_manpower > 300
+		}
+		cost = 20
+		days_remove = 40
+		days_re_enable = 80
+		modifier = {
+			army_org_factor = -0.08
+		}
+		ai_will_do = { factor = 12 }
+		complete_effect = {
+			set_country_flag = SDL_race_action_in_progress
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -400 producer = SDL }
+			add_manpower = -300
+		}
+		remove_effect = {
+			clr_country_flag = SDL_race_action_in_progress
+			add_to_variable = { global.sdl_valley_pts = 12 }
+			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
+			custom_effect_tooltip = SDL_pts_plus_12_tt
+		}
+	}
+
+	# 3. Roshen Grain Fair Sacrifice: 60 Roshen (or 35 with Demo focus) -> +10 pts
 	SDL_race_grain_fairs = {
 		icon = GFX_decision_generic_political_discourse
 		allowed = { original_tag = SDL }
@@ -12,26 +76,26 @@ SDL_valley_influence_category = {
 		available = {
 			NOT = { has_country_flag = SDL_race_action_in_progress }
 		}
-		cost = 35
+		cost = 25
 		custom_cost_trigger = {
-			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
+			check_variable = { var = roshen_chocolates value = 60 compare = greater_than_or_equals }
 		}
-		custom_cost_text = SDL_cost_50_roshen
+		custom_cost_text = SDL_cost_60_roshen
 		days_remove = 35
-		days_re_enable = 90
+		days_re_enable = 75
 		modifier = {
 			consumer_goods_factor = 0.05
 		}
 		ai_will_do = { factor = 12 }
 		complete_effect = {
 			set_country_flag = SDL_race_action_in_progress
-			subtract_from_variable = { roshen_chocolates = 50 }
+			subtract_from_variable = { roshen_chocolates = 60 }
 		}
 		remove_effect = {
 			clr_country_flag = SDL_race_action_in_progress
-			add_to_variable = { global.sdl_valley_pts = 6 }
+			add_to_variable = { global.sdl_valley_pts = 10 }
 			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_6_tt
+			custom_effect_tooltip = SDL_pts_plus_10_tt
 		}
 	}
 
@@ -45,13 +109,13 @@ SDL_valley_influence_category = {
 		available = {
 			NOT = { has_country_flag = SDL_race_action_in_progress }
 		}
-		cost = 25
+		cost = 20
 		custom_cost_trigger = {
 			check_variable = { var = roshen_chocolates value = 35 compare = greater_than_or_equals }
 		}
 		custom_cost_text = SDL_cost_35_roshen
 		days_remove = 35
-		days_re_enable = 80
+		days_re_enable = 70
 		modifier = {
 			consumer_goods_factor = 0.03
 		}
@@ -62,14 +126,15 @@ SDL_valley_influence_category = {
 		}
 		remove_effect = {
 			clr_country_flag = SDL_race_action_in_progress
-			add_to_variable = { global.sdl_valley_pts = 7 }
+			add_to_variable = { global.sdl_valley_pts = 10 }
 			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_7_tt
+			custom_effect_tooltip = SDL_pts_plus_10_tt
 		}
 	}
 
+	# 4. Political & Stability Sacrifice: 50 PP, -6% stab -> +8 SDL, -6 Rivals
 	SDL_race_railway_leverage = {
-		icon = GFX_decision_generic_industry
+		icon = GFX_decision_infiltration
 		allowed = { original_tag = SDL }
 		visible = { has_country_flag = SDL_valley_race_active }
 		available = {
@@ -77,9 +142,9 @@ SDL_valley_influence_category = {
 		}
 		cost = 50
 		days_remove = 40
-		days_re_enable = 100
+		days_re_enable = 85
 		modifier = {
-			production_speed_buildings_factor = -0.10
+			stability_factor = -0.06
 		}
 		ai_will_do = { factor = 10 }
 		complete_effect = {
@@ -87,119 +152,18 @@ SDL_valley_influence_category = {
 		}
 		remove_effect = {
 			clr_country_flag = SDL_race_action_in_progress
-			add_to_variable = { global.sdl_valley_pts = 5 }
-			subtract_from_variable = { global.stn_valley_pts = 3 }
-			subtract_from_variable = { global.bdn_valley_pts = 3 }
+			add_to_variable = { global.sdl_valley_pts = 8 }
+			subtract_from_variable = { global.stn_valley_pts = 6 }
+			subtract_from_variable = { global.bdn_valley_pts = 6 }
 			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
 			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_5_rivals_minus_3_tt
-		}
-	}
-
-	SDL_race_border_exercises = {
-		icon = GFX_decision_generic_prepare_civil_war
-		allowed = { original_tag = SDL }
-		visible = { has_country_flag = SDL_valley_race_active }
-		available = {
-			NOT = { has_country_flag = SDL_race_action_in_progress }
-			num_divisions > 14
-		}
-		cost = 25
-		custom_cost_trigger = { command_power > 24.9 }
-		custom_cost_text = SDL_cost_25_cp
-		days_remove = 35
-		days_re_enable = 100
-		modifier = {
-			army_org_factor = -0.05
-		}
-		ai_will_do = { factor = 12 }
-		complete_effect = {
-			set_country_flag = SDL_race_action_in_progress
-			add_command_power = -25
-		}
-		remove_effect = {
-			clr_country_flag = SDL_race_action_in_progress
-			add_to_variable = { global.sdl_valley_pts = 6 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_pts_plus_6_tt
-		}
-	}
-
-	SDL_race_undermine_stn = {
-		icon = GFX_decision_infiltration
-		allowed = { original_tag = SDL }
-		visible = {
-			has_country_flag = SDL_valley_race_active
-			country_exists = STN
-			NOT = { is_subject_of = SDL }
-		}
-		available = {
-			NOT = { has_country_flag = SDL_race_action_in_progress }
-		}
-		cost = 60
-		custom_cost_trigger = {
-			check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
-		}
-		custom_cost_text = SDL_cost_25_roshen
-		days_remove = 45
-		days_re_enable = 120
-		modifier = {
-			stability_factor = -0.05
-		}
-		ai_will_do = { factor = 9 }
-		complete_effect = {
-			set_country_flag = SDL_race_action_in_progress
-			subtract_from_variable = { roshen_chocolates = 25 }
-		}
-		remove_effect = {
-			clr_country_flag = SDL_race_action_in_progress
-			subtract_from_variable = { global.stn_valley_pts = 7 }
-			add_to_variable = { global.sdl_valley_pts = 2 }
-			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_undermine_stn_tt
-		}
-	}
-
-	SDL_race_undermine_bdn = {
-		icon = GFX_decision_infiltration
-		allowed = { original_tag = SDL }
-		visible = {
-			has_country_flag = SDL_valley_race_active
-			country_exists = BDN
-			NOT = { is_subject_of = SDL }
-		}
-		available = {
-			NOT = { has_country_flag = SDL_race_action_in_progress }
-		}
-		cost = 55
-		custom_cost_trigger = {
-			check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
-		}
-		custom_cost_text = SDL_cost_25_roshen
-		days_remove = 45
-		days_re_enable = 120
-		modifier = {
-			stability_factor = -0.05
-		}
-		ai_will_do = { factor = 9 }
-		complete_effect = {
-			set_country_flag = SDL_race_action_in_progress
-			subtract_from_variable = { roshen_chocolates = 25 }
-		}
-		remove_effect = {
-			clr_country_flag = SDL_race_action_in_progress
-			subtract_from_variable = { global.bdn_valley_pts = 7 }
-			add_to_variable = { global.sdl_valley_pts = 2 }
-			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
-			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
-			custom_effect_tooltip = SDL_undermine_bdn_tt
+			custom_effect_tooltip = SDL_pts_plus_8_rivals_minus_6_tt
 		}
 	}
 
 	# ==========================================================================
-	# AI / RIVAL COUNTER-CAMPAIGN DECISIONS (STN & BDN ACTIVELY PUSH BACK!)
+	# FAIR AI COUNTER-CAMPAIGNS (CHALLENGING BUT WINNABLE!)
 	# ==========================================================================
 	STN_race_counter_campaign = {
 		icon = GFX_decision_generic_political_discourse
@@ -209,19 +173,18 @@ SDL_valley_influence_category = {
 			SDL = { has_country_flag = SDL_valley_race_active }
 			NOT = { is_subject_of = SDL }
 		}
-		cost = 25
-		days_remove = 30
-		days_re_enable = 55
+		available = {
+			check_variable = { var = global.sdl_valley_pts value = global.stn_valley_pts compare = greater_than }
+		}
+		cost = 35
+		days_remove = 35
+		days_re_enable = 110
 		ai_will_do = {
-			factor = 80
-			modifier = {
-				factor = 3
-				check_variable = { var = global.sdl_valley_pts value = global.stn_valley_pts compare = greater_than }
-			}
+			factor = 60
 		}
 		remove_effect = {
-			add_to_variable = { global.stn_valley_pts = 7 }
-			subtract_from_variable = { global.sdl_valley_pts = 4 }
+			add_to_variable = { global.stn_valley_pts = 5 }
+			subtract_from_variable = { global.sdl_valley_pts = 2 }
 			clamp_variable = { var = global.stn_valley_pts min = 0 max = 100 }
 			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 		}
@@ -235,26 +198,25 @@ SDL_valley_influence_category = {
 			SDL = { has_country_flag = SDL_valley_race_active }
 			NOT = { is_subject_of = SDL }
 		}
-		cost = 25
-		days_remove = 30
-		days_re_enable = 60
+		available = {
+			check_variable = { var = global.sdl_valley_pts value = global.bdn_valley_pts compare = greater_than }
+		}
+		cost = 35
+		days_remove = 35
+		days_re_enable = 115
 		ai_will_do = {
-			factor = 80
-			modifier = {
-				factor = 3
-				check_variable = { var = global.sdl_valley_pts value = global.bdn_valley_pts compare = greater_than }
-			}
+			factor = 60
 		}
 		remove_effect = {
-			add_to_variable = { global.bdn_valley_pts = 6 }
-			subtract_from_variable = { global.sdl_valley_pts = 3 }
+			add_to_variable = { global.bdn_valley_pts = 4 }
+			subtract_from_variable = { global.sdl_valley_pts = 1 }
 			clamp_variable = { var = global.bdn_valley_pts min = 0 max = 100 }
 			clamp_variable = { var = global.sdl_valley_pts min = 0 max = 100 }
 		}
 	}
 
 	# ==========================================================================
-	# STAGE 1 UNION PROPOSAL (70+ PTS, +20 LEAD, 1.25x STRENGTH, 100 PP + 50 ROSHEN)
+	# STAGE 1 UNION PROPOSAL (65+ PTS, +15 LEAD, 1.15x STRENGTH, 80 PP + 50 ROSHEN)
 	# ==========================================================================
 	SDL_race_propose_bdn_stage1 = {
 		icon = GFX_decision_eng_imperial_federation
@@ -267,17 +229,17 @@ SDL_valley_influence_category = {
 			NOT = { has_war_with = BDN }
 		}
 		available = {
-			check_variable = { var = global.sdl_valley_pts value = 70 compare = greater_than_or_equals }
+			check_variable = { var = global.sdl_valley_pts value = 65 compare = greater_than_or_equals }
 			custom_trigger_tooltip = {
-				tooltip = SDL_lead_20_bdn_tt
+				tooltip = SDL_lead_15_bdn_tt
 				set_temp_variable = { lead_bdn = global.sdl_valley_pts }
 				subtract_from_temp_variable = { lead_bdn = global.bdn_valley_pts }
-				check_variable = { var = lead_bdn value = 20 compare = greater_than_or_equals }
+				check_variable = { var = lead_bdn value = 15 compare = greater_than_or_equals }
 			}
-			strength_ratio = { tag = BDN ratio > 1.25 }
+			strength_ratio = { tag = BDN ratio > 1.15 }
 			NOT = { has_idea = SDL_annexation_overextension }
 		}
-		cost = 100
+		cost = 80
 		custom_cost_trigger = {
 			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
 		}
@@ -301,17 +263,17 @@ SDL_valley_influence_category = {
 			NOT = { has_war_with = STN }
 		}
 		available = {
-			check_variable = { var = global.sdl_valley_pts value = 70 compare = greater_than_or_equals }
+			check_variable = { var = global.sdl_valley_pts value = 65 compare = greater_than_or_equals }
 			custom_trigger_tooltip = {
-				tooltip = SDL_lead_20_stn_tt
+				tooltip = SDL_lead_15_stn_tt
 				set_temp_variable = { lead_stn = global.sdl_valley_pts }
 				subtract_from_temp_variable = { lead_stn = global.stn_valley_pts }
-				check_variable = { var = lead_stn value = 20 compare = greater_than_or_equals }
+				check_variable = { var = lead_stn value = 15 compare = greater_than_or_equals }
 			}
-			strength_ratio = { tag = STN ratio > 1.25 }
+			strength_ratio = { tag = STN ratio > 1.15 }
 			NOT = { has_idea = SDL_annexation_overextension }
 		}
-		cost = 100
+		cost = 80
 		custom_cost_trigger = {
 			check_variable = { var = roshen_chocolates value = 50 compare = greater_than_or_equals }
 		}
@@ -325,7 +287,7 @@ SDL_valley_influence_category = {
 	}
 
 	# ==========================================================================
-	# STAGE 2 FINAL UNION (90+ PTS, +25 LEAD, 1.35x STRENGTH, 180D COOLDOWN, 150 PP + 80 ROSHEN)
+	# STAGE 2 FINAL UNION (85+ PTS, +20 LEAD, 1.25x STRENGTH, 120D COOLDOWN)
 	# ==========================================================================
 	SDL_race_propose_bdn_stage2 = {
 		icon = GFX_decision_eng_imperial_federation
@@ -342,16 +304,16 @@ SDL_valley_influence_category = {
 			has_completed_focus = SDL_three_village_union_act
 			NOT = { has_country_flag = SDL_stage2_cooldown }
 			NOT = { has_idea = SDL_annexation_overextension }
-			check_variable = { var = global.sdl_valley_pts value = 90 compare = greater_than_or_equals }
+			check_variable = { var = global.sdl_valley_pts value = 85 compare = greater_than_or_equals }
 			custom_trigger_tooltip = {
-				tooltip = SDL_lead_25_bdn_tt
+				tooltip = SDL_lead_20_bdn_tt
 				set_temp_variable = { lead_bdn2 = global.sdl_valley_pts }
 				subtract_from_temp_variable = { lead_bdn2 = global.bdn_valley_pts }
-				check_variable = { var = lead_bdn2 value = 25 compare = greater_than_or_equals }
+				check_variable = { var = lead_bdn2 value = 20 compare = greater_than_or_equals }
 			}
-			strength_ratio = { tag = BDN ratio > 1.35 }
+			strength_ratio = { tag = BDN ratio > 1.25 }
 		}
-		cost = 150
+		cost = 120
 		custom_cost_trigger = {
 			check_variable = { var = roshen_chocolates value = 80 compare = greater_than_or_equals }
 		}
@@ -380,16 +342,16 @@ SDL_valley_influence_category = {
 			has_completed_focus = SDL_three_village_union_act
 			NOT = { has_country_flag = SDL_stage2_cooldown }
 			NOT = { has_idea = SDL_annexation_overextension }
-			check_variable = { var = global.sdl_valley_pts value = 90 compare = greater_than_or_equals }
+			check_variable = { var = global.sdl_valley_pts value = 85 compare = greater_than_or_equals }
 			custom_trigger_tooltip = {
-				tooltip = SDL_lead_25_stn_tt
+				tooltip = SDL_lead_20_stn_tt
 				set_temp_variable = { lead_stn2 = global.sdl_valley_pts }
 				subtract_from_temp_variable = { lead_stn2 = global.stn_valley_pts }
-				check_variable = { var = lead_stn2 value = 25 compare = greater_than_or_equals }
+				check_variable = { var = lead_stn2 value = 20 compare = greater_than_or_equals }
 			}
-			strength_ratio = { tag = STN ratio > 1.35 }
+			strength_ratio = { tag = STN ratio > 1.25 }
 		}
-		cost = 150
+		cost = 120
 		custom_cost_trigger = {
 			check_variable = { var = roshen_chocolates value = 80 compare = greater_than_or_equals }
 		}

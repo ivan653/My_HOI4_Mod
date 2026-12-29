@@ -1,0 +1,54 @@
+rofl_quiz_category = {
+	rofl_start_history_quiz = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { always = yes }
+		visible = { always = yes }
+		cost = 0
+		days_re_enable = 1
+		ai_will_do = { factor = 0 }
+
+		complete_effect = {
+			random_list = {
+				4 = { country_event = { id = rofl_quiz.1 } }
+				4 = { country_event = { id = rofl_quiz.2 } }
+				4 = { country_event = { id = rofl_quiz.3 } }
+				4 = { country_event = { id = rofl_quiz.4 } }
+				4 = { country_event = { id = rofl_quiz.5 } }
+				4 = { country_event = { id = rofl_quiz.6 } }
+				4 = { country_event = { id = rofl_quiz.7 } }
+				4 = { country_event = { id = rofl_quiz.8 } }
+				4 = { country_event = { id = rofl_quiz.9 } }
+				4 = { country_event = { id = rofl_quiz.10 } }
+				4 = { country_event = { id = rofl_quiz.11 } }
+				4 = { country_event = { id = rofl_quiz.12 } }
+				4 = { country_event = { id = rofl_quiz.13 } }
+				4 = { country_event = { id = rofl_quiz.14 } }
+				4 = { country_event = { id = rofl_quiz.15 } }
+				4 = { country_event = { id = rofl_quiz.16 } }
+				4 = { country_event = { id = rofl_quiz.17 } }
+				4 = { country_event = { id = rofl_quiz.18 } }
+				4 = { country_event = { id = rofl_quiz.19 } }
+				4 = { country_event = { id = rofl_quiz.20 } }
+				4 = { country_event = { id = rofl_quiz.21 } }
+				4 = { country_event = { id = rofl_quiz.22 } }
+				4 = { country_event = { id = rofl_quiz.23 } }
+				4 = { country_event = { id = rofl_quiz.24 } }
+				4 = { country_event = { id = rofl_quiz.25 } }
+			}
+		}
+	}
+
+	rofl_reset_quiz_score = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { always = yes }
+		visible = {
+			check_variable = { var = rofl_quiz_total value = 1 compare = greater_than_or_equals }
+		}
+		cost = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_variable = { rofl_quiz_correct = 0 }
+			set_variable = { rofl_quiz_total = 0 }
+		}
+	}
+}
