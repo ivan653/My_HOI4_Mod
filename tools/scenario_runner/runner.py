@@ -7,7 +7,7 @@ Workflow:
   2. Generates a temporary companion submod with [PRK_TEL] telemetry & stop date.
   3. Safely backs up `~/.local/share/Paradox Interactive/Hearts of Iron IV/dlc_load.json`
      and registers the temporary `.mod` descriptor.
-  4. Launches real HOI4 (`-gdpr-compliant -debug -crash_data_log -nosound -start_tag=<TAG>`)
+  4. Launches real HOI4 via `cream.sh` (`-gdpr-compliant -debug -crash_data_log -nosound -start_tag=<TAG>`)
      — NEVER `-hands_off` (false-positive SIGSEGV on Session change).
   5. Tails `logs/game.log` until `[PRK_TEL] DONE`, stall timeout, or max timeout.
   6. Restores `dlc_load.json` & removes temporary `.mod` in `finally` (even on Ctrl+C).
@@ -34,9 +34,11 @@ SCENARIOS_DIR = SCRIPT_DIR / "scenarios"
 REPORTS_DIR = SCRIPT_DIR / "reports"
 GENERATED_SUBMOD_DIR = SCRIPT_DIR / ".generated_submod"
 
-DEFAULT_HOI4_BIN = Path(
-    "/home/ivan/.local/share/Steam/steamapps/common/Hearts of Iron IV/hoi4"
+DEFAULT_HOI4_DIR = Path(
+    "/home/ivan/.local/share/Steam/steamapps/common/Hearts of Iron IV"
 )
+DEFAULT_HOI4_BIN = DEFAULT_HOI4_DIR / "hoi4"
+DEFAULT_CREAM_SH = DEFAULT_HOI4_DIR / "cream.sh"
 DEFAULT_HOI4_DATA_DIR = Path(
     "/home/ivan/.local/share/Paradox Interactive/Hearts of Iron IV"
 )
@@ -134,11 +136,16 @@ def terminate_process(proc: subprocess.Popen[Any], grace_sec: float = 10.0) -> N
     if proc.poll() is not None:
         return
     try:
-        proc.terminate()
+        os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
         proc.wait(timeout=grace_sec)
     except subprocess.TimeoutExpired:
-        proc.kill()
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         proc.wait(timeout=5.0)
+    except ProcessLookupError:
+        pass
 
 
 def run_single_scenario(
@@ -154,7 +161,7 @@ def run_single_scenario(
     build_submod(GENERATED_SUBMOD_DIR, scenario, until_date)
     print(f"[build] Generated submod at {GENERATED_SUBMOD_DIR}")
 
-    cmd = [
+    game_cmd = [
         str(args.hoi4_bin),
         "-gdpr-compliant",
         "-debug",
@@ -162,13 +169,17 @@ def run_single_scenario(
         f"-start_tag={start_tag}",
     ]
     if not args.with_sound:
-        cmd.append("-nosound")
+        game_cmd.append("-nosound")
     if args.human_ai:
-        cmd.append("-human_ai")
+        game_cmd.append("-human_ai")
+
+    cream_sh = Path(args.cream_sh)
+    hoi4_cwd = cream_sh.parent
+    cmd = [str(cream_sh), *game_cmd]
 
     if args.dry_run:
         print("[dry-run] Submod syntax verified OK.")
-        print(f"[dry-run] Would run: DISPLAY={args.display} " + " ".join(cmd))
+        print(f"[dry-run] Would run (cwd={hoi4_cwd}): DISPLAY={args.display} " + " ".join(cmd))
         return 0
 
     hoi4_data_dir = Path(args.hoi4_data_dir)
@@ -222,12 +233,14 @@ def run_single_scenario(
 
             stdout_log = (report_dir / "hoi4_stdout.log").open("wb")
             stderr_log = (report_dir / "hoi4_stderr.log").open("wb")
-            print(f"[launch] Starting HOI4 (DISPLAY={args.display})...")
+            print(f"[launch] Starting HOI4 via {cream_sh} (DISPLAY={args.display}, cwd={hoi4_cwd})...")
             proc = subprocess.Popen(
                 cmd,
+                cwd=str(hoi4_cwd),
                 env=env,
                 stdout=stdout_log,
                 stderr=stderr_log,
+                start_new_session=True,
             )
 
             while True:
@@ -396,6 +409,7 @@ def main() -> int:
         default=os.environ.get("DISPLAY", ":0"),
         help="X11 DISPLAY for HOI4 (defaults to $DISPLAY or :0)",
     )
+    parser.add_argument("--cream-sh", type=Path, default=DEFAULT_CREAM_SH)
     parser.add_argument("--hoi4-bin", type=Path, default=DEFAULT_HOI4_BIN)
     parser.add_argument("--hoi4-data-dir", type=Path, default=DEFAULT_HOI4_DATA_DIR)
     parser.add_argument("--dry-run", action="store_true", help="Build submod only; do not launch HOI4")
