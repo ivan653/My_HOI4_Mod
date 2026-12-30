@@ -1,10 +1,11 @@
 state = {
-	id = 1595
-	name = "STATE_1595"
+	id = 1594
+	name = "STATE_1594"
 	state_category = rural
 	manpower = 314
 	history = {
 		owner = OKC
+		add_core_of = VYN
 		add_claim_by = VYN
 		add_dynamic_modifier = { modifier = OKC_raider_seized_territory }
 		buildings = {

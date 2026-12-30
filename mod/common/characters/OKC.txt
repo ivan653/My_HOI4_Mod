@@ -80,4 +80,27 @@ characters = {
 			}
 		}
 	}
+
+	OKC_andrii_matsevko = {
+		name = OKC_andrii_matsevko
+		portraits = {
+			army = {
+				large = GFX_portrait_OKC_andrii_matsevko
+				small = GFX_idea_OKC_andrii_matsevko
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = OKC_andrii_matsevko
+			ledger = army
+			allowed = {
+				original_tag = OKC
+			}
+			cost = 150
+			traits = { OKC_rover_ide }
+			ai_will_do = {
+				factor = 2
+			}
+		}
+	}
 }

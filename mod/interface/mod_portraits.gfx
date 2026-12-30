@@ -155,4 +155,12 @@ spriteTypes = {
 		name = "GFX_idea_OKC_trash_tiktoker"
 		texturefile = "gfx/interface/ideas/idea_OKC_trash_tiktoker.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_OKC_andrii_matsevko"
+		texturefile = "gfx/leaders/OKC/portrait_OKC_andrii_matsevko.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OKC_andrii_matsevko"
+		texturefile = "gfx/interface/ideas/idea_OKC_andrii_matsevko.dds"
+	}
 }

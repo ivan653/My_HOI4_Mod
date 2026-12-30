@@ -1,0 +1,13 @@
+OKC_spending_bop_category = {
+	icon = GFX_decision_category_generic_economy
+
+	allowed = {
+		original_tag = OKC
+	}
+
+	visible = {
+		has_power_balance = {
+			id = OKC_spending_bop
+		}
+	}
+}

@@ -1,0 +1,164 @@
+add_namespace = okc_nasalyk
+
+# 0. Hidden 130-day dispatcher: fires while Ihor Nasalyk is active
+country_event = {
+	id = okc_nasalyk.0
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		tag = OKC
+		has_idea = OKC_ihor_nasalyk
+	}
+
+	immediate = {
+		random_list = {
+			20 = { country_event = { id = okc_nasalyk.1 } }
+			20 = { country_event = { id = okc_nasalyk.2 } }
+			20 = { country_event = { id = okc_nasalyk.3 } }
+			20 = { country_event = { id = okc_nasalyk.4 } }
+			20 = { country_event = { id = okc_nasalyk.5 } }
+		}
+		country_event = { id = okc_nasalyk.0 days = 130 }
+	}
+}
+
+# 1. Luxury Villa in the Carpathians
+country_event = {
+	id = okc_nasalyk.1
+	title = okc_nasalyk.1.t
+	desc = okc_nasalyk.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = okc_nasalyk.opt_explain
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_short
+			days = 30
+		}
+	}
+
+	option = {
+		name = okc_nasalyk.opt_official
+		ai_chance = { factor = 60 }
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_long
+			days = 120
+		}
+	}
+}
+
+# 2. Lavish Banquet on Company Funds
+country_event = {
+	id = okc_nasalyk.2
+	title = okc_nasalyk.2.t
+	desc = okc_nasalyk.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = okc_nasalyk.opt_explain
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_short
+			days = 30
+		}
+	}
+
+	option = {
+		name = okc_nasalyk.opt_official
+		ai_chance = { factor = 60 }
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_long
+			days = 120
+		}
+	}
+}
+
+# 3. Cobblestone & Utility Kickbacks
+country_event = {
+	id = okc_nasalyk.3
+	title = okc_nasalyk.3.t
+	desc = okc_nasalyk.3.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	option = {
+		name = okc_nasalyk.opt_explain
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_short
+			days = 30
+		}
+	}
+
+	option = {
+		name = okc_nasalyk.opt_official
+		ai_chance = { factor = 60 }
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_long
+			days = 120
+		}
+	}
+}
+
+# 4. Rigged Mine #9 Aluminium Tender
+country_event = {
+	id = okc_nasalyk.4
+	title = okc_nasalyk.4.t
+	desc = okc_nasalyk.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = okc_nasalyk.opt_explain
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_short
+			days = 30
+		}
+	}
+
+	option = {
+		name = okc_nasalyk.opt_official
+		ai_chance = { factor = 60 }
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_long
+			days = 120
+		}
+	}
+}
+
+# 5. Luxury Motorcade & Free Refinery Fuel
+country_event = {
+	id = okc_nasalyk.5
+	title = okc_nasalyk.5.t
+	desc = okc_nasalyk.5.d
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+
+	option = {
+		name = okc_nasalyk.opt_explain
+		ai_chance = { factor = 40 }
+		add_political_power = -75
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_short
+			days = 30
+		}
+	}
+
+	option = {
+		name = okc_nasalyk.opt_official
+		ai_chance = { factor = 60 }
+		add_timed_idea = {
+			idea = OKC_nasalyk_scandal_long
+			days = 120
+		}
+	}
+}

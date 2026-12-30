@@ -1,0 +1,239 @@
+OKC_spending_bop_category = {
+	OKC_shift_spending_civilian = {
+		icon = GFX_decision_generic_construction
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+		}
+
+		cost = 25
+		days_re_enable = 30
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = -0.15
+			}
+		}
+	}
+
+	OKC_bop_repair_roads_and_bridges = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				infrastructure < 5
+			}
+		}
+
+		cost = 30
+		days_remove = 45
+		days_re_enable = 60
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = -0.10
+			}
+			add_stability = 0.03
+			random_owned_controlled_state = {
+				limit = {
+					infrastructure < 5
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	OKC_bop_subsidize_consumer_goods = {
+		icon = GFX_decision_generic_political_discourse
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+		}
+
+		cost = 35
+		days_re_enable = 75
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = -0.12
+			}
+			add_stability = 0.05
+			add_war_support = -0.03
+		}
+	}
+
+	OKC_bop_civic_bonuses = {
+		icon = GFX_decision_generic_factory
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+			num_of_available_civilian_factories > 0
+		}
+
+		cost = 20
+		days_remove = 30
+		days_re_enable = 90
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = -0.18
+			}
+			add_stability = 0.04
+			add_war_support = -0.05
+		}
+	}
+
+	OKC_shift_spending_military = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+		}
+
+		cost = 25
+		days_re_enable = 30
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = 0.15
+			}
+		}
+	}
+
+	OKC_bop_emergency_arms_procurement = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+		}
+
+		cost = 30
+		days_re_enable = 60
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = 0.10
+			}
+			army_experience = 15
+			add_command_power = 10
+			add_stability = -0.03
+		}
+	}
+
+	OKC_bop_fortify_vorona_approaches = {
+		icon = GFX_decision_generic_fortification
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+			controls_state = 9
+		}
+
+		cost = 35
+		days_remove = 30
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = 0.12
+			}
+			add_war_support = 0.03
+			9 = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = {
+						id = 11194
+					}
+				}
+			}
+		}
+	}
+
+	OKC_bop_raid_readiness_drills = {
+		icon = GFX_decision_generic_army_support
+
+		available = {
+			has_power_balance = {
+				id = OKC_spending_bop
+			}
+		}
+
+		cost = 25
+		days_re_enable = 75
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = OKC_spending_bop
+				value = 0.18
+			}
+			army_experience = 20
+			add_command_power = 15
+			add_war_support = 0.05
+			add_stability = -0.05
+		}
+	}
+}

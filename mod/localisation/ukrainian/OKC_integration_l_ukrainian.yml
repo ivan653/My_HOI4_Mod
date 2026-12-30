@@ -1,0 +1,9 @@
+﻿l_ukrainian:
+ OKC_integration_category:0 "Інтеграція прикордонних земель"
+ OKC_integration_category_desc:0 "Натискай прямо на 4 захоплені стейти Винограда (1594, 263, 313, 290) на карті, щоб підіймати підкорення за командний ресурс і націоналізувати їх при 70% підкорення."
+ OKC_raise_compliance_state:0 "Підкорити [From.GetName]"
+ OKC_raise_compliance_state_desc:0 "Виділити силові ресурси Компанії, щоб підвищити підкорення в [From.GetName] на +15%."
+ OKC_core_raider_state:0 "Націоналізувати [From.GetName]"
+ OKC_core_raider_state_desc:0 "Зняти модифікатор «Рейдерсько захоплені території» та зробити [From.GetName] національним стейтом Ост-Калуської компанії."
+ OKC_cp_cost_20:0 "20 CP"
+ OKC_cp_cost_20_blocked:0 "§R20 CP§!"

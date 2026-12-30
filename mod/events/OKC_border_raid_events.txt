@@ -1,0 +1,121 @@
+add_namespace = okc_border_raid
+
+# 1. OKC wins the border raid
+country_event = {
+	id = okc_border_raid.1
+	title = okc_border_raid.1.t
+	desc = okc_border_raid.1.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.win.a
+		ai_chance = { factor = 100 }
+		add_doctrine_cost_reduction = {
+			name = OKC_raid_on_vynohrad
+			cost_reduction = 0.50
+			uses = 1
+			category = land_doctrine
+		}
+		army_experience = 25
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+# 2. OKC loses the border raid
+country_event = {
+	id = okc_border_raid.2
+	title = okc_border_raid.2.t
+	desc = okc_border_raid.2.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.lose.a
+		ai_chance = { factor = 100 }
+		add_war_support = -0.05
+		add_political_power = -50
+	}
+}
+
+# 3. OKC border raid canceled
+country_event = {
+	id = okc_border_raid.3
+	title = okc_border_raid.3.t
+	desc = okc_border_raid.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.cancel.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 4. VYN wins the border clash
+country_event = {
+	id = okc_border_raid.4
+	title = okc_border_raid.4.t
+	desc = okc_border_raid.4.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.win.a
+		ai_chance = { factor = 100 }
+		add_doctrine_cost_reduction = {
+			name = OKC_raid_on_vynohrad
+			cost_reduction = 0.50
+			uses = 1
+			category = land_doctrine
+		}
+		army_experience = 25
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+# 5. VYN loses the border clash
+country_event = {
+	id = okc_border_raid.5
+	title = okc_border_raid.5.t
+	desc = okc_border_raid.5.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.lose.a
+		ai_chance = { factor = 100 }
+		add_war_support = -0.05
+		add_political_power = -50
+	}
+}
+
+# 6. VYN border clash canceled
+country_event = {
+	id = okc_border_raid.6
+	title = okc_border_raid.6.t
+	desc = okc_border_raid.6.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.cancel.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 7. VYN warned that OKC is preparing a border raid (35 days out)
+country_event = {
+	id = okc_border_raid.7
+	title = okc_border_raid.7.t
+	desc = okc_border_raid.7.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.7.a
+		ai_chance = { factor = 100 }
+	}
+}

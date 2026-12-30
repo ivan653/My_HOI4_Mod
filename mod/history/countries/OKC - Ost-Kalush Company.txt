@@ -50,36 +50,6 @@ if = {
 	}
 }
 
-instant_effect = {
-	add_equipment_production = {
-		equipment = {
-			type = infantry_equipment_0
-			creator = "OKC"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 100
-	}
-	add_equipment_production = {
-		equipment = {
-			type = support_equipment_1
-			creator = "OKC"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 100
-	}
-	add_equipment_production = {
-		equipment = {
-			type = artillery_equipment_1
-			creator = "OKC"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 100
-	}
-}
-
 add_ideas = {
 	limited_conscription
 	OKC_corporate_state
@@ -94,6 +64,7 @@ recruit_character = OKC_ihor_nasalyk
 activate_advisor = OKC_ihor_nasalyk
 recruit_character = OKC_oleh_psiuk
 recruit_character = OKC_trash_tiktoker
+recruit_character = OKC_andrii_matsevko
 
 set_politics = {
 	ruling_party = neutrality

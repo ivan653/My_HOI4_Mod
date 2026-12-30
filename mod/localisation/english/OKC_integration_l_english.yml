@@ -1,0 +1,9 @@
+﻿l_english:
+ OKC_integration_category:0 "Borderland Integration"
+ OKC_integration_category_desc:0 "Click on the four seized Vynohrad border states (1594, 263, 313, 290) directly on the map to pacify them with Command Power and incorporate them as full Ost-Kalush cores once compliance reaches 70%."
+ OKC_raise_compliance_state:0 "Pacify [From.GetName]"
+ OKC_raise_compliance_state_desc:0 "Deploy corporate enforcers to raise compliance by +15% in [From.GetName]."
+ OKC_core_raider_state:0 "Integrate [From.GetName]"
+ OKC_core_raider_state_desc:0 "Remove the Raider-Seized Territories penalty and grant a full Ost-Kalush core on [From.GetName]."
+ OKC_cp_cost_20:0 "20 CP"
+ OKC_cp_cost_20_blocked:0 "§R20 CP§!"

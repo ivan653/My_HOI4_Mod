@@ -1,0 +1,97 @@
+OKC_spending_bop = {
+	initial_value = 0.0
+	left_side = OKC_bop_civilian_side
+	right_side = OKC_bop_military_side
+	decision_category = OKC_spending_bop_category
+
+	# -100% .. -60% -> Full Civilian Focus
+	range = {
+		id = OKC_bop_full_civilian_range
+		min = -1.0
+		max = -0.60
+		modifier = {
+			production_speed_industrial_complex_factor = 0.20
+			production_speed_infrastructure_factor = 0.20
+			consumer_goods_factor = -0.05
+			stability_factor = 0.05
+			production_speed_arms_factory_factor = -0.15
+			production_speed_bunker_factor = -0.15
+			war_support_factor = -0.10
+			army_org_factor = -0.08
+			training_time_factor = 0.15
+			mobilization_speed = -0.15
+		}
+	}
+
+	# -60% .. -20% -> Civilian-Leaning Budget
+	range = {
+		id = OKC_bop_civilian_lean_range
+		min = -0.60
+		max = -0.20
+		modifier = {
+			production_speed_industrial_complex_factor = 0.10
+			production_speed_infrastructure_factor = 0.10
+			production_speed_arms_factory_factor = -0.08
+			production_speed_bunker_factor = -0.08
+			war_support_factor = -0.05
+			army_org_factor = -0.04
+			training_time_factor = 0.08
+		}
+	}
+
+	# -20% .. +20% -> Balanced Budget
+	range = {
+		id = OKC_bop_balanced_range
+		min = -0.20
+		max = 0.20
+		modifier = {
+			production_speed_industrial_complex_factor = 0.03
+			production_speed_arms_factory_factor = 0.03
+		}
+	}
+
+	# +20% .. +60% -> Military-Leaning Budget
+	range = {
+		id = OKC_bop_military_lean_range
+		min = 0.20
+		max = 0.60
+		modifier = {
+			production_speed_arms_factory_factor = 0.10
+			production_speed_bunker_factor = 0.10
+			production_speed_industrial_complex_factor = -0.08
+			production_speed_infrastructure_factor = -0.08
+			stability_factor = -0.05
+			consumer_goods_factor = 0.04
+			monthly_population = -0.02
+		}
+	}
+
+	# +60% .. +100% -> Full Military Focus
+	range = {
+		id = OKC_bop_full_military_range
+		min = 0.60
+		max = 1.0
+		modifier = {
+			production_speed_arms_factory_factor = 0.20
+			production_speed_bunker_factor = 0.20
+			industrial_capacity_factory = 0.05
+			war_support_factor = 0.05
+			production_speed_industrial_complex_factor = -0.15
+			production_speed_infrastructure_factor = -0.15
+			stability_factor = -0.10
+			consumer_goods_factor = 0.08
+			monthly_population = -0.03
+			political_power_factor = -0.10
+		}
+	}
+
+	side = {
+		id = OKC_bop_civilian_side
+		icon = GFX_bop_DEN_welfare_side
+	}
+
+	side = {
+		id = OKC_bop_military_side
+		icon = GFX_bop_DEN_warfare_side
+	}
+}

@@ -307,6 +307,28 @@ ideas = {
 			}
 		}
 
+		OKC_raider_legacy_improved = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.08
+				mobilization_speed = 0.15
+				justify_war_goal_time = -0.20
+				stability_factor = -0.02
+				improve_relations_maintain_cost_factor = 0.10
+			}
+		}
+
 		OKC_kalush_chemical_heritage = {
 			picture = generic_exploit_mines
 

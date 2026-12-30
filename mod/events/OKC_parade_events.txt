@@ -1,0 +1,53 @@
+add_namespace = okc_parade
+
+# 1. OKC holds a victory parade across the raider-seized Vynohrad borderlands
+country_event = {
+	id = okc_parade.1
+	title = okc_parade.1.t
+	desc = okc_parade.1.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = okc_parade.1.a
+		ai_chance = { factor = 100 }
+		add_stability = 0.05
+		every_owned_state = {
+			limit = {
+				OR = {
+					state = 1594
+					state = 263
+					state = 313
+					state = 290
+				}
+			}
+			add_compliance = 10
+		}
+		if = {
+			limit = { country_exists = VYN }
+			add_opinion_modifier = {
+				target = VYN
+				modifier = large_decrease
+			}
+		}
+	}
+}
+
+# 2. VYN reacts angrily to the Ost-Kalush parade
+country_event = {
+	id = okc_parade.2
+	title = okc_parade.2.t
+	desc = okc_parade.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = okc_parade.2.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.05
+		add_opinion_modifier = {
+			target = OKC
+			modifier = large_decrease
+		}
+	}
+}

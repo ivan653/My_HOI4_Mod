@@ -1,0 +1,20 @@
+OKC_integration_category = {
+	icon = GFX_decision_category_border_war
+
+	allowed = {
+		original_tag = OKC
+	}
+
+	visible = {
+		has_country_flag = OKC_integration_decisions_unlocked
+		any_owned_state = {
+			OR = {
+				state = 1594
+				state = 263
+				state = 313
+				state = 290
+			}
+			NOT = { is_core_of = OKC }
+		}
+	}
+}

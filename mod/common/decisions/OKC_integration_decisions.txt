@@ -1,0 +1,111 @@
+OKC_integration_category = {
+	OKC_raise_compliance_state = {
+		icon = GFX_decision_generic_police_action
+
+		state_target = yes
+		on_map_mode = map_only
+
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+				OR = {
+					state = 1594
+					state = 263
+					state = 313
+					state = 290
+				}
+				NOT = { is_core_of = OKC }
+			}
+		}
+
+		available = {
+			has_country_flag = OKC_integration_decisions_unlocked
+			FROM = {
+				is_controlled_by = ROOT
+				compliance < 70
+			}
+		}
+
+		visible = {
+			has_country_flag = OKC_integration_decisions_unlocked
+			FROM = {
+				is_owned_by = ROOT
+				NOT = { is_core_of = OKC }
+			}
+		}
+
+		custom_cost_trigger = {
+			command_power > 19.9
+		}
+		custom_cost_text = OKC_cp_cost_20
+
+		days_re_enable = 30
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			FROM = {
+				add_compliance = 15
+			}
+		}
+	}
+
+	OKC_core_raider_state = {
+		icon = GFX_decision_generic_nationalism
+
+		state_target = yes
+		on_map_mode = map_only
+
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+				OR = {
+					state = 1594
+					state = 263
+					state = 313
+					state = 290
+				}
+				NOT = { is_core_of = OKC }
+			}
+		}
+
+		available = {
+			has_country_flag = OKC_integration_decisions_unlocked
+			FROM = {
+				is_controlled_by = ROOT
+				compliance > 69.9
+			}
+		}
+
+		visible = {
+			has_country_flag = OKC_integration_decisions_unlocked
+			FROM = {
+				is_owned_by = ROOT
+				NOT = { is_core_of = OKC }
+			}
+		}
+
+		cost = 25
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			FROM = {
+				if = {
+					limit = {
+						has_dynamic_modifier = { modifier = OKC_raider_seized_territory }
+					}
+					remove_dynamic_modifier = { modifier = OKC_raider_seized_territory }
+				}
+				add_core_of = OKC
+			}
+		}
+	}
+}

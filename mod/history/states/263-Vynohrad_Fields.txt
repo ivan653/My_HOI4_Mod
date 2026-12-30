@@ -5,6 +5,7 @@ state = {
 	manpower = 353
 	history = {
 		owner = OKC
+		add_core_of = VYN
 		add_claim_by = VYN
 		add_dynamic_modifier = { modifier = OKC_raider_seized_territory }
 		buildings = {
