@@ -1,0 +1,26 @@
+# ==============================================================================
+# PRYKARPATTIA — FOOD RESOURCE & KOLHOSP ON_ACTIONS
+# ==============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				prk_food_init = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			prk_food_weekly_tick = yes
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			ROOT = { prk_food_recalc = yes }
+			FROM = { prk_food_recalc = yes }
+		}
+	}
+}

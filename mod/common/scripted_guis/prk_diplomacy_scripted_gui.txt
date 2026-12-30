@@ -224,27 +224,33 @@ scripted_gui = {
 				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
 				check_variable = { var = roshen_chocolates value = prk_sp_tranche compare = greater_than_or_equals }
 				NOT = { has_country_flag = roshen_deficit_active }
-				check_variable = { var = prk_ui_cd_sub value = 0 compare = equals }
+				check_variable = { var = prk_ui_cd_inv value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_culture_click_enabled = {
 				check_variable = { var = prk_ui_inv_accept_score value = 0 compare = greater_than_or_equals }
 				has_political_power > 24
 				check_variable = { var = roshen_chocolates value = 15 compare = greater_than_or_equals }
-				check_variable = { var = prk_ui_cd_cul value = 0 compare = equals }
+				check_variable = { var = prk_ui_cd_inv value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_crisis_aid_click_enabled = {
-				check_variable = { var = prk_ui_inv_accept_score value = -15 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_inv_accept_score value = -10 compare = greater_than_or_equals }
 				check_variable = { var = roshen_chocolates value = 40 compare = greater_than_or_equals }
 				check_variable = { var = prk_ui_cd_aid value = 0 compare = equals }
 				NOT = { has_war_with = var:prk_diplo_target }
 				var:prk_diplo_target = {
 					OR = {
 						has_country_flag = roshen_deficit_active
-						check_variable = { var = roshen_chocolates value = 15 compare = less_than }
+						check_variable = { var = roshen_chocolates value = 20 compare = less_than }
 					}
 				}
+			}
+			btn_sp_concession_click_enabled = {
+				check_variable = { var = prk_ui_tgt_inf value = 45 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_inv_accept_score value = -5 compare = greater_than_or_equals }
+				check_variable = { var = prk_ui_cd_conc value = 0 compare = equals }
+				NOT = { has_war_with = var:prk_diplo_target }
 			}
 			btn_sp_alliance_click_enabled = {
 				check_variable = { var = prk_ui_can_ally value = 1 compare = equals }
@@ -252,6 +258,9 @@ scripted_gui = {
 			btn_sp_vassalize_click_enabled = {
 				check_variable = { var = prk_ui_can_vassalize value = 1 compare = equals }
 				has_political_power > 49
+			}
+			btn_sp_confederate_click_enabled = {
+				check_variable = { var = prk_ui_can_confed value = 1 compare = equals }
 			}
 		}
 
@@ -277,6 +286,9 @@ scripted_gui = {
 			btn_sp_crisis_aid_click = {
 				prk_diplo_action_crisis_aid = yes
 			}
+			btn_sp_concession_click = {
+				prk_diplo_action_concession = yes
+			}
 			btn_sp_buyout_mode_click = {
 				if = {
 					limit = { has_country_flag = prk_diplo_buyout_mode }
@@ -292,6 +304,9 @@ scripted_gui = {
 			}
 			btn_sp_vassalize_click = {
 				prk_diplo_action_vassalize = yes
+			}
+			btn_sp_confederate_click = {
+				prk_diplo_action_confederate = yes
 			}
 		}
 	}
@@ -343,6 +358,29 @@ scripted_gui = {
 			btn_sanc_lift_click_enabled = {
 				check_variable = { var = prk_ui_sanc_lvl value = 0 compare = greater_than }
 			}
+			btn_sanc_coalition_click_enabled = {
+				has_political_power > 19
+				has_variable = prk_last_sanctioned_target
+				NOT = { check_variable = { var = prk_last_sanctioned_target value = prk_diplo_target compare = equals } }
+				var:prk_last_sanctioned_target = { exists = yes }
+				var:prk_diplo_target = {
+					NOT = { has_war_with = ROOT }
+					OR = {
+						is_in_faction_with = ROOT
+						check_variable = { var = prk_inf_from_@ROOT value = 40 compare = greater_than_or_equals }
+					}
+				}
+			}
+			btn_sanc_smuggling_click_enabled = {
+				OR = {
+					has_country_flag = prk_smuggling_active
+					check_variable = { var = prk_sanction_pressure value = 15 compare = greater_than_or_equals }
+				}
+			}
+			btn_trade_stance_click_enabled = {
+				has_political_power > 29
+				NOT = { has_country_flag = prk_trade_stance_cd }
+			}
 		}
 
 		effects = {
@@ -360,6 +398,15 @@ scripted_gui = {
 			}
 			btn_sanc_lift_click = {
 				prk_diplo_lift_sanction = yes
+			}
+			btn_sanc_coalition_click = {
+				prk_diplo_action_call_coalition = yes
+			}
+			btn_sanc_smuggling_click = {
+				prk_diplo_toggle_smuggling = yes
+			}
+			btn_trade_stance_click = {
+				prk_diplo_cycle_trade_stance = yes
 			}
 		}
 	}
@@ -389,6 +436,7 @@ scripted_gui = {
 			pick_item_10_click = { set_variable = { prk_dt_item = 10 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 			pick_item_11_click = { set_variable = { prk_dt_item = 11 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 			pick_item_12_click = { set_variable = { prk_dt_item = 12 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
+			pick_item_13_click = { set_variable = { prk_dt_item = 13 } clr_country_flag = prk_diplo_catalog_open prk_diplo_refresh_ui = yes }
 		}
 	}
 

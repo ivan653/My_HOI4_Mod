@@ -115,5 +115,37 @@ This skill documents the shared, multinational gameplay systems of **My HOI4 Mod
 - `mod/common/national_focus/PRK_uhornyky_lake_joint_focus.txt` (Saadabad-Pact style `joint_focus` tree, 5 nodes: `UHR_LAKE_joint_pact`, fishing, tourism, boat ferries, clean sanctuary).
 - Shared across `STR`, `OTN`, `HLS`, and `UHR` once `STR` sets `PRK_uhornyky_lake_pact_active` via `STR_uhornyky_lake_initiative`.
 
-## 7. Soft Power, Trade, Sanctions & Embargoes (PLANNED)
-- Expand Roshen diplomacy/trade (`roshen_trade_mockup`) into a full non-military influence layer: Roshen investments, trade pacts, sanctions, embargoes (amplified by railway control), and peaceful state buyouts.
+## 7. Soft Power, Bilateral Trade, Sanctions & Embargoes (IMPLEMENTED)
+
+### Core Files
+- **Native Diplomatic Action & Opinions:** `mod/common/scripted_diplomatic_actions/prk_diplomacy_actions.txt` (`prk_econ_diplomacy_action`), `mod/common/opinion_modifiers/prk_diplomacy_opinions.txt`
+- **Core Trade & Credits Engine:** `mod/common/scripted_effects/prk_diplomacy_core_effects.txt`
+- **Soft Power 2.0, Buyout, Sanctions 2.0 & AI Engine:** `mod/common/scripted_effects/prk_diplomacy_influence_sanctions_effects.txt`
+- **Dynamic Modifiers & On Actions:** `mod/common/dynamic_modifiers/prk_diplomacy_modifiers.txt` (`prk_sanctions_modifier`, `prk_sanction_initiator_modifier`, `prk_credit_default_modifier`, `prk_smuggling_modifier`, `prk_trade_transit_modifier`, `prk_civ_lease_modifier`, `prk_soft_power_ideology_modifier`), `mod/common/on_actions/prk_diplomacy_on_actions.txt`
+- **Vanilla 1940s 3-Tab GUI & Map Picker:** `mod/interface/prk_diplomacy.gui`, `mod/common/scripted_guis/prk_diplomacy_scripted_gui.txt` (each tab is a top-level `scripted_gui` block + unclipped `selected_state_context` Buyout picker + real incoming AI Trade/Investment topbar alert), `mod/common/scripted_localisation/prk_diplomacy_loc.txt`
+- **Localisation (UTF-8 BOM):** `mod/localisation/english/prk_diplomacy_l_english.yml`, `mod/localisation/ukrainian/prk_diplomacy_l_ukrainian.yml`
+- **5-Layer Red-Team Balance Auditor:** `tools/audit_diplomacy_trade.py` (static scanner including `@var:`, `GFX_button_190x34`, and `•` guards; 32-country real map baseline; named solvency/non-fungibility/consent/sanctions tests; 500-run fuzzer; 200×52-wk Monte Carlo; must stay synced 1-to-1 with `prk_diplomacy_*_effects.txt`). Legacy `roshen_trade_mockup_*` and `roshen_trade_demo_*` files were permanently removed.
+
+### Architecture & Formulas
+- **13-Item Bilateral Trade & Credits:** Equipment (`infantry_equipment`, `artillery_equipment`, `support_equipment`, `fpv_drone_equipment`, `combat_nrk_equipment`), Fuel, Resources (`steel`, `aluminium`, `tungsten` with reversible `add_resource`), Civilian Industry Lease (safe dynamic modifier), Railway Transit Quota (pauses during `prk_rw_blockaded`), Roshen Credit Loans (`+20%` interest, principal capped at `min(50% lender_roshen, 4x borrower_weekly_income)`, 365-day `prk_credit_default_modifier` + auto-embargo on default), and **Food / Grain** (`item 13`, `100` once / `25/wk`). Dynamic market pricing adds `+25%` wartime inflation and `+20%` non-neighbor/non-rail logistics surcharge. Weekly deliveries check seller stockpiles and cancel after 2 misses (`-15` opinion); cashflows route through `roshen_trade_income`.
+- **Soft Power 2.0 (Bilateral Consent & Objective Need):**
+  - Economy-ratio influence gain (`injection / max(target_weekly_income, 10) * K`) across selectable **`25 / 60 / 120` Roshen** tranches, `+15%` same / `-30%` rival ideology, diminishing returns after clamping (`×0.65` at `50+`, `×0.45` at `75+`), shared 45-day pairwise cooldown (`prk_sp_action_cd_@ROOT`) between Subsidy & Cultural Mission, and rivalry drain (`-4`/`-3`) on competing investors.
+  - **Bilateral Recipient Consent (`prk_diplo_calc_inv_accept`):** Driven by objective need (`+30` deficit, `+16` low reserves/neg net, `+12..+27` active war/WE, `+10..+20` foreign sanctions) vs. treasury satiety (`-18` above `max(65, 5*inc)`, `-32` at `>130`, `-48` at `>220` + `×0.25` attractiveness) and progressive Sovereignty Wall (`-14` at `40+`, `-24` at `60+`, `-38` at `75+`, `-52` at `90+`). Peacetime solvent states naturally cap out as friendly partners; crisis subjugation (`OTN → HLN`) takes `~11–14 months`. AI → Player investments arrive via the topbar alert (`prk_inc_type = 2`) for player Accept/Decline.
+  - **Leverage Tiers:** `25+` trade bonuses; **`45+` Economic Concession** (`-15` inf → `+3.0 Roshen/wk` dividend + `give_resource_rights` for `180d`); **`50+` State Buyout** (`-20%` bordering / `+25%` enclave, `+6/resource`, `+120` & **`75+` inf** for `global.prk_rw_c1_states` railway states) + ideological drift; **`75+` Alliance / Pact**; **`90+` Peaceful Economic Vassalization** (requires **Objective Vulnerability**: deficit/`<20` Roshen, `WE >= 30%`, or `sanctions >= 30%`, plus Relative Strength `<=60%` states/factories, `<=50%` divisions, and Existential Resolve).
+- **Sanctions 2.0, Coalition Calls, Smuggling & Trade Stance:**
+  - Economic-weighted sanctioners (`0.25..1.50×`), railway hub amplification (`×1.25`), **Single-Country Cap (`32%` neighbor/rail, `22%` distant)**, and **Geographic Border Encirclement Factor (`0.60 + 0.55 * blocked_neighbors / total_neighbors`)** so one neighbor (`OTN`) cannot single-handedly impose `95%` pressure on multi-border `STR` (`~24%` solo vs `75–100%` for a 3-neighbor coalition).
+  - Initiator trade friction (`prk_sanction_initiator_modifier`: `+1%/+2%` CG, cap `+6%`), 30-day pairwise cooldown, counter-sanction PP discount (`45→25`, `65→40`), **Coalition Call** (`20 PP`, `40+` inf or faction ally), **Smuggling** (`-35%` pressure at `>=15%` with open neighbor, costs `+14` `mig_crime_diplo_mod`, `-3%` stab, `-0.05` daily PP), and **Trade Policy Stance** (`Open Trade` / `Protectionism` / `Autarky`).
+
+---
+
+## 8. Food Resource & Kolhosp Building (IMPLEMENTED)
+
+### Core Files
+- **Buildable State Structure:** `mod/common/buildings/prk_food_buildings.txt` (`prk_kolhosp`, `base_cost = 3200`, `icon_frame = 14`, `state_max = 3`, `+5% local_manpower`)
+- **Food Economy Engine:** `mod/common/scripted_effects/prk_food_effects.txt`, `mod/common/dynamic_modifiers/prk_food_modifiers.txt`, `mod/common/on_actions/prk_food_on_actions.txt`
+- **Topbar UI & Localisation (UTF-8 BOM):** `mod/interface/prk_food_topbar.gui` (`x = 1138`), `mod/common/scripted_guis/prk_food_scripted_gui.txt`, `mod/localisation/english/prk_food_l_english.yml`, `mod/localisation/ukrainian/prk_food_l_ukrainian.yml`
+
+### Formulas & Hooks
+- **Weekly Production (`prk_food_prod`):** `3.0/state` (`+1.5` extra for rural 0-civ states) + **`+25.0` per `building_level@prk_kolhosp`**, multiplied by optional `prk_food_tech_mult` (ready hook for upcoming **Tractor Technologies**). Agrarian breadbaskets (`BDN`, `TRH`, `BRT`, `SDL`, `BHR`) start with `1` Kolhosp and `KSR` starts with `2`.
+- **Weekly Consumption (`prk_food_cons`):** `roshen_total_pop / 1000 + num_battalions * 0.45`.
+- **Effects:** Surplus (`>=80` & `net > 0`) gives `+5%` stability, `+10%` monthly pop, `+4` Migration Prestige; Shortage (`<0`) gives `-15%` stability, `-15%` army org, `-15%` monthly pop, `-12` Migration Prestige (`mig_prestige_food_mod`), and `+0.5/wk` War Exhaustion. Tradeable as **Item #13 (`Food / Grain`)** in the bilateral trade catalog.

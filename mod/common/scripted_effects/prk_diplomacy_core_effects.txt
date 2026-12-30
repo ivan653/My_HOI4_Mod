@@ -22,6 +22,8 @@ prk_diplo_init_country = {
 	set_variable = { prk_sanc_init_cg_mod = 0 }
 	set_variable = { prk_sanc_imposed_weight = 0 }
 	set_variable = { prk_sp_tranche = 25 }
+	set_variable = { prk_trade_stance = 2 } # 1=Open Trade, 2=Protectionism, 3=Autarky
+	set_variable = { mig_crime_diplo_mod = 0 }
 
 	set_variable = { prk_transit_quotas = 0 }
 	set_variable = { prk_transit_supply_mod = 0 }
@@ -55,6 +57,10 @@ prk_diplo_init_country = {
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = prk_credit_default_modifier } } }
 		add_dynamic_modifier = { modifier = prk_credit_default_modifier }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = prk_smuggling_modifier } } }
+		add_dynamic_modifier = { modifier = prk_smuggling_modifier }
 	}
 	if = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = prk_trade_transit_modifier } } }
@@ -119,17 +125,18 @@ prk_diplo_reset_draft = {
 #  11: Railway Transit Quota (1 quota, base 16) [Weekly contract]
 #  12: Roshen Credit Loan (25 principal/batch, +20% interest) [Weekly repayment]
 prk_diplo_calc_trade = {
-	# Clamp draft inputs
-	clamp_variable = { var = prk_dt_item min = 1 max = 12 }
+	# Clamp draft inputs (items 1..13, where 13 = Food)
+	clamp_variable = { var = prk_dt_item min = 1 max = 13 }
 	clamp_variable = { var = prk_dt_dir min = 1 max = 2 }
 	clamp_variable = { var = prk_dt_qty min = 1 max = 10 }
 	clamp_variable = { var = prk_dt_term min = 1 max = 4 }
 	clamp_variable = { var = prk_dt_offer min = 5 max = 500 }
 
-	# Resources (7-9), Civ Lease (10), Transit (11), Credit (12) require weekly term (2..4)
+	# Resources (7-9), Civ Lease (10), Transit (11), Credit (12) require weekly term (2..4); Food (13) allows Once or Weekly!
 	if = {
 		limit = {
 			check_variable = { var = prk_dt_item value = 7 compare = greater_than_or_equals }
+			check_variable = { var = prk_dt_item value = 12 compare = less_than_or_equals }
 			check_variable = { var = prk_dt_term value = 1 compare = equals }
 		}
 		set_variable = { prk_dt_term = 2 }
@@ -191,10 +198,16 @@ prk_diplo_calc_trade = {
 		set_variable = { prk_dt_unit_disp = 1 }
 		set_temp_variable = { t_base_p = 16 }
 	}
-	else = {
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 12 compare = equals } }
 		# Item 12: Credit Loan (25 principal per batch)
 		set_variable = { prk_dt_unit_disp = 25 }
 		set_temp_variable = { t_base_p = 25 }
+	}
+	else = {
+		# Item 13: Food / Grain (100 units per batch, base 10 Roshen)
+		set_variable = { prk_dt_unit_disp = 100 }
+		set_temp_variable = { t_base_p = 10 }
 	}
 
 	multiply_variable = { prk_dt_unit_disp = prk_dt_qty }
@@ -385,6 +398,13 @@ prk_diplo_calc_trade = {
 					set_temp_variable = { t_tgt_has_stock = 0 }
 				}
 			}
+			else_if = {
+				limit = { ROOT = { check_variable = { var = prk_dt_item value = 13 compare = equals } } }
+				if = {
+					limit = { check_variable = { var = prk_food_stockpile value = 100 compare = less_than } }
+					set_temp_variable = { t_tgt_has_stock = 0 }
+				}
+			}
 		}
 	}
 
@@ -467,6 +487,48 @@ prk_diplo_calc_trade = {
 				limit = { check_variable = { var = prk_rw_controlled_segs value = 1 compare = less_than } }
 				set_temp_variable = { t_our_has_stock = 0 }
 			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_dt_item value = 13 compare = equals } }
+			if = {
+				limit = { check_variable = { var = prk_food_stockpile value = 100 compare = less_than } }
+				set_temp_variable = { t_our_has_stock = 0 }
+			}
+		}
+	}
+
+	# --- DYNAMIC REGIONAL MARKET PRICING (War Inflation + Logistics + Surplus) ---
+	if = {
+		limit = { NOT = { check_variable = { var = prk_dt_item value = 12 compare = equals } } }
+		# Wartime inflation (+25% when seller is at war)
+		if = {
+			limit = {
+				OR = {
+					AND = { check_variable = { var = prk_dt_dir value = 1 compare = equals } check_variable = { var = t_tgt_war value = 1 compare = equals } }
+					AND = { check_variable = { var = prk_dt_dir value = 2 compare = equals } has_war = yes }
+				}
+			}
+			multiply_variable = { prk_dt_market = 1.25 }
+		}
+		# Logistics surcharge (+20% if NOT neighbors and NOT both on railway corridor)
+		set_temp_variable = { t_direct_route = 0 }
+		var:prk_diplo_target = {
+			if = {
+				limit = {
+					OR = {
+						is_neighbor_of = ROOT
+						AND = {
+							check_variable = { var = prk_rw_controlled_segs value = 1 compare = greater_than_or_equals }
+							ROOT = { check_variable = { var = prk_rw_controlled_segs value = 1 compare = greater_than_or_equals } }
+						}
+					}
+				}
+				set_temp_variable = { t_direct_route = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { var = t_direct_route value = 0 compare = equals } }
+			multiply_variable = { prk_dt_market = 1.20 }
 		}
 	}
 
@@ -694,10 +756,21 @@ prk_diplo_calc_trade = {
 		}
 	}
 
-	# Final AI Score = price_diff + soft_total + scarcity + nf_pen - 5 (base reluctance)
+	# Final AI Score = price_diff + soft_total + scarcity + stance_mod + nf_pen - 5 (base reluctance)
+	set_temp_variable = { t_stance_mod = 0 }
+	if = {
+		limit = { check_variable = { var = prk_trade_stance value = 1 compare = equals } }
+		set_temp_variable = { t_stance_mod = 10 }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_trade_stance value = 3 compare = equals } }
+		set_temp_variable = { t_stance_mod = -15 }
+	}
+
 	set_variable = { prk_dt_ai_score = t_price_diff }
 	add_to_variable = { prk_dt_ai_score = t_soft_total }
 	add_to_variable = { prk_dt_ai_score = t_scarcity }
+	add_to_variable = { prk_dt_ai_score = t_stance_mod }
 	add_to_variable = { prk_dt_ai_score = t_nf_pen }
 	subtract_from_variable = { prk_dt_ai_score = 5 }
 
@@ -867,9 +940,18 @@ prk_diplo_transfer_goods_target_to_root = {
 		var:prk_diplo_target = { add_fuel = t_neg_units }
 		add_fuel = t_qty_units
 	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 13 compare = equals } }
+		var:prk_diplo_target = {
+			subtract_from_variable = { prk_food_stockpile = t_qty_units }
+			prk_food_recalc = yes
+		}
+		add_to_variable = { prk_food_stockpile = t_qty_units }
+		prk_food_recalc = yes
+	}
 }
 
-# Helper: transfer physical batch (items 1..6) from ROOT -> var:prk_diplo_target
+# Helper: transfer physical batch (items 1..6 & 13) from ROOT -> var:prk_diplo_target
 prk_diplo_transfer_goods_root_to_target = {
 	if = {
 		limit = { check_variable = { var = prk_dt_item value = 1 compare = equals } }
@@ -900,6 +982,15 @@ prk_diplo_transfer_goods_root_to_target = {
 		limit = { check_variable = { var = prk_dt_item value = 6 compare = equals } }
 		add_fuel = t_neg_units
 		var:prk_diplo_target = { add_fuel = t_qty_units }
+	}
+	else_if = {
+		limit = { check_variable = { var = prk_dt_item value = 13 compare = equals } }
+		subtract_from_variable = { prk_food_stockpile = t_qty_units }
+		prk_food_recalc = yes
+		var:prk_diplo_target = {
+			add_to_variable = { prk_food_stockpile = t_qty_units }
+			prk_food_recalc = yes
+		}
 	}
 }
 
@@ -1042,6 +1133,8 @@ prk_diplo_recalc_ongoing_mods = {
 	set_variable = { prk_transit_supply_mod = prk_transit_quotas }
 	multiply_variable = { prk_transit_supply_mod = 0.05 }
 	clamp_variable = { var = prk_transit_supply_mod min = 0 max = 0.20 }
+	set_variable = { prk_transit_supply_cons_mod = prk_transit_supply_mod }
+	multiply_variable = { prk_transit_supply_cons_mod = -1 }
 
 	set_variable = { prk_transit_ic_mod = prk_transit_quotas }
 	multiply_variable = { prk_transit_ic_mod = 0.03 }

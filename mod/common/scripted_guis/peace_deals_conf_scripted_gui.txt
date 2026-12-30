@@ -1,0 +1,147 @@
+# ==============================================================================
+# Multiplayer-Safe Alliance Peace Conference — Scripted GUI
+# ==============================================================================
+
+scripted_gui = {
+	prk_peace_conf_gui = {
+		context_type = player_context
+		window_name = "prk_peace_conf_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = prk_conf_member_active
+		}
+
+		dynamic_lists = {
+			conf_members_grid = {
+				array = prk_conf_disp_members
+				change_scope = yes
+				entry_container = prk_conf_member_entry
+			}
+			conf_enemies_grid = {
+				array = prk_conf_disp_enemies
+				change_scope = yes
+				entry_container = prk_conf_enemy_entry
+			}
+			conf_states_grid = {
+				array = prk_conf_disp_states
+				change_scope = yes
+				entry_container = prk_conf_state_entry
+			}
+		}
+
+		properties = {
+			member_flag = {
+				image = "[THIS.GetFlag]"
+			}
+			enemy_flag = {
+				image = "[THIS.GetFlag]"
+			}
+		}
+
+		triggers = {
+			btn_bid_base_click_enabled = {
+				ROOT = {
+					NOT = { has_country_flag = prk_conf_ready }
+					NOT = { is_in_array = { prk_conf_bid_states = PREV.id } }
+					check_variable = { var = prk_conf_disp_avail_pts value = PREV.prk_conf_state_cost compare = greater_than_or_equals }
+				}
+			}
+			btn_bid_high_click_enabled = {
+				ROOT = {
+					NOT = { has_country_flag = prk_conf_ready }
+					NOT = { is_in_array = { prk_conf_bid_states = PREV.id } }
+					set_temp_variable = { req_hi = PREV.prk_conf_state_cost }
+					add_to_temp_variable = { req_hi = 10 }
+					check_variable = { var = prk_conf_disp_avail_pts value = req_hi compare = greater_than_or_equals }
+				}
+			}
+			btn_pol_gov_click_enabled = {
+				ROOT = {
+					NOT = { has_country_flag = prk_conf_ready }
+					NOT = { is_in_array = { prk_conf_pol_targets = PREV.id } }
+					check_variable = { var = prk_conf_disp_avail_pts value = 45 compare = greater_than_or_equals }
+				}
+			}
+			btn_pol_puppet_click_enabled = {
+				check_variable = { var = prk_conf_enemy_occ_ratio value = 0.50 compare = greater_than_or_equals }
+				ROOT = {
+					NOT = { has_country_flag = prk_conf_ready }
+					NOT = { is_in_array = { prk_conf_pol_targets = PREV.id } }
+					check_variable = { var = prk_conf_disp_avail_pts value = 70 compare = greater_than_or_equals }
+				}
+			}
+			btn_ready_round_click_enabled = {
+				NOT = { has_country_flag = prk_conf_ready }
+			}
+			btn_accept_treaty_click_enabled = {
+				NOT = { has_country_flag = prk_conf_accepted }
+			}
+			btn_finalize_conf_visible = {
+				has_country_flag = prk_conf_active
+			}
+			btn_finalize_conf_click_enabled = {
+				has_country_flag = prk_conf_active
+				check_variable = { var = prk_conf_disp_unaccepted value = 0 compare = equals }
+			}
+			btn_cancel_conf_visible = {
+				has_country_flag = prk_conf_active
+			}
+		}
+
+		effects = {
+			btn_bid_base_click = {
+				set_temp_variable = { t_bid_state = THIS.id }
+				set_temp_variable = { t_bid_amount = prk_conf_state_cost }
+				ROOT = { prk_conf_place_bid = yes }
+			}
+
+			btn_bid_high_click = {
+				set_temp_variable = { t_bid_state = THIS.id }
+				set_temp_variable = { t_bid_amount = prk_conf_state_cost }
+				add_to_temp_variable = { t_bid_amount = 10 }
+				ROOT = { prk_conf_place_bid = yes }
+			}
+
+			btn_pol_gov_click = {
+				set_temp_variable = { t_pol_target = THIS.id }
+				set_temp_variable = { t_pol_type = 1 }
+				set_temp_variable = { t_pol_amount = 45 }
+				ROOT = { prk_conf_place_pol_bid = yes }
+			}
+
+			btn_pol_puppet_click = {
+				set_temp_variable = { t_pol_target = THIS.id }
+				set_temp_variable = { t_pol_type = 2 }
+				set_temp_variable = { t_pol_amount = 70 }
+				ROOT = { prk_conf_place_pol_bid = yes }
+			}
+
+			btn_ready_round_click = {
+				prk_conf_mark_ready = yes
+			}
+
+			btn_accept_treaty_click = {
+				set_country_flag = prk_conf_accepted
+				clr_country_flag = prk_conf_refused
+				var:prk_conf_host_ref = {
+					prk_conf_sync_display_vars = yes
+				}
+			}
+
+			btn_finalize_conf_click = {
+				if = {
+					limit = { has_country_flag = prk_conf_active }
+					prk_conf_finalize_treaty = yes
+				}
+			}
+
+			btn_cancel_conf_click = {
+				if = {
+					limit = { has_country_flag = prk_conf_active }
+					prk_conf_cleanup = yes
+				}
+			}
+		}
+	}
+}

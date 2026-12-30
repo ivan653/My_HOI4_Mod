@@ -14,7 +14,19 @@ scripted_diplomatic_actions = {
 		selectable = {
 			has_war_with = ROOT
 			is_subject = no
-			ROOT = { is_subject = no }
+			has_capitulated = no
+			OR = {
+				is_in_faction = no
+				is_faction_leader = yes
+			}
+			ROOT = {
+				is_subject = no
+				has_capitulated = no
+				OR = {
+					is_in_faction = no
+					is_faction_leader = yes
+				}
+			}
 		}
 		requires_acceptance = no
 		show_acceptance_on_action_button = no
@@ -25,9 +37,25 @@ scripted_diplomatic_actions = {
 		complete_effect = {
 			ROOT = {
 				set_variable = { prk_pd_target = PREV.id }
-				prk_pd_populate_states = yes
-				prk_pd_reset_draft = yes
-				set_country_flag = prk_peace_deal_open
+				if = {
+					limit = {
+						is_in_faction = yes
+						is_faction_leader = yes
+						any_other_country = {
+							exists = yes
+							is_in_faction_with = ROOT
+							is_subject = no
+							has_capitulated = no
+							has_war_with = var:ROOT.prk_pd_target
+						}
+					}
+					prk_conf_open = yes
+				}
+				else = {
+					prk_pd_populate_states = yes
+					prk_pd_reset_draft = yes
+					set_country_flag = prk_peace_deal_open
+				}
 			}
 		}
 

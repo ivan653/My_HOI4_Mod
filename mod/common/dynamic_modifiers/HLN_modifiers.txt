@@ -55,7 +55,7 @@ HLN_headlamp_dm = {
 	recon_factor = HLN_hl_recon
 	supply_consumption_factor = HLN_hl_sup_con
 	air_defence_factor = HLN_hl_air_def
-	air_interception_attack_factor = HLN_hl_air_int
+	air_intercept_efficiency = HLN_hl_air_int
 	air_cas_present_factor = HLN_hl_cas
 	ground_attack_factor = HLN_hl_gnd_atk
 	army_artillery_attack_factor = HLN_hl_art_atk
@@ -67,6 +67,6 @@ HLN_fortress_city_modifier = {
 	icon = GFX_modifiers_generic_defense
 
 	army_defence_factor = 0.10
-	supply_factor = 0.05
+	supply_consumption_factor = -0.05
 	cas_damage_reduction = 0.20
 }

@@ -497,7 +497,7 @@ guiTypes = {
 			# Investment Actions (Left Column)
 			buttonType = {
 				name = "btn_sp_subsidy"
-				position = { x = 24 y = 104 }
+				position = { x = 24 y = 100 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_SUBSIDY"
@@ -507,7 +507,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_culture"
-				position = { x = 24 y = 146 }
+				position = { x = 24 y = 138 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CULTURE"
@@ -517,7 +517,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_crisis_aid"
-				position = { x = 24 y = 188 }
+				position = { x = 24 y = 176 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_CRISIS_AID"
@@ -525,10 +525,20 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			buttonType = {
+				name = "btn_sp_concession"
+				position = { x = 24 y = 214 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_CONCESSION"
+				pdx_tooltip = "PRK_DIPLO_BTN_CONCESSION_TT"
+				clicksound = click_default
+			}
+
 			# Diplomatic Leverage Actions (Right Column)
 			buttonType = {
 				name = "btn_sp_buyout_mode"
-				position = { x = 282 y = 104 }
+				position = { x = 282 y = 100 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "[GetPrkBuyoutModeBtnText]"
@@ -538,7 +548,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_alliance"
-				position = { x = 282 y = 146 }
+				position = { x = 282 y = 138 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_ALLIANCE"
@@ -548,7 +558,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sp_vassalize"
-				position = { x = 282 y = 188 }
+				position = { x = 282 y = 176 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_VASSALIZE"
@@ -556,17 +566,27 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			buttonType = {
+				name = "btn_sp_confederate"
+				position = { x = 282 y = 214 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkConfedBtnText]"
+				pdx_tooltip = "PRK_DIPLO_BTN_CONFED_TT"
+				clicksound = click_default
+			}
+
 			# Bilateral Recipient Investment Consent Bar
 			iconType = {
 				name = "inv_response_bg"
-				position = { x = 30 y = 234 }
+				position = { x = 30 y = 258 }
 				quadTextureSprite = "GFX_diplo_response_bg"
 				pdx_tooltip = "PRK_DIPLO_INV_CONSENT_TT"
 			}
 
 			instantTextboxType = {
 				name = "inv_reply"
-				position = { x = 100 y = 239 }
+				position = { x = 100 y = 263 }
 				font = "hoi_24header"
 				text = "[GetPrkInvAcceptReply]"
 				maxWidth = 325
@@ -577,7 +597,7 @@ guiTypes = {
 
 			iconType = {
 				name = "inv_accept_icon"
-				position = { x = 426 y = 244 }
+				position = { x = 426 y = 268 }
 				spriteType = "GFX_accept_decline_icon"
 				frame = 1
 				alwaystransparent = yes
@@ -586,11 +606,11 @@ guiTypes = {
 		# Tiers & Rules Explanation Box
 		instantTextboxType = {
 			name = "inf_tiers_desc"
-			position = { x = 24 y = 294 }
+			position = { x = 24 y = 314 }
 			font = "hoi_16mbs"
 			text = "PRK_DIPLO_INF_TIERS_DESC"
 			maxWidth = 480
-			maxHeight = 148
+			maxHeight = 128
 			format = left
 		}
 	}
@@ -651,7 +671,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "btn_sanc_lift"
-				position = { x = 282 y = 140 }
+				position = { x = 282 y = 92 }
 				quadTextureSprite = "GFX_button_221x34"
 				buttonFont = "hoi_16mbs"
 				buttonText = "PRK_DIPLO_BTN_SANC_LIFT"
@@ -659,13 +679,43 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			buttonType = {
+				name = "btn_sanc_coalition"
+				position = { x = 282 y = 136 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "PRK_DIPLO_BTN_COALITION"
+				pdx_tooltip = "PRK_DIPLO_BTN_COALITION_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_sanc_smuggling"
+				position = { x = 282 y = 180 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkSmugglingBtnText]"
+				pdx_tooltip = "PRK_DIPLO_BTN_SMUGGLING_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "btn_trade_stance"
+				position = { x = 152 y = 224 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkTradeStanceText]"
+				pdx_tooltip = "PRK_DIPLO_BTN_STANCE_TT"
+				clicksound = click_default
+			}
+
 		instantTextboxType = {
 			name = "sanc_effects_desc"
-			position = { x = 24 y = 244 }
+			position = { x = 24 y = 268 }
 			font = "hoi_16mbs"
 			text = "PRK_DIPLO_SANC_DESC"
 			maxWidth = 480
-			maxHeight = 190
+			maxHeight = 172
 			format = left
 		}
 	}
@@ -718,14 +768,15 @@ guiTypes = {
 		buttonType = { name = "pick_item_10" position = { x = 243 y = 262 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_10" clicksound = click_default }
 		buttonType = { name = "pick_item_11" position = { x = 243 y = 332 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_11" clicksound = click_default }
 		buttonType = { name = "pick_item_12" position = { x = 243 y = 402 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_12" clicksound = click_default }
+		buttonType = { name = "pick_item_13" position = { x = 128 y = 446 } quadTextureSprite = "GFX_button_221x34" buttonFont = "hoi_16mbs" buttonText = "PRK_ITEM_13" clicksound = click_default }
 
 		instantTextboxType = {
 			name = "cat_hint"
-			position = { x = 16 y = 456 }
+			position = { x = 16 y = 486 }
 			font = "hoi_16mbs"
 			text = "PRK_DIPLO_CATALOG_HINT"
 			maxWidth = 446
-			maxHeight = 48
+			maxHeight = 32
 			format = center
 		}
 	}

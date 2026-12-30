@@ -33,6 +33,17 @@ prk_credit_default_modifier = {
 	consumer_goods_factor = 0.10
 }
 
+prk_smuggling_modifier = {
+	enable = {
+		has_country_flag = prk_smuggling_active
+	}
+
+	icon = GFX_idea_generic_spy_intel
+
+	stability_factor = -0.03
+	political_power_gain = -0.05
+}
+
 prk_trade_transit_modifier = {
 	enable = {
 		check_variable = { var = prk_transit_quotas value = 0 compare = greater_than }
@@ -41,7 +52,7 @@ prk_trade_transit_modifier = {
 
 	icon = GFX_idea_generic_railroads
 
-	supply_factor = prk_transit_supply_mod
+	supply_consumption_factor = prk_transit_supply_cons_mod
 	industrial_capacity_factory = prk_transit_ic_mod
 }
 

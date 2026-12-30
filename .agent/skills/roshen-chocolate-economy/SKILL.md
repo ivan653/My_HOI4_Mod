@@ -13,9 +13,8 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 - **Dynamic Modifiers:** `mod/common/dynamic_modifiers/roshen_economy_modifiers.txt` (`roshen_economy_deficit_modifier`, `roshen_tax_rate_modifier`)
 - **Topbar & Tax Slider GUI:** `mod/interface/roshen_economy_topbar.gui`, `mod/interface/roshen_economy.gfx`, `mod/common/scripted_guis/roshen_economy_scripted_gui.txt`
 - **Economy Decisions:** `mod/common/decisions/roshen_economy_decisions.txt`, `mod/common/decisions/categories/roshen_economy_categories.txt`
-- **Trade & Treaties Demo:** `mod/common/decisions/roshen_trade_demo_decisions.txt`, `mod/common/scripted_effects/roshen_trade_demo_effects.txt`, `mod/common/decisions/categories/roshen_trade_demo_categories.txt`
-- **Trade Offer UI Mockup:** `mod/interface/roshen_trade_mockup.gui`, `mod/common/scripted_guis/roshen_trade_mockup_scripted_gui.txt`, `mod/common/scripted_effects/roshen_trade_mockup_effects.txt`, `mod/common/scripted_localisation/roshen_trade_mockup_loc.txt`
-- **Localisation (UTF-8 with BOM):** `mod/localisation/english/roshen_economy_l_english.yml`, `roshen_trade_demo_l_english.yml`, `roshen_trade_mockup_l_english.yml`
+- **Economic Diplomacy, Trade & Sanctions (replaced legacy `roshen_trade_mockup_*` / `roshen_trade_demo_*`):** `mod/common/scripted_diplomatic_actions/prk_diplomacy_actions.txt`, `mod/common/scripted_effects/prk_diplomacy_core_effects.txt`, `mod/common/scripted_effects/prk_diplomacy_influence_sanctions_effects.txt`, `mod/interface/prk_diplomacy.gui`
+- **Localisation (UTF-8 with BOM):** `mod/localisation/english/roshen_economy_l_english.yml`, `prk_diplomacy_l_english.yml`, `mod/localisation/ukrainian/prk_diplomacy_l_ukrainian.yml`
 
 ## Economic Formulas
 
@@ -33,7 +32,9 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
 - Civilian factory income: `roshen_civ_income = num_of_civilian_factories * 1.5`.
 - Optional bonus/upkeep variable: `roshen_extra_weekly_income` (defaults to `0` when unset; used by `STR` *"U Chobaniuka"*, datacenter upkeep, democratic village shops, and `UHR_LAKE` joint focuses).
 - Dedicated railway transit variable: `roshen_railway_income` (maintained separately by `prk_railway_core_effects.txt`, zeroed during railway blockades).
-- Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income + roshen_extra_weekly_income + roshen_railway_income`.
+- Dedicated trade/concession flow variable: `roshen_trade_income` (weekly trade contracts, credit repayments, transit quotas, and economic concession dividends from `prk_diplomacy_*`).
+- Dedicated sanctions deduction variable: `roshen_sanctions_penalty` (subtracted from weekly income, capped at `min(30, 40% of civ + trade + 4)`).
+- Total weekly income: `roshen_weekly_income = 2 + roshen_civ_income + roshen_tax_income + roshen_extra_weekly_income + roshen_railway_income + roshen_trade_income - roshen_sanctions_penalty`. (All three lines `Railways`, `Trade & Contracts`, and `Sanctions` are exposed in `ROSHEN_TOPBAR_TOOLTIP`.)
 
 ### 3. Battalion Upkeep, State Budget Allocation & Deficit
 - **Budget Allocation (`0..200%`, step `10%`, neutral at `100%`):**
@@ -42,7 +43,10 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
   - **Social Welfare (`roshen_social_funding`):** Base `roshen_total_pop * 0.0005`. Scales `stability_factor`, `monthly_population`, and **Migration Prestige** (`-15..+15`).
   - **Law Enforcement (`roshen_police_funding`):** Base `roshen_total_pop * 0.00035`. Scales `political_power_factor`, `resistance_growth`, and **Migration Crime** (`+15..-15`).
   - **Mercenary Wages (`roshen_merc_funding`):** Unlocked by `SHARED_ARMY_mercenaries` (`roshen_merc_budget_unlocked`). Base `1.20` Roshen/week per battalion (`mercenary_infantry`). Scales `army_org_factor` and `breakthrough_factor`.
-- **Deficit & AI:** Negative `roshen_chocolates` sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`). AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`.
+- **Deficit & AI:** Negative `roshen_chocolates` sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`). AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`:
+  - **Deficit austerity:** cuts peacetime army/social/police down to `50%` and raises tax up to `45%` (`55%` when `roshen_chocolates < 0`).
+  - **Surplus reinvestment:** above `400` Roshen (`net > 10`) pushes social up to `180%` and police up to `160%`; above `600` (`net > 15`) pushes army up to `150%`.
+  - **AI army spam cap:** `01_prykarpattia_ai_defines.lua` sets `WANTED_UNITS_INDUSTRY_FACTOR = 3.5` and `WANTED_UNITS_MIN_DEFENCE_FACTOR = 1.1`; `00_prykarpattia_global_ai.txt` applies `prykarpattia_global_roshen_austerity` (`build_army = -200`) whenever `roshen_chocolates < 30` or `roshen_weekly_net < 0`.
 
 ## Custom Tax Slider UI
 - Clicking the Roshen Chocolate balance in the topbar (`roshen_topbar_btn`) toggles `roshen_tax_window_open`.

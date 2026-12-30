@@ -1,3 +1,10 @@
 fow
 tag str
 fow
+spectator
+spectator 
+fow
+spectator
+fow
+spectator 
+fow

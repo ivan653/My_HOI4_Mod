@@ -75,7 +75,7 @@ country_event = {
 		OTN = {
 			add_political_power = 40
 			add_stability = 0.03
-			add_to_variable = { roshen_treasury = 35 }
+			add_to_variable = { roshen_chocolates = 35 }
 			roshen_recalculate_economy = yes
 		}
 	}
@@ -84,5 +84,257 @@ country_event = {
 		name = otn_conf.2.b
 		ai_chance = { base = 25 }
 		add_opinion_modifier = { target = OTN modifier = small_decrease }
+	}
+}
+
+# 10. Member Secession Referendum (triggered when otn_loyalty < 20)
+country_event = {
+	id = otn_conf.10
+	title = otn_conf.10.t
+	desc = otn_conf.10.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = otn_conf.10.a
+		ai_chance = {
+			base = 55
+			modifier = {
+				factor = 0
+				check_variable = { roshen_chocolates < 60 }
+			}
+		}
+		trigger = {
+			check_variable = { roshen_chocolates > 59 }
+			has_political_power > 39
+		}
+		subtract_from_variable = { roshen_chocolates = 60 }
+		add_political_power = -40
+		event_target:otn_seceding_member = {
+			add_to_variable = { otn_loyalty = 30 }
+			clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+			add_to_variable = { roshen_chocolates = 40 }
+			roshen_recalculate_economy = yes
+		}
+		roshen_recalculate_economy = yes
+	}
+
+	option = {
+		name = otn_conf.10.b
+		ai_chance = { base = 45 }
+		event_target:otn_seceding_member = {
+			clr_country_flag = otn_confederate_member
+			remove_ideas = OTN_transit_slowdown
+			ROOT = {
+				set_autonomy = {
+					target = PREV
+					autonomous_state = autonomy_free
+				}
+			}
+		}
+		add_stability = -0.04
+	}
+}
+
+# 11. Two Uhornyky — OTN Diplomatic Initiative (Merger / Condominium / Hold Firm)
+country_event = {
+	id = otn_conf.11
+	title = otn_conf.11.t
+	desc = otn_conf.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	# Option A: Propose United Uhornyky (UHN merges into UHR inside OTN Confederation)
+	option = {
+		name = otn_conf.11.a
+		ai_chance = { base = 60 }
+		trigger = {
+			country_exists = UHR
+			UHR = { is_subject = no has_government = democratic }
+		}
+		UHR = {
+			country_event = { id = otn_conf.13 days = 2 }
+		}
+	}
+
+	# Option B: Lake Condominium (Peaceful partition + trade bonus)
+	option = {
+		name = otn_conf.11.b
+		ai_chance = { base = 30 }
+		trigger = {
+			country_exists = UHR
+			NOT = { has_war_with = UHR }
+		}
+		add_ideas = OTN_uhornyky_condominium_idea
+		UHR = {
+			add_ideas = OTN_uhornyky_condominium_idea
+			diplomatic_relation = { country = OTN relation = non_aggression_pact active = yes }
+		}
+		add_to_variable = { roshen_extra_weekly_income = 1.5 }
+		roshen_recalculate_economy = yes
+	}
+
+	# Option C: Hold North Uhornyky firmly
+	option = {
+		name = otn_conf.11.c
+		ai_chance = { base = 10 }
+		add_war_support = 0.05
+		if = {
+			limit = { country_exists = UHN }
+			UHN = {
+				add_to_variable = { otn_loyalty = 5 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+			}
+		}
+	}
+}
+
+# 12. UHN Loyalty Paradox (UHN < 35 loyalty while free democratic UHR exists)
+country_event = {
+	id = otn_conf.12
+	title = otn_conf.12.t
+	desc = otn_conf.12.d
+	picture = GFX_report_event_generic_rally_3
+
+	is_triggered_only = yes
+
+	# Pay emergency subsidy to keep UHN
+	option = {
+		name = otn_conf.12.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 0
+				check_variable = { roshen_chocolates < 30 }
+			}
+		}
+		trigger = {
+			check_variable = { roshen_chocolates > 29 }
+		}
+		subtract_from_variable = { roshen_chocolates = 30 }
+		UHN = {
+			add_to_variable = { roshen_chocolates = 30 }
+			add_to_variable = { otn_loyalty = 25 }
+			clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+			roshen_recalculate_economy = yes
+		}
+		roshen_recalculate_economy = yes
+	}
+
+	# Let UHN defect peacefully to UHR
+	option = {
+		name = otn_conf.12.b
+		ai_chance = { base = 30 }
+		UHN = {
+			clr_country_flag = otn_confederate_member
+			OTN = {
+				set_autonomy = {
+					target = UHN
+					autonomous_state = autonomy_free
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = UHR }
+			UHR = {
+				annex_country = { target = UHN transfer_troops = yes }
+				add_stability = 0.05
+			}
+		}
+		add_stability = -0.05
+	}
+}
+
+# 13. UHR Response to United Uhornyky Merger Proposal
+country_event = {
+	id = otn_conf.13
+	title = otn_conf.13.t
+	desc = otn_conf.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	# Accept: United Uhornyky (UHR) absorbs UHN and joins OTN Confederation
+	option = {
+		name = otn_conf.13.a
+		ai_chance = {
+			base = 65
+			modifier = {
+				factor = 1.5
+				has_government = democratic
+			}
+			modifier = {
+				factor = 1.4
+				has_opinion = { target = OTN value > 15 }
+			}
+		}
+		if = {
+			limit = { country_exists = UHN }
+			annex_country = { target = UHN transfer_troops = yes }
+		}
+		set_country_flag = otn_confederate_member
+		set_variable = { otn_loyalty = 75 }
+		OTN = {
+			set_autonomy = {
+				target = UHR
+				autonomous_state = autonomy_otn_free_confederate
+				freedom_level = 0.50
+			}
+		}
+		add_ideas = OTN_confederate_autonomy_spirit
+		add_to_variable = { roshen_extra_weekly_income = 2.0 }
+		roshen_recalculate_economy = yes
+		OTN = {
+			add_stability = 0.05
+			add_political_power = 40
+		}
+	}
+
+	# Counter-offer: Lake Condominium instead of joining
+	option = {
+		name = otn_conf.13.b
+		ai_chance = { base = 25 }
+		add_ideas = OTN_uhornyky_condominium_idea
+		diplomatic_relation = { country = OTN relation = non_aggression_pact active = yes }
+		OTN = {
+			add_ideas = OTN_uhornyky_condominium_idea
+		}
+	}
+
+	# Decline completely
+	option = {
+		name = otn_conf.13.c
+		ai_chance = { base = 10 }
+		add_opinion_modifier = { target = OTN modifier = small_decrease }
+	}
+}
+
+# 14. UHR Opportunity — Invite Independent North Uhornyky
+country_event = {
+	id = otn_conf.14
+	title = otn_conf.14.t
+	desc = otn_conf.14.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = otn_conf.14.a
+		ai_chance = { base = 80 }
+		if = {
+			limit = {
+				country_exists = UHN
+				UHN = { is_subject = no }
+			}
+			annex_country = { target = UHN transfer_troops = yes }
+		}
+		add_stability = 0.05
+	}
+
+	option = {
+		name = otn_conf.14.b
+		ai_chance = { base = 20 }
 	}
 }

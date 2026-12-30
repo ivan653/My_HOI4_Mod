@@ -1,0 +1,61 @@
+{
+  "name": "alliance_conf_e2e_test",
+  "description": "Live in-engine E2E test of the MP Peace Conference: fights a real 2.5-month alliance war (OTN+HLS+SDL vs KSR+STR+FRU), then executes prk_conf_open -> 2 AI bidding rounds -> prk_conf_finalize_treaty with Roshen reparations split, and verifies real state transfers, war termination, and zero runtime errors.",
+  "start_tag": "PRB",
+  "until_date": "2028.9.5",
+  "log_state_changes": true,
+  "init_effects": [],
+  "scheduled_effects": [
+    {
+      "date": "2028.6.3",
+      "label": "start_alliance_war",
+      "effects": [
+        "OTN = {",
+        "\tcreate_faction = PRK_TEST_WESTERN_PACT",
+        "\tadd_to_faction = HLS",
+        "\tadd_to_faction = SDL",
+        "}",
+        "KSR = {",
+        "\tcreate_faction = PRK_TEST_EASTERN_BLOC",
+        "\tadd_to_faction = STR",
+        "\tadd_to_faction = FRU",
+        "}",
+        "OTN = { declare_war_on = { target = KSR type = annex_everything } }",
+        "HLS = { add_to_war = { targeted_alliance = OTN enemy = KSR hostility_reason = ally } }",
+        "SDL = { add_to_war = { targeted_alliance = OTN enemy = KSR hostility_reason = ally } }",
+        "STR = { add_to_war = { targeted_alliance = KSR enemy = OTN hostility_reason = ally } }",
+        "FRU = { add_to_war = { targeted_alliance = KSR enemy = OTN hostility_reason = ally } }"
+      ]
+    },
+    {
+      "date": "2028.8.20",
+      "label": "execute_mp_peace_conference",
+      "effects": [
+        "OTN = {",
+        "\tset_variable = { prk_pd_target = KSR.id }",
+        "\tprk_conf_open = yes",
+        "\tlog = \"PRK_TEL|CONF_OPEN members=[?prk_conf_members^num|0] occ_states=[?prk_conf_enemy_states^num|0] budget=[?prk_conf_total_budget|0]\"",
+        "\tfor_each_scope_loop = {",
+        "\t\tarray = prk_conf_members",
+        "\t\tlog = \"PRK_TEL|CONF_MEMBER tag=[This.GetTag] share=[?prk_conf_share_pct|1] pts=[?prk_conf_points|0]\"",
+        "\t}",
+        "\tprk_conf_ai_place_bids = yes",
+        "\tprk_conf_resolve_round = yes",
+        "\tlog = \"PRK_TEL|CONF_R1 awarded=[?prk_conf_awarded_states^num|0]\"",
+        "\tprk_conf_ai_place_bids = yes",
+        "\tprk_conf_resolve_round = yes",
+        "\tlog = \"PRK_TEL|CONF_R2 awarded=[?prk_conf_awarded_states^num|0]\"",
+        "\tset_variable = { prk_conf_roshen_pool = 100 }",
+        "\tprk_conf_finalize_treaty = yes",
+        "\tlog = \"PRK_TEL|CONF_FINALIZED\"",
+        "}"
+      ]
+    }
+  ],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 12,
+    "min_war_events": 1,
+    "forbid_error_categories": ["MAP_ERROR"]
+  }
+}

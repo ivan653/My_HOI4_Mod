@@ -1,0 +1,207 @@
+# ==============================================================================
+# OTYNIIAN CONFEDERATION — WEEKLY LOYALTY CYCLE ("PRICE OF FREEDOM")
+# ==============================================================================
+
+otn_calc_confed_summary = {
+	set_variable = { otn_confed_count = 0 }
+	set_variable = { otn_confed_avg_loyalty = 0 }
+	set_variable = { otn_confed_avg_delta = 0 }
+	set_temp_variable = { t_sum_loy = 0 }
+	set_temp_variable = { t_sum_del = 0 }
+	set_temp_variable = { t_cnt = 0 }
+
+	every_subject_country = {
+		limit = { has_country_flag = otn_confederate_member }
+		add_to_temp_variable = { t_cnt = 1 }
+		add_to_temp_variable = { t_sum_loy = otn_loyalty }
+		add_to_temp_variable = { t_sum_del = otn_loyalty_delta }
+	}
+
+	set_variable = { otn_confed_count = t_cnt }
+	if = {
+		limit = { check_variable = { var = t_cnt value = 0 compare = greater_than } }
+		set_variable = { otn_confed_avg_loyalty = t_sum_loy }
+		divide_variable = { otn_confed_avg_loyalty = t_cnt }
+		round_variable = otn_confed_avg_loyalty
+		set_variable = { otn_confed_avg_delta = t_sum_del }
+		divide_variable = { otn_confed_avg_delta = t_cnt }
+	}
+}
+
+otn_weekly_loyalty_tick = {
+	set_temp_variable = { t_otn_stab = stability }
+	set_temp_variable = { t_otn_tax = roshen_tax_rate }
+	set_temp_variable = { t_otn_deficit = 0 }
+	set_temp_variable = { t_otn_sanc = 0 }
+	set_temp_variable = { t_otn_we = 0 }
+	set_temp_variable = { t_otn_dem = 0 }
+	set_temp_variable = { t_otn_eq = 0 }
+	set_temp_variable = { t_otn_cm = 0 }
+
+	if = {
+		limit = { has_country_flag = roshen_deficit_active }
+		set_temp_variable = { t_otn_deficit = 1 }
+	}
+	if = {
+		limit = { has_variable = prk_sanction_pressure }
+		set_temp_variable = { t_otn_sanc = prk_sanction_pressure }
+	}
+	if = {
+		limit = { has_variable = prk_war_exhaustion }
+		set_temp_variable = { t_otn_we = prk_war_exhaustion }
+	}
+	if = {
+		limit = { has_government = democratic }
+		set_temp_variable = { t_otn_dem = 1 }
+	}
+	if = {
+		limit = { has_idea = OTN_equalization_fund_idea }
+		set_temp_variable = { t_otn_eq = 1 }
+	}
+	if = {
+		limit = { has_idea = OTN_common_market_idea }
+		set_temp_variable = { t_otn_cm = 1 }
+	}
+
+	every_subject_country = {
+		limit = { has_country_flag = otn_confederate_member }
+		if = {
+			limit = { NOT = { has_variable = otn_loyalty } }
+			set_variable = { otn_loyalty = 55 }
+		}
+
+		set_variable = { otn_loyalty_delta = 0 }
+
+		# Positive cohesion drivers
+		if = {
+			limit = { check_variable = { var = t_otn_stab value = 0.75 compare = greater_than_or_equals } }
+			add_to_variable = { otn_loyalty_delta = 1.0 }
+		}
+		else_if = {
+			limit = { check_variable = { var = t_otn_stab value = 0.60 compare = greater_than_or_equals } }
+			add_to_variable = { otn_loyalty_delta = 0.5 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = t_otn_dem value = 1 compare = equals }
+				has_government = democratic
+			}
+			add_to_variable = { otn_loyalty_delta = 0.4 }
+		}
+		if = {
+			limit = { check_variable = { var = prk_inf_from_@ROOT value = 50 compare = greater_than_or_equals } }
+			add_to_variable = { otn_loyalty_delta = 0.5 }
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = { var = t_otn_eq value = 1 compare = equals }
+					check_variable = { var = t_otn_cm value = 1 compare = equals }
+				}
+			}
+			add_to_variable = { otn_loyalty_delta = 0.5 }
+		}
+
+		# Negative pressure drivers ("Price of Freedom")
+		if = {
+			limit = { check_variable = { var = t_otn_deficit value = 1 compare = equals } }
+			subtract_from_variable = { otn_loyalty_delta = 3.0 }
+		}
+		if = {
+			limit = { check_variable = { var = t_otn_tax value = 45 compare = greater_than_or_equals } }
+			subtract_from_variable = { otn_loyalty_delta = 2.0 }
+		}
+		else_if = {
+			limit = { check_variable = { var = t_otn_tax value = 30 compare = greater_than_or_equals } }
+			subtract_from_variable = { otn_loyalty_delta = 1.0 }
+		}
+		if = {
+			limit = { check_variable = { var = t_otn_sanc value = 25 compare = greater_than_or_equals } }
+			subtract_from_variable = { otn_loyalty_delta = 1.0 }
+		}
+		if = {
+			limit = { check_variable = { var = t_otn_we value = 60 compare = greater_than_or_equals } }
+			subtract_from_variable = { otn_loyalty_delta = 2.0 }
+		}
+		else_if = {
+			limit = { check_variable = { var = t_otn_we value = 30 compare = greater_than_or_equals } }
+			subtract_from_variable = { otn_loyalty_delta = 1.0 }
+		}
+		if = {
+			limit = { check_variable = { var = t_otn_dem value = 0 compare = equals } }
+			subtract_from_variable = { otn_loyalty_delta = 4.0 }
+		}
+
+		# Suppressing elders temporarily freezes loyalty decay
+		if = {
+			limit = { has_country_flag = otn_elders_arrested }
+			if = {
+				limit = { check_variable = { var = otn_loyalty_delta value = 0 compare = less_than } }
+				set_variable = { otn_loyalty_delta = 0 }
+			}
+		}
+
+		add_to_variable = { otn_loyalty = otn_loyalty_delta }
+		clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+
+		# Tier 20..39: Transit Slowdown penalty
+		if = {
+			limit = {
+				check_variable = { var = otn_loyalty value = 40 compare = less_than }
+				NOT = { has_idea = OTN_transit_slowdown }
+			}
+			add_ideas = OTN_transit_slowdown
+		}
+		else_if = {
+			limit = {
+				check_variable = { var = otn_loyalty value = 40 compare = greater_than_or_equals }
+				has_idea = OTN_transit_slowdown
+			}
+			remove_ideas = OTN_transit_slowdown
+		}
+
+		# UHN Loyalty Paradox (when UHN < 35 and free UHR exists)
+		if = {
+			limit = {
+				original_tag = UHN
+				check_variable = { var = otn_loyalty value = 35 compare = less_than }
+				NOT = { has_country_flag = otn_uhn_paradox_cd }
+				country_exists = UHR
+				UHR = {
+					is_subject = no
+					has_government = democratic
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			set_country_flag = { flag = otn_uhn_paradox_cd days = 180 value = 1 }
+			ROOT = { country_event = { id = otn_conf.12 days = 1 } }
+		}
+		# General Secession Referendum (< 20 loyalty)
+		else_if = {
+			limit = {
+				check_variable = { var = otn_loyalty value = 20 compare = less_than }
+				NOT = { has_country_flag = otn_secession_cd }
+			}
+			set_country_flag = { flag = otn_secession_cd days = 180 value = 1 }
+			save_event_target_as = otn_seceding_member
+			ROOT = { country_event = { id = otn_conf.10 days = 1 } }
+		}
+	}
+
+	otn_calc_confed_summary = yes
+
+	# Refresh UI snapshot variables for the 4 founding members + HLN + UHR
+	set_variable = { otn_gui_zkr_loy = 0 }
+	set_variable = { otn_gui_hly_loy = 0 }
+	set_variable = { otn_gui_hrb_loy = 0 }
+	set_variable = { otn_gui_uhn_loy = 0 }
+	set_variable = { otn_gui_hln_loy = 0 }
+	set_variable = { otn_gui_uhr_loy = 0 }
+
+	if = { limit = { ZKR = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } ZKR = { set_temp_variable = { t_z = otn_loyalty } } set_variable = { otn_gui_zkr_loy = t_z } }
+	if = { limit = { HLY = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } HLY = { set_temp_variable = { t_hl = otn_loyalty } } set_variable = { otn_gui_hly_loy = t_hl } }
+	if = { limit = { HRB = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } HRB = { set_temp_variable = { t_hr = otn_loyalty } } set_variable = { otn_gui_hrb_loy = t_hr } }
+	if = { limit = { UHN = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } UHN = { set_temp_variable = { t_uh = otn_loyalty } } set_variable = { otn_gui_uhn_loy = t_uh } }
+	if = { limit = { HLN = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } HLN = { set_temp_variable = { t_hn = otn_loyalty } } set_variable = { otn_gui_hln_loy = t_hn } }
+	if = { limit = { UHR = { is_subject_of = ROOT has_country_flag = otn_confederate_member } } UHR = { set_temp_variable = { t_ur = otn_loyalty } } set_variable = { otn_gui_uhr_loy = t_ur } }
+}

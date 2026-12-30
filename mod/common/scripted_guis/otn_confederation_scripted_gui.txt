@@ -1,0 +1,36 @@
+scripted_gui = {
+	otn_council_window_gui = {
+		context_type = player_context
+		window_name = "otn_council_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = otn_council_gui_open
+			any_subject_country = { has_country_flag = otn_confederate_member }
+		}
+
+		effects = {
+			btn_otn_council_close_click = {
+				clr_country_flag = otn_council_gui_open
+			}
+			btn_otn_open_zkr_click = {
+				if = { limit = { ZKR = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = ZKR.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+			btn_otn_open_hly_click = {
+				if = { limit = { HLY = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = HLY.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+			btn_otn_open_hrb_click = {
+				if = { limit = { HRB = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = HRB.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+			btn_otn_open_uhn_click = {
+				if = { limit = { UHN = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = UHN.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+			btn_otn_open_hln_click = {
+				if = { limit = { HLN = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = HLN.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+			btn_otn_open_uhr_click = {
+				if = { limit = { UHR = { is_subject_of = ROOT } } set_variable = { prk_diplo_target = UHR.id } set_variable = { prk_diplo_tab = 2 } set_country_flag = prk_diplo_window_open prk_diplo_refresh_ui = yes }
+			}
+		}
+	}
+}

@@ -61,6 +61,7 @@ defined_text = {
 	text = { trigger = { check_variable = { var = prk_dt_item value = 10 compare = equals } } localization_key = PRK_ITEM_10 }
 	text = { trigger = { check_variable = { var = prk_dt_item value = 11 compare = equals } } localization_key = PRK_ITEM_11 }
 	text = { trigger = { check_variable = { var = prk_dt_item value = 12 compare = equals } } localization_key = PRK_ITEM_12 }
+	text = { trigger = { check_variable = { var = prk_dt_item value = 13 compare = equals } } localization_key = PRK_ITEM_13 }
 	text = { localization_key = PRK_ITEM_1 }
 }
 
@@ -146,12 +147,45 @@ defined_text = {
 }
 
 defined_text = {
+	name = GetPrkSmugglingBtnText
+	text = {
+		trigger = { has_country_flag = prk_smuggling_active }
+		localization_key = PRK_SMUGGLING_ON
+	}
+	text = { localization_key = PRK_SMUGGLING_OFF }
+}
+
+defined_text = {
+	name = GetPrkTradeStanceText
+	text = { trigger = { check_variable = { var = prk_trade_stance value = 1 compare = equals } } localization_key = PRK_STANCE_OPEN }
+	text = { trigger = { check_variable = { var = prk_trade_stance value = 3 compare = equals } } localization_key = PRK_STANCE_AUTARKY }
+	text = { localization_key = PRK_STANCE_PROT }
+}
+
+defined_text = {
 	name = GetPrkCounterSancText
 	text = {
 		trigger = { check_variable = { var = prk_ui_tgt_sanctions_us value = 1 compare = equals } }
 		localization_key = PRK_SANC_COUNTER_ACTIVE
 	}
 	text = { localization_key = PRK_SANC_COUNTER_NONE }
+}
+
+defined_text = {
+	name = GetPrkConfedBtnText
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 2 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_FREE
+	}
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 3 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_INT
+	}
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 4 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_MAX
+	}
+	text = { localization_key = PRK_DIPLO_BTN_CONFED_INVITE }
 }
 
 defined_text = {

@@ -1,0 +1,15 @@
+{
+  "name": "baseline",
+  "description": "Clean 2028 baseline run (3 months) with no artificial startup overrides. Verifies stability, Roshen economy, and telemetry.",
+  "start_tag": "HLS",
+  "until_date": "2028.9.1",
+  "log_state_changes": true,
+  "init_effects": [],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 10,
+    "forbid_error_categories": ["MAP_ERROR"],
+    "must_exist_tags": ["HLS", "OTN", "KSR", "STR"],
+    "max_deficit_weeks_any": 12
+  }
+}

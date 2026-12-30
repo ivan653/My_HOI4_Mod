@@ -1196,7 +1196,8 @@ prk_pd_ai_build_and_propose = {
 			}
 		}
 
-		# Pass 2: Other occupied border states (adjacent to ROOT to avoid border gore!)
+		# Pass 2: Other occupied states — 3 contiguous expansion waves from ROOT border + already demanded states
+		# Prevents deep conquerors (e.g. FRU occupying 80% of HLS) from returning interior conquests on peace!
 		for_each_scope_loop = {
 			array = prk_pd_enemy_states
 			if = {
@@ -1204,8 +1205,59 @@ prk_pd_ai_build_and_propose = {
 					is_controlled_by = ROOT
 					is_capital = no
 					NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
-					any_neighbor_state = { is_owned_by = ROOT }
-					ROOT = { check_variable = { var = prk_pd_acceptance value = 15 compare = greater_than_or_equals } }
+					any_neighbor_state = {
+						OR = {
+							is_owned_by = ROOT
+							is_in_array = { ROOT.prk_pd_demand_states = THIS.id }
+						}
+					}
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 12 compare = greater_than_or_equals } }
+				}
+				add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+				ROOT = {
+					prk_pd_recalculate = yes
+					if = {
+						limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+						remove_from_array = { prk_pd_demand_states = PREV.id }
+						prk_pd_recalculate = yes
+					}
+				}
+			}
+		}
+		for_each_scope_loop = {
+			array = prk_pd_enemy_states
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+					is_capital = no
+					NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+					any_neighbor_state = {
+						is_in_array = { ROOT.prk_pd_demand_states = THIS.id }
+					}
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 12 compare = greater_than_or_equals } }
+				}
+				add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
+				ROOT = {
+					prk_pd_recalculate = yes
+					if = {
+						limit = { check_variable = { var = prk_pd_acceptance value = 0 compare = less_than } }
+						remove_from_array = { prk_pd_demand_states = PREV.id }
+						prk_pd_recalculate = yes
+					}
+				}
+			}
+		}
+		for_each_scope_loop = {
+			array = prk_pd_enemy_states
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+					is_capital = no
+					NOT = { is_in_array = { ROOT.prk_pd_demand_states = THIS.id } }
+					any_neighbor_state = {
+						is_in_array = { ROOT.prk_pd_demand_states = THIS.id }
+					}
+					ROOT = { check_variable = { var = prk_pd_acceptance value = 12 compare = greater_than_or_equals } }
 				}
 				add_to_array = { ROOT.prk_pd_demand_states = THIS.id }
 				ROOT = {
@@ -1219,7 +1271,7 @@ prk_pd_ai_build_and_propose = {
 			}
 		}
 
-		# Pass 3: One-time Roshen reparations (only if target has healthy treasury to avoid bankruptcy spam)
+		# Pass 3: One-time Roshen reparations (only if ROOT actually occupies enemy land & target is solvent)
 		set_temp_variable = { ai_t_roshen = 0 }
 		set_temp_variable = { ai_t_civs = 0 }
 		var:prk_pd_target = {
@@ -1228,6 +1280,10 @@ prk_pd_ai_build_and_propose = {
 		}
 		if = {
 			limit = {
+				any_of_scopes = {
+					array = prk_pd_enemy_states
+					is_controlled_by = ROOT
+				}
 				check_variable = { var = prk_pd_acceptance value = 15 compare = greater_than_or_equals }
 				check_variable = { var = ai_t_roshen value = 80 compare = greater_than_or_equals }
 			}
@@ -1240,9 +1296,13 @@ prk_pd_ai_build_and_propose = {
 			}
 		}
 
-		# Pass 4: Weekly Roshen reparations (5/wk for 1 yr, only if target has >=3 civs)
+		# Pass 4: Weekly Roshen reparations (5/wk for 1 yr, only if ROOT occupies enemy land & target has >=3 civs)
 		if = {
 			limit = {
+				any_of_scopes = {
+					array = prk_pd_enemy_states
+					is_controlled_by = ROOT
+				}
 				check_variable = { var = prk_pd_acceptance value = 18 compare = greater_than_or_equals }
 				check_variable = { var = ai_t_civs value = 3 compare = greater_than_or_equals }
 			}
@@ -1347,6 +1407,11 @@ prk_peace_ai_weekly_check = {
 	if = {
 		limit = {
 			is_subject = no
+			has_capitulated = no
+			OR = {
+				is_in_faction = no
+				is_faction_leader = yes
+			}
 			NOT = { has_country_flag = prk_ai_peace_cd }
 			# Avoid mutating shared state cost variables while a human player has the Peace Deal UI open
 			NOT = {
@@ -1364,7 +1429,12 @@ prk_peace_ai_weekly_check = {
 			limit = {
 				exists = yes
 				is_subject = no
+				has_capitulated = no
 				has_war_with = ROOT
+				OR = {
+					is_in_faction = no
+					is_faction_leader = yes
+				}
 				# Do not let SRA abandon STR in a joint war against HLS while STR is still fighting
 				NOT = {
 					AND = {
@@ -1438,7 +1508,7 @@ prk_peace_ai_weekly_check = {
 								check_variable = { var = ai_t_occ_ratio value = 0.55 compare = greater_than_or_equals }
 							}
 							ROOT = {
-								check_variable = { var = prk_stalemate_weeks value = 10 compare = less_than }
+								check_variable = { var = prk_stalemate_weeks value = 26 compare = less_than }
 							}
 						}
 					}

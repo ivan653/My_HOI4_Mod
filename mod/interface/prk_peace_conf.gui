@@ -1,0 +1,312 @@
+guiTypes = {
+	# ==========================================================================
+	# Multiplayer-Safe Alliance Peace Conference Window
+	# ==========================================================================
+	containerWindowType = {
+		name = "prk_peace_conf_window"
+		position = { x = -390 y = -295 }
+		size = { width = 780 height = 590 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "conf_title"
+			position = { x = 20 y = 14 }
+			font = "hoi_24header"
+			text = "PRK_CONF_TITLE"
+			maxWidth = 740
+			maxHeight = 28
+			format = center
+		}
+
+		# Header status strip (Round, Points, Unready count)
+		containerWindowType = {
+			name = "conf_header_strip"
+			position = { x = 16 y = 48 }
+			size = { width = 748 height = 44 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			instantTextboxType = {
+				name = "conf_status_text"
+				position = { x = 14 y = 12 }
+				font = "hoi_18mbs"
+				text = "PRK_CONF_STATUS_LINE"
+				maxWidth = 720
+				maxHeight = 24
+				format = center
+			}
+		}
+
+		# Left top panel: Alliance Members & War Contribution
+		containerWindowType = {
+			name = "conf_members_panel"
+			position = { x = 16 y = 100 }
+			size = { width = 300 height = 210 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			instantTextboxType = {
+				name = "members_header"
+				position = { x = 10 y = 8 }
+				font = "hoi_18mbs"
+				text = "PRK_CONF_MEMBERS_HDR"
+				maxWidth = 280
+				maxHeight = 22
+				format = left
+			}
+
+			containerWindowType = {
+				name = "members_scroll"
+				position = { x = 8 y = 34 }
+				size = { width = 284 height = 168 }
+				verticalScrollbar = "right_vertical_slider"
+
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_tiled_window_transparent"
+				}
+
+				gridboxtype = {
+					name = "conf_members_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 266 height = 100%% }
+					slotsize = { width = 266 height = 44 }
+					max_slots_horizontal = 1
+					add_horizontal = no
+				}
+			}
+		}
+
+		# Left bottom panel: Enemy Regimes (Change Government / Puppet)
+		containerWindowType = {
+			name = "conf_enemies_panel"
+			position = { x = 16 y = 316 }
+			size = { width = 300 height = 194 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			instantTextboxType = {
+				name = "enemies_header"
+				position = { x = 10 y = 8 }
+				font = "hoi_18mbs"
+				text = "PRK_CONF_ENEMIES_HDR"
+				maxWidth = 280
+				maxHeight = 22
+				format = left
+			}
+
+			containerWindowType = {
+				name = "enemies_scroll"
+				position = { x = 8 y = 34 }
+				size = { width = 284 height = 152 }
+				verticalScrollbar = "right_vertical_slider"
+
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_tiled_window_transparent"
+				}
+
+				gridboxtype = {
+					name = "conf_enemies_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 266 height = 100%% }
+					slotsize = { width = 266 height = 54 }
+					max_slots_horizontal = 1
+					add_horizontal = no
+				}
+			}
+		}
+
+		# Right panel: Contested / Available Enemy States
+		containerWindowType = {
+			name = "conf_states_panel"
+			position = { x = 326 y = 100 }
+			size = { width = 438 height = 410 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			instantTextboxType = {
+				name = "states_header"
+				position = { x = 12 y = 8 }
+				font = "hoi_18mbs"
+				text = "PRK_CONF_STATES_HDR"
+				maxWidth = 414
+				maxHeight = 22
+				format = left
+			}
+
+			containerWindowType = {
+				name = "states_scroll"
+				position = { x = 8 y = 34 }
+				size = { width = 422 height = 368 }
+				verticalScrollbar = "right_vertical_slider"
+
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_tiled_window_transparent"
+				}
+
+				gridboxtype = {
+					name = "conf_states_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 404 height = 100%% }
+					slotsize = { width = 404 height = 38 }
+					max_slots_horizontal = 1
+					add_horizontal = no
+				}
+			}
+		}
+
+		# Footer action buttons
+		buttonType = {
+			name = "btn_ready_round"
+			position = { x = 20 y = 528 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_READY"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "btn_accept_treaty"
+			position = { x = 178 y = 528 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_ACCEPT"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "btn_finalize_conf"
+			position = { x = 374 y = 528 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_FINALIZE"
+			clicksound = click_ok
+		}
+
+		buttonType = {
+			name = "btn_cancel_conf"
+			position = { x = 608 y = 528 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_CANCEL"
+			clicksound = click_close
+		}
+	}
+
+	# Member row entry
+	containerWindowType = {
+		name = "prk_conf_member_entry"
+		size = { width = 266 height = 42 }
+
+		iconType = {
+			name = "member_flag"
+			position = { x = 4 y = 8 }
+			quadTextureSprite = "GFX_flag_small2"
+		}
+
+		instantTextboxType = {
+			name = "member_info"
+			position = { x = 50 y = 4 }
+			font = "hoi_16mbs"
+			text = "PRK_CONF_MEMBER_ROW"
+			maxWidth = 212
+			maxHeight = 36
+			format = left
+		}
+	}
+
+	# Enemy regime row entry (Change Gov / Puppet)
+	containerWindowType = {
+		name = "prk_conf_enemy_entry"
+		size = { width = 266 height = 52 }
+
+		iconType = {
+			name = "enemy_flag"
+			position = { x = 4 y = 4 }
+			quadTextureSprite = "GFX_flag_small2"
+		}
+
+		instantTextboxType = {
+			name = "enemy_info"
+			position = { x = 50 y = 2 }
+			font = "hoi_16mbs"
+			text = "PRK_CONF_ENEMY_ROW"
+			maxWidth = 212
+			maxHeight = 20
+			format = left
+		}
+
+		buttonType = {
+			name = "btn_pol_gov"
+			position = { x = 50 y = 21 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_GOV"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "btn_pol_puppet"
+			position = { x = 150 y = 21 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_PUPPET"
+			clicksound = click_default
+		}
+	}
+
+	# State row entry
+	containerWindowType = {
+		name = "prk_conf_state_entry"
+		size = { width = 404 height = 36 }
+
+		instantTextboxType = {
+			name = "state_info"
+			position = { x = 6 y = 8 }
+			font = "hoi_16mbs"
+			text = "PRK_CONF_STATE_ROW"
+			maxWidth = 198
+			maxHeight = 24
+			format = left
+		}
+
+		buttonType = {
+			name = "btn_bid_base"
+			position = { x = 208 y = 2 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_BID"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "btn_bid_high"
+			position = { x = 306 y = 2 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "PRK_CONF_BTN_OUTBID"
+			clicksound = click_default
+		}
+	}
+}

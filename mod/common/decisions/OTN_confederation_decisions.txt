@@ -1,5 +1,61 @@
 OTN_confederation_category = {
 
+	OTN_toggle_council_gui = {
+		icon = generic_democracy
+		cost = 0
+
+		visible = {
+			is_ai = no
+			any_subject_country = { has_country_flag = otn_confederate_member }
+		}
+
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = otn_council_gui_open }
+				clr_country_flag = otn_council_gui_open
+			}
+			else = {
+				otn_weekly_loyalty_tick = yes
+				set_country_flag = otn_council_gui_open
+			}
+		}
+	}
+
+	OTN_fascist_arrest_elders = {
+		icon = generic_oppression
+		cost = 25
+		days_re_enable = 90
+
+		visible = {
+			has_completed_focus = OTN_iron_directorate
+		}
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+			}
+		}
+
+		available = {
+			command_power > 9
+		}
+
+		complete_effect = {
+			add_command_power = -10
+			FROM = {
+				set_country_flag = { flag = otn_elders_arrested days = 120 value = 1 }
+				add_autonomy_score = { value = -80 localization = OTN_autonomy_quota }
+				add_stability = -0.05
+			}
+			custom_effect_tooltip = OTN_fascist_arrest_elders_tt
+		}
+
+		ai_will_do = {
+			factor = 6
+		}
+	}
+
 	OTN_grant_roshen_subsidy = {
 		icon = generic_operation
 		cost = 10
@@ -13,14 +69,14 @@ OTN_confederation_category = {
 		}
 
 		available = {
-			check_variable = { roshen_treasury > 19 }
+			check_variable = { roshen_chocolates > 19 }
 		}
 
 		complete_effect = {
-			subtract_from_variable = { roshen_treasury = 20 }
+			subtract_from_variable = { roshen_chocolates = 20 }
 			roshen_recalculate_economy = yes
 			FROM = {
-				add_to_variable = { roshen_treasury = 20 }
+				add_to_variable = { roshen_chocolates = 20 }
 				roshen_recalculate_economy = yes
 				add_to_variable = { otn_loyalty = 15 }
 				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
@@ -34,7 +90,7 @@ OTN_confederation_category = {
 			factor = 4
 			modifier = {
 				factor = 0
-				check_variable = { roshen_treasury < 40 }
+				check_variable = { roshen_chocolates < 40 }
 			}
 		}
 	}
@@ -52,11 +108,11 @@ OTN_confederation_category = {
 		}
 
 		available = {
-			check_variable = { roshen_treasury > 14 }
+			check_variable = { roshen_chocolates > 14 }
 		}
 
 		complete_effect = {
-			subtract_from_variable = { roshen_treasury = 15 }
+			subtract_from_variable = { roshen_chocolates = 15 }
 			roshen_recalculate_economy = yes
 			FROM = {
 				capital_scope = {
@@ -171,7 +227,7 @@ OTN_confederation_category = {
 
 		available = {
 			has_war = no
-			check_variable = { roshen_treasury > 24 }
+			check_variable = { roshen_chocolates > 24 }
 			FROM = {
 				has_war = no
 				OR = {
@@ -183,7 +239,7 @@ OTN_confederation_category = {
 		}
 
 		complete_effect = {
-			subtract_from_variable = { roshen_treasury = 25 }
+			subtract_from_variable = { roshen_chocolates = 25 }
 			roshen_recalculate_economy = yes
 			FROM = {
 				country_event = { id = otn_conf.1 days = 2 }
