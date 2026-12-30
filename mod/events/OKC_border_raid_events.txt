@@ -20,6 +20,7 @@ country_event = {
 		army_experience = 25
 		add_war_support = 0.05
 		add_political_power = 50
+		custom_effect_tooltip = okc_border_raid_future_war_tt
 	}
 }
 

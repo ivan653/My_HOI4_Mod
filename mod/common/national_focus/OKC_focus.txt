@@ -263,8 +263,8 @@ focus_tree = {
 	}
 
 	focus = {
-		id = OKC_raid_on_vynohrad
-		icon = GFX_goal_generic_major_war
+		id = OKC_prepare_for_raid
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 0
 		y = 1
 		relative_position_id = OKC_resource_survey_new_territories
@@ -272,6 +272,45 @@ focus_tree = {
 
 		prerequisite = {
 			focus = OKC_resource_survey_new_territories
+		}
+
+		available = {
+			controls_state = 1594
+			controls_state = 9
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			build_railway = {
+				level = 1
+				path = { 11194 11195 11197 11196 10959 10960 9033 }
+			}
+			1594 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					instant_build = yes
+					province = 9033
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_raid_on_vynohrad
+		icon = GFX_goal_generic_major_war
+		x = 0
+		y = 1
+		relative_position_id = OKC_prepare_for_raid
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_prepare_for_raid
 		}
 
 		available = {
@@ -334,6 +373,511 @@ focus_tree = {
 					add_idea = OKC_raider_legacy_improved
 				}
 			}
+			add_timed_idea = {
+				idea = OKC_anti_vynohrad_tactics
+				days = 120
+			}
+		}
+	}
+
+	# ==========================================================================
+	# MEGACORPORATION BRANCH (x = 5..9, y = 2..8)
+	# ==========================================================================
+
+	focus = {
+		id = OKC_corporate_restructuring
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = OKC_look_to_the_future
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_look_to_the_future
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			add_to_variable = { roshen_extra_weekly_income = 2.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_0_tt
+		}
+	}
+
+	focus = {
+		id = OKC_audit_and_oust_nasalyk
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 1
+		relative_position_id = OKC_corporate_restructuring
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_corporate_restructuring
+		}
+		mutually_exclusive = {
+			focus = OKC_coopt_nasalyk
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			if = {
+				limit = { has_idea = OKC_ihor_nasalyk }
+				deactivate_advisor = OKC_ihor_nasalyk
+			}
+			custom_effect_tooltip = OKC_oust_nasalyk_tt
+		}
+	}
+
+	focus = {
+		id = OKC_coopt_nasalyk
+		icon = GFX_goal_generic_dangerous_deal
+		x = 3
+		y = 1
+		relative_position_id = OKC_corporate_restructuring
+		cost = 5
+
+		prerequisite = {
+			focus = OKC_corporate_restructuring
+		}
+		mutually_exclusive = {
+			focus = OKC_audit_and_oust_nasalyk
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			set_country_flag = OKC_nasalyk_coopted
+			add_stability = -0.08
+			32 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			33 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_coopt_nasalyk_tt
+		}
+	}
+
+	focus = {
+		id = OKC_vorona_stock_exchange
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 0
+		y = 2
+		relative_position_id = OKC_corporate_restructuring
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_audit_and_oust_nasalyk
+			focus = OKC_coopt_nasalyk
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = OKC_corporate_state }
+				swap_ideas = {
+					remove_idea = OKC_corporate_state
+					add_idea = OKC_megacorp_state
+				}
+			}
+			if = {
+				limit = { has_power_balance = { id = OKC_spending_bop } }
+				add_power_balance_value = {
+					id = OKC_spending_bop
+					value = -0.10
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 3.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_3_0_tt
+		}
+	}
+
+	focus = {
+		id = OKC_private_military_company
+		icon = GFX_goal_generic_small_arms
+		x = 2
+		y = 2
+		relative_position_id = OKC_corporate_restructuring
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_audit_and_oust_nasalyk
+			focus = OKC_coopt_nasalyk
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			army_experience = 20
+			if = {
+				limit = { has_idea = OKC_private_security }
+				swap_ideas = {
+					remove_idea = OKC_private_security
+					add_idea = OKC_pmc_corps
+				}
+			}
+			if = {
+				limit = { has_power_balance = { id = OKC_spending_bop } }
+				add_power_balance_value = {
+					id = OKC_spending_bop
+					value = 0.10
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_kalush_chemical_giant
+		icon = GFX_goal_generic_oil_refinery
+		x = 4
+		y = 2
+		relative_position_id = OKC_corporate_restructuring
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_audit_and_oust_nasalyk
+			focus = OKC_coopt_nasalyk
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			set_country_flag = OKC_karpatnaftokhim_unlocked
+			custom_effect_tooltip = OKC_karpatnaftokhim_unlock_tt
+			260 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			14 = {
+				add_resource = {
+					type = aluminium
+					amount = 5
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_rail_monopoly
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		relative_position_id = OKC_vorona_stock_exchange
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_vorona_stock_exchange
+		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			33 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_5_tt
+		}
+	}
+
+	focus = {
+		id = OKC_drone_security_division
+		icon = GFX_goal_generic_air_doctrine
+		x = 0
+		y = 1
+		relative_position_id = OKC_private_military_company
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_private_military_company
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = OKC_drone_security_division
+				bonus = 0.75
+				uses = 1
+				category = prk_drones_tech
+			}
+			136 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_drug_trade
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 0
+		y = 1
+		relative_position_id = OKC_kalush_chemical_giant
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_kalush_chemical_giant
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = OKC_narcotics_syndicate_idea
+			add_to_variable = { roshen_extra_weekly_income = 4.0 }
+			roshen_recalculate_economy = yes
+			add_to_variable = { eco_damage = 5 }
+			custom_effect_tooltip = OKC_drug_trade_tt
+			custom_effect_tooltip = OKC_roshen_weekly_4_0_tt
+		}
+	}
+
+	focus = {
+		id = OKC_hostile_acquisitions
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 1
+		relative_position_id = OKC_drone_security_division
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_rail_monopoly
+		}
+		prerequisite = {
+			focus = OKC_drone_security_division
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+
+		ai_will_do = {
+			factor = 12
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = OKC_buyout_vynohrad
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = -2
+		y = 1
+		relative_position_id = OKC_hostile_acquisitions
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_hostile_acquisitions
+		}
+
+		available = {
+			country_exists = VYN
+			NOT = { is_in_faction_with = VYN }
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = VYN }
+				is_in_faction_with = VYN
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = VYN
+			}
+		}
+	}
+
+	focus = {
+		id = OKC_divide_et_impera
+		icon = GFX_goal_generic_territory_or_war
+		x = 0
+		y = 1
+		relative_position_id = OKC_hostile_acquisitions
+		cost = 10
+
+		prerequisite = {
+			focus = OKC_hostile_acquisitions
+		}
+
+		available = {
+			country_exists = OTN
+			NOT = { is_in_faction_with = OTN }
+		}
+
+		bypass = {
+			OR = {
+				NOT = { country_exists = OTN }
+				is_in_faction_with = OTN
+			}
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			OTN = {
+				add_stability = -0.10
+				add_war_support = -0.10
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = OTN
+			}
+			custom_effect_tooltip = OKC_divide_et_impera_tt
+		}
+	}
+
+	focus = {
+		id = OKC_northern_syndicate_pact
+		icon = GFX_goal_generic_alliance
+		x = 2
+		y = 1
+		relative_position_id = OKC_hostile_acquisitions
+		cost = 7
+
+		prerequisite = {
+			focus = OKC_hostile_acquisitions
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = OKC_prykarpattia_cartel_faction
+			}
+			add_political_power = 50
+			add_to_variable = { roshen_extra_weekly_income = 2.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_2_5_tt
+		}
+	}
+
+	focus = {
+		id = OKC_east_prykarpattia_company
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 2
+		relative_position_id = OKC_hostile_acquisitions
+		cost = 10
+
+		prerequisite = {
+			focus = OKC_buyout_vynohrad
+			focus = OKC_divide_et_impera
+			focus = OKC_northern_syndicate_pact
+		}
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = OKC_hegemon_of_prykarpattia
+			add_to_variable = { roshen_extra_weekly_income = 5.0 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_5_0_tt
 		}
 	}
 }

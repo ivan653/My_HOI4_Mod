@@ -104,6 +104,15 @@ OKC_integration_category = {
 					}
 					remove_dynamic_modifier = { modifier = OKC_raider_seized_territory }
 				}
+				force_disable_resistance = {
+					clear = yes
+					occupier = OKC
+					occupied = VYN
+				}
+				if = {
+					limit = { has_resistance = yes }
+					cancel_resistance = yes
+				}
 				add_core_of = OKC
 			}
 		}

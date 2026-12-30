@@ -9,6 +9,7 @@ country_event = {
 	trigger = {
 		tag = OKC
 		has_idea = OKC_ihor_nasalyk
+		NOT = { has_country_flag = OKC_nasalyk_coopted }
 	}
 
 	immediate = {
