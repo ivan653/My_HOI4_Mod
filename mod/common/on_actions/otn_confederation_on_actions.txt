@@ -1,0 +1,20 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			OTN = {
+				otn_weekly_loyalty_tick = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					any_subject_country = { has_country_flag = otn_confederate_member }
+				}
+				otn_weekly_loyalty_tick = yes
+			}
+		}
+	}
+}

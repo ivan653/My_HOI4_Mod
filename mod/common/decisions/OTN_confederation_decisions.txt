@@ -1,5 +1,61 @@
 OTN_confederation_category = {
 
+	OTN_toggle_council_gui = {
+		icon = generic_democracy
+		cost = 0
+
+		visible = {
+			is_ai = no
+			any_subject_country = { has_country_flag = otn_confederate_member }
+		}
+
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = otn_council_gui_open }
+				clr_country_flag = otn_council_gui_open
+			}
+			else = {
+				otn_weekly_loyalty_tick = yes
+				set_country_flag = otn_council_gui_open
+			}
+		}
+	}
+
+	OTN_fascist_arrest_elders = {
+		icon = generic_oppression
+		cost = 25
+		days_re_enable = 90
+
+		visible = {
+			has_completed_focus = OTN_iron_directorate
+		}
+
+		target_trigger = {
+			FROM = {
+				is_subject_of = OTN
+				has_country_flag = otn_confederate_member
+			}
+		}
+
+		available = {
+			command_power > 9
+		}
+
+		complete_effect = {
+			add_command_power = -10
+			FROM = {
+				set_country_flag = { flag = otn_elders_arrested days = 120 value = 1 }
+				add_autonomy_score = { value = -80 localization = OTN_autonomy_quota }
+				add_stability = -0.05
+			}
+			custom_effect_tooltip = OTN_fascist_arrest_elders_tt
+		}
+
+		ai_will_do = {
+			factor = 6
+		}
+	}
+
 	OTN_grant_roshen_subsidy = {
 		icon = generic_operation
 		cost = 10

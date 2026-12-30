@@ -1,0 +1,71 @@
+guiTypes = {
+	containerWindowType = {
+		name = "otn_council_window"
+		position = { x = -195 y = -195 }
+		size = { width = 390 height = 370 }
+		moveable = yes
+		click_to_front = yes
+		orientation = center
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "otn_council_title"
+			position = { x = 16 y = 12 }
+			font = "hoi_24header"
+			text = "OTN_COUNCIL_GUI_TITLE"
+			maxWidth = 320
+			maxHeight = 28
+			format = left
+		}
+
+		buttonType = {
+			name = "btn_otn_council_close"
+			position = { x = 350 y = 12 }
+			quadTextureSprite = "GFX_closebutton_small_2"
+			clicksound = click_close
+		}
+
+		instantTextboxType = {
+			name = "otn_council_summary"
+			position = { x = 18 y = 46 }
+			font = "hoi_16mbs"
+			text = "OTN_COUNCIL_GUI_SUMMARY"
+			maxWidth = 354
+			maxHeight = 36
+			format = center
+		}
+
+		# Member rows (6 compact rows: ZKR, HLY, HRB, UHN, HLN, UHR)
+		instantTextboxType = { name = "row_zkr_lbl" position = { x = 20 y = 96 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_ZKR" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_zkr" position = { x = 250 y = 90 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = { name = "row_hly_lbl" position = { x = 20 y = 138 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_HLY" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_hly" position = { x = 250 y = 132 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = { name = "row_hrb_lbl" position = { x = 20 y = 180 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_HRB" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_hrb" position = { x = 250 y = 174 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = { name = "row_uhn_lbl" position = { x = 20 y = 222 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_UHN" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_uhn" position = { x = 250 y = 216 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = { name = "row_hln_lbl" position = { x = 20 y = 264 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_HLN" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_hln" position = { x = 250 y = 258 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = { name = "row_uhr_lbl" position = { x = 20 y = 306 } font = "hoi_18mbs" text = "OTN_COUNCIL_ROW_UHR" maxWidth = 225 maxHeight = 26 format = left }
+		buttonType = { name = "btn_otn_open_uhr" position = { x = 250 y = 300 } quadTextureSprite = "GFX_button_123x34" buttonFont = "hoi_16mbs" buttonText = "OTN_COUNCIL_BTN_DIPLO" clicksound = click_default }
+
+		instantTextboxType = {
+			name = "otn_council_hint"
+			position = { x = 16 y = 340 }
+			font = "hoi_16mbs"
+			text = "OTN_COUNCIL_GUI_HINT"
+			maxWidth = 358
+			maxHeight = 22
+			format = center
+		}
+	}
+}

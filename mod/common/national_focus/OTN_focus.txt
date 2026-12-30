@@ -359,6 +359,7 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = OTN_confederation_sejm }
+		mutually_exclusive = { focus = OTN_collapse_of_sejm }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
@@ -535,10 +536,7 @@ focus_tree = {
 					NOT = { has_war_with = OTN }
 					UHR = { is_subject = no }
 				}
-				UHR = {
-					add_opinion_modifier = { target = OTN modifier = medium_increase }
-					country_event = { id = otn_conf.1 days = 2 }
-				}
+				country_event = { id = otn_conf.11 days = 1 }
 			}
 			add_stability = 0.03
 		}
@@ -747,6 +745,172 @@ focus_tree = {
 					instant_build = yes
 					province = { all_provinces = yes }
 				}
+			}
+		}
+	}
+
+	# ==========================================================================
+	# BRANCH D: FASCIST CENTRALIZATION — IRON DIRECTORATE (x = 52..56, y = 0..4)
+	# ==========================================================================
+
+	focus = {
+		id = OTN_collapse_of_sejm
+		icon = GFX_goal_generic_forceful_treaty
+		x = 54
+		y = 0
+		cost = 5
+		prerequisite = { focus = OTN_confederation_sejm }
+		mutually_exclusive = { focus = OTN_charter_of_autonomy }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.20 }
+			add_stability = -0.05
+			every_subject_country = {
+				limit = { has_country_flag = otn_confederate_member }
+				subtract_from_variable = { otn_loyalty = 20 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+			}
+			custom_effect_tooltip = OTN_collapse_of_sejm_tt
+		}
+	}
+
+	focus = {
+		id = OTN_iron_directorate
+		icon = GFX_goal_support_fascism
+		x = 54
+		y = 1
+		cost = 7
+		prerequisite = { focus = OTN_collapse_of_sejm }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			swap_ideas = {
+				remove_idea = OTN_fragile_confederation
+				add_idea = OTN_iron_directorate_idea
+			}
+			add_war_support = 0.15
+			custom_effect_tooltip = OTN_iron_directorate_tt
+		}
+	}
+
+	focus = {
+		id = OTN_seize_village_budgets
+		icon = GFX_goal_generic_consumer_goods
+		x = 52
+		y = 2
+		cost = 7
+		prerequisite = { focus = OTN_iron_directorate }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_to_variable = { roshen_chocolates = 80 }
+			roshen_recalculate_economy = yes
+			every_subject_country = {
+				limit = { has_country_flag = otn_confederate_member }
+				subtract_from_variable = { otn_loyalty = 15 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+			}
+			custom_effect_tooltip = OTN_seize_village_budgets_tt
+		}
+	}
+
+	focus = {
+		id = OTN_otyniia_garrison_law
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 56
+		y = 2
+		cost = 7
+		prerequisite = { focus = OTN_iron_directorate }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_manpower = 3000
+			1 = {
+				create_unit = {
+					division = "name = \"1st Directorate Guard\" division_template = \"Otyniian Infantry Division\" start_experience_factor = 0.3"
+					owner = OTN
+				}
+				create_unit = {
+					division = "name = \"2nd Directorate Guard\" division_template = \"Otyniian Infantry Division\" start_experience_factor = 0.3"
+					owner = OTN
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = OTN_dissolve_autonomies
+		icon = GFX_goal_generic_political_pressure
+		x = 54
+		y = 3
+		cost = 10
+		prerequisite = { focus = OTN_seize_village_budgets }
+		prerequisite = { focus = OTN_otyniia_garrison_law }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			if = {
+				limit = { num_divisions > 17 }
+				# Strong garrison: quiet subjugation of loyal/arrested members
+				every_subject_country = {
+					limit = { has_country_flag = otn_confederate_member }
+					clr_country_flag = otn_confederate_member
+					OTN = { annex_country = { target = PREV transfer_troops = yes } }
+				}
+				add_stability = -0.05
+			}
+			else = {
+				# Weak garrison: partial/full village revolt!
+				every_subject_country = {
+					limit = {
+						has_country_flag = otn_confederate_member
+						has_country_flag = otn_elders_arrested
+					}
+					clr_country_flag = otn_confederate_member
+					OTN = { annex_country = { target = PREV transfer_troops = yes } }
+				}
+				every_subject_country = {
+					limit = {
+						has_country_flag = otn_confederate_member
+						NOT = { has_country_flag = otn_elders_arrested }
+					}
+					clr_country_flag = otn_confederate_member
+					OTN = { set_autonomy = { target = PREV autonomous_state = autonomy_free } }
+					declare_war_on = { target = OTN type = independence_wargoal }
+				}
+				add_stability = -0.15
+			}
+			custom_effect_tooltip = OTN_dissolve_autonomies_tt
+		}
+	}
+
+	focus = {
+		id = OTN_steel_frontiers
+		icon = GFX_goal_generic_major_war
+		x = 54
+		y = 4
+		cost = 10
+		prerequisite = { focus = OTN_dissolve_autonomies }
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 7 }
+		completion_reward = {
+			add_ideas = OTN_steel_frontiers_idea
+			if = {
+				limit = { country_exists = UHR }
+				create_wargoal = { type = annex_everything target = UHR }
+			}
+			if = {
+				limit = { country_exists = OKC }
+				create_wargoal = { type = take_state_focus target = OKC }
+			}
+			if = {
+				limit = { country_exists = BBK }
+				create_wargoal = { type = annex_everything target = BBK }
 			}
 		}
 	}

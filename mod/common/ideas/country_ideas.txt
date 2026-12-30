@@ -3345,5 +3345,51 @@ ideas = {
 				war_support_factor = 0.05
 			}
 		}
+		OTN_transit_slowdown = {
+			picture = generic_disjointed_gov
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.10
+				stability_factor = -0.05
+				consumer_goods_factor = 0.05
+			}
+		}
+		OTN_iron_directorate_idea = {
+			picture = generic_fascism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				fascism_drift = 0.10
+				war_support_factor = 0.10
+				army_org_factor = 0.08
+				stability_factor = -0.08
+				trade_opinion_factor = -0.25
+			}
+		}
+		OTN_steel_frontiers_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.08
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+		OTN_uhornyky_condominium_idea = {
+			picture = generic_trade
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = -0.02
+				trade_opinion_factor = 0.15
+			}
+		}
 	}
 }
