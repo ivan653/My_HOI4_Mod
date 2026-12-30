@@ -48,6 +48,11 @@ prk_diplo_refresh_ui = {
 		set_temp_variable = { t_tgt_we = 0 }
 		set_temp_variable = { t_tgt_other_sanc = 0 }
 		set_temp_variable = { t_tgt_vulnerable = 0 }
+		set_temp_variable = { t_tgt_is_confed = 0 }
+		set_temp_variable = { t_tgt_loyalty = 0 }
+		set_temp_variable = { t_tgt_confed_tier = 0 }
+		set_temp_variable = { t_tgt_dem = 0 }
+		set_temp_variable = { t_tgt_dem_pop = 0 }
 
 		if = {
 			limit = { is_in_array = { prk_sanctioned_by = prk_diplo_target } }
@@ -160,6 +165,31 @@ prk_diplo_refresh_ui = {
 				limit = { has_country_flag = prk_sanc_cd_@ROOT }
 				set_temp_variable = { t_cd_sanc = 1 }
 			}
+			if = {
+				limit = { has_country_flag = otn_confederate_member }
+				set_temp_variable = { t_tgt_is_confed = 1 }
+				if = {
+					limit = { has_variable = otn_loyalty }
+					set_temp_variable = { t_tgt_loyalty = otn_loyalty }
+				}
+				if = {
+					limit = { has_autonomy_state = autonomy_otn_associated_partner }
+					set_temp_variable = { t_tgt_confed_tier = 1 }
+				}
+				else_if = {
+					limit = { has_autonomy_state = autonomy_otn_free_confederate }
+					set_temp_variable = { t_tgt_confed_tier = 2 }
+				}
+				else_if = {
+					limit = { has_autonomy_state = autonomy_otn_integrated_commune }
+					set_temp_variable = { t_tgt_confed_tier = 3 }
+				}
+			}
+			if = {
+				limit = { has_government = democratic }
+				set_temp_variable = { t_tgt_dem = 1 }
+			}
+			set_temp_variable = { t_tgt_dem_pop = party_popularity@democratic }
 			ROOT = {
 				if = {
 					limit = { is_in_array = { prk_trade_partners = t_tgt_id } }
@@ -183,6 +213,9 @@ prk_diplo_refresh_ui = {
 		set_variable = { prk_ui_cd_aid = t_cd_aid }
 		set_variable = { prk_ui_cd_conc = t_cd_conc }
 		set_variable = { prk_ui_cd_sanc = t_cd_sanc }
+		set_variable = { prk_ui_tgt_is_confed = t_tgt_is_confed }
+		set_variable = { prk_ui_tgt_loyalty = t_tgt_loyalty }
+		set_variable = { prk_ui_tgt_confed_tier = t_tgt_confed_tier }
 
 		# Preview Influence Gain for current tranche (25/60/120), Culture, and Crisis Aid (Soft Power 2.0)
 		set_temp_variable = { t_tranche_val = prk_sp_tranche }
@@ -285,6 +318,95 @@ prk_diplo_refresh_ui = {
 				}
 			}
 			set_variable = { prk_ui_can_ally = 0 }
+		}
+
+		# === CONFEDERATION MEMBERSHIP & PROMOTION ELIGIBILITY (OTN / DEMOCRATIC) ===
+		# prk_ui_confed_mode: 0=N/A, 1=Invite Partner, 2=Promote Free, 3=Promote Integrated, 4=Max Integrated
+		set_variable = { prk_ui_confed_mode = 0 }
+		set_variable = { prk_ui_can_confed = 0 }
+		if = {
+			limit = {
+				OR = {
+					original_tag = OTN
+					AND = {
+						has_government = democratic
+						any_subject_country = { has_country_flag = otn_confederate_member }
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { var = t_tgt_is_confed value = 1 compare = equals }
+					var:prk_diplo_target = { is_subject_of = ROOT }
+				}
+				if = {
+					limit = { check_variable = { var = t_tgt_confed_tier value = 1 compare = equals } }
+					set_variable = { prk_ui_confed_mode = 2 }
+					if = {
+						limit = {
+							has_political_power > 34
+							OR = {
+								check_variable = { var = t_inf value = 60 compare = greater_than_or_equals }
+								check_variable = { var = t_tgt_loyalty value = 65 compare = greater_than_or_equals }
+							}
+						}
+						set_variable = { prk_ui_can_confed = 1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { var = t_tgt_confed_tier value = 2 compare = equals } }
+					set_variable = { prk_ui_confed_mode = 3 }
+					if = {
+						limit = {
+							has_completed_focus = OTN_integrated_communes_act
+							has_political_power > 49
+							OR = {
+								check_variable = { var = t_inf value = 80 compare = greater_than_or_equals }
+								check_variable = { var = t_tgt_loyalty value = 80 compare = greater_than_or_equals }
+							}
+						}
+						set_variable = { prk_ui_can_confed = 1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { var = t_tgt_confed_tier value = 3 compare = equals } }
+					set_variable = { prk_ui_confed_mode = 4 }
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { var = t_tgt_sub value = 0 compare = equals }
+					NOT = { has_war_with = var:prk_diplo_target }
+					check_variable = { var = t_sanc_lvl value = 0 compare = equals }
+				}
+				set_variable = { prk_ui_confed_mode = 1 }
+				if = {
+					limit = {
+						OR = {
+							NOT = { original_tag = OTN }
+							has_completed_focus = OTN_open_confederation
+						}
+						has_war = no
+						var:prk_diplo_target = { has_war = no }
+						has_political_power > 24
+						check_variable = { var = roshen_chocolates value = 25 compare = greater_than_or_equals }
+						OR = {
+							check_variable = { var = t_tgt_dem value = 1 compare = equals }
+							check_variable = { var = t_tgt_dem_pop value = 0.35 compare = greater_than_or_equals }
+						}
+						OR = {
+							check_variable = { var = t_inf value = 40 compare = greater_than_or_equals }
+							AND = {
+								check_variable = { var = t_tgt_dem value = 1 compare = equals }
+								check_variable = { var = t_inf value = 25 compare = greater_than_or_equals }
+								check_variable = { var = t_tgt_op value = 15 compare = greater_than_or_equals }
+							}
+						}
+						check_variable = { var = prk_ui_inv_accept_score value = -5 compare = greater_than_or_equals }
+					}
+					set_variable = { prk_ui_can_confed = 1 }
+				}
+			}
 		}
 
 		# Pre-calculate State Buyout prices & status for all target states
@@ -558,6 +680,21 @@ prk_diplo_action_subsidy = {
 			set_temp_variable = { t_rival_drain = 4 }
 			prk_diplo_apply_rivalry_drain = yes
 			add_opinion_modifier = { target = ROOT modifier = prk_diplo_subsidy_opinion }
+			if = {
+				limit = {
+					has_country_flag = otn_confederate_member
+					is_subject_of = ROOT
+				}
+				if = {
+					limit = { check_variable = { var = t_tr value = 60 compare = greater_than_or_equals } }
+					add_to_variable = { otn_loyalty = 18 }
+				}
+				else = {
+					add_to_variable = { otn_loyalty = 12 }
+				}
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_autonomy_score = { value = -50 localization = OTN_autonomy_subsidy }
+			}
 			roshen_recalculate_economy = yes
 		}
 		roshen_recalculate_economy = yes
@@ -593,6 +730,15 @@ prk_diplo_action_cultural_mission = {
 			set_temp_variable = { t_rival_drain = 3 }
 			prk_diplo_apply_rivalry_drain = yes
 			set_country_flag = { flag = prk_sp_culture_from_@ROOT days = 180 value = 1 }
+			if = {
+				limit = {
+					has_country_flag = otn_confederate_member
+					is_subject_of = ROOT
+				}
+				add_to_variable = { otn_loyalty = 8 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_autonomy_score = { value = -25 localization = OTN_autonomy_quota }
+			}
 			prk_diplo_recalc_ideology_drift = yes
 		}
 		roshen_recalculate_economy = yes
@@ -631,6 +777,15 @@ prk_diplo_action_crisis_aid = {
 			add_to_variable = { prk_inf_from_@ROOT = t_gain }
 			clamp_variable = { var = prk_inf_from_@ROOT min = 0 max = 100 }
 			add_opinion_modifier = { target = ROOT modifier = prk_diplo_crisis_aid_opinion }
+			if = {
+				limit = {
+					has_country_flag = otn_confederate_member
+					is_subject_of = ROOT
+				}
+				add_to_variable = { otn_loyalty = 15 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				add_autonomy_score = { value = -60 localization = OTN_autonomy_subsidy }
+			}
 			roshen_recalculate_economy = yes
 		}
 		roshen_recalculate_economy = yes
@@ -700,6 +855,65 @@ prk_diplo_action_vassalize = {
 		add_political_power = -50
 		var:prk_diplo_target = {
 			ROOT = { puppet = PREV }
+		}
+		prk_diplo_refresh_ui = yes
+	}
+}
+
+# Confederation Membership Action (Invite Partner / Promote Free / Promote Integrated)
+prk_diplo_action_confederate = {
+	prk_diplo_refresh_ui = yes
+	if = {
+		limit = { check_variable = { var = prk_ui_can_confed value = 1 compare = equals } }
+		if = {
+			limit = { check_variable = { var = prk_ui_confed_mode value = 1 compare = equals } }
+			add_political_power = -25
+			subtract_from_variable = { roshen_chocolates = 25 }
+			var:prk_diplo_target = {
+				set_country_flag = otn_confederate_member
+				set_variable = { otn_loyalty = 55 }
+				ROOT = {
+					set_autonomy = {
+						target = PREV
+						autonomous_state = autonomy_otn_associated_partner
+						freedom_level = 0.78
+					}
+				}
+				add_ideas = OTN_confederate_autonomy_spirit
+				add_to_variable = { roshen_extra_weekly_income = 1.5 }
+				add_opinion_modifier = { target = ROOT modifier = prk_diplo_subsidy_opinion }
+				roshen_recalculate_economy = yes
+			}
+			roshen_recalculate_economy = yes
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_ui_confed_mode value = 2 compare = equals } }
+			add_political_power = -35
+			var:prk_diplo_target = {
+				add_to_variable = { otn_loyalty = 10 }
+				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
+				ROOT = {
+					set_autonomy = {
+						target = PREV
+						autonomous_state = autonomy_otn_free_confederate
+						freedom_level = 0.55
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = prk_ui_confed_mode value = 3 compare = equals } }
+			add_political_power = -50
+			var:prk_diplo_target = {
+				ROOT = {
+					set_autonomy = {
+						target = PREV
+						autonomous_state = autonomy_otn_integrated_commune
+						freedom_level = 0.25
+					}
+				}
+			}
+			add_stability = 0.02
 		}
 		prk_diplo_refresh_ui = yes
 	}

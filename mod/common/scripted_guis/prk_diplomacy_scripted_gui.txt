@@ -259,6 +259,9 @@ scripted_gui = {
 				check_variable = { var = prk_ui_can_vassalize value = 1 compare = equals }
 				has_political_power > 49
 			}
+			btn_sp_confederate_click_enabled = {
+				check_variable = { var = prk_ui_can_confed value = 1 compare = equals }
+			}
 		}
 
 		effects = {
@@ -301,6 +304,9 @@ scripted_gui = {
 			}
 			btn_sp_vassalize_click = {
 				prk_diplo_action_vassalize = yes
+			}
+			btn_sp_confederate_click = {
+				prk_diplo_action_confederate = yes
 			}
 		}
 	}

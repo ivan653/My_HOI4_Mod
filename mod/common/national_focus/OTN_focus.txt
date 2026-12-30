@@ -111,7 +111,7 @@ focus_tree = {
 				add_resource = { type = steel amount = 6 }
 				add_resource = { type = aluminium amount = 3 }
 			}
-			subtract_from_variable = { roshen_treasury = 20 }
+			subtract_from_variable = { roshen_chocolates = 20 }
 			roshen_recalculate_economy = yes
 			custom_effect_tooltip = OTN_mineral_imports_tt
 		}
@@ -214,7 +214,7 @@ focus_tree = {
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			add_stability = 0.05
-			add_to_variable = { roshen_treasury = 35 }
+			add_to_variable = { roshen_chocolates = 35 }
 			roshen_recalculate_economy = yes
 			custom_effect_tooltip = OTN_grain_warehouses_tt
 		}
@@ -386,7 +386,7 @@ focus_tree = {
 				limit = { has_country_flag = otn_confederate_member }
 				add_to_variable = { otn_loyalty = 10 }
 				clamp_variable = { var = otn_loyalty min = 0 max = 100 }
-				add_to_variable = { roshen_treasury = 10 }
+				add_to_variable = { roshen_chocolates = 10 }
 				roshen_recalculate_economy = yes
 			}
 		}

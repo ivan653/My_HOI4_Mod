@@ -566,6 +566,16 @@ guiTypes = {
 				clicksound = click_default
 			}
 
+			buttonType = {
+				name = "btn_sp_confederate"
+				position = { x = 282 y = 214 }
+				quadTextureSprite = "GFX_button_221x34"
+				buttonFont = "hoi_16mbs"
+				buttonText = "[GetPrkConfedBtnText]"
+				pdx_tooltip = "PRK_DIPLO_BTN_CONFED_TT"
+				clicksound = click_default
+			}
+
 			# Bilateral Recipient Investment Consent Bar
 			iconType = {
 				name = "inv_response_bg"

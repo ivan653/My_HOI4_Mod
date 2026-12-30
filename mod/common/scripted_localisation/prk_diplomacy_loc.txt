@@ -172,6 +172,23 @@ defined_text = {
 }
 
 defined_text = {
+	name = GetPrkConfedBtnText
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 2 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_FREE
+	}
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 3 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_INT
+	}
+	text = {
+		trigger = { check_variable = { var = prk_ui_confed_mode value = 4 compare = equals } }
+		localization_key = PRK_DIPLO_BTN_CONFED_MAX
+	}
+	text = { localization_key = PRK_DIPLO_BTN_CONFED_INVITE }
+}
+
+defined_text = {
 	name = GetPrkIncItemName
 	text = { trigger = { check_variable = { var = prk_inc_item value = 1 compare = equals } } localization_key = PRK_ITEM_1 }
 	text = { trigger = { check_variable = { var = prk_inc_item value = 2 compare = equals } } localization_key = PRK_ITEM_2 }

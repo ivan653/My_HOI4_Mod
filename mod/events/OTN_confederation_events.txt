@@ -75,7 +75,7 @@ country_event = {
 		OTN = {
 			add_political_power = 40
 			add_stability = 0.03
-			add_to_variable = { roshen_treasury = 35 }
+			add_to_variable = { roshen_chocolates = 35 }
 			roshen_recalculate_economy = yes
 		}
 	}
