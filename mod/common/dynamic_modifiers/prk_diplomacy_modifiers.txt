@@ -52,7 +52,7 @@ prk_trade_transit_modifier = {
 
 	icon = GFX_idea_generic_railroads
 
-	supply_factor = prk_transit_supply_mod
+	supply_consumption_factor = prk_transit_supply_cons_mod
 	industrial_capacity_factory = prk_transit_ic_mod
 }
 

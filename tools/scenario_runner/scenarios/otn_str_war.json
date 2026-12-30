@@ -1,0 +1,28 @@
+{
+  "name": "otn_str_war",
+  "description": "Declares war between Otyniia (OTN) and Strupkiv (STR) on 2028.6.3 (after Day-0 AI init) and runs until 2028.12.1 to observe frontline AI, Roshen wartime economy, War Exhaustion, and Peace Deals.",
+  "start_tag": "HLS",
+  "until_date": "2028.12.1",
+  "log_state_changes": true,
+  "init_effects": [],
+  "scheduled_effects": [
+    {
+      "date": "2028.6.3",
+      "label": "otn_declare_war_str",
+      "effects": [
+        "OTN = {",
+        "\tdeclare_war_on = {",
+        "\t\ttarget = STR",
+        "\t\ttype = annex_everything",
+        "\t}",
+        "}"
+      ]
+    }
+  ],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 20,
+    "min_war_events": 1,
+    "forbid_error_categories": ["MAP_ERROR"]
+  }
+}

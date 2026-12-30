@@ -26,8 +26,9 @@ Canonical expanded map constants live in `tools/generate_geojson_map.py`:
   - `tools/seamless_outer_states.py` — Organic river-bounded outer macro-state dissolution.
 - **Assets & Portraits:**
   - `tools/create_hoi4_portrait.py` — Portrait conversion to `156×210` RGBA DDS.
-- **Balance Simulations:**
+- **Balance Simulations & In-Engine Scenario Runner:**
   - `tools/simulate_hls_crisis.py` — Discrete-time Holoskiv crisis Monte Carlo simulation.
+  - `tools/scenario_runner/runner.py` — Automated zero-touch HOI4 `1.20.*` test harness (`submod_builder.py`, `parse_telemetry.py`, `x11_input.py`, `scenarios/*.json`, unit tests in `test_scenario_runner.py`). Launches via `SDL_VIDEODRIVER=x11` (never `-hands_off` or `-human_ai`), auto-unpauses/sets speed 5, captures `PRK_TEL|` telemetry, and restores `dlc_load.json`.
 
 ## Legacy / One-Off Scripts (Do NOT Use as Final Map Output)
 - `tools/generate_demo_map.py` — Early Stage 1 MVP demo generator.

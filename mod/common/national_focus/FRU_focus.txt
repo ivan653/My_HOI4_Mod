@@ -61,7 +61,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_new_tools
 		icon = GFX_goal_generic_production2
@@ -84,7 +83,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_kubaivka_stanislavivka_rail
 		icon = GFX_goal_generic_construct_infrastructure
@@ -108,7 +106,134 @@ focus_tree = {
 			}
 		}
 	}
+	focus = {
+		id = FRU_prykarpattian_industry
+		icon = GFX_goal_generic_production2
+		x = -10
+		y = 1
+		cost = 10
+		prerequisite = { focus = FRU_improve_roads }
+		prerequisite = { focus = FRU_new_tools }
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_prykarpattian_industry_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.1 }
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRU_industrial_efficiency_drive
+		icon = GFX_goal_generic_production
+		x = 6
+		y = 1
+		relative_position_id = FRU_prykarpattian_industry
+		cost = 7
+		prerequisite = { focus = FRU_prykarpattian_industry }
+
+		mutually_exclusive = { focus = FRU_wise_resource_management }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = FRU_factory_drive_idea_dm_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
+					add_dynamic_modifier = { modifier = FRU_economy_dm }
+				}
+				add_to_variable = { FRU_eco_ic = 0.15 }
+				add_to_variable = { FRU_eco_cg = -0.1 }
+			}
+		}
+	}
+	focus = {
+		id = FRU_hidden_forest_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = FRU_industrial_efficiency_drive
+		cost = 7
+		prerequisite = { focus = FRU_industrial_efficiency_drive }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			138 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRU_smelters_and_foundries
+		icon = GFX_goal_generic_construction2
+		x = 0
+		y = 1
+		relative_position_id = FRU_hidden_forest_workshops
+		cost = 7
+		prerequisite = { focus = FRU_hidden_forest_workshops }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_resource = {
+				type = steel
+				amount = 6
+				state = 138
+			}
+			add_tech_bonus = {
+				name = FRU_smelters_and_foundries
+				bonus = 0.75
+				uses = 1
+				category = excavation_tech
+			}
+		}
+	}
 	focus = {
 		id = FRU_wise_resource_management
 		icon = GFX_goal_generic_positive_trade_relations
@@ -140,37 +265,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = FRU_industrial_efficiency_drive
-		icon = GFX_goal_generic_production
-		x = 6
-		y = 1
-		relative_position_id = FRU_prykarpattian_industry
-		cost = 7
-		prerequisite = { focus = FRU_prykarpattian_industry }
-
-		mutually_exclusive = { focus = FRU_wise_resource_management }
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_factory_drive_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
-					add_dynamic_modifier = { modifier = FRU_economy_dm }
-				}
-				add_to_variable = { FRU_eco_ic = 0.15 }
-				add_to_variable = { FRU_eco_cg = -0.1 }
-			}
-		}
-	}
-
 	focus = {
 		id = FRU_timber_cooperatives
 		icon = GFX_goal_generic_construct_civ_factory
@@ -205,7 +299,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_kubaivka_freight_yards
 		icon = GFX_goal_generic_construct_infrastructure
@@ -247,109 +340,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = FRU_hidden_forest_workshops
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
-		y = 1
-		relative_position_id = FRU_industrial_efficiency_drive
-		cost = 7
-		prerequisite = { focus = FRU_industrial_efficiency_drive }
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 10 }
-
-		completion_reward = {
-			138 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = FRU_smelters_and_foundries
-		icon = GFX_goal_generic_construction2
-		x = 0
-		y = 1
-		relative_position_id = FRU_hidden_forest_workshops
-		cost = 7
-		prerequisite = { focus = FRU_hidden_forest_workshops }
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-
-		ai_will_do = { factor = 10 }
-
-		completion_reward = {
-			138 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			add_resource = {
-				type = steel
-				amount = 6
-				state = 138
-			}
-			add_tech_bonus = {
-				name = FRU_smelters_and_foundries
-				bonus = 0.75
-				uses = 1
-				category = excavation_tech
-			}
-		}
-	}
-
-	focus = {
-		id = FRU_prykarpattian_industry
-		icon = GFX_goal_generic_production2
-		x = -10
-		y = 1
-		cost = 10
-		prerequisite = { focus = FRU_improve_roads }
-		prerequisite = { focus = FRU_new_tools }
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			custom_effect_tooltip = FRU_prykarpattian_industry_idea_dm_tt
-			hidden_effect = {
-				if = {
-					limit = { NOT = { has_dynamic_modifier = { modifier = FRU_economy_dm } } }
-					add_dynamic_modifier = { modifier = FRU_economy_dm }
-				}
-				add_to_variable = { FRU_eco_ic = 0.1 }
-			}
-			138 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
 	focus = {
 		id = FRU_clear_forest_tracts
 		icon = GFX_goal_generic_construction2
@@ -371,82 +361,6 @@ focus_tree = {
 			add_political_power = 25
 		}
 	}
-
-	focus = {
-		id = FRU_oil_production
-		icon = GFX_goal_generic_oil_refinery
-		x = -1
-		y = 1
-		relative_position_id = FRU_deep_forest_charcoal_kilns
-		cost = 7
-		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-
-		ai_will_do = { factor = 12 }
-
-		completion_reward = {
-			random_owned_controlled_state = {
-				add_resource = {
-					type = oil
-					amount = 8
-				}
-			}
-			add_tech_bonus = {
-				name = FRU_oil_production
-				bonus = 1.00
-				uses = 1
-				category = synth_resources
-			}
-			138 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = fuel_silo
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = FRU_synthetic_rubber
-		icon = GFX_focus_generic_rubber
-		x = 1
-		y = 1
-		relative_position_id = FRU_deep_forest_charcoal_kilns
-		cost = 7
-		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-
-		ai_will_do = { factor = 12 }
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = FRU_synthetic_rubber
-				bonus = 3.00
-				uses = 1
-				category = synth_resources
-			}
-			add_resource = {
-				type = rubber
-				amount = 8
-				state = 138
-			}
-			138 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = synthetic_refinery
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
 	focus = {
 		id = FRU_carpathian_hydro_dams
 		icon = GFX_goal_generic_construct_civ_factory
@@ -486,7 +400,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_modern_sawmills_and_pulp
 		icon = GFX_goal_generic_positive_trade_relations
@@ -522,7 +435,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_narrow_gauge_forest_rail
 		icon = GFX_goal_generic_construct_infrastructure
@@ -566,7 +478,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_paved_forest_highways
 		icon = GFX_goal_generic_construct_infrastructure
@@ -615,7 +526,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_kubaivka_repair_depots
 		icon = GFX_goal_generic_army_motorized
@@ -659,43 +569,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = FRU_deep_forest_charcoal_kilns
-		icon = GFX_goal_generic_construction2
-		x = 2
-		y = 1
-		relative_position_id = FRU_civilian_construction_boom
-		cost = 7
-		prerequisite = {
-			focus = FRU_civilian_construction_boom
-			focus = FRU_wartime_arms_conversion
-		}
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-
-		ai_will_do = { factor = 10 }
-
-		completion_reward = {
-			random_owned_controlled_state = {
-				add_resource = {
-					type = steel
-					amount = 6
-				}
-			}
-			random_owned_controlled_state = {
-				add_resource = {
-					type = coal
-					amount = 4
-				}
-			}
-			138 = {
-				add_extra_state_shared_building_slots = 1
-			}
-		}
-	}
-
 	focus = {
 		id = FRU_kubaivka_ammunition_arsenal
 		icon = GFX_goal_generic_construct_mil_factory
@@ -730,7 +603,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_dispersed_forest_workshops
 		icon = GFX_goal_generic_defence
@@ -762,7 +634,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_concentrated_kubaivka_combine
 		icon = GFX_goal_generic_production
@@ -807,45 +678,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = FRU_self_reliant_forest_economy
-		icon = GFX_goal_generic_national_unity
-		x = 2
-		y = 1
-		relative_position_id = FRU_regional_trade_hub
-		cost = 10
-		prerequisite = {
-			focus = FRU_regional_trade_hub
-			focus = FRU_forest_armor_foundries
-		}
-
-
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
-
-		ai_will_do = { factor = 15 }
-
-		completion_reward = {
-			add_stability = 0.05
-			add_political_power = 50
-			add_tech_bonus = {
-				name = FRU_self_reliant_forest_economy
-				bonus = 0.75
-				uses = 1
-				category = electronics
-			}
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-			}
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-			}
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-			}
-		}
-	}
-
 	focus = {
 		id = FRU_civilian_construction_boom
 		icon = GFX_goal_generic_construct_civ_factory
@@ -885,7 +717,114 @@ focus_tree = {
 			activate_mission = FRU_civ_expansion_mission
 		}
 	}
+	focus = {
+		id = FRU_deep_forest_charcoal_kilns
+		icon = GFX_goal_generic_construction2
+		x = 2
+		y = 1
+		relative_position_id = FRU_civilian_construction_boom
+		cost = 7
+		prerequisite = {
+			focus = FRU_civilian_construction_boom
+			focus = FRU_wartime_arms_conversion
+		}
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		ai_will_do = { factor = 10 }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 6
+				}
+			}
+			random_owned_controlled_state = {
+				add_resource = {
+					type = coal
+					amount = 4
+				}
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+	focus = {
+		id = FRU_oil_production
+		icon = GFX_goal_generic_oil_refinery
+		x = -1
+		y = 1
+		relative_position_id = FRU_deep_forest_charcoal_kilns
+		cost = 7
+		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+			add_tech_bonus = {
+				name = FRU_oil_production
+				bonus = 1.00
+				uses = 1
+				category = synth_resources
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = FRU_synthetic_rubber
+		icon = GFX_focus_generic_rubber
+		x = 1
+		y = 1
+		relative_position_id = FRU_deep_forest_charcoal_kilns
+		cost = 7
+		prerequisite = { focus = FRU_deep_forest_charcoal_kilns }
+
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		ai_will_do = { factor = 12 }
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = FRU_synthetic_rubber
+				bonus = 3.00
+				uses = 1
+				category = synth_resources
+			}
+			add_resource = {
+				type = rubber
+				amount = 8
+				state = 138
+			}
+			138 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
 	focus = {
 		id = FRU_wartime_arms_conversion
 		icon = GFX_goal_generic_construct_mil_factory
@@ -922,7 +861,6 @@ focus_tree = {
 			activate_mission = FRU_arms_expansion_mission
 		}
 	}
-
 	focus = {
 		id = FRU_regional_trade_hub
 		icon = GFX_goal_generic_positive_trade_relations
@@ -959,7 +897,43 @@ focus_tree = {
 			}
 		}
 	}
+	focus = {
+		id = FRU_self_reliant_forest_economy
+		icon = GFX_goal_generic_national_unity
+		x = 2
+		y = 1
+		relative_position_id = FRU_regional_trade_hub
+		cost = 10
+		prerequisite = {
+			focus = FRU_regional_trade_hub
+			focus = FRU_forest_armor_foundries
+		}
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+
+		ai_will_do = { factor = 15 }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_tech_bonus = {
+				name = FRU_self_reliant_forest_economy
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
 	focus = {
 		id = FRU_carpathian_bunker_belt
 		icon = GFX_goal_generic_fortify_city
@@ -994,7 +968,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_forest_armor_foundries
 		icon = GFX_goal_generic_production2
@@ -1035,7 +1008,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_civic_welfare_investment
 		icon = GFX_goal_generic_consumer_goods
@@ -1071,7 +1043,6 @@ focus_tree = {
 			add_stability = 0.05
 		}
 	}
-
 	focus = {
 		id = FRU_total_timber_mobilization
 		icon = GFX_goal_generic_soviet_construction
@@ -1114,7 +1085,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_unite_the_tribes
 		icon = GFX_goal_generic_national_unity
@@ -3396,11 +3366,6 @@ focus_tree = {
 			custom_effect_tooltip = FRU_seize_mine_574_tt
 		}
 	}
-
-	# ==========================================================================
-	# VASSAL / DECENTRALIZED TRIBES BRANCH (Under FRU_limited_tribal_governance, x = 8..10, y = 1..6)
-	# ==========================================================================
-
 	focus = {
 		id = FRU_kubaivka_suzerainty_charter
 		icon = GFX_goal_generic_treaty
@@ -3435,7 +3400,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_western_tribal_roads
 		icon = GFX_goal_generic_construct_infrastructure
@@ -3501,7 +3465,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_southern_mountain_posts
 		icon = GFX_goal_generic_construct_mil_factory
@@ -3559,7 +3522,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_shared_timber_market
 		icon = GFX_goal_generic_positive_trade_relations
@@ -3597,7 +3559,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_joint_ranger_command
 		icon = GFX_goal_generic_allies_build_infantry
@@ -3631,7 +3592,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_council_of_five_chiefs
 		icon = GFX_goal_generic_national_unity
@@ -3667,7 +3627,6 @@ focus_tree = {
 			add_political_power = 50
 		}
 	}
-
 	focus = {
 		id = FRU_federal_tax_and_law
 		icon = GFX_goal_generic_forceful_treaty
@@ -3706,7 +3665,6 @@ focus_tree = {
 			custom_effect_tooltip = FRU_federal_tax_and_law_tt
 		}
 	}
-
 	focus = {
 		id = FRU_one_forest_federation
 		icon = GFX_goal_FRU_union_forged
@@ -3779,7 +3737,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_autonomous_tribal_charters
 		icon = GFX_goal_generic_improve_relations
@@ -3828,7 +3785,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_eternal_forest_confederation
 		icon = GFX_goal_generic_alliance
@@ -3875,7 +3831,6 @@ focus_tree = {
 			add_political_power = 100
 		}
 	}
-
 	focus = {
 		id = FRU_unified_federal_courts
 		icon = GFX_goal_generic_neutrality_focus
@@ -3905,7 +3860,6 @@ focus_tree = {
 			country_event = { id = fru_focus.6 }
 		}
 	}
-
 	focus = {
 		id = FRU_standardize_kubaivka_garison
 		icon = GFX_goal_generic_allies_build_infantry
@@ -3945,7 +3899,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_confederate_defense_pact
 		icon = GFX_goal_generic_defence
@@ -3974,7 +3927,6 @@ focus_tree = {
 			country_event = { id = fru_focus.7 }
 		}
 	}
-
 	focus = {
 		id = FRU_confederate_council_of_elders
 		icon = GFX_goal_generic_national_unity
@@ -4008,7 +3960,6 @@ focus_tree = {
 			add_political_power = 50
 		}
 	}
-
 	focus = {
 		id = FRU_vassal_industrial_fund
 		icon = GFX_goal_generic_construct_civ_factory
@@ -4056,7 +4007,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_confederate_arsenal_sharing
 		icon = GFX_goal_generic_construct_mil_factory
@@ -4113,7 +4063,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_triumph_of_five_tribes
 		icon = GFX_goal_FRU_civilization
@@ -4143,11 +4092,6 @@ focus_tree = {
 			country_event = { id = fru_focus.8 }
 		}
 	}
-
-	# ==========================================================================
-	# FOREST OFFICER CORPS, ARMAMENTS & LOGISTICS BRANCH (x = 16..24, y = 5..9)
-	# ==========================================================================
-
 	focus = {
 		id = FRU_kubaivka_officer_school
 		icon = GFX_focus_generic_military_academy
@@ -4171,7 +4115,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_field_commander_drills
 		icon = GFX_goal_generic_army_doctrines
@@ -4199,7 +4142,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_staff_planning_doctrine
 		icon = GFX_goal_generic_position_armies
@@ -4227,7 +4169,6 @@ focus_tree = {
 			add_command_power = 20
 		}
 	}
-
 	focus = {
 		id = FRU_forest_small_arms_bureau
 		icon = GFX_goal_generic_small_arms
@@ -4256,7 +4197,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_cheap_forest_artillery
 		icon = GFX_goal_generic_army_artillery2
@@ -4282,7 +4222,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_precision_mountain_guns
 		icon = GFX_goal_generic_army_artillery
@@ -4308,7 +4247,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_modern_forest_arsenals
 		icon = GFX_goal_generic_construct_mil_factory
@@ -4345,7 +4283,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_forest_quartermaster_corps
 		icon = GFX_goal_generic_army_motorized
@@ -4371,7 +4308,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_city_supply_hubs
 		icon = GFX_goal_generic_construct_infrastructure
@@ -4425,7 +4361,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_winter_forest_logistics
 		icon = GFX_goal_generic_construction
@@ -4457,7 +4392,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_masters_of_forest_warfare
 		icon = GFX_goal_generic_special_forces
@@ -4493,11 +4427,6 @@ focus_tree = {
 			}
 		}
 	}
-
-	# ==========================================================================
-	# FOREST MOBILIZATION BRANCH (x = 18..22, y = 11..14)
-	# ==========================================================================
-
 	focus = {
 		id = FRU_forest_conscription_registry
 		icon = GFX_goal_generic_allies_build_infantry
@@ -4522,7 +4451,6 @@ focus_tree = {
 			custom_effect_tooltip = FRU_forest_conscription_registry_tt
 		}
 	}
-
 	focus = {
 		id = FRU_village_militia_levies
 		icon = GFX_goal_generic_defence
@@ -4554,7 +4482,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_strict_forest_draft
 		icon = GFX_goal_generic_axis_build_infantry
@@ -4586,7 +4513,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_youth_ranger_camps
 		icon = GFX_goal_generic_army_doctrines
@@ -4615,7 +4541,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_women_in_forest_workshops
 		icon = GFX_goal_generic_production
@@ -4643,7 +4568,6 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = FRU_endless_forest_reserves
 		icon = GFX_goal_generic_military_sphere

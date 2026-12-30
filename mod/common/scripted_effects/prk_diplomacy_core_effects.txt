@@ -1133,6 +1133,8 @@ prk_diplo_recalc_ongoing_mods = {
 	set_variable = { prk_transit_supply_mod = prk_transit_quotas }
 	multiply_variable = { prk_transit_supply_mod = 0.05 }
 	clamp_variable = { var = prk_transit_supply_mod min = 0 max = 0.20 }
+	set_variable = { prk_transit_supply_cons_mod = prk_transit_supply_mod }
+	multiply_variable = { prk_transit_supply_cons_mod = -1 }
 
 	set_variable = { prk_transit_ic_mod = prk_transit_quotas }
 	multiply_variable = { prk_transit_ic_mod = 0.03 }

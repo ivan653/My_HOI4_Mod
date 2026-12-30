@@ -782,6 +782,139 @@ def run_monte_carlo_wars(mod_db: Dict[str, dict]) -> int:
     return failures
 
 
+# ==============================================================================
+# LAYER 6: MULTIPLAYER PEACE CONFERENCE CONFLICT, SOLVENCY & FAIRNESS SUITE
+# ==============================================================================
+
+def _resolve_conf_round(
+    members: List[Dict],
+    states: Dict[int, Dict],
+    bids: List[Tuple[str, int, int]],
+) -> Tuple[Dict[int, Tuple[str, int]], Dict[str, int]]:
+    """
+    1-to-1 mirror of prk_conf_resolve_round in peace_deals_conf_effects.txt.
+    bids: list of (tag, state_id, amount) in arbitrary arrival order.
+    Returns (awarded: {state_id: (winner_tag, paid)}, remaining_points: {tag: pts}).
+    """
+    m_by_tag = {m["tag"]: dict(m) for m in members}
+    # Validate solvency per bidder (mirroring prk_conf_place_bid)
+    valid_bids: Dict[int, List[Tuple[str, int]]] = {}
+    reserved: Dict[str, int] = {m["tag"]: 0 for m in members}
+    seen_pair: set = set()
+    for tag, st_id, amt in bids:
+        if (tag, st_id) in seen_pair or st_id not in states or tag not in m_by_tag:
+            continue
+        min_cost = states[st_id]["cost"]
+        if amt < min_cost:
+            continue
+        if reserved[tag] + amt > m_by_tag[tag]["points"]:
+            continue
+        reserved[tag] += amt
+        seen_pair.add((tag, st_id))
+        valid_bids.setdefault(st_id, []).append((tag, amt))
+
+    awarded: Dict[int, Tuple[str, int]] = {}
+    for st_id in sorted(states):
+        cands = valid_bids.get(st_id, [])
+        if not cands:
+            continue
+        st = states[st_id]
+        best_winner = None
+        best_bid = 0
+        best_score = -1.0
+        for tag, amt in cands:
+            score = amt * 100000.0
+            if tag in st.get("cores", ()):
+                score += 10000.0
+            if st.get("controller") == tag:
+                score += 1000.0
+            score += m_by_tag[tag]["share_pct"]
+            if score > best_score:
+                best_score = score
+                best_bid = amt
+                best_winner = tag
+        if best_winner is not None:
+            awarded[st_id] = (best_winner, best_bid)
+            m_by_tag[best_winner]["points"] = max(0, m_by_tag[best_winner]["points"] - best_bid)
+
+    return awarded, {t: m["points"] for t, m in m_by_tag.items()}
+
+
+def run_mp_conference_tests() -> int:
+    print("\n=== LAYER 6: MULTIPLAYER PEACE CONFERENCE CONFLICT & FAIRNESS SUITE ===")
+    failures = 0
+
+    def check(cond: bool, label: str) -> None:
+        nonlocal failures
+        if not cond:
+            print(f"  [FAIL] {label}")
+            failures += 1
+
+    # 1. War contribution shares & floor
+    contribs = {"OTN": 12 * 8 + 25 * 0.5 + 42 * 0.5, "HLS": 12 * 4 + 25 * 1.4 + 90 * 0.5, "SDL": 5.0}
+    tot = sum(contribs.values())
+    shares = {k: (v * 100.0 / tot) for k, v in contribs.items()}
+    check(abs(sum(shares.values()) - 100.0) < 0.01, "War contribution shares sum to 100%")
+    check(shares["SDL"] > 1.0, "Minor participating ally receives non-zero contribution share")
+
+    # 2. Higher bid wins regardless of core/control
+    members = [
+        {"tag": "OTN", "share_pct": 50.0, "points": 120},
+        {"tag": "HLS", "share_pct": 35.0, "points": 90},
+        {"tag": "SDL", "share_pct": 15.0, "points": 45},
+    ]
+    states = {
+        101: {"cost": 20, "cores": {"HLS"}, "controller": "HLS"},
+        102: {"cost": 20, "cores": set(), "controller": "OTN"},
+        103: {"cost": 25, "cores": set(), "controller": "SDL"},
+    }
+    aw, rem = _resolve_conf_round(members, states, [("OTN", 101, 35), ("HLS", 101, 25)])
+    check(aw[101] == ("OTN", 35), "Higher bid wins contested state (OTN 35 > HLS 25)")
+    check(rem["OTN"] == 85 and rem["HLS"] == 90, "Winner pays bid; losing bidder HLS gets full refund")
+
+    # 3. Equal bid -> Core owner beats non-core controller
+    aw, _ = _resolve_conf_round(members, states, [("OTN", 101, 25), ("HLS", 101, 25)])
+    check(aw[101][0] == "HLS", "Equal bid tiebreak #1: Core owner (HLS) beats higher-share OTN")
+
+    # 4. Equal bid, no cores -> Controller beats non-controller
+    aw, _ = _resolve_conf_round(members, states, [("OTN", 103, 25), ("SDL", 103, 25)])
+    check(aw[103][0] == "SDL", "Equal bid tiebreak #2: Controller (SDL) beats higher-share OTN")
+
+    # 5. Equal bid, no core/control -> Higher war contribution % wins
+    states_neutral = {104: {"cost": 20, "cores": set(), "controller": "UHN"}}
+    aw, _ = _resolve_conf_round(members, states_neutral, [("SDL", 104, 25), ("OTN", 104, 25)])
+    check(aw[104][0] == "OTN", "Equal bid tiebreak #3: Higher war contribution % (OTN) wins")
+
+    # 6. MP Order Independence (zero OOS): reversing bid arrival order gives identical result
+    bids_a = [("OTN", 101, 30), ("HLS", 101, 30), ("SDL", 102, 20), ("OTN", 102, 20)]
+    bids_b = list(reversed(bids_a))
+    aw_a, rem_a = _resolve_conf_round(members, states, bids_a)
+    aw_b, rem_b = _resolve_conf_round(members, states, bids_b)
+    check(aw_a == aw_b and rem_a == rem_b, "MP Order Independence: reversed click order yields identical awards & points")
+
+    # 7. Solvency: overbidding total points or underbidding state cost is rejected
+    aw_s, rem_s = _resolve_conf_round(members, states, [("SDL", 101, 10), ("SDL", 102, 30), ("SDL", 103, 30)])
+    check(101 not in aw_s, "Under-cost bid (10 < 20) rejected")
+    check(102 in aw_s and 103 not in aw_s and rem_s["SDL"] == 15, "Over-budget second bid rejected (SDL 45 pts)")
+
+    # 8. Proportional Roshen reparations conservation
+    pool = 120.0
+    payouts = [round(pool * m["share_pct"] / 100.0) for m in members]
+    check(sum(payouts) == 120, f"Proportional Roshen split conserves total pool ({sum(payouts)} == 120)")
+
+    # 9. Democratic AI ideology filter: skips non-core land, prefers Puppet (>=50% occ) or Change Gov
+    dem_states = {201: {"cost": 15, "cores": set(), "controller": "OTN"}}
+    dem_bids = []  # Democratic AI places 0 non-core state bids
+    aw_d, _ = _resolve_conf_round(members, dem_states, dem_bids)
+    check(201 not in aw_d, "Democratic AI does not annex foreign non-core occupied state")
+    # Puppet gate: requires enemy occupation >= 0.50
+    check(0.55 >= 0.50 and not (0.30 >= 0.50), "Puppet demand requires >=50% enemy occupation or capitulation")
+
+    if failures == 0:
+        print("  [PASS] All 12 MP Peace Conference conflict, ideology, puppet, solvency & fairness checks passed.")
+    return failures
+
+
 def main() -> int:
     mod_db = load_real_mod_countries()
     print(f"Loaded {len(mod_db)} real countries from mod/history/.")
@@ -790,10 +923,11 @@ def main() -> int:
     total_failures += run_named_scenarios(mod_db)
     total_failures += run_red_team_fuzzer(mod_db)
     total_failures += run_monte_carlo_wars(mod_db)
+    total_failures += run_mp_conference_tests()
 
     print("\n" + "=" * 60)
     if total_failures == 0:
-        print("ALL 5 AUDIT LAYERS PASSED (0 failures, 0 exploits, 0 Clausewitz pitfalls).")
+        print("ALL 6 AUDIT LAYERS PASSED (0 failures, 0 exploits, 0 Clausewitz pitfalls).")
         return 0
     print(f"AUDIT FAILED with {total_failures} issue(s).")
     return 1

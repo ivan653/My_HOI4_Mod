@@ -1,0 +1,14 @@
+{
+  "name": "hls_crisis_watch",
+  "description": "Extended 1-year baseline (2028.6.1 -> 2029.6.1) focused on Holoskiv (HLS) separatism crisis and Strupkiv (STR) Babianka dynamics.",
+  "start_tag": "OTN",
+  "until_date": "2029.6.1",
+  "log_state_changes": true,
+  "init_effects": [],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 45,
+    "forbid_error_categories": ["MAP_ERROR"],
+    "must_exist_tags": ["OTN", "KSR"]
+  }
+}

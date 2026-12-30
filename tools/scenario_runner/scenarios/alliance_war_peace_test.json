@@ -1,0 +1,42 @@
+{
+  "name": "alliance_war_peace_test",
+  "description": "Two major alliances go to war on 2028.6.3 (OTN+HLS+SDL+confederates vs KSR+STR+FRU) until 2029.9.1 to test multi-country Peace Deals, faction peace behavior, War Exhaustion, and post-fix Roshen economy.",
+  "start_tag": "PRB",
+  "until_date": "2029.9.1",
+  "log_state_changes": true,
+  "init_effects": [],
+  "scheduled_effects": [
+    {
+      "date": "2028.6.3",
+      "label": "form_two_alliances_and_start_war",
+      "effects": [
+        "OTN = {",
+        "\tcreate_faction = PRK_TEST_WESTERN_PACT",
+        "\tadd_to_faction = HLS",
+        "\tadd_to_faction = SDL",
+        "}",
+        "KSR = {",
+        "\tcreate_faction = PRK_TEST_EASTERN_BLOC",
+        "\tadd_to_faction = STR",
+        "\tadd_to_faction = FRU",
+        "}",
+        "OTN = {",
+        "\tdeclare_war_on = {",
+        "\t\ttarget = KSR",
+        "\t\ttype = annex_everything",
+        "\t}",
+        "}",
+        "HLS = { add_to_war = { targeted_alliance = OTN enemy = KSR hostility_reason = ally } }",
+        "SDL = { add_to_war = { targeted_alliance = OTN enemy = KSR hostility_reason = ally } }",
+        "STR = { add_to_war = { targeted_alliance = KSR enemy = OTN hostility_reason = ally } }",
+        "FRU = { add_to_war = { targeted_alliance = KSR enemy = OTN hostility_reason = ally } }"
+      ]
+    }
+  ],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 60,
+    "min_war_events": 1,
+    "forbid_error_categories": ["MAP_ERROR"]
+  }
+}

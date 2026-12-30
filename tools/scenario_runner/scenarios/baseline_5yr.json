@@ -1,0 +1,13 @@
+{
+  "name": "baseline_5yr",
+  "description": "Full 5-year organic match (2028.6.1 -> 2033.6.1) with passive minor start_tag (PRB) so all major mod countries (HLS, OTN, STR, KSR, FRU, SDL, HLN, OKC, STN, BDN) run under full AI.",
+  "start_tag": "PRB",
+  "until_date": "2033.6.1",
+  "log_state_changes": true,
+  "init_effects": [],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 250,
+    "forbid_error_categories": ["MAP_ERROR"]
+  }
+}

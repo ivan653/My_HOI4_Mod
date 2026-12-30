@@ -1,0 +1,21 @@
+{
+  "name": "peace_deal_stress",
+  "description": "Triggers an immediate war between KSR and OTN on startup (2028.6.1 -> 2028.12.1) to exercise War Exhaustion, wartime Roshen economy, and AI Peace Deals in the real engine.",
+  "start_tag": "HLS",
+  "until_date": "2028.12.1",
+  "log_state_changes": true,
+  "init_effects": [
+    "KSR = {",
+    "\tdeclare_war_on = {",
+    "\t\ttarget = OTN",
+    "\t\ttype = annex_everything",
+    "\t}",
+    "}"
+  ],
+  "assertions": {
+    "must_reach_done": true,
+    "min_weeks": 20,
+    "min_war_events": 1,
+    "forbid_error_categories": ["MAP_ERROR"]
+  }
+}

@@ -43,7 +43,10 @@ This skill documents the **Roshen Chocolate Economy** in `mod/`, including popul
   - **Social Welfare (`roshen_social_funding`):** Base `roshen_total_pop * 0.0005`. Scales `stability_factor`, `monthly_population`, and **Migration Prestige** (`-15..+15`).
   - **Law Enforcement (`roshen_police_funding`):** Base `roshen_total_pop * 0.00035`. Scales `political_power_factor`, `resistance_growth`, and **Migration Crime** (`+15..-15`).
   - **Mercenary Wages (`roshen_merc_funding`):** Unlocked by `SHARED_ARMY_mercenaries` (`roshen_merc_budget_unlocked`). Base `1.20` Roshen/week per battalion (`mercenary_infantry`). Scales `army_org_factor` and `breakthrough_factor`.
-- **Deficit & AI:** Negative `roshen_chocolates` sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`). AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`.
+- **Deficit & AI:** Negative `roshen_chocolates` sets `roshen_deficit_active`, enabling `roshen_economy_deficit_modifier` (`army_org_factor = -0.15`, `army_attack_factor = -0.10`, `stability_factor = -0.10`, `consumer_goods_factor = 0.10`). AI countries manage taxes and budget weekly via `roshen_ai_manage_budget`:
+  - **Deficit austerity:** cuts peacetime army/social/police down to `50%` and raises tax up to `45%` (`55%` when `roshen_chocolates < 0`).
+  - **Surplus reinvestment:** above `400` Roshen (`net > 10`) pushes social up to `180%` and police up to `160%`; above `600` (`net > 15`) pushes army up to `150%`.
+  - **AI army spam cap:** `01_prykarpattia_ai_defines.lua` sets `WANTED_UNITS_INDUSTRY_FACTOR = 3.5` and `WANTED_UNITS_MIN_DEFENCE_FACTOR = 1.1`; `00_prykarpattia_global_ai.txt` applies `prykarpattia_global_roshen_austerity` (`build_army = -200`) whenever `roshen_chocolates < 30` or `roshen_weekly_net < 0`.
 
 ## Custom Tax Slider UI
 - Clicking the Roshen Chocolate balance in the topbar (`roshen_topbar_btn`) toggles `roshen_tax_window_open`.

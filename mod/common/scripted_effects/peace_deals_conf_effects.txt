@@ -1,0 +1,778 @@
+# ==============================================================================
+# PRYKARPATTIA — MULTIPLAYER-SAFE ALLIANCE PEACE CONFERENCE CORE
+# ==============================================================================
+# Design invariants (zero OOS in MP, works from any caller scope):
+#   1. Shared conference state lives exclusively on the conference host (THIS on open).
+#   2. Never assumes ROOT == host; uses `t_conf_host` / `prk_conf_host_ref` everywhere.
+#   3. Never uses `owner = {}` / `controller = {}` in state triggers (invalid in HOI4 1.20).
+#   4. Zero `random` calls — 100% deterministic tiebreaks:
+#        Higher Bid > Core Owner (+10000) > Current Controller (+1000) > War Contribution %.
+#   5. Ideology-aware AI: democratic AI only annexes cores/claims and instead bids on
+#      Change Government (45 pts) or Democratic Puppet (70 pts on >=50% occupied/cap enemies).
+#   6. Political demands (Change Gov & Puppet) execute AFTER white_peace + leave_faction.
+# ==============================================================================
+
+# Open a multi-member peace conference hosted by THIS against var:prk_pd_target
+prk_conf_open = {
+	set_temp_variable = { t_conf_host = THIS.id }
+	set_temp_variable = { t_conf_enemy = prk_pd_target }
+
+	# Reset any previous conference arrays on host
+	clear_array = prk_conf_members
+	clear_array = prk_conf_enemies
+	clear_array = prk_conf_enemy_states
+	clear_array = prk_conf_awarded_states
+	clear_array = prk_conf_awarded_owners
+	clear_array = prk_conf_awarded_pol_targets
+	clear_array = prk_conf_awarded_pol_types
+	clear_array = prk_conf_awarded_pol_winners
+
+	set_variable = { prk_conf_host = THIS.id }
+	set_variable = { prk_conf_enemy = t_conf_enemy }
+	set_variable = { prk_conf_round = 1 }
+	set_variable = { prk_conf_total_contrib = 0 }
+	set_variable = { prk_conf_total_occ = 0 }
+	set_variable = { prk_conf_roshen_pool = 0 }
+	set_country_flag = prk_conf_active
+
+	# 1. Gather all eligible alliance members (host + non-capitulated non-subject allies in war)
+	add_to_array = { prk_conf_members = THIS.id }
+	every_other_country = {
+		limit = {
+			exists = yes
+			is_in_faction_with = var:t_conf_host
+			is_subject = no
+			has_capitulated = no
+			has_war_with = var:t_conf_enemy
+		}
+		var:t_conf_host = {
+			add_to_array = { prk_conf_members = PREV.id }
+		}
+	}
+
+	# 2. Gather enemy nations and their alliance-occupied states + compute enemy occupation ratio
+	every_enemy_country = {
+		limit = {
+			exists = yes
+			OR = {
+				tag = var:t_conf_enemy
+				is_in_faction_with = var:t_conf_enemy
+			}
+		}
+		set_temp_variable = { e_tag = THIS.id }
+		set_temp_variable = { e_own = 0 }
+		set_temp_variable = { e_occ = 0 }
+		var:t_conf_host = {
+			add_to_array = { prk_conf_enemies = e_tag }
+		}
+		every_owned_state = {
+			add_to_temp_variable = { e_own = 1 }
+			set_temp_variable = { st_chk = THIS.id }
+			set_temp_variable = { st_occ_by_ally = 0 }
+			var:t_conf_host = {
+				for_each_scope_loop = {
+					array = prk_conf_members
+					if = {
+						limit = { var:st_chk = { is_controlled_by = PREV } }
+						set_temp_variable = { st_occ_by_ally = 1 }
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = st_occ_by_ally value = 1 compare = equals } }
+				add_to_temp_variable = { e_occ = 1 }
+				if = {
+					limit = { is_capital = no }
+					# Base state conference cost: 10 + 3*civ + 3*mil + pop_k/5 (clamped 10..80)
+					set_variable = { prk_conf_state_cost = 10 }
+					set_temp_variable = { c_civ = industrial_complex_level }
+					multiply_temp_variable = { c_civ = 3 }
+					add_to_variable = { prk_conf_state_cost = c_civ }
+					set_temp_variable = { c_mil = arms_factory_level }
+					multiply_temp_variable = { c_mil = 3 }
+					add_to_variable = { prk_conf_state_cost = c_mil }
+					set_temp_variable = { c_pop = state_population_k }
+					divide_temp_variable = { c_pop = 5 }
+					add_to_variable = { prk_conf_state_cost = c_pop }
+					round_variable = prk_conf_state_cost
+					clamp_variable = { var = prk_conf_state_cost min = 10 max = 80 }
+
+					var:t_conf_host = {
+						add_to_array = { prk_conf_enemy_states = st_chk }
+						add_to_variable = { prk_conf_total_occ = 1 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { var = e_own value = 1 compare = less_than } }
+			set_temp_variable = { e_own = 1 }
+		}
+		set_variable = { prk_conf_enemy_occ_ratio = e_occ }
+		divide_variable = { prk_conf_enemy_occ_ratio = e_own }
+		if = {
+			limit = { has_capitulated = yes }
+			set_variable = { prk_conf_enemy_occ_ratio = 1 }
+		}
+	}
+
+	# 3. Compute deterministic War Contribution for each member
+	for_each_scope_loop = {
+		array = prk_conf_members
+		set_variable = { prk_conf_host_ref = t_conf_host }
+		set_country_flag = prk_conf_member_active
+		clr_country_flag = prk_conf_ready
+		clr_country_flag = prk_conf_accepted
+		clr_country_flag = prk_conf_refused
+		clear_array = prk_conf_bid_states
+		clear_array = prk_conf_bid_amounts
+		clear_array = prk_conf_pol_targets
+		clear_array = prk_conf_pol_types
+		clear_array = prk_conf_pol_amounts
+		set_variable = { prk_conf_points_reserved = 0 }
+
+		# Count enemy states directly controlled by THIS member
+		set_temp_variable = { m_tag = THIS.id }
+		set_temp_variable = { m_occ = 0 }
+		var:t_conf_host = {
+			for_each_scope_loop = {
+				array = prk_conf_enemy_states
+				if = {
+					limit = { is_controlled_by = var:m_tag }
+					add_to_temp_variable = { m_occ = 1 }
+				}
+			}
+		}
+		multiply_temp_variable = { m_occ = 12 }
+
+		set_temp_variable = { m_cas = casualties_k }
+		multiply_temp_variable = { m_cas = 25 }
+
+		set_temp_variable = { m_bats = num_battalions }
+		multiply_temp_variable = { m_bats = 0.5 }
+
+		set_variable = { prk_conf_contrib_raw = m_occ }
+		add_to_variable = { prk_conf_contrib_raw = m_cas }
+		add_to_variable = { prk_conf_contrib_raw = m_bats }
+		if = {
+			limit = { check_variable = { var = prk_conf_contrib_raw value = 5 compare = less_than } }
+			set_variable = { prk_conf_contrib_raw = 5 }
+		}
+		set_temp_variable = { m_add = prk_conf_contrib_raw }
+		var:t_conf_host = {
+			add_to_variable = { prk_conf_total_contrib = m_add }
+		}
+	}
+
+	if = {
+		limit = { check_variable = { var = prk_conf_total_contrib value = 1 compare = less_than } }
+		set_variable = { prk_conf_total_contrib = 1 }
+	}
+
+	# 4. Allocate total Peace Points budget (100 + 8 * occupied_states, clamped 100..500)
+	set_variable = { prk_conf_total_budget = prk_conf_total_occ }
+	multiply_variable = { prk_conf_total_budget = 8 }
+	add_to_variable = { prk_conf_total_budget = 100 }
+	clamp_variable = { var = prk_conf_total_budget min = 100 max = 500 }
+
+	set_temp_variable = { t_tot_contrib = prk_conf_total_contrib }
+	set_temp_variable = { t_tot_budget = prk_conf_total_budget }
+
+	for_each_scope_loop = {
+		array = prk_conf_members
+		set_variable = { prk_conf_share_pct = prk_conf_contrib_raw }
+		multiply_variable = { prk_conf_share_pct = 100 }
+		divide_variable = { prk_conf_share_pct = t_tot_contrib }
+		clamp_variable = { var = prk_conf_share_pct min = 1 max = 100 }
+
+		set_variable = { prk_conf_points = t_tot_budget }
+		multiply_variable = { prk_conf_points = prk_conf_share_pct }
+		divide_variable = { prk_conf_points = 100 }
+		round_variable = prk_conf_points
+		if = {
+			limit = { check_variable = { var = prk_conf_points value = 10 compare = less_than } }
+			set_variable = { prk_conf_points = 10 }
+		}
+	}
+
+	# 5. Sync display variables & mirrored lists to all members for MP GUI rendering
+	prk_conf_sync_display_vars = yes
+}
+
+# Sync host conference state onto each member's local display variables/arrays (called on host THIS)
+prk_conf_sync_display_vars = {
+	set_temp_variable = { s_host = THIS.id }
+	set_temp_variable = { s_round = prk_conf_round }
+	set_temp_variable = { s_awarded = prk_conf_awarded_states^num }
+	add_to_temp_variable = { s_awarded = prk_conf_awarded_pol_targets^num }
+	set_temp_variable = { s_unready = 0 }
+	set_temp_variable = { s_unaccepted = 0 }
+	for_each_scope_loop = {
+		array = prk_conf_members
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_country_flag = prk_conf_ready }
+			}
+			add_to_temp_variable = { s_unready = 1 }
+		}
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_country_flag = prk_conf_accepted }
+				NOT = { has_country_flag = prk_conf_refused }
+			}
+			add_to_temp_variable = { s_unaccepted = 1 }
+		}
+	}
+
+	for_each_scope_loop = {
+		array = prk_conf_members
+		set_variable = { prk_conf_disp_round = s_round }
+		set_variable = { prk_conf_disp_awarded = s_awarded }
+		set_variable = { prk_conf_disp_unready = s_unready }
+		set_variable = { prk_conf_disp_unaccepted = s_unaccepted }
+		set_variable = { prk_conf_disp_avail_pts = prk_conf_points }
+		subtract_from_variable = { prk_conf_disp_avail_pts = prk_conf_points_reserved }
+
+		# Mirror members, enemies, and un-awarded states onto human players for dynamic_lists
+		if = {
+			limit = { is_ai = no }
+			clear_array = prk_conf_disp_members
+			var:s_host = {
+				for_each_loop = {
+					array = prk_conf_members
+					value = dm_id
+					PREV = { add_to_array = { prk_conf_disp_members = dm_id } }
+				}
+			}
+			clear_array = prk_conf_disp_enemies
+			var:s_host = {
+				for_each_loop = {
+					array = prk_conf_enemies
+					value = de_id
+					if = {
+						limit = { NOT = { is_in_array = { prk_conf_awarded_pol_targets = de_id } } }
+						PREV = { add_to_array = { prk_conf_disp_enemies = de_id } }
+					}
+				}
+			}
+			clear_array = prk_conf_disp_states
+			var:s_host = {
+				for_each_loop = {
+					array = prk_conf_enemy_states
+					value = ds_id
+					if = {
+						limit = { NOT = { is_in_array = { prk_conf_awarded_states = ds_id } } }
+						PREV = { add_to_array = { prk_conf_disp_states = ds_id } }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Ideology-aware deterministic AI bidding pass for all AI alliance members (called on host THIS)
+prk_conf_ai_place_bids = {
+	set_temp_variable = { ai_host = THIS.id }
+	for_each_scope_loop = {
+		array = prk_conf_members
+		if = {
+			limit = {
+				is_ai = yes
+				NOT = { has_country_flag = prk_conf_ready }
+			}
+			set_temp_variable = { ai_bidder = THIS.id }
+			set_temp_variable = { ai_is_dem = 0 }
+			if = {
+				limit = { has_government = democratic }
+				set_temp_variable = { ai_is_dem = 1 }
+			}
+
+			var:ai_host = {
+				# Priority 1 (All ideologies): Own cores/claims controlled by alliance (bid cost + 5)
+				for_each_scope_loop = {
+					array = prk_conf_enemy_states
+					set_temp_variable = { t_bid_state = THIS.id }
+					set_temp_variable = { t_bid_amount = prk_conf_state_cost }
+					add_to_temp_variable = { t_bid_amount = 5 }
+					if = {
+						limit = {
+							OR = {
+								is_core_of = var:ai_bidder
+								is_claimed_by = var:ai_bidder
+							}
+						}
+						var:ai_bidder = { prk_conf_place_bid = yes }
+					}
+				}
+
+				# Priority 2A (Democratic AI): Never annex foreign non-core land; instead bid for
+				# Democratic Puppet (70 pts on >=50% occupied enemies) or Change Government (45 pts)
+				if = {
+					limit = { check_variable = { var = ai_is_dem value = 1 compare = equals } }
+					for_each_scope_loop = {
+						array = prk_conf_enemies
+						if = {
+							limit = {
+								NOT = { has_government = democratic }
+							}
+							set_temp_variable = { t_pol_target = THIS.id }
+							if = {
+								limit = {
+									check_variable = { var = prk_conf_enemy_occ_ratio value = 0.50 compare = greater_than_or_equals }
+								}
+								set_temp_variable = { t_pol_type = 2 }
+								set_temp_variable = { t_pol_amount = 70 }
+								var:ai_bidder = { prk_conf_place_pol_bid = yes }
+							}
+							set_temp_variable = { t_pol_type = 1 }
+							set_temp_variable = { t_pol_amount = 45 }
+							var:ai_bidder = { prk_conf_place_pol_bid = yes }
+						}
+					}
+				}
+				# Priority 2B (Non-democratic AI): Bid on directly controlled enemy states + Puppet if defeated
+				else = {
+					for_each_scope_loop = {
+						array = prk_conf_enemy_states
+						set_temp_variable = { t_bid_state = THIS.id }
+						set_temp_variable = { t_bid_amount = prk_conf_state_cost }
+						if = {
+							limit = { is_controlled_by = var:ai_bidder }
+							var:ai_bidder = { prk_conf_place_bid = yes }
+						}
+					}
+					for_each_scope_loop = {
+						array = prk_conf_enemies
+						if = {
+							limit = {
+								check_variable = { var = prk_conf_enemy_occ_ratio value = 0.50 compare = greater_than_or_equals }
+							}
+							set_temp_variable = { t_pol_target = THIS.id }
+							set_temp_variable = { t_pol_type = 2 }
+							set_temp_variable = { t_pol_amount = 70 }
+							var:ai_bidder = { prk_conf_place_pol_bid = yes }
+						}
+					}
+				}
+			}
+			set_country_flag = prk_conf_ready
+		}
+	}
+}
+
+# Place a state bid on `t_bid_state` for `t_bid_amount` points (member's OWN scope, MP-safe).
+prk_conf_place_bid = {
+	if = {
+		limit = {
+			has_country_flag = prk_conf_member_active
+			NOT = { has_country_flag = prk_conf_ready }
+			check_variable = { var = t_bid_amount value = 1 compare = greater_than_or_equals }
+		}
+		set_temp_variable = { already_awarded = 0 }
+		var:prk_conf_host_ref = {
+			if = {
+				limit = { is_in_array = { prk_conf_awarded_states = t_bid_state } }
+				set_temp_variable = { already_awarded = 1 }
+			}
+		}
+
+		set_temp_variable = { min_cost = 10 }
+		var:t_bid_state = {
+			set_temp_variable = { min_cost = prk_conf_state_cost }
+		}
+		set_temp_variable = { avail_pts = prk_conf_points }
+		subtract_from_temp_variable = { avail_pts = prk_conf_points_reserved }
+
+		if = {
+			limit = {
+				check_variable = { var = already_awarded value = 0 compare = equals }
+				NOT = { is_in_array = { prk_conf_bid_states = t_bid_state } }
+				check_variable = { var = t_bid_amount value = min_cost compare = greater_than_or_equals }
+				check_variable = { var = avail_pts value = t_bid_amount compare = greater_than_or_equals }
+			}
+			add_to_array = { prk_conf_bid_states = t_bid_state }
+			add_to_array = { prk_conf_bid_amounts = t_bid_amount }
+			add_to_variable = { prk_conf_points_reserved = t_bid_amount }
+			set_variable = { prk_conf_disp_avail_pts = prk_conf_points }
+			subtract_from_variable = { prk_conf_disp_avail_pts = prk_conf_points_reserved }
+		}
+	}
+}
+
+# Place a political demand bid on enemy country `t_pol_target`:
+#   t_pol_type = 1 -> Change Government (min 45 pts)
+#   t_pol_type = 2 -> Puppet + Ideology Match (min 70 pts, requires >=50% enemy occupation or cap)
+prk_conf_place_pol_bid = {
+	if = {
+		limit = {
+			has_country_flag = prk_conf_member_active
+			NOT = { has_country_flag = prk_conf_ready }
+		}
+		set_temp_variable = { pol_already = 0 }
+		var:prk_conf_host_ref = {
+			if = {
+				limit = { is_in_array = { prk_conf_awarded_pol_targets = t_pol_target } }
+				set_temp_variable = { pol_already = 1 }
+			}
+		}
+
+		set_temp_variable = { min_pol_cost = 45 }
+		set_temp_variable = { occ_ok = 1 }
+		if = {
+			limit = { check_variable = { var = t_pol_type value = 2 compare = equals } }
+			set_temp_variable = { min_pol_cost = 70 }
+			set_temp_variable = { occ_ok = 0 }
+			var:t_pol_target = {
+				if = {
+					limit = {
+						check_variable = { var = prk_conf_enemy_occ_ratio value = 0.50 compare = greater_than_or_equals }
+					}
+					set_temp_variable = { occ_ok = 1 }
+				}
+			}
+		}
+
+		set_temp_variable = { avail_pts = prk_conf_points }
+		subtract_from_temp_variable = { avail_pts = prk_conf_points_reserved }
+
+		if = {
+			limit = {
+				check_variable = { var = pol_already value = 0 compare = equals }
+				check_variable = { var = occ_ok value = 1 compare = equals }
+				NOT = { is_in_array = { prk_conf_pol_targets = t_pol_target } }
+				check_variable = { var = t_pol_amount value = min_pol_cost compare = greater_than_or_equals }
+				check_variable = { var = avail_pts value = t_pol_amount compare = greater_than_or_equals }
+			}
+			add_to_array = { prk_conf_pol_targets = t_pol_target }
+			add_to_array = { prk_conf_pol_types = t_pol_type }
+			add_to_array = { prk_conf_pol_amounts = t_pol_amount }
+			add_to_variable = { prk_conf_points_reserved = t_pol_amount }
+			set_variable = { prk_conf_disp_avail_pts = prk_conf_points }
+			subtract_from_variable = { prk_conf_disp_avail_pts = prk_conf_points_reserved }
+		}
+	}
+}
+
+# Mark calling member ready; if all human members are ready, resolve the round on host.
+prk_conf_mark_ready = {
+	if = {
+		limit = { has_country_flag = prk_conf_member_active }
+		set_country_flag = prk_conf_ready
+		var:prk_conf_host_ref = {
+			set_temp_variable = { unready_humans = 0 }
+			for_each_scope_loop = {
+				array = prk_conf_members
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = prk_conf_ready }
+					}
+					add_to_temp_variable = { unready_humans = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { var = unready_humans value = 0 compare = equals } }
+				prk_conf_ai_place_bids = yes
+				prk_conf_resolve_round = yes
+			}
+			else = {
+				prk_conf_sync_display_vars = yes
+			}
+		}
+	}
+}
+
+# Deterministically resolve state + political bids for the current round (called on host THIS).
+prk_conf_resolve_round = {
+	if = {
+		limit = { has_country_flag = prk_conf_active }
+		set_temp_variable = { r_host = THIS.id }
+
+		# A. Resolve territorial state bids
+		for_each_scope_loop = {
+			array = prk_conf_enemy_states
+			set_temp_variable = { cur_state = THIS.id }
+			set_temp_variable = { st_already = 0 }
+			var:r_host = {
+				if = {
+					limit = { is_in_array = { prk_conf_awarded_states = cur_state } }
+					set_temp_variable = { st_already = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { var = st_already value = 0 compare = equals } }
+				set_temp_variable = { best_winner = 0 }
+				set_temp_variable = { best_bid = 0 }
+				set_temp_variable = { best_score = -1 }
+
+				var:r_host = {
+					for_each_scope_loop = {
+						array = prk_conf_members
+						set_temp_variable = { cand_tag = THIS.id }
+						set_temp_variable = { cand_share = prk_conf_share_pct }
+						for_each_loop = {
+							array = prk_conf_bid_states
+							value = b_st
+							index = b_idx
+							if = {
+								limit = { check_variable = { var = b_st value = cur_state compare = equals } }
+								set_temp_variable = { cand_bid = prk_conf_bid_amounts^b_idx }
+								set_temp_variable = { cand_score = cand_bid }
+								multiply_temp_variable = { cand_score = 100000 }
+								var:cur_state = {
+									if = {
+										limit = { is_core_of = var:cand_tag }
+										add_to_temp_variable = { cand_score = 10000 }
+									}
+									if = {
+										limit = { is_controlled_by = var:cand_tag }
+										add_to_temp_variable = { cand_score = 1000 }
+									}
+								}
+								add_to_temp_variable = { cand_score = cand_share }
+								if = {
+									limit = { check_variable = { var = cand_score value = best_score compare = greater_than } }
+									set_temp_variable = { best_score = cand_score }
+									set_temp_variable = { best_bid = cand_bid }
+									set_temp_variable = { best_winner = cand_tag }
+								}
+							}
+						}
+					}
+				}
+
+				if = {
+					limit = { check_variable = { var = best_winner value = 0 compare = greater_than } }
+					var:r_host = {
+						add_to_array = { prk_conf_awarded_states = cur_state }
+						add_to_array = { prk_conf_awarded_owners = best_winner }
+					}
+					var:best_winner = {
+						subtract_from_variable = { prk_conf_points = best_bid }
+						clamp_variable = { var = prk_conf_points min = 0 max = 1000 }
+					}
+				}
+			}
+		}
+
+		# B. Resolve political demand bids (Change Government / Puppet)
+		for_each_scope_loop = {
+			array = prk_conf_enemies
+			set_temp_variable = { cur_enemy = THIS.id }
+			set_temp_variable = { pol_done = 0 }
+			var:r_host = {
+				if = {
+					limit = { is_in_array = { prk_conf_awarded_pol_targets = cur_enemy } }
+					set_temp_variable = { pol_done = 1 }
+				}
+			}
+			if = {
+				limit = { check_variable = { var = pol_done value = 0 compare = equals } }
+				set_temp_variable = { best_pol_win = 0 }
+				set_temp_variable = { best_pol_type = 0 }
+				set_temp_variable = { best_pol_bid = 0 }
+				set_temp_variable = { best_pol_score = -1 }
+
+				var:r_host = {
+					for_each_scope_loop = {
+						array = prk_conf_members
+						set_temp_variable = { cand_tag = THIS.id }
+						set_temp_variable = { cand_share = prk_conf_share_pct }
+						for_each_loop = {
+							array = prk_conf_pol_targets
+							value = p_tgt
+							index = p_idx
+							if = {
+								limit = { check_variable = { var = p_tgt value = cur_enemy compare = equals } }
+								set_temp_variable = { cand_pbid = prk_conf_pol_amounts^p_idx }
+								set_temp_variable = { cand_ptype = prk_conf_pol_types^p_idx }
+								# Score = bid * 10000 + share_pct
+								set_temp_variable = { cand_pscore = cand_pbid }
+								multiply_temp_variable = { cand_pscore = 10000 }
+								add_to_temp_variable = { cand_pscore = cand_share }
+								if = {
+									limit = { check_variable = { var = cand_pscore value = best_pol_score compare = greater_than } }
+									set_temp_variable = { best_pol_score = cand_pscore }
+									set_temp_variable = { best_pol_bid = cand_pbid }
+									set_temp_variable = { best_pol_type = cand_ptype }
+									set_temp_variable = { best_pol_win = cand_tag }
+								}
+							}
+						}
+					}
+				}
+
+				if = {
+					limit = { check_variable = { var = best_pol_win value = 0 compare = greater_than } }
+					var:r_host = {
+						add_to_array = { prk_conf_awarded_pol_targets = cur_enemy }
+						add_to_array = { prk_conf_awarded_pol_types = best_pol_type }
+						add_to_array = { prk_conf_awarded_pol_winners = best_pol_win }
+					}
+					var:best_pol_win = {
+						subtract_from_variable = { prk_conf_points = best_pol_bid }
+						clamp_variable = { var = prk_conf_points min = 0 max = 1000 }
+					}
+				}
+			}
+		}
+
+		# Refund unspent/losing bids and prepare next round
+		for_each_scope_loop = {
+			array = prk_conf_members
+			clear_array = prk_conf_bid_states
+			clear_array = prk_conf_bid_amounts
+			clear_array = prk_conf_pol_targets
+			clear_array = prk_conf_pol_types
+			clear_array = prk_conf_pol_amounts
+			set_variable = { prk_conf_points_reserved = 0 }
+			clr_country_flag = prk_conf_ready
+		}
+		add_to_variable = { prk_conf_round = 1 }
+		prk_conf_sync_display_vars = yes
+	}
+}
+
+# Atomically execute the finalized conference treaty on host THIS
+prk_conf_finalize_treaty = {
+	if = {
+		limit = { has_country_flag = prk_conf_active }
+		set_temp_variable = { f_host = THIS.id }
+		set_temp_variable = { f_enemy = prk_conf_enemy }
+
+		# 1. Transfer every awarded state to its winning alliance member
+		for_each_loop = {
+			array = prk_conf_awarded_states
+			value = aw_st
+			index = aw_idx
+			set_temp_variable = { aw_owner = prk_conf_awarded_owners^aw_idx }
+			var:aw_st = {
+				transfer_state_to = var:aw_owner
+			}
+		}
+
+		# 2. Split one-time Roshen reparations proportionally to war contribution
+		if = {
+			limit = { check_variable = { var = prk_conf_roshen_pool value = 0 compare = greater_than } }
+			set_temp_variable = { f_pool = prk_conf_roshen_pool }
+			set_temp_variable = { total_paid = 0 }
+			for_each_scope_loop = {
+				array = prk_conf_members
+				set_temp_variable = { m_payout = f_pool }
+				multiply_temp_variable = { m_payout = prk_conf_share_pct }
+				divide_temp_variable = { m_payout = 100 }
+				round_variable = m_payout
+				add_to_variable = { roshen_chocolates = m_payout }
+				add_to_temp_variable = { total_paid = m_payout }
+			}
+			var:f_enemy = {
+				subtract_from_variable = { roshen_chocolates = total_paid }
+			}
+		}
+
+		# 3. Sign alliance-wide white_peace between faction leaders BEFORE political changes
+		if = {
+			limit = {
+				var:f_enemy = {
+					exists = yes
+					has_war_with = var:f_host
+				}
+			}
+			white_peace = var:f_enemy
+		}
+
+		# 4. Execute political demands (Change Government & Puppet, including Democratic Puppets)
+		for_each_loop = {
+			array = prk_conf_awarded_pol_targets
+			value = pol_tgt
+			index = pol_idx
+			set_temp_variable = { pol_type = prk_conf_awarded_pol_types^pol_idx }
+			set_temp_variable = { pol_win = prk_conf_awarded_pol_winners^pol_idx }
+			if = {
+				limit = {
+					var:pol_tgt = { exists = yes }
+					var:pol_win = { exists = yes }
+				}
+				# Apply winner's ideology to target
+				var:pol_win = {
+					if = {
+						limit = { has_government = democratic }
+						var:pol_tgt = {
+							set_politics = { ruling_party = democratic elections_allowed = yes }
+							add_popularity = { ideology = democratic popularity = 0.30 }
+						}
+					}
+					else_if = {
+						limit = { has_government = communism }
+						var:pol_tgt = {
+							set_politics = { ruling_party = communism elections_allowed = no }
+							add_popularity = { ideology = communism popularity = 0.30 }
+						}
+					}
+					else_if = {
+						limit = { has_government = fascism }
+						var:pol_tgt = {
+							set_politics = { ruling_party = fascism elections_allowed = no }
+							add_popularity = { ideology = fascism popularity = 0.30 }
+						}
+					}
+					else = {
+						var:pol_tgt = {
+							set_politics = { ruling_party = neutrality elections_allowed = no }
+							add_popularity = { ideology = neutrality popularity = 0.30 }
+						}
+					}
+				}
+
+				# If Puppet (pol_type == 2), detach from old faction and puppet under winner
+				if = {
+					limit = { check_variable = { var = pol_type value = 2 compare = equals } }
+					var:pol_tgt = {
+						if = {
+							limit = { is_in_faction = yes }
+							leave_faction = yes
+						}
+					}
+					if = {
+						limit = { var:pol_tgt = { is_subject = no } }
+						var:pol_win = {
+							puppet = var:pol_tgt
+						}
+					}
+				}
+			}
+		}
+
+		# 5. Cleanup conference state cleanly across all members
+		prk_conf_cleanup = yes
+	}
+}
+
+prk_conf_cleanup = {
+	for_each_scope_loop = {
+		array = prk_conf_members
+		clr_country_flag = prk_conf_member_active
+		clr_country_flag = prk_conf_ready
+		clr_country_flag = prk_conf_accepted
+		clr_country_flag = prk_conf_refused
+		clear_array = prk_conf_bid_states
+		clear_array = prk_conf_bid_amounts
+		clear_array = prk_conf_pol_targets
+		clear_array = prk_conf_pol_types
+		clear_array = prk_conf_pol_amounts
+		set_variable = { prk_conf_points_reserved = 0 }
+	}
+	clr_country_flag = prk_conf_active
+	clear_array = prk_conf_members
+	clear_array = prk_conf_enemies
+	clear_array = prk_conf_enemy_states
+	clear_array = prk_conf_awarded_states
+	clear_array = prk_conf_awarded_owners
+	clear_array = prk_conf_awarded_pol_targets
+	clear_array = prk_conf_awarded_pol_types
+	clear_array = prk_conf_awarded_pol_winners
+	set_variable = { prk_conf_round = 0 }
+	set_variable = { prk_conf_roshen_pool = 0 }
+}

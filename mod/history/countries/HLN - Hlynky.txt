@@ -47,25 +47,23 @@ set_technology = {
 	tech_engineers = 1
 }
 
-instant_effect = {
-	add_equipment_production = {
-		equipment = {
-			type = infantry_equipment_0
-			creator = "HLN"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 50
+add_equipment_production = {
+	equipment = {
+		type = infantry_equipment_0
+		creator = "HLN"
 	}
-	add_equipment_production = {
-		equipment = {
-			type = support_equipment_1
-			creator = "HLN"
-		}
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 50
+	requested_factories = 1
+	progress = 0.5
+	efficiency = 50
+}
+add_equipment_production = {
+	equipment = {
+		type = support_equipment_1
+		creator = "HLN"
 	}
+	requested_factories = 1
+	progress = 0.5
+	efficiency = 50
 }
 
 if = {

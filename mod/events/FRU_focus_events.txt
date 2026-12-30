@@ -415,8 +415,6 @@ country_event = {
 		start_civil_war = {
 			ideology = communism
 			size = 0.45
-			stability = 0.50
-			war_support = 0.60
 		}
 	}
 }

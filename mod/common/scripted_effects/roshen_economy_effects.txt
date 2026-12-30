@@ -362,20 +362,27 @@ roshen_ai_manage_budget = {
 		if = {
 			limit = {
 				has_war = no
-				check_variable = { roshen_army_funding > 70 }
+				check_variable = { roshen_army_funding > 50 }
 			}
 			subtract_from_variable = { roshen_army_funding = 10 }
 		}
 		else_if = {
-			limit = { check_variable = { roshen_social_funding > 70 } }
+			limit = { check_variable = { roshen_social_funding > 50 } }
 			subtract_from_variable = { roshen_social_funding = 10 }
 		}
 		else_if = {
-			limit = { check_variable = { roshen_police_funding > 70 } }
+			limit = { check_variable = { roshen_police_funding > 50 } }
 			subtract_from_variable = { roshen_police_funding = 10 }
 		}
 		else_if = {
 			limit = { check_variable = { roshen_tax_rate < 45 } }
+			add_to_variable = { roshen_tax_rate = 5 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { roshen_chocolates < 0 }
+				check_variable = { roshen_tax_rate < 55 }
+			}
 			add_to_variable = { roshen_tax_rate = 5 }
 		}
 	}
@@ -425,6 +432,30 @@ roshen_ai_manage_budget = {
 		else_if = {
 			limit = { check_variable = { roshen_social_funding < 130 } }
 			add_to_variable = { roshen_social_funding = 10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { roshen_chocolates > 400 }
+				check_variable = { roshen_weekly_net > 10 }
+				check_variable = { roshen_social_funding < 180 }
+			}
+			add_to_variable = { roshen_social_funding = 10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { roshen_chocolates > 400 }
+				check_variable = { roshen_weekly_net > 10 }
+				check_variable = { roshen_police_funding < 160 }
+			}
+			add_to_variable = { roshen_police_funding = 10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { roshen_chocolates > 600 }
+				check_variable = { roshen_weekly_net > 15 }
+				check_variable = { roshen_army_funding < 150 }
+			}
+			add_to_variable = { roshen_army_funding = 10 }
 		}
 	}
 
