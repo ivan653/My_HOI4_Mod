@@ -6,7 +6,11 @@ OKC_narcotics_trade_category = {
 	}
 
 	visible = {
-		has_completed_focus = OKC_drug_trade
+		tag = OKC
+		OR = {
+			has_completed_focus = OKC_drug_trade
+			has_idea = OKC_narcotics_syndicate_idea
+		}
 	}
 }
 

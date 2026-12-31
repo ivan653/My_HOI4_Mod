@@ -1,0 +1,600 @@
+OKC_miners_uprising_category = {
+
+	# ==========================================================================
+	# PHASE 1: PRE-WAR UNDERGROUND COUNTDOWN & PREPARATION DECISIONS
+	# ==========================================================================
+
+	OKC_mission_corporate_crackdown = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		allowed = {
+			original_tag = OKC
+		}
+
+		available = {
+			has_country_flag = OKC_lower_vorona_cw_started
+		}
+
+		activation = {
+			always = no
+		}
+
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 90
+
+		complete_effect = {
+			# Revolution launched on our own terms before the raid!
+			add_war_support = 0.05
+		}
+
+		timeout_effect = {
+			# Tkachuk's guards storm Mine #9 — civil war erupts immediately!
+			OKC_launch_lower_vorona_civil_war = yes
+		}
+	}
+
+	OKC_prep_steal_blasting_charges = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		available = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			controls_state = 14
+		}
+
+		visible = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			NOT = { has_country_flag = OKC_flag_prep_ammonal }
+		}
+
+		cost = 15
+		days_remove = 10
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		remove_effect = {
+			set_country_flag = OKC_flag_prep_ammonal
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			custom_effect_tooltip = OKC_prep_steal_blasting_charges_tt
+		}
+	}
+
+	OKC_prep_leak_nasalyk_payroll = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+		}
+
+		visible = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			NOT = { has_country_flag = OKC_flag_prep_guards_bribed }
+		}
+
+		cost = 20
+		days_remove = 10
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		remove_effect = {
+			set_country_flag = OKC_flag_prep_guards_bribed
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			custom_effect_tooltip = OKC_prep_leak_nasalyk_payroll_tt
+		}
+	}
+
+	OKC_prep_wire_dam_breakers = {
+		icon = GFX_decision_generic_electricity
+
+		available = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			controls_state = 9
+		}
+
+		visible = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			NOT = { has_country_flag = OKC_flag_prep_dam_blackout }
+		}
+
+		custom_cost_trigger = {
+			command_power > 14.9
+		}
+		custom_cost_text = OKC_cp_cost_15
+
+		days_remove = 10
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = OKC_flag_prep_dam_blackout
+			custom_effect_tooltip = OKC_prep_wire_dam_breakers_tt
+		}
+	}
+
+	OKC_prep_korshiv_smugglers = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			country_exists = KSR
+			KSR = { has_government = communism }
+		}
+
+		visible = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			NOT = { has_country_flag = OKC_flag_prep_korshiv_aid }
+		}
+
+		cost = 20
+		days_remove = 12
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		remove_effect = {
+			set_country_flag = OKC_flag_prep_korshiv_aid
+			custom_effect_tooltip = OKC_prep_korshiv_smugglers_tt
+		}
+	}
+
+	OKC_prep_peasant_land_decree = {
+		icon = GFX_decision_generic_nationalism
+
+		available = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+		}
+
+		visible = {
+			has_country_flag = OKC_underground_phase_active
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+			NOT = { has_country_flag = OKC_flag_prep_peasants }
+		}
+
+		cost = 15
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 45
+		}
+
+		complete_effect = {
+			set_country_flag = OKC_flag_prep_peasants
+			custom_effect_tooltip = OKC_prep_peasant_land_decree_tt
+		}
+	}
+
+	# ==========================================================================
+	# PHASE 2: ACTIVE LOWER VORONA CIVIL WAR MISSIONS & TACTICAL DECISIONS
+	# ==========================================================================
+
+	OKC_mission_hold_mine_9 = {
+		icon = GFX_decision_aluminium
+
+		allowed = {
+			original_tag = OKC
+		}
+
+		available = {
+			OR = {
+				NOT = { controls_state = 14 }
+				has_country_flag = OKC_lower_vorona_cw_won
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 45
+
+		complete_effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+					NOT = { controls_state = 14 }
+				}
+				add_war_support = -0.10
+			}
+			else = {
+				add_political_power = 50
+			}
+		}
+
+		timeout_effect = {
+			add_political_power = 50
+			add_war_support = 0.05
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 350
+				producer = OKC
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 30
+				producer = OKC
+			}
+		}
+	}
+
+	OKC_mission_storm_vorona_boardroom = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		allowed = {
+			original_tag = OKC
+		}
+
+		available = {
+			OR = {
+				AND = {
+					controls_state = 32
+					controls_state = 33
+				}
+				has_country_flag = OKC_lower_vorona_cw_won
+			}
+		}
+
+		activation = {
+			always = no
+		}
+
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 90
+
+		complete_effect = {
+			add_political_power = 75
+			add_stability = 0.10
+			add_to_variable = { roshen_chocolates = 60 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_seized_corporate_vault_60_tt
+		}
+
+		timeout_effect = {
+			add_political_power = -25
+		}
+	}
+
+	OKC_cw_pull_vorona_dam_switch = {
+		icon = GFX_decision_generic_electricity
+
+		available = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+			controls_state = 9
+		}
+
+		visible = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		cost = 10
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		complete_effect = {
+			random_other_country = {
+				limit = {
+					original_tag = OKC
+					has_war_with = ROOT
+				}
+				add_timed_idea = {
+					idea = OKC_corp_dam_blackout
+					days = 75
+				}
+			}
+		}
+	}
+
+	OKC_cw_ignite_plant_sabotage = {
+		icon = GFX_decision_generic_factory
+
+		available = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		visible = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		custom_cost_trigger = {
+			command_power > 19.9
+		}
+		custom_cost_text = OKC_cp_cost_20
+
+		days_re_enable = 35
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+			random_other_country = {
+				limit = {
+					original_tag = OKC
+					has_war_with = ROOT
+				}
+				add_timed_idea = {
+					idea = OKC_corp_rear_sabotage
+					days = 25
+				}
+				random_owned_controlled_state = {
+					limit = { arms_factory > 0 }
+					damage_building = {
+						type = arms_factory
+						damage = 0.5
+					}
+				}
+			}
+		}
+	}
+
+	OKC_cw_pithead_emergency_levy = {
+		icon = GFX_decision_generic_army_support
+
+		available = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+			controls_state = 14
+		}
+
+		visible = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		cost = 25
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+
+		complete_effect = {
+			add_manpower = 1000
+			14 = {
+				create_unit = {
+					division = "name = \"Rezervna Sotnia Hlybokoho Zaboju\" division_template = \"Miners Red Guard\" start_experience_factor = 0.30"
+					owner = ROOT
+					prioritize_location = 11228
+				}
+				create_unit = {
+					division = "name = \"Dobrovoltsi Karpatnaftokhimu\" division_template = \"Miners Red Guard\" start_experience_factor = 0.30"
+					owner = ROOT
+					prioritize_location = 11228
+				}
+			}
+		}
+	}
+
+	OKC_cw_broadcast_megaphones = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		visible = {
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+
+		cost = 20
+		days_re_enable = 40
+
+		ai_will_do = {
+			factor = 25
+		}
+
+		complete_effect = {
+			add_manpower = 500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 250
+				producer = OKC
+			}
+			random_other_country = {
+				limit = {
+					original_tag = OKC
+					has_war_with = ROOT
+				}
+				add_war_support = -0.05
+			}
+		}
+	}
+
+	# ==========================================================================
+	# PHASE 3: POST-WAR STAKHANOVITE QUOTA & RADIO AGITPROP STRIKES
+	# ==========================================================================
+
+	OKC_mission_stakhanovite_quota = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = OKC
+		}
+
+		available = {
+			num_of_factories > 14
+		}
+
+		activation = {
+			always = no
+		}
+
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 120
+
+		complete_effect = {
+			clr_country_flag = OKC_stakhanovite_mission_active
+			add_political_power = 75
+			add_ideas = OKC_order_of_red_pickaxe
+			add_to_variable = { roshen_extra_weekly_income = 3.5 }
+			roshen_recalculate_economy = yes
+			custom_effect_tooltip = OKC_roshen_weekly_3_5_tt
+		}
+
+		timeout_effect = {
+			clr_country_flag = OKC_stakhanovite_mission_active
+			add_stability = -0.05
+		}
+	}
+
+	OKC_agit_strike_in_holoskiv = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = HLS
+			NOT = { has_war_with = HLS }
+			NOT = { is_in_faction_with = HLS }
+			HLS = { NOT = { has_government = communism } }
+		}
+
+		visible = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = HLS
+		}
+
+		cost = 30
+		days_re_enable = 75
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			HLS = {
+				add_stability = -0.05
+				add_popularity = {
+					ideology = communism
+					popularity = 0.08
+				}
+				add_timed_idea = {
+					idea = OKC_exported_wildcat_strike
+					days = 45
+				}
+			}
+		}
+	}
+
+	OKC_agit_strike_in_otyniia = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = OTN
+			NOT = { has_war_with = OTN }
+			NOT = { is_in_faction_with = OTN }
+			OTN = { NOT = { has_government = communism } }
+		}
+
+		visible = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = OTN
+		}
+
+		cost = 30
+		days_re_enable = 75
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			OTN = {
+				add_stability = -0.05
+				add_popularity = {
+					ideology = communism
+					popularity = 0.08
+				}
+				add_timed_idea = {
+					idea = OKC_exported_wildcat_strike
+					days = 45
+				}
+			}
+		}
+	}
+
+	OKC_agit_strike_in_vynohrad = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		available = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = VYN
+			NOT = { has_war_with = VYN }
+			NOT = { is_in_faction_with = VYN }
+			VYN = { NOT = { has_government = communism } }
+		}
+
+		visible = {
+			has_country_flag = OKC_agitprop_strikes_unlocked
+			country_exists = VYN
+		}
+
+		cost = 25
+		days_re_enable = 75
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			VYN = {
+				add_stability = -0.05
+				add_popularity = {
+					ideology = communism
+					popularity = 0.08
+				}
+				add_timed_idea = {
+					idea = OKC_exported_wildcat_strike
+					days = 45
+				}
+			}
+		}
+	}
+}

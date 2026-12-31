@@ -13,6 +13,8 @@ OKC_integration_category = {
 					state = 263
 					state = 313
 					state = 290
+					state = 298
+					state = 965
 				}
 				NOT = { is_core_of = OKC }
 			}
@@ -69,6 +71,8 @@ OKC_integration_category = {
 					state = 263
 					state = 313
 					state = 290
+					state = 298
+					state = 965
 				}
 				NOT = { is_core_of = OKC }
 			}
@@ -104,10 +108,29 @@ OKC_integration_category = {
 					}
 					remove_dynamic_modifier = { modifier = OKC_raider_seized_territory }
 				}
-				force_disable_resistance = {
-					clear = yes
-					occupier = OKC
-					occupied = VYN
+				if = {
+					limit = { is_core_of = VYN }
+					force_disable_resistance = {
+						clear = yes
+						occupier = OKC
+						occupied = VYN
+					}
+				}
+				if = {
+					limit = { is_core_of = KMN }
+					force_disable_resistance = {
+						clear = yes
+						occupier = OKC
+						occupied = KMN
+					}
+				}
+				if = {
+					limit = { is_core_of = SKR }
+					force_disable_resistance = {
+						clear = yes
+						occupier = OKC
+						occupied = SKR
+					}
 				}
 				if = {
 					limit = { has_resistance = yes }

@@ -31,4 +31,55 @@ on_actions = {
 			}
 		}
 	}
+
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = OKC FROM = { tag = VYN } }
+						AND = { tag = VYN FROM = { tag = OKC } }
+					}
+					OKC = {
+						has_country_flag = OKC_won_vynohrad_raid
+						NOT = { has_country_flag = OKC_vynohrad_raid_bonus_used }
+					}
+				}
+				OKC = {
+					set_country_flag = OKC_vynohrad_raid_bonus_used
+					add_timed_idea = {
+						idea = OKC_vynohrad_raid_veterans
+						days = 240
+					}
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					tag = OKC
+					has_country_flag = OKC_lower_vorona_cw_started
+					NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+				}
+				OKC_finish_lower_vorona_civil_war = yes
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					tag = OKC
+					has_country_flag = OKC_lower_vorona_cw_started
+					NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+					has_civil_war = no
+				}
+				OKC_finish_lower_vorona_civil_war = yes
+			}
+		}
+	}
 }

@@ -13,6 +13,8 @@ OKC_integration_category = {
 				state = 263
 				state = 313
 				state = 290
+				state = 298
+				state = 965
 			}
 			NOT = { is_core_of = OKC }
 		}

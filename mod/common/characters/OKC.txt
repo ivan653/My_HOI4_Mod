@@ -103,4 +103,48 @@ characters = {
 			}
 		}
 	}
+
+	OKC_vasyl_kailo = {
+		name = OKC_vasyl_kailo
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_vasyl_kailo
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			desc = OKC_vasyl_kailo_desc
+			traits = { OKC_miners_chairman }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	OKC_ihor_nasalyk_redeemed = {
+		name = OKC_ihor_nasalyk_redeemed
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OKC_ihor_nasalyk
+				small = GFX_idea_OKC_ihor_nasalyk
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = OKC_ihor_nasalyk_redeemed
+			allowed = {
+				original_tag = OKC
+			}
+			visible = {
+				has_country_flag = OKC_nasalyk_reeducated
+			}
+			available = {
+				has_country_flag = OKC_nasalyk_reeducated
+			}
+			cost = 75
+			traits = { OKC_reeducated_energetyk }
+			ai_will_do = {
+				factor = 4
+			}
+		}
+	}
 }

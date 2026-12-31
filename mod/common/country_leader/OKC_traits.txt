@@ -48,4 +48,24 @@ leader_traits = {
 			factor = 2
 		}
 	}
+
+	OKC_miners_chairman = {
+		random = no
+		stability_factor = 0.05
+		industrial_capacity_factory = 0.10
+		local_resources_factor = 0.10
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	OKC_reeducated_energetyk = {
+		random = no
+		production_speed_buildings_factor = 0.10
+		factory_energy_consumption = -0.08
+		local_resources_factor = 0.05
+		ai_will_do = {
+			factor = 3
+		}
+	}
 }

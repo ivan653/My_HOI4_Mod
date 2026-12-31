@@ -1,0 +1,22 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_OKC_nasalyk_villa"
+		texturefile = "gfx/event_pictures/report_event_OKC_nasalyk_villa.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OKC_nasalyk_banquet"
+		texturefile = "gfx/event_pictures/report_event_OKC_nasalyk_banquet.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OKC_nasalyk_cobblestones"
+		texturefile = "gfx/event_pictures/report_event_OKC_nasalyk_cobblestones.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OKC_nasalyk_aluminium"
+		texturefile = "gfx/event_pictures/report_event_OKC_nasalyk_aluminium.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OKC_nasalyk_motorcade"
+		texturefile = "gfx/event_pictures/report_event_OKC_nasalyk_motorcade.dds"
+	}
+}

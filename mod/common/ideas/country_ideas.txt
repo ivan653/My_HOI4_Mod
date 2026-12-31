@@ -329,6 +329,53 @@ ideas = {
 			}
 		}
 
+		OKC_raider_legacy_supply = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.05
+				mobilization_speed = 0.10
+				justify_war_goal_time = -0.15
+				stability_factor = -0.05
+				war_support_factor = -0.05
+				improve_relations_maintain_cost_factor = 0.25
+				supply_node_range = 0.10
+			}
+		}
+
+		OKC_raider_legacy_improved_supply = {
+			picture = generic_oppression
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.08
+				mobilization_speed = 0.15
+				justify_war_goal_time = -0.20
+				stability_factor = -0.02
+				improve_relations_maintain_cost_factor = 0.10
+				supply_node_range = 0.10
+			}
+		}
+
 		OKC_anti_vynohrad_tactics = {
 			picture = generic_infantry_bonus
 
@@ -409,6 +456,535 @@ ideas = {
 				local_resources_factor = 0.15
 				industrial_capacity_factory = 0.10
 				political_power_factor = 0.10
+			}
+		}
+
+		OKC_kalush_brewery_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.02
+				stability_factor = 0.05
+			}
+		}
+
+		OKC_vorona_hydro_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				factory_energy_consumption = -0.05
+			}
+		}
+
+		OKC_dispersed_doctrine_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				line_change_production_efficiency_factor = 0.10
+				industry_air_damage_factor = -0.10
+			}
+		}
+
+		OKC_concentrated_doctrine_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		OKC_kalush_industrial_titan = {
+			picture = generic_exploit_mines
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.20
+				research_speed_factor = 0.08
+				industrial_capacity_factory = 0.10
+				monthly_population = -0.03
+			}
+		}
+
+		OKC_forest_combat_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				special_forces_cap = 0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		OKC_vynohrad_raid_veterans = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = VYN
+				attack_bonus_against = 0.10
+				defense_bonus_against = 0.10
+			}
+		}
+
+		OKC_workers_self_management = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.10
+				conscription_factor = 0.10
+				stability_factor = 0.05
+			}
+		}
+
+		OKC_revolutionary_fervor = {
+			picture = generic_communism_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.05
+				army_core_defence_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
+		OKC_red_miners_army = {
+			picture = generic_manpower_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				experience_gain_army = 0.05
+			}
+		}
+
+		OKC_syndicalist_defiance = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.10
+				political_power_factor = 0.10
+			}
+		}
+
+		OKC_triumph_of_labor = {
+			picture = generic_communism_drift_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				local_resources_factor = 0.15
+				conscription_factor = 0.10
+				political_power_gain = 0.15
+			}
+		}
+
+		# --- Lower Vorona Civil War & Expanded Communist Spirits ---
+
+		OKC_miners_war_commune_spirit = {
+			picture = generic_communism_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.20
+				army_org_factor = 0.15
+				out_of_supply_factor = -0.35
+				surrender_limit = 0.25
+			}
+		}
+
+		OKC_miners_war_commune_ammonal_spirit = {
+			picture = generic_communism_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor = 0.25
+				army_core_defence_factor = 0.20
+				breakthrough_factor = 0.10
+				army_org_factor = 0.15
+				out_of_supply_factor = -0.35
+				surrender_limit = 0.25
+			}
+		}
+
+		OKC_corporate_civil_war_shock = {
+			picture = generic_disjointed_gov
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = -0.20
+				army_attack_factor = -0.15
+				industrial_capacity_factory = -0.30
+				stability_factor = -0.20
+				surrender_limit = -0.15
+			}
+		}
+
+		OKC_corp_mutinous_guards = {
+			picture = generic_oppression
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = -0.15
+				army_morale_factor = -0.15
+				army_defence_factor = -0.10
+			}
+		}
+
+		OKC_corp_cut_from_mine_and_dam = {
+			picture = generic_goods_red_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = -0.30
+				production_speed_buildings_factor = -0.25
+				supply_factor = -0.15
+			}
+		}
+
+		OKC_corp_dam_blackout = {
+			picture = generic_goods_red_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.35
+				army_org_factor = -0.15
+				army_defence_factor = -0.10
+			}
+		}
+
+		OKC_corp_rear_sabotage = {
+			picture = generic_disjointed_gov
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = -0.10
+				supply_factor = -0.10
+			}
+		}
+
+		OKC_council_republic_spirit = {
+			picture = generic_communism_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.12
+				conscription_factor = 0.12
+				stability_factor = 0.10
+				political_power_factor = 0.05
+			}
+		}
+
+		OKC_elite_miners_guard = {
+			picture = generic_manpower_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.12
+				army_attack_factor = 0.08
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+				experience_gain_army = 0.06
+			}
+		}
+
+		OKC_miners_carpathian_sanatorium = {
+			picture = generic_pp_unity_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 0.08
+				stability_factor = 0.05
+				army_morale_factor = 0.05
+			}
+		}
+
+		OKC_armored_suv_tachankas = {
+			picture = generic_motorized_equipment_manufacturer_2
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				army_speed_factor = 0.06
+				recon_factor = 0.10
+				breakthrough_factor = 0.05
+			}
+		}
+
+		OKC_anarcho_syndicate_spirit = {
+			picture = generic_communism_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				conscription_factor = 0.10
+				resistance_target = -0.15
+				political_power_gain = 0.15
+			}
+		}
+
+		OKC_proletarian_folk_rap_idea = {
+			picture = generic_morale_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.08
+				non_core_manpower = 0.05
+				army_morale_factor = 0.05
+			}
+		}
+
+		OKC_peoples_pharma_idea = {
+			picture = generic_research_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				experience_loss_factor = -0.15
+				attrition = -0.10
+				monthly_population = 0.06
+			}
+		}
+
+		OKC_peoples_brewery_no1_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = 0.08
+			}
+		}
+
+		OKC_order_of_red_pickaxe = {
+			picture = generic_exploit_mines
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.10
+				local_resources_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		OKC_korshiv_tech_exchange_idea = {
+			picture = generic_research_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.06
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		OKC_exported_wildcat_strike = {
+			picture = generic_disjointed_gov
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.15
+				production_speed_buildings_factor = -0.15
+				stability_factor = -0.05
+			}
+		}
+
+		OKC_otyniia_rail_strike_idea = {
+			picture = generic_disjointed_gov
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			modifier = {
+				supply_factor = -0.25
+				army_speed_factor = -0.15
+				army_org_factor = -0.10
+			}
+		}
+
+		OKC_anti_oligarch_crusade_hls = {
+			picture = generic_infantry_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = HLS
+				attack_bonus_against = 0.10
+				breakthrough_bonus_against = 0.10
 			}
 		}
 

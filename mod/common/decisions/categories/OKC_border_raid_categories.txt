@@ -6,8 +6,22 @@ OKC_border_raid_category = {
 	}
 
 	visible = {
-		has_country_flag = OKC_vynohrad_raid_unlocked
-		country_exists = VYN
-		NOT = { has_war_with = VYN }
+		OR = {
+			AND = {
+				has_country_flag = OKC_vynohrad_raid_unlocked
+				country_exists = VYN
+				NOT = { has_war_with = VYN }
+			}
+			AND = {
+				has_country_flag = OKC_kaminne_raid_unlocked
+				country_exists = KMN
+				NOT = { has_war_with = KMN }
+			}
+			AND = {
+				has_country_flag = OKC_kryvotuly_raid_unlocked
+				country_exists = SKR
+				NOT = { has_war_with = SKR }
+			}
+		}
 	}
 }

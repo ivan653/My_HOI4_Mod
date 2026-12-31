@@ -65,6 +65,8 @@ activate_advisor = OKC_ihor_nasalyk
 recruit_character = OKC_oleh_psiuk
 recruit_character = OKC_trash_tiktoker
 recruit_character = OKC_andrii_matsevko
+recruit_character = OKC_vasyl_kailo
+recruit_character = OKC_ihor_nasalyk_redeemed
 
 set_politics = {
 	ruling_party = neutrality

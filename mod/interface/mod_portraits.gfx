@@ -163,4 +163,8 @@ spriteTypes = {
 		name = "GFX_idea_OKC_andrii_matsevko"
 		texturefile = "gfx/interface/ideas/idea_OKC_andrii_matsevko.dds"
 	}
+	spriteType = {
+		name = "GFX_portrait_OKC_vasyl_kailo"
+		texturefile = "gfx/leaders/OKC/portrait_OKC_vasyl_kailo.dds"
+	}
 }

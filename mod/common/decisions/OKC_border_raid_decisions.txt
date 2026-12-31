@@ -65,4 +65,138 @@ OKC_border_raid_category = {
 			}
 		}
 	}
+
+	OKC_launch_kaminne_raid = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			controls_state = 263
+			country_exists = KMN
+			298 = {
+				is_controlled_by = KMN
+			}
+			NOT = { has_war_with = KMN }
+			NOT = { is_in_faction_with = KMN }
+		}
+
+		visible = {
+			has_country_flag = OKC_kaminne_raid_unlocked
+		}
+
+		cost = 25
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OKC_launch_kaminne_raid_prep_tt
+			if = {
+				limit = {
+					country_exists = KMN
+				}
+				KMN = {
+					country_event = { id = okc_border_raid.8 }
+				}
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					controls_state = 263
+					country_exists = KMN
+					298 = { is_controlled_by = KMN }
+					NOT = { has_war_with = KMN }
+					NOT = { is_in_faction_with = KMN }
+				}
+				start_border_war = {
+					change_state_after_war = no
+					attacker = {
+						state = 263
+						num_provinces = 2
+						on_win = okc_border_raid.10
+						on_lose = okc_border_raid.2
+						on_cancel = okc_border_raid.3
+					}
+					defender = {
+						state = 298
+						num_provinces = 2
+						on_win = okc_border_raid.4
+						on_lose = okc_border_raid.5
+						on_cancel = okc_border_raid.6
+					}
+				}
+			}
+		}
+	}
+
+	OKC_launch_stari_kryvotuly_raid = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		available = {
+			controls_state = 963
+			country_exists = SKR
+			965 = {
+				is_controlled_by = SKR
+			}
+			NOT = { has_war_with = SKR }
+			NOT = { is_in_faction_with = SKR }
+		}
+
+		visible = {
+			has_country_flag = OKC_kryvotuly_raid_unlocked
+		}
+
+		cost = 25
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 8
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OKC_launch_kryvotuly_raid_prep_tt
+			if = {
+				limit = {
+					country_exists = SKR
+				}
+				SKR = {
+					country_event = { id = okc_border_raid.9 }
+				}
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					controls_state = 963
+					country_exists = SKR
+					965 = { is_controlled_by = SKR }
+					NOT = { has_war_with = SKR }
+					NOT = { is_in_faction_with = SKR }
+				}
+				start_border_war = {
+					change_state_after_war = no
+					attacker = {
+						state = 963
+						num_provinces = 2
+						on_win = okc_border_raid.11
+						on_lose = okc_border_raid.2
+						on_cancel = okc_border_raid.3
+					}
+					defender = {
+						state = 965
+						num_provinces = 2
+						on_win = okc_border_raid.4
+						on_lose = okc_border_raid.5
+						on_cancel = okc_border_raid.6
+					}
+				}
+			}
+		}
+	}
 }

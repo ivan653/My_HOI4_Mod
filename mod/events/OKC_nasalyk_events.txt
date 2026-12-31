@@ -29,7 +29,7 @@ country_event = {
 	id = okc_nasalyk.1
 	title = okc_nasalyk.1.t
 	desc = okc_nasalyk.1.d
-	picture = GFX_report_event_generic_conference
+	picture = GFX_report_event_OKC_nasalyk_villa
 	is_triggered_only = yes
 
 	option = {
@@ -57,7 +57,7 @@ country_event = {
 	id = okc_nasalyk.2
 	title = okc_nasalyk.2.t
 	desc = okc_nasalyk.2.d
-	picture = GFX_report_event_generic_parliament
+	picture = GFX_report_event_OKC_nasalyk_banquet
 	is_triggered_only = yes
 
 	option = {
@@ -85,7 +85,7 @@ country_event = {
 	id = okc_nasalyk.3
 	title = okc_nasalyk.3.t
 	desc = okc_nasalyk.3.d
-	picture = GFX_report_event_generic_factory
+	picture = GFX_report_event_OKC_nasalyk_cobblestones
 	is_triggered_only = yes
 
 	option = {
@@ -113,7 +113,7 @@ country_event = {
 	id = okc_nasalyk.4
 	title = okc_nasalyk.4.t
 	desc = okc_nasalyk.4.d
-	picture = GFX_report_event_generic_read_write
+	picture = GFX_report_event_OKC_nasalyk_aluminium
 	is_triggered_only = yes
 
 	option = {
@@ -141,7 +141,7 @@ country_event = {
 	id = okc_nasalyk.5
 	title = okc_nasalyk.5.t
 	desc = okc_nasalyk.5.d
-	picture = GFX_report_event_generic_truck
+	picture = GFX_report_event_OKC_nasalyk_motorcade
 	is_triggered_only = yes
 
 	option = {

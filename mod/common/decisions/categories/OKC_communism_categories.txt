@@ -1,0 +1,22 @@
+OKC_miners_uprising_category = {
+	icon = GFX_decision_category_generic_communism
+
+	priority = 95
+
+	allowed = {
+		original_tag = OKC
+	}
+
+	visible = {
+		tag = OKC
+		OR = {
+			has_country_flag = OKC_underground_phase_active
+			AND = {
+				has_country_flag = OKC_lower_vorona_cw_started
+				NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+			}
+			has_country_flag = OKC_stakhanovite_mission_active
+			has_country_flag = OKC_agitprop_strikes_unlocked
+		}
+	}
+}

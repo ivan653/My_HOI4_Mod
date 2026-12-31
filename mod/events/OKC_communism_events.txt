@@ -1,0 +1,234 @@
+add_namespace = okc_comm
+
+# 1. Night Shift Refuses to Surface — Underground Strike Committee in Mine #9
+country_event = {
+	id = okc_comm.1
+	title = okc_comm.1.t
+	desc = okc_comm.1.d
+	picture = GFX_report_event_OKC_nasalyk_aluminium
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.1.a
+		ai_chance = { factor = 100 }
+		add_political_power = 40
+		add_command_power = 25
+	}
+}
+
+# 2. Outbreak of the Lower Vorona Civil War!
+country_event = {
+	id = okc_comm.2
+	title = okc_comm.2.t
+	desc = okc_comm.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.2.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.10
+		add_manpower = 1000
+	}
+}
+
+# 3. Civil War Victory — Red Banner Over Upper Vorona!
+country_event = {
+	id = okc_comm.3
+	title = okc_comm.3.t
+	desc = okc_comm.3.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.3.a
+		ai_chance = { factor = 100 }
+		add_political_power = 100
+		add_stability = 0.10
+	}
+}
+
+# 4. Revolutionary Tribunal Part 1: Trial of Ihor Nasalyk
+country_event = {
+	id = okc_comm.4
+	title = okc_comm.4.t
+	desc = okc_comm.4.d
+	picture = GFX_report_event_OKC_nasalyk_villa
+	is_triggered_only = yes
+
+	# Turn his villa into a Miners' Sanatorium
+	option = {
+		name = okc_comm.4.a
+		ai_chance = { factor = 50 }
+		add_stability = 0.06
+		add_ideas = OKC_miners_carpathian_sanatorium
+		country_event = { id = okc_comm.5 days = 2 }
+	}
+
+	# Re-educate him as Shift Electrician at the Vorona Dam!
+	option = {
+		name = okc_comm.4.b
+		ai_chance = { factor = 50 }
+		set_country_flag = OKC_nasalyk_reeducated
+		custom_effect_tooltip = okc_comm.4.b.tt
+		country_event = { id = okc_comm.5 days = 2 }
+	}
+}
+
+# 5. Revolutionary Tribunal Part 2: The Oligarchs' Black SUV Motorcade
+country_event = {
+	id = okc_comm.5
+	title = okc_comm.5.t
+	desc = okc_comm.5.d
+	picture = GFX_report_event_OKC_nasalyk_motorcade
+	is_triggered_only = yes
+
+	# Auction the luxury SUVs for 60 Roshen
+	option = {
+		name = okc_comm.5.a
+		ai_chance = { factor = 50 }
+		add_to_variable = { roshen_chocolates = 60 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = OKC_auction_suvs_60_tt
+	}
+
+	# Weld machine guns onto the G-Wagens for the Red Miners' Guard!
+	option = {
+		name = okc_comm.5.b
+		ai_chance = { factor = 50 }
+		add_ideas = OKC_armored_suv_tachankas
+	}
+}
+
+# 6. Proletarian Cultural Revolution: Pink Bucket Hat & Armored Bicycle!
+country_event = {
+	id = okc_comm.6
+	title = okc_comm.6.t
+	desc = okc_comm.6.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.6.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.08
+		add_stability = 0.05
+		add_ideas = OKC_proletarian_folk_rap_idea
+	}
+}
+
+# 7. Fate of the Company's Off-the-Books Chemical Labs
+country_event = {
+	id = okc_comm.7
+	title = okc_comm.7.t
+	desc = okc_comm.7.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+
+	# Convert them into People's Pharmaceutical & First-Aid Plants
+	option = {
+		name = okc_comm.7.a
+		ai_chance = { factor = 65 }
+		add_ideas = OKC_peoples_pharma_idea
+		add_to_variable = { roshen_extra_weekly_income = 2.5 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = OKC_roshen_weekly_2_5_tt
+	}
+
+	# Export 'Class-Warfare Synthetics' to rot bourgeois neighbors from within!
+	option = {
+		name = okc_comm.7.b
+		ai_chance = { factor = 35 }
+		add_ideas = OKC_narcotics_syndicate_idea
+		add_to_variable = { roshen_extra_weekly_income = 4.0 }
+		roshen_recalculate_economy = yes
+		custom_effect_tooltip = OKC_drug_trade_tt
+		custom_effect_tooltip = OKC_roshen_weekly_4_0_tt
+	}
+}
+
+# 8. Dombrivskyi Brine Question: Eco-Filtration vs. Maximum Synthetics
+country_event = {
+	id = okc_comm.8
+	title = okc_comm.8.t
+	desc = okc_comm.8.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	# Install worker-safe brine filtration (-10 eco_damage, +stability & pop)
+	option = {
+		name = okc_comm.8.a
+		ai_chance = { factor = 55 }
+		add_stability = 0.05
+		if = {
+			limit = {
+				check_variable = {
+					var = eco_damage
+					value = 10
+					compare = greater_than_or_equals
+				}
+			}
+			subtract_from_variable = { eco_damage = 10 }
+		}
+		else = {
+			set_variable = { eco_damage = 0 }
+		}
+		custom_effect_tooltip = okc_comm.8.a.tt
+	}
+
+	# Pump maximum synthetic feedstocks (+8 rubber, +8 oil, +1 refinery, +5 eco_damage)
+	option = {
+		name = okc_comm.8.b
+		ai_chance = { factor = 45 }
+		260 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 1
+				instant_build = yes
+			}
+			add_resource = {
+				type = rubber
+				amount = 8
+			}
+			add_resource = {
+				type = oil
+				amount = 8
+			}
+		}
+		add_to_variable = { eco_damage = 5 }
+		custom_effect_tooltip = OKC_eco_damage_5_tt
+	}
+}
+
+# 9. Congress of Red Prykarpattia (Vorona — Korshiv Summit)
+country_event = {
+	id = okc_comm.9
+	title = okc_comm.9.t
+	desc = okc_comm.9.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.9.a
+		ai_chance = { factor = 100 }
+		add_ideas = OKC_korshiv_tech_exchange_idea
+	}
+}
+
+# 10. Proclamation of the Prykarpattian Socialist Workers' Republic
+country_event = {
+	id = okc_comm.10
+	title = okc_comm.10.t
+	desc = okc_comm.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = okc_comm.10.a
+		ai_chance = { factor = 100 }
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}

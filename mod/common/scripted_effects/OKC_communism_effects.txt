@@ -1,0 +1,392 @@
+# ==============================================================================
+# OST-KALUSH COMPANY (OKC) — LOWER VORONA & MINE #9 COMMUNIST REVOLUTION EFFECTS
+# ==============================================================================
+
+OKC_launch_lower_vorona_civil_war = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = OKC_lower_vorona_cw_started }
+		}
+		set_country_flag = OKC_lower_vorona_cw_started
+		clr_country_flag = OKC_underground_phase_active
+
+		# Nasalyk flees north to Tkachuk's corporate HQ (stops 130-day scandals; tried after victory!)
+		if = {
+			limit = { has_idea = OKC_ihor_nasalyk }
+			deactivate_advisor = OKC_ihor_nasalyk
+		}
+
+		# Flip OKC (player) to the Kalush Miners' Commune in Lower Vorona & Mine #9
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.35
+		}
+		promote_character = {
+			character = OKC_vasyl_kailo
+			ideology = leninism
+		}
+		set_cosmetic_tag = OKC_COMMUNE
+		set_capital = { state = 9 }
+
+		# Replace old corporate spirits with revolutionary workers' spirits
+		if = {
+			limit = { has_idea = OKC_corporate_state }
+			swap_ideas = {
+				remove_idea = OKC_corporate_state
+				add_idea = OKC_workers_self_management
+			}
+		}
+		if = {
+			limit = { has_idea = OKC_raider_legacy }
+			swap_ideas = {
+				remove_idea = OKC_raider_legacy
+				add_idea = OKC_revolutionary_fervor
+			}
+		}
+		else_if = {
+			limit = { has_idea = OKC_raider_legacy_supply }
+			swap_ideas = {
+				remove_idea = OKC_raider_legacy_supply
+				add_idea = OKC_revolutionary_fervor
+			}
+		}
+		else_if = {
+			limit = { has_idea = OKC_raider_legacy_improved }
+			swap_ideas = {
+				remove_idea = OKC_raider_legacy_improved
+				add_idea = OKC_revolutionary_fervor
+			}
+		}
+		else_if = {
+			limit = { has_idea = OKC_raider_legacy_improved_supply }
+			swap_ideas = {
+				remove_idea = OKC_raider_legacy_improved_supply
+				add_idea = OKC_revolutionary_fervor
+			}
+		}
+		if = {
+			limit = { has_idea = OKC_private_security }
+			swap_ideas = {
+				remove_idea = OKC_private_security
+				add_idea = OKC_red_miners_army
+			}
+		}
+		else_if = {
+			limit = { has_idea = OKC_private_security_reformed }
+			swap_ideas = {
+				remove_idea = OKC_private_security_reformed
+				add_idea = OKC_red_miners_army
+			}
+		}
+
+		# Launch civil war: Corporates hold Upper Vorona & Nova Lypivka (17 states);
+		# Player (OKC) holds Lower Vorona (9, 12, 150, 151, 153, 272, 390, 421) + Mine #9 (14, 565) + southern borderlands!
+		if = {
+			limit = { has_country_flag = OKC_flag_prep_guards_bribed }
+			start_civil_war = {
+				ruling_party = communism
+				ideology = neutrality
+				size = 0.35
+				capital = 32
+				states = {
+					32 33 136 260 269 285 296 316 335 465 963 1091 1092 1380 1583 1584 1586
+				}
+			}
+		}
+		else = {
+			start_civil_war = {
+				ruling_party = communism
+				ideology = neutrality
+				size = 0.48
+				capital = 32
+				states = {
+					32 33 136 260 269 285 296 316 335 465 963 1091 1092 1380 1583 1584 1586
+				}
+			}
+		}
+
+		# Open emergency underground workshops in Lower Vorona (States 9 & 12)
+		9 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+		12 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+
+		# Apply Revolutionary Miners' War Buffs & Strike Fund Roshen
+		if = {
+			limit = { has_country_flag = OKC_flag_prep_ammonal }
+			add_ideas = OKC_miners_war_commune_ammonal_spirit
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 400
+				producer = OKC
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 25
+				producer = OKC
+			}
+		}
+		else = {
+			add_ideas = OKC_miners_war_commune_spirit
+		}
+		add_to_variable = { roshen_extra_weekly_income = 12.0 }
+		roshen_recalculate_economy = yes
+
+		# Create & deploy Miners' Red Guard across the entire Lower Vorona frontline
+		if = {
+			limit = { NOT = { has_template = "Miners Red Guard" } }
+			division_template = {
+				name = "Miners Red Guard"
+				is_locked = no
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+				}
+			}
+		}
+		9 = {
+			create_unit = {
+				division = "name = \"1-sha Voronianska Shakhtarska Druzhyna\" division_template = \"Miners Red Guard\" start_experience_factor = 0.35"
+				owner = ROOT
+				prioritize_location = 11194
+			}
+			create_unit = {
+				division = "name = \"2-ha Druzhyna Okhorony Damby\" division_template = \"Miners Red Guard\" start_experience_factor = 0.35"
+				owner = ROOT
+				prioritize_location = 11195
+			}
+		}
+		12 = {
+			create_unit = {
+				division = "name = \"3-tia Vuhilna Druzhyna Nyzhnoi Vorony\" division_template = \"Miners Red Guard\" start_experience_factor = 0.35"
+				owner = ROOT
+				prioritize_location = 11206
+			}
+		}
+		14 = {
+			create_unit = {
+				division = "name = \"4-ta Hvardiia Shakhty No. 9\" division_template = \"Miners Red Guard\" start_experience_factor = 0.45"
+				owner = ROOT
+				prioritize_location = 11228
+			}
+		}
+		150 = {
+			create_unit = {
+				division = "name = \"5-ta Lisova Robitnycha Sotnia\" division_template = \"Miners Red Guard\" start_experience_factor = 0.30"
+				owner = ROOT
+				prioritize_location = 10961
+			}
+		}
+		421 = {
+			create_unit = {
+				division = "name = \"6-yi Zaliznychnyi Zahin Pereizdu\" division_template = \"Miners Red Guard\" start_experience_factor = 0.35"
+				owner = ROOT
+				prioritize_location = 8008
+			}
+		}
+
+		# Bonus units from Pre-War Focuses & Underground Decisions
+		if = {
+			limit = { has_country_flag = OKC_cw_sapper_brigades_ready }
+			if = {
+				limit = { NOT = { has_template = "Mine 9 Sapper Brigade" } }
+				division_template = {
+					name = "Mine 9 Sapper Brigade"
+					is_locked = no
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 0 }
+						artillery_brigade = { x = 1 y = 1 }
+					}
+					support = {
+						recon = { x = 0 y = 0 }
+					}
+				}
+			}
+			14 = {
+				create_unit = {
+					division = "name = \"1-sha Shturmova Bryhada Pidryvnykiv\" division_template = \"Mine 9 Sapper Brigade\" start_experience_factor = 0.55"
+					owner = ROOT
+					prioritize_location = 11228
+				}
+			}
+			9 = {
+				create_unit = {
+					division = "name = \"2-ha Shturmova Bryhada 'Amonal'\" division_template = \"Mine 9 Sapper Brigade\" start_experience_factor = 0.55"
+					owner = ROOT
+					prioritize_location = 11194
+				}
+			}
+		}
+
+		if = {
+			limit = { has_country_flag = OKC_flag_prep_korshiv_aid }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = OKC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 50
+				producer = OKC
+			}
+			12 = {
+				create_unit = {
+					division = "name = \"Korshivska Internatsionalna Bryhada\" division_template = \"Miners Red Guard\" start_experience_factor = 0.50"
+					owner = ROOT
+					prioritize_location = 11206
+				}
+			}
+		}
+
+		if = {
+			limit = { has_country_flag = OKC_flag_prep_peasants }
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 1594
+						state = 263
+						state = 313
+						state = 290
+					}
+				}
+				add_compliance = 20
+			}
+			if = {
+				limit = { controls_state = 290 }
+				290 = {
+					create_unit = {
+						division = "name = \"1-yi Selianskyi Chervonyi Zahin\" division_template = \"Miners Red Guard\" start_experience_factor = 0.25"
+						owner = ROOT
+						prioritize_location = 9333
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 1594 }
+				1594 = {
+					create_unit = {
+						division = "name = \"2-yi Prykordonnyi Selianskyi Zahin\" division_template = \"Miners Red Guard\" start_experience_factor = 0.25"
+						owner = ROOT
+						prioritize_location = 9033
+					}
+				}
+			}
+		}
+
+		# Initialize economy & apply crippling debuffs to the Corporate enemy (Dxx)
+		random_other_country = {
+			limit = {
+				original_tag = OKC
+				has_war_with = ROOT
+			}
+			set_cosmetic_tag = OKC_CORP_JUNTA
+			roshen_init_economy = yes
+			add_dynamic_modifier = { modifier = roshen_economy_deficit_modifier }
+			add_dynamic_modifier = { modifier = roshen_tax_rate_modifier }
+			add_dynamic_modifier = { modifier = roshen_budget_modifier }
+			add_dynamic_modifier = { modifier = roshen_merc_budget_modifier }
+			add_ideas = OKC_corporate_civil_war_shock
+
+			if = {
+				limit = { ROOT = { has_country_flag = OKC_flag_prep_guards_bribed } }
+				add_ideas = OKC_corp_mutinous_guards
+			}
+			if = {
+				limit = { ROOT = { has_country_flag = OKC_cw_dam_and_rail_secured } }
+				add_ideas = OKC_corp_cut_from_mine_and_dam
+			}
+			if = {
+				limit = { ROOT = { has_country_flag = OKC_flag_prep_dam_blackout } }
+				32 = {
+					damage_building = {
+						type = arms_factory
+						damage = 0.6
+					}
+				}
+			}
+		}
+
+		# Activate Civil War Missions
+		activate_mission = OKC_mission_hold_mine_9
+		activate_mission = OKC_mission_storm_vorona_boardroom
+
+		# Fire dramatic outbreak event
+		country_event = { id = okc_comm.2 }
+	}
+}
+
+OKC_finish_lower_vorona_civil_war = {
+	if = {
+		limit = {
+			tag = OKC
+			has_country_flag = OKC_lower_vorona_cw_started
+			NOT = { has_country_flag = OKC_lower_vorona_cw_won }
+		}
+		set_country_flag = OKC_lower_vorona_cw_won
+
+		if = {
+			limit = { has_idea = OKC_miners_war_commune_spirit }
+			remove_ideas = OKC_miners_war_commune_spirit
+		}
+		if = {
+			limit = { has_idea = OKC_miners_war_commune_ammonal_spirit }
+			remove_ideas = OKC_miners_war_commune_ammonal_spirit
+		}
+
+		# Remove temporary wartime +12.0 emergency strike-fund subsidy now that all 10+ factories are ours
+		subtract_from_variable = { roshen_extra_weekly_income = 12.0 }
+		roshen_recalculate_economy = yes
+
+		# Ensure all original Upper Vorona states keep OKC cores after reunification
+		every_owned_state = {
+			limit = {
+				NOT = {
+					OR = {
+						state = 1594
+						state = 263
+						state = 313
+						state = 290
+						state = 298
+						state = 965
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { is_core_of = OKC } }
+				add_core_of = OKC
+			}
+		}
+
+		country_event = { id = okc_comm.3 }
+	}
+}

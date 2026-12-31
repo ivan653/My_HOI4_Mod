@@ -20,6 +20,7 @@ country_event = {
 		army_experience = 25
 		add_war_support = 0.05
 		add_political_power = 50
+		set_country_flag = OKC_won_vynohrad_raid
 		custom_effect_tooltip = okc_border_raid_future_war_tt
 	}
 }
@@ -54,7 +55,7 @@ country_event = {
 	}
 }
 
-# 4. VYN wins the border clash
+# 4. Defender wins the border clash
 country_event = {
 	id = okc_border_raid.4
 	title = okc_border_raid.4.t
@@ -77,7 +78,7 @@ country_event = {
 	}
 }
 
-# 5. VYN loses the border clash
+# 5. Defender loses the border clash
 country_event = {
 	id = okc_border_raid.5
 	title = okc_border_raid.5.t
@@ -93,7 +94,7 @@ country_event = {
 	}
 }
 
-# 6. VYN border clash canceled
+# 6. Defender border clash canceled
 country_event = {
 	id = okc_border_raid.6
 	title = okc_border_raid.6.t
@@ -118,5 +119,139 @@ country_event = {
 	option = {
 		name = okc_border_raid.7.a
 		ai_chance = { factor = 100 }
+	}
+}
+
+# 8. KMN warned that OKC is preparing a border raid (35 days out)
+country_event = {
+	id = okc_border_raid.8
+	title = okc_border_raid.8.t
+	desc = okc_border_raid.8.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.7.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 9. SKR warned that OKC is preparing a border raid (35 days out)
+country_event = {
+	id = okc_border_raid.9
+	title = okc_border_raid.9.t
+	desc = okc_border_raid.9.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.7.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 10. OKC wins the border raid against Kaminne -> takes state 298 (Kaminne Fields 8) as occupied
+country_event = {
+	id = okc_border_raid.10
+	title = okc_border_raid.10.t
+	desc = okc_border_raid.10.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.win.a
+		ai_chance = { factor = 100 }
+		add_doctrine_cost_reduction = {
+			name = OKC_raid_on_kaminne
+			cost_reduction = 0.50
+			uses = 1
+			category = land_doctrine
+		}
+		army_experience = 25
+		add_war_support = 0.05
+		add_political_power = 50
+		if = {
+			limit = {
+				298 = { is_owned_by = KMN }
+			}
+			OKC = {
+				transfer_state = 298
+				set_country_flag = OKC_integration_decisions_unlocked
+			}
+			298 = {
+				if = {
+					limit = { NOT = { is_core_of = KMN } }
+					add_core_of = KMN
+				}
+				if = {
+					limit = { is_core_of = OKC }
+					remove_core_of = OKC
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = OKC_raider_seized_territory } } }
+					add_dynamic_modifier = { modifier = OKC_raider_seized_territory }
+				}
+				force_enable_resistance = {
+					occupier = OKC
+					occupied = KMN
+				}
+				start_resistance = yes
+				set_resistance = 10
+				set_compliance = 20
+			}
+		}
+	}
+}
+
+# 11. OKC wins the border raid against Stari Kryvotuly -> takes state 965 (Forest 3) as occupied
+country_event = {
+	id = okc_border_raid.11
+	title = okc_border_raid.11.t
+	desc = okc_border_raid.11.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = okc_border_raid.win.a
+		ai_chance = { factor = 100 }
+		add_doctrine_cost_reduction = {
+			name = OKC_raid_on_stari_kryvotuly
+			cost_reduction = 0.50
+			uses = 1
+			category = land_doctrine
+		}
+		army_experience = 25
+		add_war_support = 0.05
+		add_political_power = 50
+		if = {
+			limit = {
+				965 = { is_owned_by = SKR }
+			}
+			OKC = {
+				transfer_state = 965
+				set_country_flag = OKC_integration_decisions_unlocked
+			}
+			965 = {
+				if = {
+					limit = { NOT = { is_core_of = SKR } }
+					add_core_of = SKR
+				}
+				if = {
+					limit = { is_core_of = OKC }
+					remove_core_of = OKC
+				}
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = OKC_raider_seized_territory } } }
+					add_dynamic_modifier = { modifier = OKC_raider_seized_territory }
+				}
+				force_enable_resistance = {
+					occupier = OKC
+					occupied = SKR
+				}
+				start_resistance = yes
+				set_resistance = 10
+				set_compliance = 20
+			}
+		}
 	}
 }
